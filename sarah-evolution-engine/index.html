@@ -385,6 +385,105 @@
     .bar-track { width: 100%; height: 8px; border-radius: 999px; background: #090d13; border: 1px solid var(--border-subtle); overflow: hidden; margin-top: 4px; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 180ms ease; }
 
+    /* v3.0 REAL EVOLUTION ENGINE STYLES */
+    @keyframes evoGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    .evo-aura { animation: evoGlow 2.4s ease-in-out infinite; pointer-events: none; }
+    .evo-top-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(76, 196, 171, 0.09), rgba(18, 25, 36, 0.95));
+      border: 1px solid rgba(76, 196, 171, 0.32);
+    }
+    .evo-clock { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .evo-day { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 800; color: var(--amber); }
+    .evo-tier { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(76, 196, 171, 0.45); background: rgba(76, 196, 171, 0.12); }
+    .evo-time-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    .evo-time-btns .btn { padding: 5px 9px; font-size: 11px; }
+    .btn-teal { background: linear-gradient(135deg, #3fb89f, #278976); color: #06100e; border-color: #6fe3ca; }
+    .btn-teal:hover { background: linear-gradient(135deg, #52ccb3, #2f9e88); }
+    .btn-teal.running { background: linear-gradient(135deg, #e05a52, #b03a34); color: #fff; border-color: #ff9a94; }
+
+    .evo-res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 600px) { .evo-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .evo-res {
+      background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 8px 10px;
+    }
+    .evo-res-k { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+    .evo-res-v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .evo-res-s { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .protocol-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: #0c1018; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 10px;
+    }
+    @media (max-width: 640px) { .protocol-bar { grid-template-columns: 1fr; } }
+    .proto-col { display: flex; flex-direction: column; gap: 5px; }
+    .proto-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--amber); font-weight: 800; }
+    .proto-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .proto-btn {
+      font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--muted);
+    }
+    .proto-btn[aria-pressed="true"] { background: rgba(226, 177, 91, 0.2); border-color: var(--amber); color: var(--text); }
+
+    .evo-branch-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .branch-btn {
+      font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--muted);
+    }
+    .branch-btn[aria-pressed="true"] { background: rgba(76, 196, 171, 0.18); border-color: var(--teal); color: var(--text); }
+
+    .evo-tree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 620px) { .evo-tree { grid-template-columns: 1fr; } }
+    .evo-node {
+      background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; transition: border-color 140ms;
+    }
+    .evo-node.evolved { border-color: rgba(76, 196, 171, 0.7); background: linear-gradient(145deg, rgba(76, 196, 171, 0.11), var(--surface-2)); }
+    .evo-node.training { border-color: var(--amber); background: linear-gradient(145deg, rgba(226, 177, 91, 0.12), var(--surface-2)); }
+    .evo-node.locked { opacity: 0.72; border-style: dashed; border-color: rgba(196, 168, 255, 0.35); }
+    .evo-node-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .evo-node-name { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .evo-node-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+    .tag-soma { background: rgba(226, 177, 91, 0.16); color: var(--amber); }
+    .tag-meta { background: rgba(116, 179, 240, 0.16); color: var(--cyan); }
+    .tag-auto { background: rgba(76, 196, 171, 0.16); color: var(--teal); }
+    .tag-mind { background: rgba(196, 168, 255, 0.18); color: var(--violet); }
+    .evo-node-desc { font-size: 11px; color: #c4ceda; line-height: 1.42; margin: 0; }
+    .evo-node-cost { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; color: var(--muted); }
+    .evo-node-trade { font-size: 10px; color: #e2b15b; }
+    .evo-node-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
+
+    .stress-box {
+      background: #0b1018; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stress-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stress-btn {
+      font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+      border: 1px solid rgba(224, 90, 82, 0.42); background: rgba(224, 90, 82, 0.1); color: #f6d5d2;
+    }
+    .stress-btn:hover { background: rgba(224, 90, 82, 0.22); border-color: var(--crimson); }
+    .stress-result {
+      font-size: 11.5px; color: #e4ded3; line-height: 1.48; padding: 8px 10px;
+      border-radius: 7px; background: var(--surface-2); border-left: 3px solid var(--teal);
+    }
+
+    .evo-bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+    @media (max-width: 680px) { .evo-bottom-grid { grid-template-columns: 1fr; } }
+    .evo-chart-box, .evo-log-box {
+      background: #0b1018; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 10px;
+    }
+    #evo-chart { width: 100%; height: 116px; display: block; }
+    .evo-log {
+      max-height: 116px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+      font-size: 11px; color: #c7d1dc; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .evo-log-item { padding: 3px 6px; border-radius: 5px; background: rgba(22, 30, 41, 0.65); line-height: 1.35; }
+    .evo-log-item.good { border-left: 2px solid var(--teal); }
+    .evo-log-item.warn { border-left: 2px solid var(--amber); }
+    .evo-log-item.crit { border-left: 2px solid var(--crimson); }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -683,6 +782,9 @@
             <path d="M192,266 L218,334 L217,452 L217,568" stroke="#5ce1c6" stroke-width="1.35" class="nerve-flow" opacity="0.75"/>
           </g>
 
+          <!-- LAYER 4.5: LIVE EVOLVED ADAPTATION VISUAL OVERLAYS -->
+          <g id="layer-evo-fx"></g>
+
           <!-- LAYER 5: LIVE THERMAL & WOUND BLOOM OVERLAY -->
           <g id="layer-thermal"></g>
 
@@ -773,17 +875,146 @@
       </div>
     </section>
 
-    <!-- RIGHT PANE: 4 INTERACTIVE SIMULATOR MODULES -->
+    <!-- RIGHT PANE: 5 INTERACTIVE SIMULATOR MODULES -->
     <section class="card" aria-label="Sarah Evolution Engine Interactive Controls">
       <div role="tablist" aria-label="Engine Modules" class="tablist">
-        <button type="button" role="tab" id="tab-repair" aria-selected="true" class="tab-btn">1. Body &amp; Larder</button>
-        <button type="button" role="tab" id="tab-mind" aria-selected="false" class="tab-btn">2. Real Mind Sim</button>
-        <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">3. Play: Day 7–8</button>
-        <button type="button" role="tab" id="tab-auto" aria-selected="false" class="tab-btn">4. Autonomic &amp; Triad</button>
+        <button type="button" role="tab" id="tab-evolve" aria-selected="true" class="tab-btn">1. Evolve Sarah</button>
+        <button type="button" role="tab" id="tab-repair" aria-selected="false" class="tab-btn">2. Body &amp; Larder</button>
+        <button type="button" role="tab" id="tab-mind" aria-selected="false" class="tab-btn">3. Real Mind Sim</button>
+        <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">4. Play: Day 7–8</button>
+        <button type="button" role="tab" id="tab-auto" aria-selected="false" class="tab-btn">5. Autonomic &amp; Triad</button>
       </div>
 
-      <!-- TAB 1: BODY REPAIR & SHARN LARDER -->
-      <div role="tabpanel" id="panel-repair" aria-labelledby="tab-repair" tabindex="0">
+      <!-- TAB 1: REAL EVOLUTION ENGINE (LIVE BIOLOGICAL & NEURAL EVOLUTION SANDBOX) -->
+      <div role="tabpanel" id="panel-evolve" aria-labelledby="tab-evolve" tabindex="0">
+        <div class="panel-wrap">
+          <!-- Clock, Evolution Tier & Time Controls -->
+          <div class="evo-top-strip">
+            <div class="evo-clock">
+              <span class="evo-day" id="ev-day">Day 2 · Mo 0.1</span>
+              <span class="evo-tier" id="ev-tier">Tier 0 · Unconscious</span>
+              <span style="font-size:11px;color:var(--muted);" id="ev-count">3 / 16 Traits Evolved</span>
+            </div>
+            <div class="evo-time-btns">
+              <button type="button" class="btn" id="btn-step-1d">+1 Day</button>
+              <button type="button" class="btn" id="btn-step-7d">+1 Week</button>
+              <button type="button" class="btn" id="btn-step-30d">+1 Month</button>
+              <button type="button" class="btn btn-teal" id="btn-auto-evo">▶ Auto-Evolve</button>
+              <button type="button" class="btn" id="btn-evo-reset" title="Reset to Day 2 baseline">↺</button>
+            </div>
+          </div>
+
+          <!-- Real Human Bio-Resource Pools (Zero Magic Mass!) -->
+          <div class="evo-res-grid">
+            <div class="evo-res">
+              <div class="evo-res-k"><span>Glycogen / Food</span><span id="ev-bmr">1,405 kcal/d</span></div>
+              <div class="evo-res-v" id="ev-kcal" style="color:var(--amber);">920 kcal</div>
+              <div class="evo-res-s" id="ev-kcal-sub">98–99% external food</div>
+            </div>
+            <div class="evo-res">
+              <div class="evo-res-k"><span>Amino / DHA Pool</span><span id="ev-mass">59.0 kg</span></div>
+              <div class="evo-res-v" id="ev-aa" style="color:var(--teal);">64 g AA · 6 g DHA</div>
+              <div class="evo-res-s" id="ev-cof">Cofactors: 92% (Vit C/Fe/I)</div>
+            </div>
+            <div class="evo-res">
+              <div class="evo-res-k"><span>Soma / Reflex</span><span id="ev-hr-stat">56 BPM</span></div>
+              <div class="evo-res-v" id="ev-reflex" style="color:var(--cyan);">268 ms · 1.6×</div>
+              <div class="evo-res-s" id="ev-wm-stat">WM: 4.8 slots · 38 m/s</div>
+            </div>
+            <div class="evo-res">
+              <div class="evo-res-k"><span>Risk &amp; OpSec</span><span id="ev-debt">Debt: 0.0h</span></div>
+              <div class="evo-res-v" id="ev-opsec" style="color:var(--violet);">8% OpSec</div>
+              <div class="evo-res-s" id="ev-ei-stat">E/I: 4% · Drift: 0%</div>
+            </div>
+          </div>
+
+          <!-- Daily Lifestyle & Metabolic Allocation Protocol -->
+          <div class="protocol-bar">
+            <div class="proto-col">
+              <span class="proto-lbl">Sharn Diet (100% Mass Source)</span>
+              <div class="proto-pills" data-proto="diet">
+                <button type="button" class="proto-btn" data-val="scraps" aria-pressed="false">Scraps (1,450)</button>
+                <button type="button" class="proto-btn" data-val="bench" aria-pressed="true">Bench (2,500)</button>
+                <button type="button" class="proto-btn" data-val="feast" aria-pressed="false">Feast+Fish (3,700)</button>
+              </div>
+            </div>
+            <div class="proto-col">
+              <span class="proto-lbl">Two-Phase Sleep (SWS+REM)</span>
+              <div class="proto-pills" data-proto="sleep">
+                <button type="button" class="proto-btn" data-val="4.5" aria-pressed="false">4.5h (Debt)</button>
+                <button type="button" class="proto-btn" data-val="7.5" aria-pressed="true">7.5h (Optimal)</button>
+                <button type="button" class="proto-btn" data-val="9.0" aria-pressed="false">9.0h (Rebuild)</button>
+              </div>
+            </div>
+            <div class="proto-col">
+              <span class="proto-lbl">Adaptation Training Focus</span>
+              <div class="proto-pills" data-proto="focus">
+                <button type="button" class="proto-btn" data-val="balanced" aria-pressed="true">Balanced</button>
+                <button type="button" class="proto-btn" data-val="soma" aria-pressed="false">Tissue</button>
+                <button type="button" class="proto-btn" data-val="neural" aria-pressed="false">Mind</button>
+                <button type="button" class="proto-btn" data-val="intero" aria-pressed="false">Vagal</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16-Node Real-Biology Adaptation Tree (Filterable by Branch) -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:800;">
+                Biological &amp; Neural Evolution Pathways (Queue &amp; Advance Time to Remodel)
+              </span>
+              <div class="evo-branch-tabs" id="evo-branch-tabs" role="group" aria-label="Filter Evolution Branch">
+                <button type="button" class="branch-btn" data-branch="all" aria-pressed="true">All (16)</button>
+                <button type="button" class="branch-btn" data-branch="soma" aria-pressed="false">Soma</button>
+                <button type="button" class="branch-btn" data-branch="meta" aria-pressed="false">Organs/DNA</button>
+                <button type="button" class="branch-btn" data-branch="auto" aria-pressed="false">Autonomic</button>
+                <button type="button" class="branch-btn" data-branch="mind" aria-pressed="false">Mind/Brain</button>
+              </div>
+            </div>
+            <div class="evo-tree" id="evo-tree"></div>
+          </div>
+
+          <!-- Live Eberron Biophysical Stress Trials -->
+          <div class="stress-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson);font-weight:800;">
+                Live Eberron Stress Trials — Test Sarah’s Current Evolved Biology
+              </span>
+              <span style="font-size:10.5px;color:var(--muted);">Uses your active traits, food bank, reflex ms &amp; BPM</span>
+            </div>
+            <div class="stress-btns" id="stress-btns">
+              <button type="button" class="stress-btn" data-stress="slag">Slag Palm Tear (Ch 2)</button>
+              <button type="button" class="stress-btn" data-stress="lye">9°C Potash Lye Burn (Ch 4)</button>
+              <button type="button" class="stress-btn" data-stress="ambush">Alley Knife Ambush (190 ms)</button>
+              <button type="button" class="stress-btn" data-stress="toxin">Sharn Heavy-Metal Spill</button>
+              <button type="button" class="stress-btn" data-stress="jorasco">Jorasco Wrist &amp; Rod Check</button>
+            </div>
+            <div class="stress-result" id="stress-result">
+              Click any trial above to run a live quantitative stress test against Sarah’s currently evolved organs, reflexes, metabolic reserves, and OpSec cover.
+            </div>
+          </div>
+
+          <!-- Live Trajectory Graph & Biophysical Evolution Log -->
+          <div class="evo-bottom-grid">
+            <div class="evo-chart-box">
+              <div style="display:flex;justify-content:space-between;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700;margin-bottom:4px;">
+                <span>Evolution Trajectory Over Time</span>
+                <span><span style="color:var(--amber);">■</span> Soma <span style="color:var(--violet);">■</span> Mind <span style="color:var(--teal);">■</span> Speed</span>
+              </div>
+              <canvas id="evo-chart" width="360" height="116"></canvas>
+            </div>
+            <div class="evo-log-box">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700;margin-bottom:4px;">
+                Biophysical Remodeling Log
+              </div>
+              <div class="evo-log" id="evo-log"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BODY REPAIR & SHARN LARDER -->
+      <div role="tabpanel" id="panel-repair" aria-labelledby="tab-repair" hidden="until-found">
         <div class="panel-wrap">
           <div>
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin-bottom:6px;">Canon Injury &amp; Stress Scenarios</div>
@@ -983,7 +1214,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (Pilot v2.0 · Female Anatomical &amp; Neural Atlas) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v3.0 · Live Female Anatomy, Biophysics &amp; Neural Evolution Sandbox) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -1104,6 +1335,9 @@
         renderBrainSVG();
         inspectBrainRegion(activeBrainRegion);
       } else {
+        const modeTxt = currentEkgMode === 'panic' ? 'PREFRONTAL FREEZE' : (currentEkgMode === 'damped' ? 'α2A CLAMPED FOCUS' : (currentEkgMode === 'syncope' ? 'SYNCOPE (<55 mmHg)' : (currentBpm <= 46 ? 'TIER 2 ATHLETIC REMODEL' : 'STEADY ("RIVER-MUD")')));
+        el('wave-label').textContent = `${currentBpm} BPM · ${modeTxt}`;
+        el('wave-label').style.color = currentEkgMode === 'panic' ? 'var(--crimson)' : (currentEkgMode === 'damped' ? 'var(--amber)' : (currentEkgMode === 'syncope' ? 'var(--violet)' : 'var(--teal)'));
         inspectOrgan(activeOrgan);
       }
     }
@@ -1735,79 +1969,584 @@
     }
 
     // =========================================================================
+    // v3.0 REAL EVOLUTION ENGINE — 16 REAL-BIOLOGY PATHWAYS & LIVE TIME LOOP
+    // Strict conservation: 98–99% energy & 100% structural mass from real food
+    // =========================================================================
+    const DIETS = {
+      scraps: { label: 'Scavenged Scraps', kcal: 1450, aa: 36, dha: 0.6, cof: -4 },
+      bench:  { label: 'Working Bench',    kcal: 2500, aa: 88, dha: 2.8, cof: +3 },
+      feast:  { label: 'Feast + Herring',  kcal: 3750, aa: 148, dha: 6.5, cof: +8 }
+    };
+
+    const TRAITS = [
+      // SOMA (Tissue & Structural)
+      { id: 'palmar_ducts',   branch: 'soma', tier: 0, novel: false, name: 'Palmar Eccrine Hyper-Bridge',
+        desc: 'Dense 0.55 mm palmar sweat-duct stem islands bridge tears to a confluent monolayer in ~3 h (1.6× dermal seal speed).',
+        kcal: 220, aa: 14, dha: 0, days: 1, bmrAdd: 12, massAdd: 0.0, opsecAdd: 3, organ: 'palm',
+        trade: '+12 kcal/d basal maintenance; leaves suspiciously smooth pink skin overnight.' },
+      { id: 'heme_clear',     branch: 'soma', tier: 0, novel: false, name: 'CD163 / HO-1 Hematoma Clearance',
+        desc: 'Macrophages upregulate heme oxygenase-1 to dissolve deep bruises 6–8× faster (staying under liver 450 mg/d bilirubin cap).',
+        kcal: 340, aa: 18, dha: 0, days: 2, bmrAdd: 15, massAdd: 0.0, opsecAdd: 4, organ: 'ribs',
+        trade: 'Darker amber morning urine (urobilinogen); heavy water requirement.' },
+      { id: 'scarless_c3',    branch: 'soma', tier: 1, novel: false, req: 'palmar_ducts', name: 'Acomys Collagen III → I Lattice',
+        desc: 'Fetal-like scarless dermal remodeling + load-bearing mechanical callus adaptation (+50% faster seal, zero scar contracture).',
+        kcal: 720, aa: 44, dha: 1, days: 6, bmrAdd: 28, massAdd: 0.2, opsecAdd: 6, organ: 'forearm',
+        trade: 'Requires Vitamin C (sauerkraut); stalls immediately if cofactors drop <55%.' },
+      { id: 'trabecular',     branch: 'soma', tier: 3, novel: true,  req: 'scarless_c3', name: 'Trabecular Bone & Tendon Cross-Link',
+        desc: 'Piezoelectric cortical bone thickening & dense lysyl-oxidase tendon collagen (+38% blunt impact & rooftop landing survival).',
+        kcal: 2600, aa: 165, dha: 2, days: 32, bmrAdd: 65, massAdd: 1.1, opsecAdd: 5, organ: 'knees',
+        trade: '+1.1 kg real structural mass (must be eaten from food) & +65 kcal/d BMR.' },
+
+      // METABOLIC / ORGANS / GENOMIC
+      { id: 'ucp1_bat',       branch: 'meta', tier: 1, novel: false, name: 'UCP1 Supraclavicular Brown Fat',
+        desc: 'Uncoupled mitochondrial proton thermogenesis defeats freezing 9°C Sharn stone AMPK stalls (+11°C cold resilience).',
+        kcal: 540, aa: 18, dha: 1, days: 5, bmrAdd: 45, massAdd: 0.15, opsecAdd: 5, organ: 'brownfat',
+        trade: 'Burns +240 kcal/d extra dietary fat in cold rain; radiates palpable neck warmth.' },
+      { id: 'glycogen_vault', branch: 'meta', tier: 1, novel: false, name: 'Hepatic & Muscle Glycogen Vault',
+        desc: 'Expands liver & skeletal muscle glycogen storage (+500 kcal buffer before AMPK clamps emergency repair).',
+        kcal: 780, aa: 36, dha: 0, days: 8, bmrAdd: 20, massAdd: 0.45, opsecAdd: 2, organ: 'liver',
+        trade: 'Binds ~1.5 L intracellular water; intense post-exertion hunger & cistern thirst.' },
+      { id: 'cyp450_detox',   branch: 'meta', tier: 2, novel: true,  req: 'glycogen_vault', name: 'Hepatocyte CYP450 & Metallothionein',
+        desc: 'Expands hepatic enzyme clearance of Sharn foundry solvents, caustic vapors & heavy-metal poisons by 4.5×.',
+        kcal: 1450, aa: 78, dha: 2, days: 18, bmrAdd: 85, massAdd: 0.1, opsecAdd: 2, organ: 'liver',
+        trade: '+85 kcal/d continuous liver enzyme turnover; heavy hydration demand.' },
+      { id: 'tp53_vault',     branch: 'meta', tier: 3, novel: true,  req: 'cyp450_detox', name: 'Iliac Marrow Vault + Multi-TP53 Triad',
+        desc: 'High-fidelity Pol δ/ε proofreading + redundant p53/Vmem purge cuts 100-yr tumor risk 14,286× (funded by 1.5 W pilot light).',
+        kcal: 2800, aa: 125, dha: 4, days: 38, bmrAdd: 40, massAdd: 0.1, opsecAdd: 0, organ: 'pelvic',
+        trade: 'Long 38-day epigenetic vaulting cycle; zero external mass shortcuts.' },
+
+      // AUTONOMIC & INTEROCEPTIVE
+      { id: 'vagal_brake',    branch: 'auto', tier: 0, novel: false, name: 'LC α2A & Spleen α7-nAChR Clamp',
+        desc: 'Clamps locus coeruleus panic below 5 Hz (preventing freeze) & silences destructive macrophage TNF-α storms via CN X.',
+        kcal: 200, aa: 10, dha: 1, days: 1, bmrAdd: 10, massAdd: 0.0, opsecAdd: 4, organ: 'spleen',
+        trade: 'Unnaturally calm 56 BPM resting pulse ("slow as river-mud") draws sharp eyes.' },
+      { id: 'pin01_tap',      branch: 'auto', tier: 2, novel: true,  req: 'vagal_brake', name: 'Pin 01 Radial Interoceptive Decoder',
+        desc: 'Self-supervised anterior insula decoder calibrated to right wrist pulse & cold-stone temperature—unlocks conscious read-only telemetry.',
+        kcal: 680, aa: 16, dha: 10, days: 12, bmrAdd: 22, massAdd: 0.0, opsecAdd: 2, organ: 'heart', brainReg: 'insula',
+        trade: 'Early commissioning over-pull risks Vasovagal Syncope (<55 mmHg blackout).' },
+      { id: 'cardiac_sv',     branch: 'auto', tier: 2, novel: true,  req: 'pin01_tap', name: 'Eccentric Cardiac Remodel (44 BPM)',
+        desc: 'Left-ventricular stroke volume expands 82 → 105 mL, dropping resting HR to 44 BPM & boosting repair O₂ perfusion.',
+        kcal: 1850, aa: 95, dha: 4, days: 28, bmrAdd: 35, massAdd: 0.15, opsecAdd: 14, organ: 'heart',
+        trade: '+14% OpSec risk: any Jorasco healer holding her wrist flags an elite athlete pulse!' },
+      { id: 'sixth_finger',   branch: 'auto', tier: 3, novel: true,  req: 'cardiac_sv', name: 'Motor-Vagal "Sixth Finger" Bridge',
+        desc: '0.3 s conscious vascular shunting & autonomic routing on command—triage blood flow, clamp bleeding, or suppress shiver.',
+        kcal: 2300, aa: 48, dha: 24, days: 42, bmrAdd: 45, massAdd: 0.0, opsecAdd: 5, organ: 'spleen', brainReg: 'motor',
+        trade: 'Demands sustained daily meditation; sleep debt degrades precision.' },
+
+      // MIND & NEURAL WEIGHT TRAINING
+      { id: 'swr_replay',     branch: 'mind', tier: 0, novel: false, name: '1.4 Hz Hippocampal SWR Replay',
+        desc: '~4,050 sharp-wave ripples per 45-min NREM nap consolidate vocabulary & procedural drills 5× faster (62 words cold).',
+        kcal: 300, aa: 12, dha: 5, days: 2, bmrAdd: 25, massAdd: 0.0, opsecAdd: 5, organ: 'brain', brainReg: 'hippo',
+        trade: 'Triggers acute post-nap thermal flush & +0.4 L cistern water craving.' },
+      { id: 'myelin_fast',    branch: 'mind', tier: 2, novel: true,  req: 'swr_replay', name: 'Fronto-Parietal Saltatory Myelination',
+        desc: 'Oligodendrocyte wrapping speeds long-range white-matter tracts (38 → 105 m/s), widening working memory from 4.5 → 18+ slots.',
+        kcal: 1650, aa: 42, dha: 36, days: 26, bmrAdd: 75, massAdd: 0.05, opsecAdd: 4, organ: 'brain', brainReg: 'parietal',
+        trade: 'Heavy dietary Omega-3 DHA bill (coastal herring) + +75 kcal/d brain glucose.' },
+      { id: 'cerebellar_ref', branch: 'mind', tier: 2, novel: true,  req: 'swr_replay', name: 'Cerebellar Forward-Model Compiler',
+        desc: 'Compiles slow prefrontal drills into predictive motor primitives—dropping threat choice latency from 280 ms toward 117 ms (96.3 ms floor).',
+        kcal: 1500, aa: 36, dha: 24, days: 24, bmrAdd: 55, massAdd: 0.0, opsecAdd: 6, organ: 'brain', brainReg: 'cerebellum',
+        trade: 'Visibly unnatural dodge speed in street fights (+6% OpSec noticeability).' },
+      { id: 'rem_iron_core',  branch: 'mind', tier: 3, novel: true,  req: 'myelin_fast', name: 'REM V1/V2 Workspace + Phase 5 Iron Core',
+        desc: 'LC-silent (0.1 Hz NE) generative visual simulation in V1/V2 + PNN-locked autobiographical core (prevents identity drift at high plasticity).',
+        kcal: 2500, aa: 52, dha: 42, days: 45, bmrAdd: 90, massAdd: 0.0, opsecAdd: 3, organ: 'brain', brainReg: 'insula',
+        trade: 'Requires ≥7.5 h two-phase sleep; skipping SWS spikes E/I jitter rapidly.' }
+    ];
+
+    const evo = {
+      day: 2,
+      kcalBank: 920,
+      proteinG: 64,
+      dhaG: 6.5,
+      cofactors: 92,
+      sleepDebt: 0,
+      diet: 'bench',
+      sleep: 7.5,
+      focus: 'balanced',
+      branchFilter: 'all',
+      evolved: new Set(['palmar_ducts', 'heme_clear', 'vagal_brake']),
+      training: {}, // { traitId: progressDays }
+      history: [],
+      logs: [],
+      autoTimer: null
+    };
+
+    function logEvo(msg, cls = 'good') {
+      evo.logs.unshift({ day: evo.day, msg, cls });
+      if (evo.logs.length > 26) evo.logs.pop();
+    }
+
+    function getEvoStats() {
+      let bmrAdd = 0, massAdd = 0, opsecBase = 0;
+      let somaN = 0, metaN = 0, autoN = 0, mindN = 0;
+      evo.evolved.forEach(id => {
+        const t = TRAITS.find(x => x.id === id);
+        if (!t) return;
+        bmrAdd += t.bmrAdd; massAdd += t.massAdd; opsecBase += t.opsecAdd;
+        if (t.branch === 'soma') somaN++;
+        else if (t.branch === 'meta') metaN++;
+        else if (t.branch === 'auto') autoN++;
+        else if (t.branch === 'mind') mindN++;
+      });
+      const count = evo.evolved.size;
+      const maxGlyc = 1500 + (evo.evolved.has('glycogen_vault') ? 500 : 0);
+      const bmrDaily = 1405 + bmrAdd;
+      const massKg = 59.0 + massAdd;
+      const sealMult = 1.0 + (evo.evolved.has('palmar_ducts') ? 0.6 : 0) + (evo.evolved.has('scarless_c3') ? 0.65 : 0) + (evo.evolved.has('cardiac_sv') ? 0.25 : 0);
+      const restBpm = evo.evolved.has('cardiac_sv') ? 44 : (evo.evolved.has('vagal_brake') ? 56 : 74);
+      const myelinMs = Math.round(38 + (evo.evolved.has('swr_replay') ? 10 : 0) + (evo.evolved.has('myelin_fast') ? 45 : 0) + (evo.evolved.has('rem_iron_core') ? 12 : 0));
+      const wmSlots = +(4.5 + (evo.evolved.has('swr_replay') ? 1.8 : 0) + (evo.evolved.has('myelin_fast') ? 7.6 : 0) + (evo.evolved.has('rem_iron_core') ? 4.4 : 0)).toFixed(1);
+      const reflexMs = Math.max(117, Math.round(280 - (evo.evolved.has('vagal_brake') ? 18 : 0) - (evo.evolved.has('pin01_tap') ? 16 : 0) - (evo.evolved.has('myelin_fast') ? 42 : 0) - (evo.evolved.has('cerebellar_ref') ? 74 : 0) - (evo.evolved.has('sixth_finger') ? 13 : 0)));
+      const eiRisk = Math.min(95, Math.max(2, Math.round(4 + evo.sleepDebt * 4.8 + (mindN * 5) * (evo.sleep < 6 ? 1.8 : 0.35) - (evo.evolved.has('rem_iron_core') ? 8 : 0))));
+      const drift = evo.evolved.has('rem_iron_core') ? 0.8 : +(mindN * 3.2 + evo.sleepDebt * 0.9).toFixed(1);
+      const opsec = Math.min(100, Math.round(opsecBase + (evo.evolved.has('cardiac_sv') ? 6 : 0)));
+      const tier = count >= 13 ? 'Tier 4 · Sovereign Persistence'
+                 : count >= 9  ? 'Tier 3 · Epigenetic Control'
+                 : count >= 6  ? 'Tier 2 · Conscious Autonomic'
+                 : count >= 4  ? 'Tier 1 · Read-Only Pin 01'
+                 : 'Tier 0 · Unconscious';
+      const somaScore = Math.min(100, Math.round(((somaN + metaN) / 8) * 100));
+      const mindScore = Math.min(100, Math.round(((autoN + mindN) / 8) * 100));
+      const speedScore = Math.min(100, Math.round(((280 - reflexMs) / (280 - 117)) * 100));
+      return { count, maxGlyc, bmrDaily, massKg, sealMult, restBpm, myelinMs, wmSlots, reflexMs, eiRisk, drift, opsec, tier, somaScore, mindScore, speedScore };
+    }
+
+    function recordEvoSnapshot() {
+      const s = getEvoStats();
+      const last = evo.history[evo.history.length - 1];
+      if (last && last.day === evo.day) {
+        last.soma = s.somaScore; last.mind = s.mindScore; last.speed = s.speedScore;
+      } else {
+        evo.history.push({ day: evo.day, soma: s.somaScore, mind: s.mindScore, speed: s.speedScore });
+        if (evo.history.length > 60) evo.history.shift();
+      }
+    }
+
+    function renderBodyEvolutionFX() {
+      const fx = el('layer-evo-fx');
+      if (!fx) return;
+      let out = '';
+      // UCP1 Brown Fat warm amber thermogenic glow
+      if (evo.evolved.has('ucp1_bat')) {
+        out += `<ellipse cx="166" cy="107" rx="14" ry="7" fill="url(#g-amber)" class="evo-aura"/>
+                <ellipse cx="214" cy="107" rx="14" ry="7" fill="url(#g-amber)" class="evo-aura"/>`;
+      }
+      // Eccentric Cardiac Remodel stroke-volume ring around 4-chamber heart
+      if (evo.evolved.has('cardiac_sv')) {
+        out += `<circle cx="195" cy="158" r="22" fill="none" stroke="#ff8a80" stroke-width="1.5" stroke-dasharray="4,3" class="evo-aura"/>`;
+      }
+      // CYP450 Liver detox shimmer
+      if (evo.evolved.has('cyp450_detox')) {
+        out += `<ellipse cx="172" cy="208" rx="22" ry="14" fill="url(#g-teal)" opacity="0.65" class="evo-aura"/>`;
+      }
+      // Iliac Marrow Vault + Multi-TP53 Triad shield
+      if (evo.evolved.has('tp53_vault')) {
+        out += `<ellipse cx="190" cy="292" rx="38" ry="20" fill="none" stroke="#4cc4ab" stroke-width="1.8" stroke-dasharray="5,3" class="evo-aura"/>`;
+      }
+      // Pin 01 / Sixth Finger radial wrist pulse telemetry ring
+      if (evo.evolved.has('pin01_tap') || evo.evolved.has('sixth_finger')) {
+        out += `<circle cx="101" cy="282" r="10" fill="none" stroke="#5ce1c6" stroke-width="1.6" class="pulse-ring"/>`;
+      }
+      // Scarless Collagen III -> I dermal resilience aura
+      if (evo.evolved.has('scarless_c3')) {
+        out += `<ellipse cx="190" cy="215" rx="52" ry="86" fill="none" stroke="rgba(76,196,171,0.22)" stroke-width="1.2" stroke-dasharray="3,4"/>`;
+      }
+      fx.innerHTML = out;
+
+      // Trabecular Bone reinforcement visibly strengthens skeletal layer
+      const skel = el('layer-skeletal');
+      if (skel) skel.setAttribute('opacity', evo.evolved.has('trabecular') ? '0.78' : '0.46');
+
+      // Myelination visibly accelerates nervous system pulse velocity!
+      const st = getEvoStats();
+      document.documentElement.style.setProperty('--nerve-dur', `${(1.8 - (st.myelinMs - 38) / 110).toFixed(2)}s`);
+    }
+
+    function stepEvolution(days = 1) {
+      const dCfg = DIETS[evo.diet];
+      let stalledOnce = false;
+      for (let i = 0; i < days; i++) {
+        evo.day += 1;
+        const st = getEvoStats();
+        const activeIds = Object.keys(evo.training);
+        // Daily real intake minus real BMR + maintenance
+        const trainKcal = activeIds.length * 165;
+        const netKcal = dCfg.kcal - (st.bmrDaily + 320 + trainKcal);
+        evo.kcalBank = Math.max(140, Math.min(st.maxGlyc, evo.kcalBank + netKcal * 0.45));
+        evo.proteinG = Math.max(8, Math.min(260, evo.proteinG + (dCfg.aa - 54) * 0.65));
+        evo.dhaG = Math.max(0.5, Math.min(90, +(evo.dhaG + (dCfg.dha - 0.7) * 0.8).toFixed(1)));
+        evo.cofactors = Math.max(25, Math.min(100, evo.cofactors + dCfg.cof));
+
+        // Sleep debt physics
+        if (evo.sleep < 6.0) evo.sleepDebt = Math.min(20, +(evo.sleepDebt + (7.5 - evo.sleep) * 0.65).toFixed(1));
+        else evo.sleepDebt = Math.max(0, +(evo.sleepDebt - (evo.sleep - 6.5) * 0.85).toFixed(1));
+
+        // Advance active remodeling pathways using real mass/substrates!
+        activeIds.forEach(id => {
+          const t = TRAITS.find(x => x.id === id);
+          if (!t || evo.evolved.has(id)) { delete evo.training[id]; return; }
+          const needKcal = Math.max(35, t.kcal / t.days);
+          const needAA = t.aa / t.days;
+          const needDHA = t.dha / t.days;
+          const isMind = (t.branch === 'mind' || t.branch === 'auto');
+
+          // Hard biophysical stall checks!
+          if (evo.kcalBank < 340) {
+            if (!stalledOnce) { logEvo(`AMPK Stall on ${t.name}: glycogen <340 kcal — upgrade Sharn diet!`, 'crit'); stalledOnce = true; }
+            return;
+          }
+          if (evo.proteinG < Math.max(10, needAA)) {
+            if (!stalledOnce) { logEvo(`Amino Deficit stalling ${t.name} — needs dietary protein/marrow broth.`, 'warn'); stalledOnce = true; }
+            return;
+          }
+          if (needDHA > 0.2 && evo.dhaG < needDHA) {
+            if (!stalledOnce) { logEvo(`Omega-3 DHA Deficit stalling ${t.name} — switch to Feast + Herring.`, 'warn'); stalledOnce = true; }
+            return;
+          }
+          if (t.id === 'scarless_c3' && evo.cofactors < 55) {
+            if (!stalledOnce) { logEvo(`Vitamin C Deficit stalling Collagen III → I lattice.`, 'warn'); stalledOnce = true; }
+            return;
+          }
+          if (isMind && evo.sleepDebt >= 9) {
+            if (!stalledOnce) { logEvo(`SWS Sleep Debt (${evo.sleepDebt}h) halts ${t.name} consolidation!`, 'crit'); stalledOnce = true; }
+            return;
+          }
+
+          // Deduct real substrates & compute real remodeling velocity
+          evo.kcalBank = Math.max(180, evo.kcalBank - needKcal * 0.35);
+          evo.proteinG = Math.max(8, evo.proteinG - needAA * 0.55);
+          evo.dhaG = Math.max(0.5, +(evo.dhaG - needDHA * 0.65).toFixed(1));
+
+          let rate = 1.0;
+          if (evo.focus === 'soma' && (t.branch === 'soma' || t.branch === 'meta')) rate = 1.4;
+          if (evo.focus === 'neural' && t.branch === 'mind') rate = 1.4;
+          if (evo.focus === 'intero' && t.branch === 'auto') rate = 1.4;
+          if (evo.sleep >= 8.5) rate *= 1.18;
+          else if (evo.sleep < 6.0) rate *= 0.6;
+
+          evo.training[id] = (evo.training[id] || 0) + rate;
+          if (evo.training[id] >= t.days) {
+            delete evo.training[id];
+            evo.evolved.add(id);
+            logEvo(`EVOLVED: ${t.name} (${t.trade.split(';')[0]})`, 'good');
+            // Sync live organ/brain focus on breakthrough
+            if (t.organ) activeOrgan = t.organ;
+            if (t.brainReg) activeBrainRegion = t.brainReg;
+          }
+        });
+      }
+
+      recordEvoSnapshot();
+      syncEvoToSubsystems();
+      renderEvolutionUI();
+    }
+
+    function syncEvoToSubsystems() {
+      const s = getEvoStats();
+      // Sync live heart rate & EKG if not in panic/syncope override
+      if (currentEkgMode === 'calm') {
+        currentBpm = s.restBpm;
+        document.documentElement.style.setProperty('--hb-dur', `${(60 / currentBpm).toFixed(2)}s`);
+      }
+      // Sync mind horizon slider gently if advanced traits evolved
+      if (novelMode) {
+        const estMo = Math.min(60, Math.max(1, Math.round(evo.day / 30) + (evo.evolved.has('myelin_fast') ? 6 : 0) + (evo.evolved.has('rem_iron_core') ? 10 : 0)));
+        el('m-mo').value = estMo;
+        el('m-sleep').value = evo.sleep;
+        el('m-core').checked = evo.evolved.has('rem_iron_core') || evo.evolved.size < 8;
+        updateMind();
+      }
+      renderBodyEvolutionFX();
+      updateRepair();
+    }
+
+    function drawEvoChart() {
+      const c = el('evo-chart');
+      if (!c) return;
+      const g = c.getContext('2d');
+      const w = c.width, h = c.height;
+      g.clearRect(0, 0, w, h);
+      // Grid
+      g.strokeStyle = 'rgba(255,255,255,0.06)';
+      g.lineWidth = 1;
+      for (let y = 20; y < h; y += 28) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      const pts = evo.history.length >= 2 ? evo.history : [{ day: 1, soma: 25, mind: 12, speed: 10 }, ...evo.history];
+      const plot = (key, col) => {
+        g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+        pts.forEach((p, idx) => {
+          const x = 8 + (idx / Math.max(1, pts.length - 1)) * (w - 16);
+          const y = h - 12 - (p[key] / 100) * (h - 24);
+          if (idx === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        });
+        g.stroke();
+      };
+      plot('soma', '#e2b15b');
+      plot('mind', '#c4a8ff');
+      plot('speed', '#4cc4ab');
+    }
+
+    function renderEvolutionUI() {
+      const s = getEvoStats();
+      el('ev-day').textContent = `Day ${evo.day} · Mo ${(evo.day / 30).toFixed(1)}`;
+      el('ev-tier').textContent = s.tier;
+      el('ev-count').textContent = `${s.count} / ${TRAITS.length} Traits Evolved`;
+      el('ev-bmr').textContent = `${s.bmrDaily.toLocaleString()} kcal/d`;
+      el('ev-kcal').textContent = `${Math.round(evo.kcalBank)} / ${s.maxGlyc} kcal`;
+      el('ev-kcal').style.color = evo.kcalBank < 420 ? 'var(--crimson)' : 'var(--amber)';
+      el('ev-kcal-sub').textContent = evo.kcalBank < 420 ? 'AMPK STALL RISK — Eat more!' : '98–99% food · 1.5 W pilot';
+      el('ev-mass').textContent = `${s.massKg.toFixed(1)} kg`;
+      el('ev-aa').textContent = `${Math.round(evo.proteinG)}g AA · ${evo.dhaG.toFixed(1)}g DHA`;
+      el('ev-cof').textContent = `Cofactors: ${Math.round(evo.cofactors)}% (Vit C/Fe/I)`;
+      el('ev-hr-stat').textContent = `${s.restBpm} BPM`;
+      el('ev-reflex').textContent = `${s.reflexMs} ms · ${s.sealMult.toFixed(1)}×`;
+      el('ev-wm-stat').textContent = `WM: ${s.wmSlots} slots · ${s.myelinMs} m/s`;
+      el('ev-debt').textContent = `Debt: ${evo.sleepDebt.toFixed(1)}h`;
+      el('ev-opsec').textContent = `${s.opsec}% OpSec`;
+      el('ev-opsec').style.color = s.opsec >= 40 ? 'var(--crimson)' : (s.opsec >= 25 ? 'var(--amber)' : 'var(--violet)');
+      el('ev-ei-stat').textContent = `E/I: ${s.eiRisk}% · Drift: ${s.drift}%`;
+
+      // Render 16-node Evolution Tree
+      const tree = el('evo-tree');
+      const list = TRAITS.filter(t => evo.branchFilter === 'all' || t.branch === evo.branchFilter);
+      tree.innerHTML = list.map(t => {
+        const isDone = evo.evolved.has(t.id);
+        const prog = evo.training[t.id] || 0;
+        const isTrain = prog > 0 && !isDone;
+        const lockedBySpoiler = t.novel && !novelMode;
+        const reqMet = !t.req || evo.evolved.has(t.req);
+        const reqTrait = t.req ? TRAITS.find(x => x.id === t.req) : null;
+        const tagCls = `tag-${t.branch}`;
+        const pct = Math.min(100, Math.round((prog / t.days) * 100));
+        let actionBtn = '';
+        if (isDone) {
+          actionBtn = `<span style="font-size:10.5px;font-weight:800;color:var(--teal);">✓ EVOLVED</span>`;
+        } else if (lockedBySpoiler) {
+          actionBtn = `<button type="button" class="btn btn-sm" data-evo-unlock="${t.id}">Unlock (Ch 26+) 🔒</button>`;
+        } else if (!reqMet) {
+          actionBtn = `<span style="font-size:10px;color:var(--muted);">Needs: ${reqTrait.name.split(' ')[0]}</span>`;
+        } else if (isTrain) {
+          actionBtn = `<button type="button" class="btn btn-sm" data-evo-cancel="${t.id}">Remodeling ${pct}% ✕</button>`;
+        } else {
+          actionBtn = `<button type="button" class="btn btn-sm btn-amber" data-evo-start="${t.id}">Evolve (${t.days}d)</button>`;
+        }
+        return `
+          <div class="evo-node ${isDone ? 'evolved' : (isTrain ? 'training' : (lockedBySpoiler ? 'locked' : ''))}">
+            <div class="evo-node-head">
+              <span class="evo-node-name">${t.name}</span>
+              <span class="evo-node-tag ${tagCls}">T${t.tier} · ${t.branch.toUpperCase()}</span>
+            </div>
+            <p class="evo-node-desc">${t.desc}</p>
+            <div class="evo-node-cost">Bill: ${t.kcal} kcal · ${t.aa}g AA${t.dha ? ` · ${t.dha}g DHA` : ''} · ${t.days}d</div>
+            <div class="evo-node-trade">Trade-off: ${t.trade}</div>
+            ${isTrain ? `<div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--amber);"></div></div>` : ''}
+            <div class="evo-node-foot">
+              <span style="font-size:10px;color:var(--muted);">+${t.bmrAdd} kcal/d · +${t.opsecAdd}% OpSec</span>
+              ${actionBtn}
+            </div>
+          </div>`;
+      }).join('');
+
+      tree.querySelectorAll('[data-evo-start]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.evoStart;
+          const t = TRAITS.find(x => x.id === id);
+          evo.training[id] = 0.01;
+          logEvo(`Queued remodeling: ${t.name} (${t.days}d · press +1 Day / Auto-Evolve).`, 'warn');
+          if (t.organ) { activeOrgan = t.organ; inspectOrgan(t.organ); }
+          renderEvolutionUI();
+        });
+      });
+      tree.querySelectorAll('[data-evo-cancel]').forEach(b => {
+        b.addEventListener('click', () => { delete evo.training[b.dataset.evoCancel]; renderEvolutionUI(); });
+      });
+      tree.querySelectorAll('[data-evo-unlock]').forEach(b => {
+        b.addEventListener('click', () => spoilerDlg.showModal());
+      });
+
+      // Render Event Log
+      el('evo-log').innerHTML = evo.logs.map(l =>
+        `<div class="evo-log-item ${l.cls}">[D${l.day}] ${l.msg}</div>`
+      ).join('');
+
+      drawEvoChart();
+    }
+
+    function runStressTrial(kind) {
+      const s = getEvoStats();
+      const box = el('stress-result');
+      let txt = '', col = 'var(--teal)';
+      if (kind === 'slag') {
+        const hrs = (28 / s.sealMult).toFixed(1);
+        const kcalCost = Math.round(360 / Math.max(1, s.sealMult * 0.72));
+        const scarless = evo.evolved.has('scarless_c3') || evo.evolved.has('palmar_ducts');
+        evo.kcalBank = Math.max(160, evo.kcalBank - kcalCost * 0.5);
+        activeOrgan = 'palm'; renderThermalOverlay('amber'); inspectOrgan('palm');
+        txt = `<strong>SLAG PALM TEAR TRIAL:</strong> Sealed in <strong>${hrs} h</strong> (${scarless ? 'scarless smooth skin' : 'stiff scar plug'}) costing <strong>${kcalCost} kcal</strong> from food bank. Baseline human takes 10–14 days.`;
+        logEvo(`Stress Test [Slag Tear]: ${hrs}h seal, -${kcalCost} kcal.`, 'good');
+      } else if (kind === 'lye') {
+        const hasUcp = evo.evolved.has('ucp1_bat');
+        const fed = evo.kcalBank >= 520;
+        activeOrgan = 'forearm';
+        if (hasUcp && fed) {
+          renderThermalOverlay('amber');
+          const hrs = (26 / Math.max(1, s.sealMult * 0.65)).toFixed(1);
+          txt = `<strong>9°C POTASH LYE TRIAL — PASSED:</strong> UCP1 supraclavicular brown fat + ${Math.round(evo.kcalBank)} kcal glycogen defeat the cold-stone AMPK stall! Burn seals cleanly in <strong>${hrs} h</strong> (+1,150 kcal food bill).`;
+          logEvo(`Stress Test [9°C Lye]: UCP1 prevented AMPK stall (${hrs}h)!`, 'good');
+        } else {
+          col = 'var(--cyan)';
+          renderThermalOverlay('stall');
+          txt = `<strong>9°C POTASH LYE TRIAL — AMPK METABOLIC STALL:</strong> ${!hasUcp ? 'No UCP1 Brown Fat evolved' : 'Glycogen too low (<520 kcal)'}. Mitosis clamps to <strong>0% overnight</strong> on freezing Sharn stone until Sarah eats hot leek cakes & finds Vela’s kiln!`;
+          logEvo(`Stress Test [9°C Lye]: AMPK Stall triggered!`, 'crit');
+        }
+        inspectOrgan('forearm');
+      } else if (kind === 'ambush') {
+        const knifeMs = 190;
+        const margin = knifeMs - s.reflexMs;
+        if (margin >= 0) {
+          txt = `<strong>ALLEY KNIFE AMBUSH (190 ms LUNGE) — EVADED (+${margin} ms margin):</strong> Cerebellar reflex latency is <strong>${s.reflexMs} ms</strong> (hard floor 96.3 ms) with LC α2A heart-rate clamp at <strong>${s.restBpm + 28} BPM</strong>. Zero hand tremor, clean counter-step!`;
+          logEvo(`Stress Test [Ambush]: Evaded knife (${s.reflexMs} ms vs 190 ms).`, 'good');
+        } else {
+          col = 'var(--crimson)';
+          txt = `<strong>ALLEY KNIFE AMBUSH (190 ms LUNGE) — GRAZED (${margin} ms deficit):</strong> Current reflex latency is <strong>${s.reflexMs} ms</strong>—too slow for a point-blank blade. Evolve <em>Fronto-Parietal Myelination</em> &amp; <em>Cerebellar Compiler</em> to beat 190 ms!`;
+          logEvo(`Stress Test [Ambush]: Grazed (${s.reflexMs} ms > 190 ms)!`, 'crit');
+        }
+      } else if (kind === 'toxin') {
+        activeOrgan = 'liver'; inspectOrgan('liver');
+        if (evo.evolved.has('cyp450_detox')) {
+          txt = `<strong>SHARN HEAVY-METAL SPILL — CLEARED:</strong> Expanded Hepatocyte CYP450 &amp; Metallothionein detoxify inhaled caustic effluent 4.5× faster with zero hepatic necrosis (+0.8 L cistern water required).`;
+          logEvo(`Stress Test [Toxin]: CYP450 cleared spill cleanly.`, 'good');
+        } else {
+          col = 'var(--amber)';
+          txt = `<strong>SHARN HEAVY-METAL SPILL — ACUTE NAUSEA:</strong> Baseline liver enzymes take 36 h to clear foundry solvents (-18% cofactors). Evolve <em>Hepatocyte CYP450 &amp; Metallothionein</em> for heavy-metal resilience.`;
+          evo.cofactors = Math.max(30, evo.cofactors - 15);
+          logEvo(`Stress Test [Toxin]: Baseline liver struggled (-15% cofactors).`, 'warn');
+        }
+      } else if (kind === 'jorasco') {
+        activeOrgan = 'heart'; inspectOrgan('heart');
+        if (s.opsec >= 32) {
+          col = 'var(--crimson)';
+          txt = `<strong>JORASCO WRIST &amp; ROD CHECK — COVER FLAGGED (${s.opsec}% OpSec):</strong> The brass arcane rod reads <strong>0.000 INERT</strong> (dry cedar), <em>but</em> the healer catches Sarah’s uncanny <strong>${s.restBpm} BPM</strong> athletic pulse and scarless palms!`;
+          logEvo(`Stress Test [Jorasco]: Rod 0.000 inert, but ${s.restBpm} BPM flagged!`, 'crit');
+        } else {
+          txt = `<strong>JORASCO WRIST &amp; ROD CHECK — COVER INTACT (${s.opsec}% OpSec):</strong> Arcane crystal &amp; brass rod read <strong>0.000 INERT</strong> (strict 1–2% non-arcane bio-energetic pilot light), and vitals pass as a quiet, tired apprentice.`;
+          logEvo(`Stress Test [Jorasco]: Passed cleanly (0.000 inert, ${s.opsec}% OpSec).`, 'good');
+        }
+      }
+      box.innerHTML = txt;
+      box.style.borderLeftColor = col;
+      renderEvolutionUI();
+    }
+
+    // Wire Evolution Controls
+    el('btn-step-1d').addEventListener('click', () => stepEvolution(1));
+    el('btn-step-7d').addEventListener('click', () => stepEvolution(7));
+    el('btn-step-30d').addEventListener('click', () => stepEvolution(30));
+    el('btn-auto-evo').addEventListener('click', () => {
+      const btn = el('btn-auto-evo');
+      if (evo.autoTimer) {
+        clearInterval(evo.autoTimer); evo.autoTimer = null;
+        btn.classList.remove('running'); btn.textContent = '▶ Auto-Evolve';
+      } else {
+        // Auto-queue next available eligible trait if nothing is currently remodeling
+        if (Object.keys(evo.training).length === 0) {
+          const next = TRAITS.find(t => !evo.evolved.has(t.id) && (!t.novel || novelMode) && (!t.req || evo.evolved.has(t.req)));
+          if (next) { evo.training[next.id] = 0.01; logEvo(`Auto-queued: ${next.name}`, 'warn'); }
+        }
+        btn.classList.add('running'); btn.textContent = '⏸ Pause Sim';
+        evo.autoTimer = setInterval(() => {
+          if (Object.keys(evo.training).length === 0) {
+            const next = TRAITS.find(t => !evo.evolved.has(t.id) && (!t.novel || novelMode) && (!t.req || evo.evolved.has(t.req)));
+            if (next) evo.training[next.id] = 0.01;
+          }
+          stepEvolution(1);
+        }, 420);
+      }
+    });
+    el('btn-evo-reset').addEventListener('click', () => selectMilestone('ch2'));
+
+    document.querySelectorAll('.proto-pills').forEach(grp => {
+      const key = grp.dataset.proto;
+      grp.querySelectorAll('.proto-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grp.querySelectorAll('.proto-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          evo[key] = key === 'sleep' ? parseFloat(btn.dataset.val) : btn.dataset.val;
+          renderEvolutionUI();
+        });
+      });
+    });
+
+    document.querySelectorAll('#evo-branch-tabs .branch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#evo-branch-tabs .branch-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        evo.branchFilter = btn.dataset.branch;
+        renderEvolutionUI();
+      });
+    });
+
+    document.querySelectorAll('#stress-btns .stress-btn').forEach(btn => {
+      btn.addEventListener('click', () => runStressTrial(btn.dataset.stress));
+    });
+
+    // =========================================================================
     // STORY CHAPTER MILESTONE CONTROLLER (Levels 1–6 · Universal Single Link)
     // =========================================================================
     const MILESTONES = {
       ch2: {
         badge: 'Lv 1 · Ch 2 (Spoiler-Free)',
-        novel: false,
-        view: 'body',
-        tab: 'tab-repair',
-        preset: 'ep3_palm',
-        organ: 'palm',
-        auto: 'calm_m1',
-        summary: '<strong>Level 1 · Chapter 2 (Day 2):</strong> Sarah’s 2-inch slag palm tear seals scarlessly overnight (22–28 h) via dense palmar eccrine ducts, her deep rib bruise clears 6–8× fast, her resting pulse sits damped at 56 BPM ("slow as river-mud"), and Maren’s pink detection crystal reads completely blank.'
+        novel: false, view: 'body', tab: 'tab-evolve', preset: 'ep3_palm', organ: 'palm', auto: 'calm_m1',
+        day: 2, diet: 'bench', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake'],
+        summary: '<strong>Level 1 · Chapter 2 (Day 2):</strong> Sarah’s 2-inch slag palm tear seals scarlessly overnight (22–28 h) via dense palmar eccrine ducts, her deep rib bruise clears 6–8× fast, her resting pulse sits damped at 56 BPM ("slow as river-mud"), and Maren’s pink detection crystal reads completely blank. Queue adaptations below or click later chapters!'
       },
       ch3: {
         badge: 'Lv 2 · Ch 3 (Spoiler-Free)',
-        novel: false,
-        view: 'body',
-        tab: 'tab-repair',
-        preset: 'ep5_nap',
-        organ: 'brain',
-        auto: 'calm_m1',
-        summary: '<strong>Level 2 · Chapter 3 (Day 3):</strong> After a single 45-minute fever-nap, Sarah wakes with 62 Common words locked cold, radiating heat and intense cistern thirst—driven by accelerated hippocampal sharp-wave ripple consolidation burning real dietary calories and water.'
+        novel: false, view: 'body', tab: 'tab-evolve', preset: 'ep5_nap', organ: 'brain', auto: 'calm_m1',
+        day: 3, diet: 'bench', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay'],
+        summary: '<strong>Level 2 · Chapter 3 (Day 3):</strong> After a single 45-minute fever-nap, Sarah wakes with 62 Common words locked cold, radiating heat and intense cistern thirst—driven by 1.4 Hz hippocampal sharp-wave ripple consolidation burning real dietary calories and water.'
       },
       ch4: {
         badge: 'Lv 3 · Ch 4 (Spoiler-Free)',
-        novel: false,
-        view: 'body',
-        tab: 'tab-repair',
-        preset: 'ep8_lye',
-        organ: 'forearm',
-        auto: 'damped',
-        summary: '<strong>Level 3 · Chapter 4 (Days 7–8):</strong> Kip’s 4-inch potash lye burn hits a hard physical wall: on 9°C cold stone with an empty stomach (300 kcal glycogen), her AMPK gate clamps repair to 0% overnight. 98–99% of energy and 100% of structural mass must come from real food. Try <em>3. Play: Day 7–8</em> to survive the stall!'
+        novel: false, view: 'body', tab: 'tab-evolve', preset: 'ep8_lye', organ: 'forearm', auto: 'damped',
+        day: 7, diet: 'scraps', sleep: 4.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay'],
+        summary: '<strong>Level 3 · Chapter 4 (Days 7–8):</strong> Kip’s 4-inch potash lye burn hits a hard physical wall: on 9°C cold stone with an empty stomach (300 kcal glycogen), her AMPK gate clamps repair to 0% overnight. Run the <em>9°C Potash Lye</em> trial below or open <em>4. Play: Day 7–8</em>!'
       },
       ch5: {
         badge: 'Lv 4 · Ch 5–14 (Adaptation)',
-        novel: false,
-        view: 'body',
-        tab: 'tab-repair',
+        novel: false, view: 'body', tab: 'tab-evolve',
         customRepair: { area: 38, depth: 0.6, glyc: 1020, aa: 58, temp: 24, vitc: true, full: false },
-        organ: 'liver',
-        auto: 'damped',
-        summary: '<strong>Level 4 · Chapters 5–14 (Days 9–14):</strong> Fed leek cakes and warmed beside Vela’s 24°C glass kiln, Sarah’s burn finishes smooth pale-ivory in 34 h. Overnight Common script fluency surges, mechanical blisters remodel into resilient calluses, and her autonomic calm holds steady under Watch raids and rooftop escapes.'
+        organ: 'liver', auto: 'damped',
+        day: 14, diet: 'bench', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault'],
+        summary: '<strong>Level 4 · Chapters 5–14 (Days 9–14):</strong> Fed leek cakes beside Vela’s 24°C kiln, Sarah’s burn finishes smooth pale-ivory in 34 h. Scarless Collagen III → I lattice, UCP1 cold defense, and expanded hepatic glycogen unlock as her reading fluency and mechanical calluses surge.'
       },
       ch26: {
         badge: 'Lv 5 · Ch 26 (Pin 01 & Mind)',
-        novel: true,
-        view: 'brain',
-        tab: 'tab-mind',
-        preset: 'ch26_spar',
-        organ: 'ribs',
-        auto: 'damped',
-        mindMo: 3,
-        brainState: 'threat',
-        brainReg: 'cerebellum',
-        summary: '<strong>Level 5 · Chapter 26 (Month 2–3 — Mind Unlocked):</strong> Sarah begins conscious <em>Pin 01</em> wrist-pulse interoception and sparring drills with Dren &amp; Tessera—clearing deep spruce-staff contusions overnight while her cerebellum compiles defensive reflexes and LC α2A damping locks combat focus at 84 BPM.'
+        novel: true, view: 'brain', tab: 'tab-evolve', preset: 'ch26_spar', organ: 'ribs', auto: 'damped',
+        mindMo: 3, brainState: 'threat', brainReg: 'cerebellum',
+        day: 78, diet: 'bench', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref'],
+        summary: '<strong>Level 5 · Chapter 26 (Month 2–3 — Mind Unlocked):</strong> Sarah begins conscious <em>Pin 01</em> wrist-pulse interoception and sparring drills with Dren &amp; Tessera—unlocking the Sagittal Brain Simulator, Fronto-Parietal Myelination, and Cerebellar Reflex compilation!'
       },
       ch37: {
         badge: 'Lv 6 · Ch 36–37+ (Full Engine)',
-        novel: true,
-        view: 'brain',
-        tab: 'tab-mind',
-        preset: 'ch36_knees',
-        organ: 'knees',
-        auto: 'tier2_calm',
-        mindMo: 12,
-        brainState: 'research',
-        brainReg: 'pfc',
-        summary: '<strong>Level 6 · Chapters 36–37+ (Full Evolution Engine Unlocked):</strong> Ch 36’s 16-hour rooftop palm/knee rebuild hits the thermal "bake brick" ceiling (~137–162 W, ~3,000 kcal food). Explore the full Sagittal Human Brain Simulator, strict 1–2% Astral bio-energetic pilot light (0% mass, 0.000 brass rod), Sovereign Priority (γ → 1), and Tier 2–4 horizons (Months 1–60).'
+        novel: true, view: 'brain', tab: 'tab-evolve', preset: 'ch36_knees', organ: 'knees', auto: 'tier2_calm',
+        mindMo: 12, brainState: 'research', brainReg: 'pfc',
+        day: 135, diet: 'feast', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref', 'cardiac_sv', 'rem_iron_core'],
+        summary: '<strong>Level 6 · Chapters 36–37+ (Full Evolution Engine Unlocked):</strong> Ch 36’s 16-hour rooftop palm/knee rebuild hits the thermal "bake brick" ceiling (~137–162 W, ~3,000 kcal food). All 16 pathways—including Tier 3–4 Bone Cross-Linking, Iliac Multi-TP53 Vault, Sixth Finger &amp; strict 1–2% Pilot Light—are open to evolve!'
       }
     };
 
     function selectMilestone(key) {
       const m = MILESTONES[key] || MILESTONES.ch2;
+      if (evo.autoTimer) {
+        clearInterval(evo.autoTimer); evo.autoTimer = null;
+        el('btn-auto-evo').classList.remove('running');
+        el('btn-auto-evo').textContent = '▶ Auto-Evolve';
+      }
       document.querySelectorAll('#milestone-bar .ms-btn').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.ms === key));
       });
@@ -1817,6 +2556,30 @@
       const sum = el('ms-summary');
       sum.innerHTML = m.summary;
       sum.classList.toggle('novel', m.novel);
+
+      // Load canon Evolution Engine state for this chapter
+      evo.day = m.day;
+      evo.diet = m.diet;
+      evo.sleep = m.sleep;
+      evo.kcalBank = m.diet === 'scraps' ? 310 : (m.diet === 'feast' ? 1480 : 940);
+      evo.proteinG = m.diet === 'scraps' ? 22 : (m.diet === 'feast' ? 120 : 68);
+      evo.dhaG = m.novel ? 24.0 : 6.5;
+      evo.cofactors = m.diet === 'scraps' ? 58 : 94;
+      evo.sleepDebt = m.sleep < 6 ? 6.0 : 0;
+      evo.evolved = new Set(m.traits);
+      evo.training = {};
+      evo.history = [{ day: 1, soma: 18, mind: 10, speed: 8 }];
+      evo.logs = [];
+      logEvo(`Loaded ${m.badge} (${m.traits.length}/16 active biological pathways).`, 'good');
+      recordEvoSnapshot();
+
+      // Sync protocol buttons
+      document.querySelectorAll('.proto-pills').forEach(grp => {
+        const pKey = grp.dataset.proto;
+        grp.querySelectorAll('.proto-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(String(evo[pKey]) === b.dataset.val));
+        });
+      });
 
       applySpoilerMode(m.novel);
 
@@ -1837,6 +2600,7 @@
         document.querySelectorAll('#preset-row .chip').forEach(c => c.classList.remove('active'));
       }
       activeOrgan = m.organ;
+      renderBodyEvolutionFX();
       updateRepair();
 
       // Apply autonomic regime
@@ -1858,7 +2622,7 @@
         updateMind();
       }
 
-      // Switch tab & visual canvas smoothly
+      renderEvolutionUI();
       selectTab(el(m.tab));
       setLeftView(m.view);
       if (m.view === 'brain') inspectBrainRegion(activeBrainRegion);
