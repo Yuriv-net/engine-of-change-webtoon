@@ -540,6 +540,71 @@
     }
     .build-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
+    /* v5.0 LIVE ZOOMABLE 3D VISUAL MIND-MAP */
+    .stage-3d-wrap {
+      width: 100%; display: flex; flex-direction: column; gap: 8px; position: relative;
+    }
+    .stage-3d-canvas {
+      position: relative; width: 100%; height: 470px; border-radius: 11px; overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, rgba(30, 44, 62, 0.72), rgba(8, 11, 16, 0.98) 78%);
+      border: 1px solid rgba(212, 168, 95, 0.28); cursor: grab;
+    }
+    .stage-3d-canvas:active { cursor: grabbing; }
+    .hud-3d-overlay {
+      position: absolute; top: 8px; left: 8px; right: 8px; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; z-index: 4;
+    }
+    .hud-3d-pill {
+      pointer-events: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px;
+      background: rgba(9, 13, 19, 0.82); border: 1px solid rgba(212, 168, 95, 0.35); color: var(--amber);
+      backdrop-filter: blur(6px);
+    }
+    .hud-3d-btns { pointer-events: auto; display: flex; gap: 5px; }
+    .hud-3d-btn {
+      font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+      background: rgba(14, 20, 30, 0.86); border: 1px solid var(--border); color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .hud-3d-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .hud-3d-btn[aria-pressed="true"] { background: rgba(76, 196, 171, 0.22); border-color: var(--teal); color: var(--teal); }
+    .hud-3d-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); pointer-events: none;
+      font-size: 10px; color: rgba(216, 224, 234, 0.72); background: rgba(8, 11, 16, 0.74);
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .cam-pills { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+    .cam-btn {
+      font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--muted);
+    }
+    .cam-btn:hover { border-color: var(--amber-dim); color: var(--text); }
+    .cam-btn[aria-pressed="true"] { background: rgba(226, 177, 91, 0.18); border-color: var(--amber); color: var(--amber); }
+    .zoom-row {
+      display: flex; align-items: center; gap: 8px; padding: 5px 9px; border-radius: 8px;
+      background: #0b1018; border: 1px solid var(--border-subtle); font-size: 10.5px; color: var(--muted);
+    }
+    .zoom-row input[type="range"] { flex: 1; accent-color: var(--teal); }
+    .mind-eye-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 10px;
+      color: #c6d0dc; padding: 6px 8px; border-radius: 8px; background: rgba(11, 16, 24, 0.8);
+      border: 1px solid var(--border-subtle);
+    }
+    .mind-eye-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot-cue { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    /* Fullscreen 3D Mind-Eye Mode */
+    section.card.fullscreen-3d {
+      position: fixed !important; inset: 12px !important; z-index: 120 !important;
+      max-width: none !important; display: flex; flex-direction: column;
+    }
+    section.card.fullscreen-3d .visual-stage { flex: 1; padding: 10px; }
+    section.card.fullscreen-3d .stage-3d-wrap { flex: 1; height: 100%; }
+    section.card.fullscreen-3d .stage-3d-canvas { flex: 1; height: auto; min-height: 460px; }
+    /* Pure Visual Mind-Eye Mode hides numeric telemetry clutter on left pane */
+    section.card.mind-eye-pure .telemetry-strip,
+    section.card.mind-eye-pure .insp-stat { display: none !important; }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -604,19 +669,21 @@
   </section>
 
   <main class="shell">
-    <!-- LEFT PANE: ANATOMICAL FEMALE BODY ATLAS + REAL SAGITTAL BRAIN SIMULATOR -->
-    <section class="card" aria-label="Sarah Brennan Anatomical Body and Brain Atlas">
+    <!-- LEFT PANE: LIVE ZOOMABLE 3D MIND-EYE MAP + 2D ATLAS + BRAIN + CELL/DNA -->
+    <section class="card" id="atlas-card" aria-label="Sarah Brennan Interactive 3D Visual Mind-Map and Anatomical Atlas">
       <div class="card-head">
-        <h2 class="card-title" id="left-title">Female Body Systems Atlas</h2>
+        <h2 class="card-title" id="left-title">3D Visual Mind-Map (Sarah’s V1/V2)</h2>
         <div class="canvas-toggle" role="group" aria-label="Atlas View">
-          <button type="button" id="view-body" aria-pressed="true">Body Atlas</button>
-          <button type="button" id="view-brain" aria-pressed="false">Brain &amp; Mind</button>
-          <button type="button" id="view-cell" aria-pressed="false">Cell &amp; DNA</button>
+          <button type="button" id="view-3d" aria-pressed="true">3D Mind-Eye</button>
+          <button type="button" id="view-body" aria-pressed="false">2D Atlas</button>
+          <button type="button" id="view-brain" aria-pressed="false">Brain</button>
+          <button type="button" id="view-cell" aria-pressed="false">Cell</button>
         </div>
       </div>
 
-      <!-- Peelable Biological System Layer Bar (Body Mode) -->
+      <!-- Peelable Biological System Layer Bar (3D & 2D Body Modes) -->
       <div class="layer-bar" id="body-layer-bar" role="group" aria-label="Toggle Anatomical Systems">
+        <button type="button" class="layer-btn" data-layer="skin" aria-pressed="true">Skin Shell</button>
         <button type="button" class="layer-btn" data-layer="skeletal" aria-pressed="true">Skeleton</button>
         <button type="button" class="layer-btn" data-layer="organs" aria-pressed="true">Organs</button>
         <button type="button" class="layer-btn" data-layer="vascular" aria-pressed="true">Vascular</button>
@@ -624,7 +691,7 @@
         <button type="button" class="layer-btn" data-layer="thermal" aria-pressed="true">Wounds / Heat</button>
       </div>
 
-      <!-- Brain Functional State Bar (Brain Mode) -->
+      <!-- Brain Functional State Bar (2D Brain Mode) -->
       <div class="layer-bar" id="brain-state-bar" style="display:none;" role="group" aria-label="Brain Operating State">
         <button type="button" class="layer-btn" data-bstate="research" aria-pressed="true">Deep Research</button>
         <button type="button" class="layer-btn" data-bstate="threat" aria-pressed="false">Ambush Focus</button>
@@ -633,7 +700,7 @@
         <button type="button" class="layer-btn" data-bstate="recon" aria-pressed="false">Trauma Decouple</button>
       </div>
 
-      <!-- Cellular & Molecular Mode Bar (Cell & DNA Mode) -->
+      <!-- Cellular & Molecular Mode Bar (2D Cell Mode) -->
       <div class="layer-bar" id="cell-state-bar" style="display:none;" role="group" aria-label="Cellular Operating State">
         <button type="button" class="layer-btn" data-cstate="anabolic" aria-pressed="true">Anabolic Rebuild</button>
         <button type="button" class="layer-btn" data-cstate="stall" aria-pressed="false">AMPK Cold Stall</button>
@@ -643,10 +710,54 @@
 
       <div class="visual-stage">
         <!-- ================================================================
-             ANATOMICALLY PROPORTIONED FEMALE SILHOUETTE + 5 PEELABLE SYSTEMS
+             LIVE INTERACTIVE 3D ZOOMABLE FEMALE BODY, ORGANS, BRAIN & CELL
+             ================================================================ -->
+        <div class="stage-3d-wrap" id="stage-3d-wrap">
+          <div class="stage-3d-canvas" id="stage-3d-box">
+            <div id="stage-3d" style="width:100%;height:100%;"></div>
+            <div class="hud-3d-overlay">
+              <span class="hud-3d-pill" id="zoom-3d-pill">1.0× · FULL 3D BODY</span>
+              <div class="hud-3d-btns">
+                <button type="button" class="hud-3d-btn" id="btn-mindeye-pure" aria-pressed="false" title="Hide numeric telemetry to see purely through Sarah's visual cortex">Pure Mind-Eye</button>
+                <button type="button" class="hud-3d-btn" id="btn-fs-3d" aria-pressed="false" title="Expand 3D Body Map to fullscreen">⛶ Expand 3D</button>
+              </div>
+            </div>
+            <div class="hud-3d-hint">Drag to Rotate 360° · Scroll / Pinch to Zoom Body → Organs → Brain → 3D Cell · Click Any Organ</div>
+          </div>
+
+          <!-- Instant 3D Camera Focus Presets -->
+          <div class="cam-pills" id="cam-pills" role="group" aria-label="3D Camera Focus Regions">
+            <button type="button" class="cam-btn" data-cam="full" aria-pressed="true">Full Body</button>
+            <button type="button" class="cam-btn" data-cam="chest" aria-pressed="false">Heart &amp; Lungs</button>
+            <button type="button" class="cam-btn" data-cam="gut" aria-pressed="false">Liver &amp; Gut</button>
+            <button type="button" class="cam-btn" data-cam="brain" aria-pressed="false">3D Brain</button>
+            <button type="button" class="cam-btn" data-cam="palm" aria-pressed="false">R. Palm</button>
+            <button type="button" class="cam-btn" data-cam="forearm" aria-pressed="false">L. Forearm</button>
+            <button type="button" class="cam-btn" data-cam="cell" aria-pressed="false">Micro Cell (12×)</button>
+          </div>
+
+          <!-- Smooth Continuous Multi-Scale Zoom Slider -->
+          <div class="zoom-row">
+            <span>1× Body</span>
+            <input type="range" id="zoom-3d-slider" min="1" max="12" step="0.2" value="1" aria-label="3D Continuous Zoom Magnification" />
+            <span>12× Living Cell</span>
+          </div>
+
+          <!-- Sarah's V1/V2 Visual Perception Cue Legend (No Numbers Needed!) -->
+          <div class="mind-eye-legend">
+            <span><i class="dot-cue" style="background:#e2b15b;"></i>Amber: Repair / UCP1 Heat</span>
+            <span><i class="dot-cue" style="background:#74b3f0;"></i>Ice Blue: AMPK Stall</span>
+            <span><i class="dot-cue" style="background:#e05a52;"></i>Ruby: Live Pulse</span>
+            <span><i class="dot-cue" style="background:#5ce1c6;"></i>Teal: Myelin &amp; Vagus</span>
+            <span><i class="dot-cue" style="background:#c4a8ff;"></i>Violet: PNN / 1–2% Pilot</span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ANATOMICALLY PROPORTIONED FEMALE SILHOUETTE + 5 PEELABLE SYSTEMS (2D)
              Sarah Brennan: 21F, 173 cm, 59 kg (lean female build)
              ================================================================ -->
-        <svg id="svg-body" viewBox="0 0 380 610" role="img" aria-label="Layered anatomical female silhouette of Sarah Brennan showing skeleton, internal organs, vascular tree, vagus and peripheral nerves, and thermal repair blooms">
+        <svg id="svg-body" viewBox="0 0 380 610" style="display:none;" role="img" aria-label="Layered anatomical female silhouette of Sarah Brennan showing skeleton, internal organs, vascular tree, vagus and peripheral nerves, and thermal repair blooms">
           <defs>
             <radialGradient id="g-amber" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#e2b15b" stop-opacity="0.86"/>
@@ -1322,7 +1433,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v4.0 · Multi-Scale Female Body, Sagittal Brain &amp; Cell/DNA Evolution Engine) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v5.0 · Zoomable 3D Female Body, Brain &amp; Cell Visual Mind-Map) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -1344,15 +1455,18 @@
     </div>
   </dialog>
 
-  <script>
+  <script type="module">
+    import { createSarah3D } from './sarah3d.js';
+
     const el = (id) => document.getElementById(id);
     let novelMode = new URLSearchParams(location.search).get('mode') === 'novel';
-    let currentView = 'body'; // 'body' | 'brain'
+    let currentView = '3d'; // '3d' | 'body' | 'brain' | 'cell'
     let brainState = 'research'; // 'research' | 'threat' | 'sws' | 'rem' | 'recon'
     let activeOrgan = 'palm';
     let activeBrainRegion = 'pfc';
     let currentBpm = 56;
     let currentEkgMode = 'calm';
+    let sarah3d = null;
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -1425,31 +1539,80 @@
     panels.forEach((p, idx) => p.addEventListener('beforematch', () => selectTab(tabs[idx])));
 
     // =========================================================================
-    // LEFT VIEW SWITCHER (BODY ATLAS · SAGITTAL BRAIN · MICROSCOPIC CELL & DNA)
+    // LEFT VIEW SWITCHER (3D MIND-EYE · 2D BODY ATLAS · BRAIN · CELL & DNA)
     // =========================================================================
     let cellState = 'anabolic'; // 'anabolic' | 'stall' | 'proofread' | 'ucp1'
     let activeCellPart = 'nucleus';
 
+    function push3DState() {
+      if (!sarah3d) return;
+      const hasEvo = typeof evo !== 'undefined' && typeof getEvoStats === 'function';
+      const st = hasEvo ? getEvoStats() : { myelinMs: 38, restBpm: 56 };
+      const isStall = cellState === 'stall' || (hasEvo && evo.kcalBank < 400);
+      sarah3d.updateState({
+        bpm: currentBpm,
+        ekgMode: currentEkgMode,
+        myelinMs: st.myelinMs,
+        pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.35,
+        ironCore: el('m-core') ? el('m-core').checked : true,
+        isStall,
+        activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
+        evolved: hasEvo ? evo.evolved : new Set()
+      });
+    }
+
+    function initSarah3D() {
+      if (sarah3d) return;
+      try {
+        sarah3d = createSarah3D(el('stage-3d'), {
+          onSelectOrgan: (org) => { activeOrgan = org; inspectOrgan(org); },
+          onSelectBrain: (reg) => { activeBrainRegion = reg; inspectBrainRegion(reg); },
+          onSelectCell:  (part) => { activeCellPart = part; inspectCellPart(part); },
+          onZoomChange:  (zx, isMicro) => {
+            el('zoom-3d-slider').value = String(zx);
+            const scaleLabel = isMicro ? 'MICROSCOPIC 3D CELL'
+                             : zx >= 4.5 ? 'DEEP BRAIN / ORGAN'
+                             : zx >= 2.2 ? 'THORACIC / VISCERAL'
+                             : 'FULL 3D BODY';
+            el('zoom-3d-pill').textContent = `${zx.toFixed(1)}× · ${scaleLabel}`;
+          }
+        });
+        push3DState();
+      } catch (err) {
+        console.warn('WebGL 3D unavailable; falling back to 2D Atlas:', err);
+        sarah3d = null;
+        setLeftView('body');
+      }
+    }
+
     function setLeftView(mode) {
+      if (mode === '3d' && !sarah3d) initSarah3D();
+      if (mode === '3d' && !sarah3d) mode = 'body';
       currentView = mode;
+      el('view-3d').setAttribute('aria-pressed', String(mode === '3d'));
       el('view-body').setAttribute('aria-pressed', String(mode === 'body'));
       el('view-brain').setAttribute('aria-pressed', String(mode === 'brain'));
       el('view-cell').setAttribute('aria-pressed', String(mode === 'cell'));
+      el('stage-3d-wrap').style.display = mode === '3d' ? 'flex' : 'none';
       el('svg-body').style.display = mode === 'body' ? 'block' : 'none';
       el('svg-brain').style.display = mode === 'brain' ? 'block' : 'none';
       el('svg-cell').style.display = mode === 'cell' ? 'block' : 'none';
-      el('body-layer-bar').style.display = mode === 'body' ? 'flex' : 'none';
+      el('body-layer-bar').style.display = (mode === '3d' || mode === 'body') ? 'flex' : 'none';
       el('brain-state-bar').style.display = mode === 'brain' ? 'flex' : 'none';
       el('cell-state-bar').style.display = mode === 'cell' ? 'flex' : 'none';
-      el('left-title').textContent = mode === 'body'
-        ? 'Female Body Systems Atlas'
-        : (mode === 'brain' ? 'Sagittal Human Brain Simulator' : 'Microscopic Cell & DNA Engine');
-      el('wave-title').textContent = mode === 'body'
+      el('left-title').textContent = mode === '3d'
+        ? '3D Visual Mind-Map (Sarah’s V1/V2)'
+        : (mode === 'body' ? 'Female Body Systems Atlas'
+          : (mode === 'brain' ? 'Sagittal Human Brain Simulator' : 'Microscopic Cell & DNA Engine'));
+      el('wave-title').textContent = (mode === '3d' || mode === 'body')
         ? 'Live Autonomic Pulse Trace (EKG)'
         : (mode === 'brain'
             ? 'Live Cortical Oscillations (Theta-Gamma / Hippocampal SWR)'
             : 'Live Cellular ATP & Vmem Bioelectric Flux');
-      if (mode === 'brain') {
+      if (mode === '3d') {
+        if (sarah3d) { sarah3d.resize(); push3DState(); }
+        inspectOrgan(activeOrgan);
+      } else if (mode === 'brain') {
         renderBrainSVG();
         inspectBrainRegion(activeBrainRegion);
       } else if (mode === 'cell') {
@@ -1462,17 +1625,58 @@
         inspectOrgan(activeOrgan);
       }
     }
+    el('view-3d').addEventListener('click', () => setLeftView('3d'));
     el('view-body').addEventListener('click', () => setLeftView('body'));
     el('view-brain').addEventListener('click', () => setLeftView('brain'));
     el('view-cell').addEventListener('click', () => setLeftView('cell'));
 
-    // Peelable Biological Layer Toggles
+    // 3D Camera Focus Presets & Continuous Zoom Slider
+    document.querySelectorAll('#cam-pills .cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cam-pills .cam-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const camKey = btn.dataset.cam;
+        if (sarah3d) sarah3d.flyTo(camKey);
+        if (camKey === 'brain') inspectBrainRegion(activeBrainRegion);
+        else if (camKey === 'cell') inspectCellPart(activeCellPart);
+        else if (camKey === 'chest') inspectOrgan('heart');
+        else if (camKey === 'gut') inspectOrgan('liver');
+        else if (camKey === 'palm' || camKey === 'forearm') inspectOrgan(camKey);
+      });
+    });
+
+    el('zoom-3d-slider').addEventListener('input', (e) => {
+      const zx = parseFloat(e.target.value);
+      if (sarah3d) sarah3d.setZoomFactor(zx);
+    });
+
+    // Sarah's Pure Visual Mind-Eye Mode (Hides numbers so you see purely visually!)
+    el('btn-mindeye-pure').addEventListener('click', () => {
+      const btn = el('btn-mindeye-pure');
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      el('atlas-card').classList.toggle('mind-eye-pure', !on);
+    });
+
+    // Fullscreen Expand 3D Mode
+    el('btn-fs-3d').addEventListener('click', () => {
+      const btn = el('btn-fs-3d');
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      btn.textContent = !on ? '✕ Exit 3D' : '⛶ Expand 3D';
+      el('atlas-card').classList.toggle('fullscreen-3d', !on);
+      setTimeout(() => { if (sarah3d) sarah3d.resize(); }, 60);
+    });
+
+    // Peelable Biological Layer Toggles (Controls BOTH 3D WebGL & 2D SVG!)
     document.querySelectorAll('#body-layer-bar .layer-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const on = btn.getAttribute('aria-pressed') === 'true';
         btn.setAttribute('aria-pressed', String(!on));
-        const layerEl = el('layer-' + btn.dataset.layer);
+        const layerName = btn.dataset.layer;
+        const layerEl = el('layer-' + layerName);
         if (layerEl) layerEl.style.display = !on ? 'inline' : 'none';
+        if (sarah3d) sarah3d.setLayerVisible(layerName, !on);
       });
     });
 
@@ -2146,11 +2350,12 @@
       document.documentElement.style.setProperty('--hb-dur', `${(60 / currentBpm).toFixed(2)}s`);
       el('au-badge').textContent = m.badge; el('au-badge').style.color = m.col;
       el('au-desc').textContent = m.desc;
-      if (currentView === 'body') {
+      if (currentView === 'body' || currentView === '3d') {
         el('wave-label').textContent = m.label;
         el('wave-label').style.color = m.col;
         inspectOrgan(activeOrgan);
       }
+      push3DState();
     }
     document.querySelectorAll('#auto-btns .chip').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2195,7 +2400,7 @@
 
     function tickWave() {
       let val = 0, col = '#4cc4ab';
-      if (currentView === 'body') {
+      if (currentView === 'body' || currentView === '3d') {
         phase = (phase + (currentBpm / 60.0) * 0.032) % 1.0;
         const noise = currentEkgMode === 'panic' ? (Math.random() - 0.5) * 0.12 : 0;
         const amp = currentEkgMode === 'syncope' ? 0.52 : 1.0;
@@ -2575,6 +2780,7 @@
       }
       renderBodyEvolutionFX();
       if (currentView === 'cell') { renderCellSVG(); inspectCellPart(activeCellPart); }
+      push3DState();
       updateRepair();
     }
 
@@ -3070,55 +3276,55 @@
     const MILESTONES = {
       ch2: {
         badge: 'Lv 1 · Ch 2 (Spoiler-Free)',
-        novel: false, view: 'body', tab: 'tab-evolve', preset: 'ep3_palm', organ: 'palm', auto: 'calm_m1',
+        novel: false, view: '3d', cam: 'full', tab: 'tab-evolve', preset: 'ep3_palm', organ: 'palm', auto: 'calm_m1',
         day: 2, diet: 'bench', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake'],
         pheno: { dermal: 18, cardio: 18, bone: 10, detox: 16, myelin: 12, sovereign: 14 },
-        summary: '<strong>Level 1 · Chapter 2 (Day 2):</strong> Sarah’s 2-inch slag palm tear seals scarlessly overnight (22–28 h) via dense palmar eccrine ducts, her deep rib bruise clears 6–8× fast, her resting pulse sits damped at 56 BPM ("slow as river-mud"), and Maren’s pink detection crystal reads completely blank. Queue adaptations below, inspect <em>Cell &amp; DNA</em>, or click later chapters!'
+        summary: '<strong>Level 1 · Chapter 2 (Day 2):</strong> Drag to rotate Sarah’s living 3D body or scroll to zoom from Full Body → Organs → Brain → 3D Cell. Her 2-inch slag palm tear seals scarlessly overnight (22–28 h), her heart stays damped at 56 BPM, and Maren’s pink crystal reads blank.'
       },
       ch3: {
         badge: 'Lv 2 · Ch 3 (Spoiler-Free)',
-        novel: false, view: 'body', tab: 'tab-evolve', preset: 'ep5_nap', organ: 'brain', auto: 'calm_m1',
+        novel: false, view: '3d', cam: 'brain', tab: 'tab-evolve', preset: 'ep5_nap', organ: 'brain', auto: 'calm_m1',
         day: 3, diet: 'bench', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay'],
         pheno: { dermal: 20, cardio: 20, bone: 11, detox: 18, myelin: 24, sovereign: 16 },
-        summary: '<strong>Level 2 · Chapter 3 (Day 3):</strong> After a single 45-minute fever-nap, Sarah wakes with 62 Common words locked cold, radiating heat and intense cistern thirst—driven by 1.4 Hz hippocampal sharp-wave ripple consolidation burning real dietary calories and water.'
+        summary: '<strong>Level 2 · Chapter 3 (Day 3):</strong> Zoomed into Sarah’s 3D cranial vault: after a single 45-minute fever-nap, 1.4 Hz hippocampal sharp-wave ripples lock 62 Common words cold, radiating heat and intense cistern thirst.'
       },
       ch4: {
         badge: 'Lv 3 · Ch 4 (Spoiler-Free)',
-        novel: false, view: 'cell', tab: 'tab-evolve', preset: 'ep8_lye', organ: 'forearm', auto: 'damped',
+        novel: false, view: '3d', cam: 'forearm', tab: 'tab-evolve', preset: 'ep8_lye', organ: 'forearm', auto: 'damped',
         day: 7, diet: 'scraps', sleep: 4.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay'],
         pheno: { dermal: 22, cardio: 21, bone: 12, detox: 20, myelin: 26, sovereign: 18 },
-        summary: '<strong>Level 3 · Chapter 4 (Days 7–8):</strong> Kip’s 4-inch potash lye burn hits a hard molecular wall (visible live in <em>Cell &amp; DNA</em>): on 9°C cold stone with an empty stomach (310 kcal glycogen), <strong>AMPK slams mTORC1 shut</strong> and clamps mitosis to 0% overnight until food and kiln warmth return!'
+        summary: '<strong>Level 3 · Chapter 4 (Days 7–8 — AMPK Cold Stall):</strong> Notice Sarah’s 3D Mind-Eye rim turn icy blue! On 9°C cold stone with an empty stomach (310 kcal), AMPK clamps left-forearm mitosis to 0% overnight. Click <em>Micro Cell (12×)</em> to see the locked 3D AMPK gate!'
       },
       ch5: {
         badge: 'Lv 4 · Ch 5–14 (Adaptation)',
-        novel: false, view: 'body', tab: 'tab-evolve',
+        novel: false, view: '3d', cam: 'gut', tab: 'tab-evolve',
         customRepair: { area: 38, depth: 0.6, glyc: 1020, aa: 58, temp: 24, vitc: true, full: false },
         organ: 'liver', auto: 'damped',
         day: 14, diet: 'bench', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault'],
         pheno: { dermal: 52, cardio: 38, bone: 28, detox: 32, myelin: 34, sovereign: 26 },
-        summary: '<strong>Level 4 · Chapters 5–14 (Days 9–14):</strong> Fed leek cakes beside Vela’s 24°C kiln, Sarah’s burn finishes smooth pale-ivory in 34 h. Scarless Collagen III → I lattice, UCP1 cold defense, and expanded hepatic glycogen unlock as her reading fluency and mechanical calluses surge.'
+        summary: '<strong>Level 4 · Chapters 5–14 (Days 9–14):</strong> Fed leek cakes beside Vela’s 24°C kiln, Sarah’s burn finishes smooth pale-ivory in 34 h. Warm amber UCP1 supraclavicular pads, scarless Collagen III → I bio-teal rim, and expanded liver glycogen light up in 3D.'
       },
       ch26: {
         badge: 'Lv 5 · Ch 26 (Pin 01 & Mind)',
-        novel: true, view: 'brain', tab: 'tab-evolve', preset: 'ch26_spar', organ: 'ribs', auto: 'damped',
+        novel: true, view: '3d', cam: 'brain', tab: 'tab-evolve', preset: 'ch26_spar', organ: 'ribs', auto: 'damped',
         mindMo: 3, brainState: 'threat', brainReg: 'cerebellum',
         day: 78, diet: 'bench', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref'],
         pheno: { dermal: 70, cardio: 56, bone: 48, detox: 72, myelin: 78, sovereign: 54 },
-        summary: '<strong>Level 5 · Chapter 26 (Month 2–3 — Mind Unlocked):</strong> Sarah begins conscious <em>Pin 01</em> wrist-pulse interoception and sparring drills with Dren &amp; Tessera—unlocking the Sagittal Brain Simulator, Fronto-Parietal Myelination, and Cerebellar Reflex compilation!'
+        summary: '<strong>Level 5 · Chapter 26 (Month 2–3 — Mind Unlocked):</strong> Sarah’s V1/V2 visual cortex compiles Pin 01 wrist-pulse interoception into a living 3D spatial relief—watch myelinated action-potential photons accelerate across her 3D brain and Vagus nerve!'
       },
       ch37: {
         badge: 'Lv 6 · Ch 36–37+ (Full Engine)',
-        novel: true, view: 'brain', tab: 'tab-evolve', preset: 'ch36_knees', organ: 'knees', auto: 'tier2_calm',
+        novel: true, view: '3d', cam: 'full', tab: 'tab-evolve', preset: 'ch36_knees', organ: 'knees', auto: 'tier2_calm',
         mindMo: 12, brainState: 'research', brainReg: 'pfc',
         day: 135, diet: 'feast', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref', 'cardiac_sv', 'rem_iron_core'],
         pheno: { dermal: 84, cardio: 88, bone: 64, detox: 82, myelin: 92, sovereign: 80 },
-        summary: '<strong>Level 6 · Chapters 36–37+ (Full Evolution Engine Unlocked):</strong> Ch 36’s 16-hour rooftop palm/knee rebuild hits the thermal "bake brick" ceiling (~137–162 W, ~3,000 kcal food). All 16 pathways, 3 biological zoom scales (Body · Brain · Cell/DNA), Sharn Crisis Events, and build sharing are unlocked!'
+        summary: '<strong>Level 6 · Chapters 36–37+ (Full 3D Evolution Engine Unlocked):</strong> Explore all 16 pathways live in 3D: eccentric 44 BPM heart ring, glowing CYP450 liver filter, UCP1 warmth, Pin 01 wrist telemetry, gold Insula Iron Core, and continuous zoom down to a living 3D somatic cell (12×)!'
       }
     };
 
@@ -3160,7 +3366,6 @@
       logEvo(`Loaded ${m.badge} (${m.traits.length}/16 active biological pathways).`, 'good');
       recordEvoSnapshot();
 
-      // Sync Cell state for Ch 4 AMPK Stall showcase
       cellState = key === 'ch4' ? 'stall' : 'anabolic';
       document.querySelectorAll('#cell-state-bar .layer-btn').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.cstate === cellState));
@@ -3214,8 +3419,14 @@
       renderEvolutionUI();
       selectTab(el(m.tab));
       setLeftView(m.view);
-      if (m.view === 'brain') inspectBrainRegion(activeBrainRegion);
-      else if (m.view === 'cell') inspectCellPart(key === 'ch4' ? 'ampk' : 'nucleus');
+      push3DState();
+      if (sarah3d && m.cam) {
+        sarah3d.flyTo(m.cam);
+        document.querySelectorAll('#cam-pills .cam-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(b.dataset.cam === m.cam));
+        });
+      }
+      if (m.cam === 'brain') inspectBrainRegion(activeBrainRegion);
       else inspectOrgan(activeOrgan);
     }
 
