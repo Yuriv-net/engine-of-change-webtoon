@@ -605,6 +605,61 @@
     section.card.mind-eye-pure .telemetry-strip,
     section.card.mind-eye-pure .insp-stat { display: none !important; }
 
+    /* v6.0 LIVING 3D BRAIN, REWIRING, NEUROGENESIS & MEMORY FILTER LAB */
+    .mind-lab {
+      background: linear-gradient(155deg, rgba(196, 168, 255, 0.08), rgba(14, 20, 30, 0.96));
+      border: 1px solid rgba(196, 168, 255, 0.32); border-radius: 11px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .mind-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 600px) { .mind-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .mind-kpi { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 7px 9px; }
+    .mind-kpi-k { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+    .mind-kpi-v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .mind-kpi-s { font-size: 9.5px; color: var(--muted); }
+    .mind-ops-group { display: flex; flex-direction: column; gap: 5px; }
+    .mind-ops-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); font-weight: 800; }
+    .mind-ops-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mop-btn {
+      font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--text);
+    }
+    .mop-btn:hover { border-color: var(--amber); background: var(--surface-3); }
+    .mop-btn.mop-teal { border-color: rgba(76, 196, 171, 0.55); background: rgba(76, 196, 171, 0.14); color: #bdf6ea; }
+    .mop-btn.mop-violet { border-color: rgba(196, 168, 255, 0.55); background: rgba(196, 168, 255, 0.14); color: #e9ddff; }
+    .mop-btn.mop-amber { border-color: rgba(226, 177, 91, 0.55); background: rgba(226, 177, 91, 0.15); color: #fbe5b8; }
+    .mop-btn.mop-crimson { border-color: rgba(224, 90, 82, 0.5); background: rgba(224, 90, 82, 0.12); color: #f9d1ce; }
+
+    .engram-list {
+      display: flex; flex-direction: column; gap: 5px; max-height: 225px; overflow-y: auto; padding-right: 2px;
+    }
+    .engram-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 7px 9px; border-radius: 8px; background: #0c111a; border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+    }
+    .engram-row.st-locked { border-left: 3px solid var(--amber); }
+    .engram-row.st-perfect { border-left: 3px solid var(--teal); }
+    .engram-row.st-newborn { border-left: 3px solid var(--cyan); }
+    .engram-row.st-garbage { border-left: 3px solid #7a8594; opacity: 0.85; }
+    .engram-row.st-trauma { border-left: 3px solid var(--crimson); }
+    .engram-row.st-decoupled { border-left: 3px solid var(--amber); }
+    .engram-info { display: flex; flex-direction: column; gap: 2px; min-width: 170px; flex: 1; }
+    .engram-name { font-weight: 800; color: var(--text); font-size: 11.5px; }
+    .engram-meta { font-size: 10px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .engram-acts { display: flex; gap: 4px; align-items: center; }
+    .eg-pill {
+      font-size: 9.5px; font-weight: 800; padding: 3px 7px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--text);
+    }
+    .eg-pill:hover { border-color: var(--amber); }
+    .eg-pill.keep { border-color: rgba(76, 196, 171, 0.5); color: var(--teal); }
+    .eg-pill.prune { border-color: rgba(224, 90, 82, 0.45); color: #f6b3ae; }
+    .mind-feedback {
+      font-size: 11.5px; color: #e4ded3; padding: 7px 10px; border-radius: 7px;
+      background: rgba(8, 11, 16, 0.72); border-left: 3px solid var(--violet); line-height: 1.45;
+    }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -1015,7 +1070,46 @@
         </svg>
 
         <!-- ================================================================
-             REAL SAGITTAL HUMAN BRAIN SIMULATOR (CORTICAL + SUBCORTICAL ATLAS)
+             LIVE ZOOMABLE 3D BRAIN, SYNAPTIC REWIRING, NEUROGENESIS & 12x NEURON
+             ================================================================ -->
+        <div class="stage-3d-wrap" id="stage-brain3d-wrap" style="display:none;">
+          <div class="stage-3d-canvas" id="stage-brain3d-box">
+            <div id="stage-brain3d" style="width:100%;height:100%;"></div>
+            <div class="hud-3d-overlay">
+              <span class="hud-3d-pill" id="zoom-b3d-pill">1.0× · WHOLE 3D BRAIN</span>
+              <div class="hud-3d-btns">
+                <button type="button" class="hud-3d-btn" id="btn-b-2d" aria-pressed="false" title="Switch to flat 2D Sagittal Cutaway">2D Sagittal</button>
+                <button type="button" class="hud-3d-btn" id="btn-b-fs" aria-pressed="false" title="Expand 3D Brain fullscreen">⛶ Expand 3D</button>
+              </div>
+            </div>
+            <div class="hud-3d-hint">Drag 360° · Scroll/Zoom Whole Brain → Hippocampus → 12× Living Pyramidal Neuron · Click Any Engram</div>
+          </div>
+
+          <div class="cam-pills" id="bcam-pills" role="group" aria-label="3D Brain Focus Regions">
+            <button type="button" class="cam-btn" data-bcam="whole" aria-pressed="true">Whole 3D Brain</button>
+            <button type="button" class="cam-btn" data-bcam="hippo" aria-pressed="false">Hippocampus &amp; SWR</button>
+            <button type="button" class="cam-btn" data-bcam="pfc" aria-pressed="false">PFC &amp; Iron Core</button>
+            <button type="button" class="cam-btn" data-bcam="visual" aria-pressed="false">V1/V2 Imagination</button>
+            <button type="button" class="cam-btn" data-bcam="neuron" aria-pressed="false">Living Neuron (12×)</button>
+          </div>
+
+          <div class="zoom-row">
+            <span>1× Brain</span>
+            <input type="range" id="zoom-b3d-slider" min="1" max="12" step="0.2" value="1" aria-label="3D Brain Continuous Zoom" />
+            <span>12× Neuron &amp; Synapses</span>
+          </div>
+
+          <div class="mind-eye-legend">
+            <span><i class="dot-cue" style="background:#e2b15b;"></i>Gold: Iron Core / Perfect</span>
+            <span><i class="dot-cue" style="background:#4cc4ab;"></i>Teal: Consolidated / SWR</span>
+            <span><i class="dot-cue" style="background:#74f0ff;"></i>Cyan: Newborn Neurons</span>
+            <span><i class="dot-cue" style="background:#7a8594;"></i>Gray: Garbage (Prune)</span>
+            <span><i class="dot-cue" style="background:#e05a52;"></i>Red: Trauma / Microglia</span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             REAL SAGITTAL HUMAN BRAIN SIMULATOR (2D CUTAWAY FALLBACK / TOGGLE)
              ================================================================ -->
         <svg id="svg-brain" viewBox="0 0 420 340" style="display:none;" role="img" aria-label="Sagittal functional human brain simulation of Sarah Brennan showing prefrontal cortex, motor cortex, parietal 3D grid, visual V1/V2, cerebellum, hippocampus, amygdala, locus coeruleus, and Perineuronal Net lattice"></svg>
 
@@ -1288,8 +1382,76 @@
         </div>
       </div>
 
-      <!-- TAB 2: REALISTIC NEURAL & MIND WEIGHT-TRAINING SIMULATOR -->
+      <!-- TAB 3: REALISTIC 3D BRAIN, PERCEPTION, REWIRING, NEUROGENESIS & MEMORY FILTER -->
       <div role="tabpanel" id="panel-mind" aria-labelledby="tab-mind" hidden="until-found">
+        <div class="panel-wrap" style="padding-bottom:6px;">
+          <div class="mind-lab" id="mind-live-lab">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--violet);font-weight:800;">
+                Live Brain Engine — Perception · Rewiring · Neurogenesis · Memory Filter
+              </span>
+              <span style="font-size:10px;color:var(--muted);">Watches &amp; mutates the 3D Brain on the left in real time</span>
+            </div>
+
+            <!-- 4 Live Neural Telemetry KPIs -->
+            <div class="mind-kpi-grid">
+              <div class="mind-kpi">
+                <div class="mind-kpi-k">Signal / Noise (SNR)</div>
+                <div class="mind-kpi-v" id="mk-snr" style="color:var(--teal);">76.4%</div>
+                <div class="mind-kpi-s" id="mk-snr-s">Prune garbage to raise</div>
+              </div>
+              <div class="mind-kpi">
+                <div class="mind-kpi-k">Engrams Stored</div>
+                <div class="mind-kpi-v" id="mk-eng" style="color:var(--amber);">5 Keep · 3 Trash</div>
+                <div class="mind-kpi-s" id="mk-pruned">Pruned: 0 garbage</div>
+              </div>
+              <div class="mind-kpi">
+                <div class="mind-kpi-k">Neurogenesis (DG)</div>
+                <div class="mind-kpi-v" id="mk-nsc" style="color:var(--cyan);">+0 New NSCs</div>
+                <div class="mind-kpi-s" id="mk-sen">Senescent: 14%</div>
+              </div>
+              <div class="mind-kpi">
+                <div class="mind-kpi-k">Myelin &amp; Fuel Bill</div>
+                <div class="mind-kpi-v" id="mk-mye" style="color:var(--violet);">48 m/s</div>
+                <div class="mind-kpi-s" id="mk-fuel">98–99% Food + DHA</div>
+              </div>
+            </div>
+
+            <!-- Step 1: Information Perception Streams (Sensory -> Insula Salience Gate) -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">1. Perceive Information (Sensory Cortex → Salience Filter)</span>
+              <div class="mind-ops-row">
+                <button type="button" class="mop-btn mop-amber" id="btn-perc-useful">+ Useful Knowledge (Signal)</button>
+                <button type="button" class="mop-btn mop-crimson" id="btn-perc-garbage">+ Street Chatter (Garbage)</button>
+                <button type="button" class="mop-btn mop-teal" id="btn-perc-motor">+ Combat / Bench Drill</button>
+                <button type="button" class="mop-btn mop-crimson" id="btn-perc-trauma">+ Trauma Flashback</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Conscious Neural Operations (Rewire, Consolidate, Prune Garbage & Replace Neurons!) -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">2. Rewire Neurons, Consolidate Perfect Memory &amp; Replace Cells</span>
+              <div class="mind-ops-row">
+                <button type="button" class="mop-btn mop-teal" id="btn-op-stdp">⚡ Rewire Synapses (STDP + Myelin)</button>
+                <button type="button" class="mop-btn mop-amber" id="btn-op-swr">🌙 NREM SWR Replay &amp; Prune Garbage</button>
+                <button type="button" class="mop-btn mop-violet" id="btn-op-neuro">🌱 Replace Neurons (Neurogenesis)</button>
+                <button type="button" class="mop-btn mop-violet" id="btn-op-rem">✨ REM Visual Imagine (V1/V2)</button>
+                <button type="button" class="mop-btn" id="btn-op-recon">🛡 Mute Trauma (Keep Truth)</button>
+              </div>
+            </div>
+
+            <div class="mind-feedback" id="mind-feedback">
+              Incoming perception enters posterior sensory cortex, passes Sarah’s Anterior Insula salience filter, and splits into <strong>Gold/Teal High-Value Engrams</strong> vs. <strong>Gray Garbage Noise</strong>. Run <strong>🌙 NREM SWR Replay &amp; Prune Garbage</strong> to lock perfect recall and watch 3D Microglia dissolve clutter—or zoom <strong>12×</strong> onto a living Pyramidal Neuron!
+            </div>
+
+            <!-- Step 3: Interactive Engram Filter (Lock Perfect Memory vs Discard Garbage!) -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">3. Active Memory Engram Filter (Click ★ Keep Perfect or ✕ Discard Garbage)</span>
+              <div class="engram-list" id="engram-list"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="panel-wrap" id="mind-s1-wrap">
           <div class="field-note">
             <div class="field-note-head">
@@ -1433,7 +1595,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v5.0 · Zoomable 3D Female Body, Brain &amp; Cell Visual Mind-Map) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v6.0 · Zoomable 3D Female Body, Living 3D Brain, Neurogenesis &amp; Cell Mind-Map) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -1457,6 +1619,7 @@
 
   <script type="module">
     import { createSarah3D } from './sarah3d.js';
+    import { createSarahBrain3D } from './sarahBrain3D.js';
 
     const el = (id) => document.getElementById(id);
     let novelMode = new URLSearchParams(location.search).get('mode') === 'novel';
@@ -1467,6 +1630,8 @@
     let currentBpm = 56;
     let currentEkgMode = 'calm';
     let sarah3d = null;
+    let brain3d = null;
+    let brainUse2D = false;
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -1539,26 +1704,38 @@
     panels.forEach((p, idx) => p.addEventListener('beforematch', () => selectTab(tabs[idx])));
 
     // =========================================================================
-    // LEFT VIEW SWITCHER (3D MIND-EYE · 2D BODY ATLAS · BRAIN · CELL & DNA)
+    // LEFT VIEW SWITCHER (3D MIND-EYE · 2D BODY ATLAS · 3D BRAIN · CELL & DNA)
     // =========================================================================
     let cellState = 'anabolic'; // 'anabolic' | 'stall' | 'proofread' | 'ucp1'
     let activeCellPart = 'nucleus';
 
     function push3DState() {
-      if (!sarah3d) return;
       const hasEvo = typeof evo !== 'undefined' && typeof getEvoStats === 'function';
       const st = hasEvo ? getEvoStats() : { myelinMs: 38, restBpm: 56 };
       const isStall = cellState === 'stall' || (hasEvo && evo.kcalBank < 400);
-      sarah3d.updateState({
-        bpm: currentBpm,
-        ekgMode: currentEkgMode,
-        myelinMs: st.myelinMs,
-        pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.35,
-        ironCore: el('m-core') ? el('m-core').checked : true,
-        isStall,
-        activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
-        evolved: hasEvo ? evo.evolved : new Set()
-      });
+      if (sarah3d) {
+        sarah3d.updateState({
+          bpm: currentBpm,
+          ekgMode: currentEkgMode,
+          myelinMs: st.myelinMs,
+          pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.35,
+          ironCore: el('m-core') ? el('m-core').checked : true,
+          isStall,
+          activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
+          evolved: hasEvo ? evo.evolved : new Set()
+        });
+      }
+      if (brain3d && typeof mindSim !== 'undefined') {
+        const live = mindSim.engrams.filter(e => !e.pruned);
+        const garb = live.filter(e => e.status === 'garbage').length;
+        brain3d.updateBrainState({
+          brainMode: brainState,
+          myelinMs: Math.max(st.myelinMs, mindSim.myelinMs),
+          pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.45,
+          ironCore: el('m-core') ? el('m-core').checked : true,
+          garbageRatio: live.length ? garb / live.length : 0
+        });
+      }
     }
 
     function initSarah3D() {
@@ -1579,15 +1756,41 @@
         });
         push3DState();
       } catch (err) {
-        console.warn('WebGL 3D unavailable; falling back to 2D Atlas:', err);
+        console.warn('WebGL 3D Body unavailable; falling back to 2D Atlas:', err);
         sarah3d = null;
         setLeftView('body');
+      }
+    }
+
+    function initSarahBrain3D() {
+      if (brain3d) return;
+      try {
+        brain3d = createSarahBrain3D(el('stage-brain3d'), {
+          onSelectRegion: (reg) => { activeBrainRegion = reg; inspectBrainRegion(reg); },
+          onSelectEngram: (eid) => {
+            if (typeof inspectEngram === 'function') inspectEngram(eid);
+          },
+          onZoomChange: (zx, isNeuron) => {
+            el('zoom-b3d-slider').value = String(zx);
+            const lbl = isNeuron ? '12× LIVING NEURON & SYNAPSES'
+                      : zx >= 4.5 ? 'HIPPOCAMPUS & ENGRAM WEB'
+                      : 'WHOLE 3D BRAIN';
+            el('zoom-b3d-pill').textContent = `${zx.toFixed(1)}× · ${lbl}`;
+          }
+        });
+        if (typeof mindSim !== 'undefined') brain3d.rebuildEngramGraph(mindSim.engrams);
+        push3DState();
+      } catch (err) {
+        console.warn('WebGL 3D Brain unavailable; falling back to 2D Sagittal:', err);
+        brain3d = null;
+        brainUse2D = true;
       }
     }
 
     function setLeftView(mode) {
       if (mode === '3d' && !sarah3d) initSarah3D();
       if (mode === '3d' && !sarah3d) mode = 'body';
+      if (mode === 'brain' && !brainUse2D && !brain3d) initSarahBrain3D();
       currentView = mode;
       el('view-3d').setAttribute('aria-pressed', String(mode === '3d'));
       el('view-body').setAttribute('aria-pressed', String(mode === 'body'));
@@ -1595,7 +1798,9 @@
       el('view-cell').setAttribute('aria-pressed', String(mode === 'cell'));
       el('stage-3d-wrap').style.display = mode === '3d' ? 'flex' : 'none';
       el('svg-body').style.display = mode === 'body' ? 'block' : 'none';
-      el('svg-brain').style.display = mode === 'brain' ? 'block' : 'none';
+      const showBrain3D = mode === 'brain' && !brainUse2D && Boolean(brain3d);
+      el('stage-brain3d-wrap').style.display = showBrain3D ? 'flex' : 'none';
+      el('svg-brain').style.display = (mode === 'brain' && !showBrain3D) ? 'block' : 'none';
       el('svg-cell').style.display = mode === 'cell' ? 'block' : 'none';
       el('body-layer-bar').style.display = (mode === '3d' || mode === 'body') ? 'flex' : 'none';
       el('brain-state-bar').style.display = mode === 'brain' ? 'flex' : 'none';
@@ -1603,7 +1808,7 @@
       el('left-title').textContent = mode === '3d'
         ? '3D Visual Mind-Map (Sarah’s V1/V2)'
         : (mode === 'body' ? 'Female Body Systems Atlas'
-          : (mode === 'brain' ? 'Sagittal Human Brain Simulator' : 'Microscopic Cell & DNA Engine'));
+          : (mode === 'brain' ? (showBrain3D ? '3D Brain · Synaptic Rewiring & Neurogenesis' : 'Sagittal Human Brain (2D)') : 'Microscopic Cell & DNA Engine'));
       el('wave-title').textContent = (mode === '3d' || mode === 'body')
         ? 'Live Autonomic Pulse Trace (EKG)'
         : (mode === 'brain'
@@ -1613,7 +1818,13 @@
         if (sarah3d) { sarah3d.resize(); push3DState(); }
         inspectOrgan(activeOrgan);
       } else if (mode === 'brain') {
-        renderBrainSVG();
+        if (showBrain3D) {
+          brain3d.resize();
+          if (typeof mindSim !== 'undefined') brain3d.rebuildEngramGraph(mindSim.engrams);
+          push3DState();
+        } else {
+          renderBrainSVG();
+        }
         inspectBrainRegion(activeBrainRegion);
       } else if (mode === 'cell') {
         renderCellSVG();
@@ -1627,10 +1838,47 @@
     }
     el('view-3d').addEventListener('click', () => setLeftView('3d'));
     el('view-body').addEventListener('click', () => setLeftView('body'));
-    el('view-brain').addEventListener('click', () => setLeftView('brain'));
+    el('view-brain').addEventListener('click', () => { brainUse2D = false; setLeftView('brain'); });
     el('view-cell').addEventListener('click', () => setLeftView('cell'));
 
-    // 3D Camera Focus Presets & Continuous Zoom Slider
+    // 3D Brain Camera Focus Presets, Zoom Slider, 2D Toggle & Fullscreen
+    document.querySelectorAll('#bcam-pills .cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bcam-pills .cam-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const k = btn.dataset.bcam;
+        if (brain3d) brain3d.flyTo(k);
+        if (k === 'hippo') inspectBrainRegion('hippo');
+        else if (k === 'pfc') inspectBrainRegion('pfc');
+        else if (k === 'visual') inspectBrainRegion('visual');
+        else if (k === 'neuron') {
+          el('insp-title').textContent = '12× Living Pyramidal Neuron — Synapses & Myelin';
+          el('insp-stat').textContent = `Myelin: ${typeof mindSim !== 'undefined' ? mindSim.myelinMs : 48} m/s · Saltatory Conduction`;
+          el('insp-text').textContent = 'Zoomed directly onto a cortical pyramidal neuron: Gold dendritic spines swell during 3-factor STDP (perfect memory), dim gray garbage spines shrink & vanish under microglial pruning, white-matter myelin sheaths thicken, and action potentials leap between Nodes of Ranvier.';
+        }
+      });
+    });
+
+    el('zoom-b3d-slider').addEventListener('input', (e) => {
+      if (brain3d) brain3d.setZoomFactor(parseFloat(e.target.value));
+    });
+
+    el('btn-b-2d').addEventListener('click', () => {
+      brainUse2D = !brainUse2D;
+      el('btn-b-2d').setAttribute('aria-pressed', String(brainUse2D));
+      setLeftView('brain');
+    });
+
+    el('btn-b-fs').addEventListener('click', () => {
+      const btn = el('btn-b-fs');
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      btn.textContent = !on ? '✕ Exit 3D' : '⛶ Expand 3D';
+      el('atlas-card').classList.toggle('fullscreen-3d', !on);
+      setTimeout(() => { if (brain3d) brain3d.resize(); }, 60);
+    });
+
+    // 3D Body Camera Focus Presets & Continuous Zoom Slider
     document.querySelectorAll('#cam-pills .cam-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#cam-pills .cam-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -3434,8 +3682,281 @@
       btn.addEventListener('click', () => selectMilestone(btn.dataset.ms));
     });
 
+    // =========================================================================
+    // v6.0 LIVE BRAIN ENGINE: PERCEPTION · STDP REWIRING · NEUROGENESIS · MEMORY FILTER
+    // =========================================================================
+    const USEFUL_POOL = [
+      { name: 'Iron-Tannate Ink Stoichiometry', anchor: 'chem', region: 'dlPFC · Analytical' },
+      { name: 'Morgrave Trade Common Roots (40 words)', anchor: 'vocab', region: 'Temporal · Language' },
+      { name: 'Sharn Lift-Tower Structural Load Map', anchor: 'spatial', region: 'Parietal 3D Grid' },
+      { name: 'Maren’s Cold-Brine Separation Timing', anchor: 'chem', region: 'dlPFC · Wet-Lab' },
+      { name: 'Watch Patrol Whistle Cadence (High Walls)', anchor: 'faces', region: 'Auditory-Visual Map' }
+    ];
+    const GARBAGE_POOL = [
+      { name: 'Tavern Drunk Rambling (High Walls)', anchor: 'noise1', region: 'Unfiltered Noise' },
+      { name: 'Random Market Banner Colors', anchor: 'noise2', region: 'Sensory Clutter' },
+      { name: 'Redundant Failed Bench Trial #14', anchor: 'noise3', region: 'Interference Echo' },
+      { name: 'Distant Foundry Hammer Clatter', anchor: 'noise1', region: 'Ambient Garbage' }
+    ];
+    let uPoolIdx = 0, gPoolIdx = 0, engramSeq = 100;
+
+    const mindSim = {
+      newbornNeurons: 0,
+      senescentPct: 14.0,
+      prunedCount: 0,
+      myelinMs: 48,
+      engrams: [
+        { id: 'e_core',   name: 'Autobiographical Iron Core (Sarah Brennan)', anchor: 'core',     region: 'Insula · PNN Locked', status: 'locked',  weight: 100, retention: 100, immutable: true,  pruned: false },
+        { id: 'e_vocab',  name: 'Common Trade Vocabulary (62 Words Cold)',    anchor: 'vocab',    region: 'Hippocampus → Temp',  status: 'perfect', weight: 94,  retention: 99,  immutable: false, pruned: false },
+        { id: 'e_chem',   name: 'Potash Lye & Casein-Lime Stoichiometry',     anchor: 'chem',     region: 'dlPFC · Chemistry',   status: 'perfect', weight: 88,  retention: 96,  immutable: false, pruned: false },
+        { id: 'e_foot',   name: 'Sharn Rooftop Footing & Dren Sparring',      anchor: 'footwork', region: 'Parietal → Cereb',    status: 'perfect', weight: 82,  retention: 92,  immutable: false, pruned: false },
+        { id: 'e_faces',  name: 'Maren, Rivet & Pell Voice/Face Profiles',    anchor: 'faces',    region: 'V1/V2 Fusiform',      status: 'perfect', weight: 91,  retention: 98,  immutable: false, pruned: false },
+        { id: 'e_trash1', name: 'Tavern Drunk Rambling (Irrelevant Noise)',   anchor: 'noise1',   region: 'Garbage Buffer',      status: 'garbage', weight: 46,  retention: 42,  immutable: false, pruned: false },
+        { id: 'e_trash2', name: 'Random Alley Banner & Cobble Clutter',       anchor: 'noise2',   region: 'Garbage Buffer',      status: 'garbage', weight: 38,  retention: 35,  immutable: false, pruned: false },
+        { id: 'e_trash3', name: 'Redundant Failed Mixing Error Echo',         anchor: 'noise3',   region: 'Interference Noise',  status: 'garbage', weight: 41,  retention: 38,  immutable: false, pruned: false }
+      ]
+    };
+
+    function inspectEngram(eid) {
+      const en = mindSim.engrams.find(x => x.id === eid);
+      if (!en) return;
+      el('insp-title').textContent = `Engram: ${en.name}`;
+      el('insp-stat').textContent = `${en.status.toUpperCase()} · Weight ${en.weight}% · Recall ${en.retention}%`;
+      el('insp-text').textContent = en.immutable
+        ? 'Protected inside Sarah’s Phase 5 Constitutional Iron Core (dense Perineuronal Net lock). Even during maximum cortical plasticity, her core identity, ethics, and loyalties cannot be pruned or overwritten.'
+        : (en.status === 'garbage'
+            ? 'Tagged as low-salience sensory garbage. Keeping it wastes glucose and lowers working-memory Signal-to-Noise Ratio—run NREM SWR Replay & Prune Garbage so 3D Microglia dissolve these synapses.'
+            : (en.status === 'trauma'
+                ? 'High-valence Amygdala threat echo triggering involuntary motor/cortisol hijack. Run Mute Trauma (vmPFC → ITC) to keep 100% of the factual memory in gold while severing the panic reflex.'
+                : 'High-salience consolidated memory strengthened via three-factor STDP (Dopamine + ACh) and Hippocampal 1.4 Hz SWR replay, wrapped in protective myelin & PNN for near-perfect recall.'));
+    }
+
+    function setMindFeedback(html, col = 'var(--violet)') {
+      const fb = el('mind-feedback');
+      if (!fb) return;
+      fb.innerHTML = html;
+      fb.style.borderLeftColor = col;
+    }
+
+    function renderMindLab() {
+      const live = mindSim.engrams.filter(e => !e.pruned);
+      const keeps = live.filter(e => e.status !== 'garbage' && e.status !== 'trauma');
+      const trashes = live.filter(e => e.status === 'garbage');
+      const traumas = live.filter(e => e.status === 'trauma');
+      const keepWeight = keeps.reduce((s, e) => s + e.weight, 0);
+      const noiseWeight = trashes.reduce((s, e) => s + e.weight, 0) + traumas.reduce((s, e) => s + e.weight * 0.7, 0);
+      const snr = Math.min(99.6, Math.max(20, (keepWeight / Math.max(1, keepWeight + noiseWeight)) * 100));
+      const st = getEvoStats();
+      const effMyelin = Math.max(st.myelinMs, mindSim.myelinMs);
+
+      el('mk-snr').textContent = `${snr.toFixed(1)}%`;
+      el('mk-snr').style.color = snr >= 92 ? 'var(--teal)' : (snr >= 75 ? 'var(--amber)' : 'var(--crimson)');
+      el('mk-snr-s').textContent = trashes.length ? `${trashes.length} garbage engram(s) dragging SNR` : 'Crystal clarity — zero garbage!';
+      el('mk-eng').textContent = `${keeps.length} Keep · ${trashes.length} Trash`;
+      el('mk-pruned').textContent = `Pruned: ${mindSim.prunedCount} garbage`;
+      el('mk-nsc').textContent = `+${mindSim.newbornNeurons.toLocaleString()} NSCs`;
+      el('mk-sen').textContent = `Senescent: ${mindSim.senescentPct.toFixed(1)}%`;
+      el('mk-mye').textContent = `${effMyelin} m/s`;
+      el('mk-fuel').textContent = `DHA: ${evo.dhaG.toFixed(1)}g · 1.5W pilot`;
+
+      const list = el('engram-list');
+      list.innerHTML = live.map(en => {
+        const badgeTxt = en.immutable ? '🔒 IRON CORE'
+          : (en.status === 'perfect' ? '★ PERFECT'
+            : (en.status === 'newborn' ? '🌱 NEWBORN'
+              : (en.status === 'trauma' ? '⚠ HIJACK'
+                : (en.status === 'decoupled' ? '🛡 TRUTH KEPT' : '✕ GARBAGE'))));
+        const acts = en.immutable
+          ? `<span style="font-size:10px;font-weight:800;color:var(--amber);">PNN LOCKED</span>`
+          : `<button type="button" class="eg-pill keep" data-eg-keep="${en.id}">★ Perfect</button>
+             <button type="button" class="eg-pill prune" data-eg-trash="${en.id}">✕ Garbage</button>`;
+        return `
+          <div class="engram-row st-${en.status}">
+            <div class="engram-info" data-eg-inspect="${en.id}" style="cursor:pointer;">
+              <span class="engram-name">${en.name}</span>
+              <span class="engram-meta">${badgeTxt} · ${en.region} · Weight ${en.weight}% · Recall ${en.retention}%</span>
+            </div>
+            <div class="engram-acts">${acts}</div>
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('[data-eg-inspect]').forEach(n => {
+        n.addEventListener('click', () => inspectEngram(n.dataset.egInspect));
+      });
+      list.querySelectorAll('[data-eg-keep]').forEach(b => {
+        b.addEventListener('click', () => {
+          const en = mindSim.engrams.find(x => x.id === b.dataset.egKeep);
+          if (!en || en.immutable) return;
+          en.status = 'perfect'; en.weight = Math.min(100, Math.max(en.weight + 12, 88)); en.retention = Math.min(100, Math.max(en.retention + 10, 96));
+          setMindFeedback(`Tagged <strong>${en.name}</strong> as <strong>HIGH-VALUE PERFECT MEMORY</strong> — Dopamine + ACh gate opens LTP strengthening in 3D.`, 'var(--teal)');
+          syncBrain3DNow();
+        });
+      });
+      list.querySelectorAll('[data-eg-trash]').forEach(b => {
+        b.addEventListener('click', () => {
+          const en = mindSim.engrams.find(x => x.id === b.dataset.egTrash);
+          if (!en || en.immutable) return;
+          en.status = 'garbage'; en.weight = Math.min(en.weight, 42);
+          setMindFeedback(`Marked <strong>${en.name}</strong> as <strong>DISCARD / GARBAGE</strong> (Complement C1q tag). Run <strong>🌙 NREM SWR Replay &amp; Prune</strong> so 3D Microglia dissolve it!`, 'var(--amber)');
+          syncBrain3DNow();
+        });
+      });
+    }
+
+    function syncBrain3DNow() {
+      if (brain3d) brain3d.rebuildEngramGraph(mindSim.engrams);
+      push3DState();
+      renderMindLab();
+    }
+
+    // Ensure 3D Brain is visible when running brain operations
+    function ensureBrainView() {
+      if (currentView !== 'brain') { brainUse2D = false; setLeftView('brain'); }
+    }
+
+    // 1. Perception Input Handlers
+    el('btn-perc-useful').addEventListener('click', () => {
+      ensureBrainView();
+      const tpl = USEFUL_POOL[uPoolIdx++ % USEFUL_POOL.length];
+      mindSim.engrams.push({ id: `e_u_${++engramSeq}`, name: tpl.name, anchor: tpl.anchor, region: tpl.region, status: 'perfect', weight: 76, retention: 84, immutable: false, pruned: false });
+      if (brain3d) brain3d.firePerceptionPulse('useful');
+      setMindFeedback(`<strong>PERCEIVED HIGH-SIGNAL INPUT:</strong> <em>${tpl.name}</em> entered posterior sensory cortex → Insula salience gate tagged <strong>KEEP (DA + ACh)</strong> → routed to ${tpl.region}.`, 'var(--amber)');
+      syncBrain3DNow();
+    });
+
+    el('btn-perc-garbage').addEventListener('click', () => {
+      ensureBrainView();
+      const tpl = GARBAGE_POOL[gPoolIdx++ % GARBAGE_POOL.length];
+      mindSim.engrams.push({ id: `e_g_${++engramSeq}`, name: tpl.name, anchor: tpl.anchor, region: tpl.region, status: 'garbage', weight: 44, retention: 38, immutable: false, pruned: false });
+      if (brain3d) brain3d.firePerceptionPulse('garbage');
+      setMindFeedback(`<strong>PERCEIVED GARBAGE NOISE:</strong> <em>${tpl.name}</em> entered sensory cortex → Insula flagged <strong>LOW SALIENCE</strong> and shunted to Garbage Buffer (lowering SNR until pruned!).`, 'var(--crimson)');
+      syncBrain3DNow();
+    });
+
+    el('btn-perc-motor').addEventListener('click', () => {
+      ensureBrainView();
+      mindSim.myelinMs = Math.min(105, mindSim.myelinMs + 4);
+      const foot = mindSim.engrams.find(e => e.id === 'e_foot');
+      if (foot && !foot.pruned) { foot.weight = Math.min(100, foot.weight + 6); foot.retention = Math.min(100, foot.retention + 4); }
+      if (brain3d) brain3d.firePerceptionPulse('useful');
+      setMindFeedback(`<strong>COMBAT / BENCH DRILL COMPILED:</strong> Parietal 3D spatial vectors routed into Cerebellum — conduction velocity rose to <strong>${mindSim.myelinMs} m/s</strong>.`, 'var(--teal)');
+      syncBrain3DNow();
+    });
+
+    el('btn-perc-trauma').addEventListener('click', () => {
+      ensureBrainView();
+      const existing = mindSim.engrams.find(e => e.status === 'trauma' && !e.pruned);
+      if (!existing) {
+        mindSim.engrams.push({ id: `e_tr_${++engramSeq}`, name: 'Cogsgate Near-Death / Lye Agony Echo', anchor: 'trauma', region: 'Amygdala BLA Hijack', status: 'trauma', weight: 88, retention: 96, immutable: false, pruned: false });
+      }
+      if (brain3d) brain3d.firePerceptionPulse('trauma');
+      setMindFeedback(`<strong>TRAUMA ECHO DETECTED IN AMYGDALA:</strong> High-valence threat loop firing! Click <strong>🛡 Mute Trauma (Keep Truth)</strong> to decouple the involuntary fear reflex without erasing factual memory.`, 'var(--crimson)');
+      syncBrain3DNow();
+    });
+
+    // 2. Conscious Neural Operations (STDP Rewiring, NREM Replay & Garbage Pruning, Neurogenesis, REM, Reconsolidation)
+    el('btn-op-stdp').addEventListener('click', () => {
+      ensureBrainView();
+      if (evo.kcalBank < 260) {
+        setMindFeedback('<strong>AMPK ENERGY STALL:</strong> Too few food calories (<260 kcal) to drive synaptic protein synthesis. Feed Sarah in <em>1. Evolve Sarah</em>!', 'var(--crimson)');
+        return;
+      }
+      evo.kcalBank = Math.max(180, evo.kcalBank - 85);
+      mindSim.myelinMs = Math.min(105, mindSim.myelinMs + 6);
+      mindSim.engrams.forEach(en => {
+        if (en.pruned) return;
+        if (en.status === 'perfect' || en.status === 'newborn' || en.status === 'decoupled') {
+          en.weight = Math.min(100, en.weight + 9);
+          en.retention = Math.min(100, en.retention + 5);
+        } else if (en.status === 'garbage') {
+          en.weight = Math.max(12, en.weight - 14); // Active LTD suppression!
+        }
+      });
+      setMindFeedback(`<strong>⚡ 3-FACTOR STDP REWIRING COMPLETE:</strong> Useful synapses thickened (LTP) and myelin speed climbed to <strong>${mindSim.myelinMs} m/s</strong>, while untagged garbage synapses shrank via LTD (-85 kcal from food). Zoom <strong>12×</strong> to see swollen Gold spines & thicker Myelin!`, 'var(--teal)');
+      syncBrain3DNow();
+      renderEvolutionUI();
+    });
+
+    el('btn-op-swr').addEventListener('click', () => {
+      ensureBrainView();
+      brainState = 'sws';
+      document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bstate === 'sws')));
+      evo.kcalBank = Math.max(180, evo.kcalBank - 140);
+      const garbageTargets = [];
+      if (brain3d) {
+        const posMap = brain3d.getEngramPositions();
+        posMap.forEach(p => { if (p.status === 'garbage') garbageTargets.push(p.pos); });
+      }
+      let prunedNow = 0;
+      mindSim.engrams.forEach(en => {
+        if (en.pruned) return;
+        if (en.status === 'garbage') { en.pruned = true; prunedNow++; mindSim.prunedCount++; }
+        else if (en.status === 'perfect' || en.status === 'newborn' || en.status === 'decoupled') {
+          en.weight = Math.min(100, Math.max(en.weight + 10, 95));
+          en.retention = Math.min(100, Math.max(en.retention + 8, 99));
+        }
+      });
+      if (brain3d) {
+        brain3d.triggerSWRWave();
+        if (garbageTargets.length) brain3d.spawnMicrogliaSweep(garbageTargets);
+      }
+      setMindFeedback(`<strong>🌙 45-MIN NREM SWR REPLAY &amp; MICROGLIAL PRUNING:</strong> ~4,050 sharp-wave ripples locked all high-value engrams to <strong>99–100% Perfect Recall</strong> while 3D Microglia dissolved <strong>${prunedNow} garbage engram(s)</strong> (-140 kcal food, +0.4 L cistern water).`, 'var(--amber)');
+      syncBrain3DNow();
+      renderEvolutionUI();
+    });
+
+    el('btn-op-neuro').addEventListener('click', () => {
+      ensureBrainView();
+      if (evo.dhaG < 2.5) {
+        setMindFeedback('<strong>OMEGA-3 DHA DEFICIT:</strong> Adult neurogenesis requires real dietary DHA lipids (coastal herring) to build new neuronal membranes—0% mass comes from the pilot light!', 'var(--crimson)');
+        return;
+      }
+      evo.dhaG = Math.max(0.5, +(evo.dhaG - 2.5).toFixed(1));
+      evo.proteinG = Math.max(8, evo.proteinG - 8);
+      mindSim.newbornNeurons += 4200;
+      mindSim.senescentPct = Math.max(0.8, +(mindSim.senescentPct - 3.6).toFixed(1));
+      mindSim.engrams.push({
+        id: `e_nb_${++engramSeq}`,
+        name: `Dentate Gyrus Newborn Cluster #${Math.round(mindSim.newbornNeurons / 4200)}`,
+        anchor: ['vocab', 'chem', 'spatial', 'footwork'][engramSeq % 4],
+        region: 'Fresh DG Pattern Slot',
+        status: 'newborn', weight: 82, retention: 94, immutable: false, pruned: false
+      });
+      if (brain3d) { brain3d.spawnNeurogenesisBurst(8); brain3d.flyTo('hippo'); }
+      setMindFeedback(`<strong>🌱 ADULT NEUROGENESIS (DENTATE GYRUS):</strong> Cleared senescent cells (now <strong>${mindSim.senescentPct}%</strong>) and spawned <strong>+4,200 glowing cyan Neural Stem Cells</strong> migrating into fresh pattern-separation slots (-2.5g DHA, -8g AA from real food). Zero old memories overwritten!`, 'var(--cyan)');
+      syncBrain3DNow();
+      renderEvolutionUI();
+    });
+
+    el('btn-op-rem').addEventListener('click', () => {
+      ensureBrainView();
+      brainState = 'rem';
+      document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bstate === 'rem')));
+      if (brain3d) brain3d.flyTo('visual');
+      setMindFeedback(`<strong>✨ REM GENERATIVE IMAGINATION (LC SILENT · 0.1 Hz NE):</strong> Norepinephrine drops near zero so V1/V2 Visual Cortex and Parietal 3D Grid safely cross-link distant Gold/Teal engrams to simulate novel chemistry and tactics without anxiety.`, 'var(--violet)');
+      push3DState();
+      updateMind();
+    });
+
+    el('btn-op-recon').addEventListener('click', () => {
+      ensureBrainView();
+      brainState = 'recon';
+      document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bstate === 'recon')));
+      let fixed = 0;
+      mindSim.engrams.forEach(en => {
+        if (!en.pruned && en.status === 'trauma') {
+          en.status = 'decoupled'; en.region = 'Factual Truth Kept (Fear Muted)'; en.retention = 100; fixed++;
+        }
+      });
+      setMindFeedback(fixed
+        ? `<strong>🛡 vmPFC → ITC RECONSOLIDATION COMPLETE:</strong> Decoupled <strong>${fixed} trauma loop(s)</strong>—Sarah retains <strong>100% factual memory</strong> (in Gold) while severing involuntary amygdala panic &amp; motor freeze.`
+        : `<strong>🛡 NO ACTIVE TRAUMA HIJACKS:</strong> Click <em>+ Trauma Flashback</em> above to test how Sarah keeps 100% factual truth while suppressing involuntary panic.`, 'var(--amber)');
+      syncBrain3DNow();
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
+    renderMindLab();
     let restored = false;
     try {
       const saved = localStorage.getItem('sarah_evo_v4');
