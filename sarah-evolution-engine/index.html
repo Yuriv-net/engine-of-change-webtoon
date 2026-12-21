@@ -78,10 +78,70 @@
     .btn-amber { background: linear-gradient(135deg, #d4a14c, #b77e28); color: #090c10; border-color: #ebc47c; }
     .btn-amber:hover { background: linear-gradient(135deg, #e5b663, #c98f34); }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .lv-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(226, 177, 91, 0.14); border: 1px solid var(--amber-dim); color: var(--amber);
+    }
+    .lv-badge.novel {
+      background: rgba(196, 168, 255, 0.16); border-color: rgba(196, 168, 255, 0.55); color: var(--violet);
+    }
+
+    /* Story Chapter Milestone Bar (Universal Single-Link Progression) */
+    .milestone-wrap {
+      max-width: 1240px; margin: 14px auto 0; padding: 0 16px;
+    }
+    .milestone-card {
+      background: linear-gradient(180deg, rgba(22, 30, 41, 0.92), rgba(14, 19, 27, 0.96));
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px;
+      display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+    .milestone-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .milestone-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber);
+    }
+    .milestone-hint { font-size: 11.5px; color: var(--muted); }
+    .milestone-bar {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
+    }
+    @media (max-width: 960px) { .milestone-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .milestone-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ms-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      padding: 8px 10px; border-radius: 8px; text-align: left; cursor: pointer;
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text);
+      transition: all 140ms ease;
+    }
+    .ms-btn:hover { border-color: var(--amber-dim); background: var(--surface-3); }
+    .ms-btn .ms-lv {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .ms-btn .ms-name { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .ms-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, rgba(226, 177, 91, 0.22), rgba(76, 196, 171, 0.12));
+      border-color: var(--amber); box-shadow: 0 0 0 1px rgba(226, 177, 91, 0.35);
+    }
+    .ms-btn[aria-pressed="true"] .ms-lv { color: var(--amber); }
+    .ms-btn.ms-novel .ms-lv { color: var(--violet); }
+    .ms-btn.ms-novel[aria-pressed="true"] {
+      background: linear-gradient(135deg, rgba(140, 107, 230, 0.26), rgba(76, 196, 171, 0.12));
+      border-color: var(--violet); box-shadow: 0 0 0 1px rgba(196, 168, 255, 0.4);
+    }
+    .ms-summary {
+      font-size: 12px; color: #d3dbe4; line-height: 1.48;
+      padding: 7px 10px; border-radius: 7px; background: rgba(8, 11, 16, 0.65);
+      border-left: 3px solid var(--amber);
+    }
+    .ms-summary strong { color: var(--amber); }
+    .ms-summary.novel { border-left-color: var(--violet); }
+    .ms-summary.novel strong { color: var(--violet); }
 
     /* Main Layout */
     .shell {
-      max-width: 1240px; margin: 0 auto; padding: 16px 16px 48px;
+      max-width: 1240px; margin: 0 auto; padding: 14px 16px 48px;
       display: grid; grid-template-columns: minmax(340px, 470px) 1fr; gap: 18px; align-items: start;
     }
     @media (max-width: 960px) { .shell { grid-template-columns: 1fr; } }
@@ -341,16 +401,52 @@
         <span class="brand-title">SARAH EVOLUTION ENGINE</span>
       </div>
       <div class="nav-group">
-        <div class="mode-switch" role="group" aria-label="Spoiler safety mode">
-          <button type="button" id="btn-mode-s1" class="mode-pill" aria-pressed="true">Season 1 (Spoiler-Free)</button>
-          <button type="button" id="btn-mode-novel" class="mode-pill" aria-pressed="false">Novel Ch 37+ (Full)</button>
-        </div>
+        <span id="lv-badge" class="lv-badge">Lv 1 · Ch 2 (Spoiler-Free)</span>
         <a href="../index.html" class="btn">Webtoon ↗</a>
         <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener" class="btn btn-amber">Royal Road Novel ↗</a>
         <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
       </div>
     </div>
   </header>
+
+  <!-- UNIVERSAL CHAPTER MILESTONE SELECTOR (Starts at Level 1 / Ch 2 — Click Your Current Chapter!) -->
+  <section class="milestone-wrap" aria-label="Story Chapter Milestone Selector">
+    <div class="milestone-card">
+      <div class="milestone-head">
+        <span class="milestone-kicker">Story Milestone — Click the Chapter You’ve Read</span>
+        <span class="milestone-hint">Starts safely at Level 1 (Ch 2) · Later milestones unlock Mind &amp; Tier 2–4 systems</span>
+      </div>
+      <div class="milestone-bar" id="milestone-bar" role="group" aria-label="Chapter Milestones">
+        <button type="button" class="ms-btn" data-ms="ch2" aria-pressed="true">
+          <span class="ms-lv">Level 1 · Ch 2</span>
+          <span class="ms-name">Palm Tear &amp; Calm</span>
+        </button>
+        <button type="button" class="ms-btn" data-ms="ch3" aria-pressed="false">
+          <span class="ms-lv">Level 2 · Ch 3</span>
+          <span class="ms-name">62-Word Fever-Nap</span>
+        </button>
+        <button type="button" class="ms-btn" data-ms="ch4" aria-pressed="false">
+          <span class="ms-lv">Level 3 · Ch 4</span>
+          <span class="ms-name">Lye Burn Stall</span>
+        </button>
+        <button type="button" class="ms-btn" data-ms="ch5" aria-pressed="false">
+          <span class="ms-lv">Level 4 · Ch 5–14</span>
+          <span class="ms-name">Kiln &amp; Adaptation</span>
+        </button>
+        <button type="button" class="ms-btn ms-novel" data-ms="ch26" aria-pressed="false">
+          <span class="ms-lv">Level 5 · Ch 26 🔓</span>
+          <span class="ms-name">Pin 01 &amp; Mind Sim</span>
+        </button>
+        <button type="button" class="ms-btn ms-novel" data-ms="ch37" aria-pressed="false">
+          <span class="ms-lv">Level 6 · Ch 36–37+ 🔓</span>
+          <span class="ms-name">Full Evolution Engine</span>
+        </button>
+      </div>
+      <div class="ms-summary" id="ms-summary">
+        <strong>Level 1 · Chapter 2 (Day 2):</strong> Sarah’s 2-inch slag palm tear seals scarlessly overnight (22–28 h), her rib bruise fades fast, her resting pulse stays damped at 56 BPM, and Maren’s pink detection crystal reads completely blank. Click later chapters above as you read!
+      </div>
+    </div>
+  </section>
 
   <main class="shell">
     <!-- LEFT PANE: ANATOMICAL FEMALE BODY ATLAS + REAL SAGITTAL BRAIN SIMULATOR -->
@@ -920,17 +1016,12 @@
     let currentEkgMode = 'calm';
 
     // =========================================================================
-    // SPOILER MODE CONTROLLER
+    // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
     // =========================================================================
     const spoilerDlg = el('spoiler-dialog');
-    const btnS1 = el('btn-mode-s1');
-    const btnNovel = el('btn-mode-novel');
 
     function applySpoilerMode(isNovel) {
       novelMode = isNovel;
-      btnS1.setAttribute('aria-pressed', String(!isNovel));
-      btnNovel.setAttribute('aria-pressed', String(isNovel));
-      btnNovel.classList.toggle('novel-active', isNovel);
       document.querySelectorAll('[data-novel="1"]').forEach(chip => {
         chip.classList.toggle('locked', !isNovel);
         const clean = chip.textContent.replace(' 🔒', '');
@@ -954,13 +1045,11 @@
       else inspectOrgan(activeOrgan);
     }
 
-    btnS1.addEventListener('click', () => applySpoilerMode(false));
-    btnNovel.addEventListener('click', () => { if (!novelMode) spoilerDlg.showModal(); });
     el('btn-unlock-mind').addEventListener('click', () => spoilerDlg.showModal());
     spoilerDlg.addEventListener('close', () => {
       const val = spoilerDlg.returnValue;
       spoilerDlg.returnValue = '';
-      if (val === 'unlock') applySpoilerMode(true);
+      if (val === 'unlock') selectMilestone('ch37');
     });
 
     // =========================================================================
@@ -1645,13 +1734,144 @@
       requestAnimationFrame(tickWave);
     }
 
-    // Boot
-    applySpoilerMode(novelMode);
-    setAutoMode('calm_m1');
+    // =========================================================================
+    // STORY CHAPTER MILESTONE CONTROLLER (Levels 1–6 · Universal Single Link)
+    // =========================================================================
+    const MILESTONES = {
+      ch2: {
+        badge: 'Lv 1 · Ch 2 (Spoiler-Free)',
+        novel: false,
+        view: 'body',
+        tab: 'tab-repair',
+        preset: 'ep3_palm',
+        organ: 'palm',
+        auto: 'calm_m1',
+        summary: '<strong>Level 1 · Chapter 2 (Day 2):</strong> Sarah’s 2-inch slag palm tear seals scarlessly overnight (22–28 h) via dense palmar eccrine ducts, her deep rib bruise clears 6–8× fast, her resting pulse sits damped at 56 BPM ("slow as river-mud"), and Maren’s pink detection crystal reads completely blank.'
+      },
+      ch3: {
+        badge: 'Lv 2 · Ch 3 (Spoiler-Free)',
+        novel: false,
+        view: 'body',
+        tab: 'tab-repair',
+        preset: 'ep5_nap',
+        organ: 'brain',
+        auto: 'calm_m1',
+        summary: '<strong>Level 2 · Chapter 3 (Day 3):</strong> After a single 45-minute fever-nap, Sarah wakes with 62 Common words locked cold, radiating heat and intense cistern thirst—driven by accelerated hippocampal sharp-wave ripple consolidation burning real dietary calories and water.'
+      },
+      ch4: {
+        badge: 'Lv 3 · Ch 4 (Spoiler-Free)',
+        novel: false,
+        view: 'body',
+        tab: 'tab-repair',
+        preset: 'ep8_lye',
+        organ: 'forearm',
+        auto: 'damped',
+        summary: '<strong>Level 3 · Chapter 4 (Days 7–8):</strong> Kip’s 4-inch potash lye burn hits a hard physical wall: on 9°C cold stone with an empty stomach (300 kcal glycogen), her AMPK gate clamps repair to 0% overnight. 98–99% of energy and 100% of structural mass must come from real food. Try <em>3. Play: Day 7–8</em> to survive the stall!'
+      },
+      ch5: {
+        badge: 'Lv 4 · Ch 5–14 (Adaptation)',
+        novel: false,
+        view: 'body',
+        tab: 'tab-repair',
+        customRepair: { area: 38, depth: 0.6, glyc: 1020, aa: 58, temp: 24, vitc: true, full: false },
+        organ: 'liver',
+        auto: 'damped',
+        summary: '<strong>Level 4 · Chapters 5–14 (Days 9–14):</strong> Fed leek cakes and warmed beside Vela’s 24°C glass kiln, Sarah’s burn finishes smooth pale-ivory in 34 h. Overnight Common script fluency surges, mechanical blisters remodel into resilient calluses, and her autonomic calm holds steady under Watch raids and rooftop escapes.'
+      },
+      ch26: {
+        badge: 'Lv 5 · Ch 26 (Pin 01 & Mind)',
+        novel: true,
+        view: 'brain',
+        tab: 'tab-mind',
+        preset: 'ch26_spar',
+        organ: 'ribs',
+        auto: 'damped',
+        mindMo: 3,
+        brainState: 'threat',
+        brainReg: 'cerebellum',
+        summary: '<strong>Level 5 · Chapter 26 (Month 2–3 — Mind Unlocked):</strong> Sarah begins conscious <em>Pin 01</em> wrist-pulse interoception and sparring drills with Dren &amp; Tessera—clearing deep spruce-staff contusions overnight while her cerebellum compiles defensive reflexes and LC α2A damping locks combat focus at 84 BPM.'
+      },
+      ch37: {
+        badge: 'Lv 6 · Ch 36–37+ (Full Engine)',
+        novel: true,
+        view: 'brain',
+        tab: 'tab-mind',
+        preset: 'ch36_knees',
+        organ: 'knees',
+        auto: 'tier2_calm',
+        mindMo: 12,
+        brainState: 'research',
+        brainReg: 'pfc',
+        summary: '<strong>Level 6 · Chapters 36–37+ (Full Evolution Engine Unlocked):</strong> Ch 36’s 16-hour rooftop palm/knee rebuild hits the thermal "bake brick" ceiling (~137–162 W, ~3,000 kcal food). Explore the full Sagittal Human Brain Simulator, strict 1–2% Astral bio-energetic pilot light (0% mass, 0.000 brass rod), Sovereign Priority (γ → 1), and Tier 2–4 horizons (Months 1–60).'
+      }
+    };
+
+    function selectMilestone(key) {
+      const m = MILESTONES[key] || MILESTONES.ch2;
+      document.querySelectorAll('#milestone-bar .ms-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.ms === key));
+      });
+      const badge = el('lv-badge');
+      badge.textContent = m.badge;
+      badge.classList.toggle('novel', m.novel);
+      const sum = el('ms-summary');
+      sum.innerHTML = m.summary;
+      sum.classList.toggle('novel', m.novel);
+
+      applySpoilerMode(m.novel);
+
+      // Apply repair scenario
+      if (m.preset && PRESETS[m.preset]) {
+        const p = PRESETS[m.preset];
+        el('s-area').value = p.area; el('s-depth').value = p.depth;
+        el('s-glyc').value = p.glyc; el('s-aa').value = p.aa;
+        el('s-temp').value = p.temp; el('s-vitc').checked = p.vitc; el('s-full').checked = p.full;
+        document.querySelectorAll('#preset-row .chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.preset === m.preset);
+        });
+      } else if (m.customRepair) {
+        const p = m.customRepair;
+        el('s-area').value = p.area; el('s-depth').value = p.depth;
+        el('s-glyc').value = p.glyc; el('s-aa').value = p.aa;
+        el('s-temp').value = p.temp; el('s-vitc').checked = p.vitc; el('s-full').checked = p.full;
+        document.querySelectorAll('#preset-row .chip').forEach(c => c.classList.remove('active'));
+      }
+      activeOrgan = m.organ;
+      updateRepair();
+
+      // Apply autonomic regime
+      document.querySelectorAll('#auto-btns .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.auto === m.auto);
+      });
+      setAutoMode(m.auto);
+
+      // Apply mind parameters when unlocked
+      if (m.novel) {
+        if (m.mindMo) el('m-mo').value = m.mindMo;
+        if (m.brainState) {
+          brainState = m.brainState;
+          document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => {
+            b.setAttribute('aria-pressed', String(b.dataset.bstate === m.brainState));
+          });
+        }
+        if (m.brainReg) activeBrainRegion = m.brainReg;
+        updateMind();
+      }
+
+      // Switch tab & visual canvas smoothly
+      selectTab(el(m.tab));
+      setLeftView(m.view);
+      if (m.view === 'brain') inspectBrainRegion(activeBrainRegion);
+      else inspectOrgan(activeOrgan);
+    }
+
+    document.querySelectorAll('#milestone-bar .ms-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectMilestone(btn.dataset.ms));
+    });
+
+    // Boot cleanly at Level 1 (Ch 2, zero spoilers) unless legacy ?mode=novel param is present
     resetGame();
-    updateRepair();
-    updateMind();
-    inspectOrgan('palm');
+    selectMilestone(novelMode ? 'ch37' : 'ch2');
     requestAnimationFrame(tickWave);
   </script>
 </body>
