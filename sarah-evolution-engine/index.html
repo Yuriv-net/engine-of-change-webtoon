@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah Evolution Engine — Anatomical &amp; Neural Pilot | Engine of Change</title>
+  <meta name="description" content="Interactive anatomical female body systems atlas and realistic neuro-energetic mind simulator for Sarah Brennan (Engine of Change)." />
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #10151d;
+      --surface-2: #161e29;
+      --surface-3: #1d2736;
+      --border: rgba(212, 168, 95, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f4f1ea;
+      --muted: #98a5b5;
+      --amber: #e2b15b;
+      --amber-dim: rgba(212, 168, 95, 0.72);
+      --cyan: #74b3f0;
+      --teal: #4cc4ab;
+      --violet: #c4a8ff;
+      --crimson: #e05a52;
+      --artery: #d94c4c;
+      --vein: #4a82c9;
+      --bone: #d8d2c5;
+      --nerve: #5ce1c6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(circle at 16% 0%, rgba(116, 179, 240, 0.09), transparent 44%),
+        radial-gradient(circle at 86% 10%, rgba(226, 177, 91, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 14, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-kicker { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--amber); font-weight: 700; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; color: var(--text); }
+    .nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mode-switch {
+      display: inline-flex; padding: 3px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border); gap: 3px;
+    }
+    .mode-pill {
+      padding: 5px 11px; border-radius: 6px; border: 0; background: transparent;
+      color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-pill[aria-pressed="true"] { background: linear-gradient(135deg, #d4a14c, #b77e28); color: #090c10; }
+    .mode-pill[aria-pressed="true"].novel-active { background: linear-gradient(135deg, #8c6be6, #6547c2); color: #f8f5ff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--text); cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-3); border-color: var(--amber-dim); }
+    .btn-amber { background: linear-gradient(135deg, #d4a14c, #b77e28); color: #090c10; border-color: #ebc47c; }
+    .btn-amber:hover { background: linear-gradient(135deg, #e5b663, #c98f34); }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+    /* Main Layout */
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 16px 16px 48px;
+      display: grid; grid-template-columns: minmax(340px, 470px) 1fr; gap: 18px; align-items: start;
+    }
+    @media (max-width: 960px) { .shell { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+    }
+    .card-head {
+      padding: 11px 14px; border-bottom: 1px solid var(--border-subtle);
+      background: rgba(22, 30, 41, 0.78); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-title { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+
+    .canvas-toggle {
+      display: inline-flex; gap: 4px; background: var(--bg); padding: 3px;
+      border-radius: 7px; border: 1px solid var(--border-subtle);
+    }
+    .canvas-toggle button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer;
+    }
+    .canvas-toggle button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); }
+
+    /* Anatomical System Layer Toggles */
+    .layer-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px;
+      background: #0c1017; border-bottom: 1px solid var(--border-subtle);
+      justify-content: center;
+    }
+    .layer-btn {
+      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--muted);
+      cursor: pointer; transition: all 140ms;
+    }
+    .layer-btn[aria-pressed="true"] {
+      color: var(--text); border-color: var(--amber); background: rgba(226, 177, 91, 0.14);
+    }
+    .layer-btn[data-layer="vascular"][aria-pressed="true"] { border-color: var(--artery); background: rgba(217, 76, 76, 0.16); color: #ffb3b3; }
+    .layer-btn[data-layer="nervous"][aria-pressed="true"] { border-color: var(--nerve); background: rgba(92, 225, 198, 0.14); color: var(--nerve); }
+    .layer-btn[data-layer="organs"][aria-pressed="true"] { border-color: var(--violet); background: rgba(196, 168, 255, 0.15); color: var(--violet); }
+    .layer-btn[data-layer="skeletal"][aria-pressed="true"] { border-color: var(--bone); background: rgba(216, 210, 197, 0.14); color: var(--bone); }
+
+    /* Visual Stage */
+    .visual-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(76, 196, 171, 0.06), transparent 60%),
+        linear-gradient(180deg, #0b0f17 0%, #080b10 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 8px 10px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .visual-stage svg { width: 100%; height: auto; display: block; }
+    #svg-body { max-width: 410px; }
+    #svg-brain { max-width: 430px; }
+
+    .organ-hit { cursor: pointer; transition: filter 140ms, opacity 140ms; }
+    .organ-hit:hover { filter: brightness(1.32) drop-shadow(0 0 6px rgba(226, 177, 91, 0.55)); }
+    .brain-region { cursor: pointer; transition: filter 140ms, opacity 140ms; }
+    .brain-region:hover { filter: brightness(1.3); }
+
+    .heartbeat-anim {
+      transform-box: fill-box; transform-origin: center;
+      animation: heartBeat var(--hb-dur, 1.07s) ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.08); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.05); }
+      60% { transform: scale(1); }
+    }
+    .breath-anim {
+      transform-box: fill-box; transform-origin: center;
+      animation: lungBreath 4.2s ease-in-out infinite;
+    }
+    @keyframes lungBreath {
+      0%, 100% { transform: scale(1, 1); opacity: 0.72; }
+      50% { transform: scale(1.035, 1.025); opacity: 0.92; }
+    }
+    .pulse-ring {
+      transform-box: fill-box; transform-origin: center;
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.94); }
+      50% { opacity: 0.92; transform: scale(1.1); }
+    }
+    .nerve-flow {
+      stroke-dasharray: 5 11;
+      animation: nervePulse var(--nerve-dur, 1.4s) linear infinite;
+    }
+    @keyframes nervePulse {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    .swr-glow {
+      animation: swrFlash 1.1s ease-in-out infinite;
+    }
+    @keyframes swrFlash {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .glitch-jitter { animation: eiJitter 0.2s steps(2) infinite; }
+    @keyframes eiJitter {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(1.4px, -0.9px); }
+      100% { transform: translate(-1.1px, 0.9px); }
+    }
+
+    /* Organ / Brain Region Inspector Card below SVG */
+    .inspector-box {
+      width: 100%; margin-top: 8px; padding: 10px 12px;
+      border-radius: 9px; background: rgba(16, 21, 29, 0.92);
+      border: 1px solid var(--border);
+    }
+    .insp-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 4px;
+    }
+    .insp-title { font-size: 11.5px; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.08em; }
+    .insp-stat { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--teal); font-weight: 700; }
+    .insp-text { margin: 0; font-size: 12px; color: #dcd6c9; line-height: 1.5; }
+
+    /* Telemetry Strip */
+    .telemetry-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 11px 12px; background: #0b0f16; }
+    .t-box { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 8px 10px; }
+    .t-box.wide { grid-column: 1 / -1; }
+    .t-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .t-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .t-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    #wave-canvas { width: 100%; height: 46px; display: block; margin-top: 4px; }
+
+    /* Accessible Tablist */
+    .tablist {
+      display: flex; overflow-x: auto; scroll-snap-type: inline proximity; scrollbar-width: none;
+      border-bottom: 1px solid var(--border-subtle); background: rgba(22, 30, 41, 0.78); padding: 0 8px;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      position: relative; flex: none; scroll-snap-align: start; white-space: nowrap;
+      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      padding: 12px 14px; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] { color: var(--amber); }
+    .tab-btn[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 8px 0; border-block-end: 3px solid var(--amber); }
+
+    /* Right Pane Content */
+    .panel-wrap { padding: 15px; display: flex; flex-direction: column; gap: 13px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--amber); background: var(--surface-3); }
+    .chip.active { border-color: var(--amber); background: rgba(226, 177, 91, 0.16); color: var(--amber); }
+    .chip.locked { opacity: 0.55; border-style: dashed; }
+
+    .larder-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-radius: 10px;
+      background: rgba(8, 11, 16, 0.7); border: 1px solid var(--border-subtle);
+    }
+    .larder-title { width: 100%; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); font-weight: 700; margin-bottom: 2px; }
+    .food-btn {
+      padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(212, 168, 95, 0.25);
+      background: var(--surface-2); color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .food-btn:hover { border-color: var(--teal); background: #1a2531; }
+
+    .sliders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+    @media (max-width: 560px) { .sliders-grid { grid-template-columns: 1fr; } }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; }
+    .toggle-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+    .toggle-row input { accent-color: var(--amber); }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 560px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .metric { background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 11px; }
+    .metric-k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .metric-v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16.5px; font-weight: 800; margin-top: 3px; color: var(--text); }
+    .metric-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Neuromodulator Bars */
+    .nm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding: 11px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-subtle); }
+    @media (max-width: 560px) { .nm-grid { grid-template-columns: 1fr; } }
+    .nm-row { font-size: 11px; }
+    .nm-top { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--muted); }
+    .nm-top strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+
+    .field-note {
+      border-radius: 10px; padding: 11px 13px;
+      background: linear-gradient(135deg, rgba(226, 177, 91, 0.08), rgba(22, 30, 41, 0.92));
+      border: 1px solid var(--border); border-left: 3px solid var(--amber);
+    }
+    .field-note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .field-note-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); font-weight: 800; }
+    .status-badge { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+    .field-note p { margin: 0; font-size: 12.5px; color: #e8e2d5; line-height: 1.55; }
+
+    /* Game styling */
+    .game-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 560px) { .game-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .game-scene { background: #0c1119; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .game-scene h3 { margin: 0 0 6px; font-size: 15px; color: var(--amber); }
+    .game-scene p { margin: 0 0 12px; font-size: 13px; color: #dcd6c9; line-height: 1.58; }
+    .choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      text-align: left; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--text); cursor: pointer;
+    }
+    .choice-btn:hover { border-color: var(--amber); background: var(--surface-3); }
+    .choice-btn strong { display: block; font-size: 13px; color: var(--text); }
+    .choice-btn span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .spoiler-gate {
+      padding: 16px; border-radius: 12px;
+      background: radial-gradient(circle at 50% 0%, rgba(196, 168, 255, 0.12), transparent 65%), var(--surface-2);
+      border: 1px dashed rgba(196, 168, 255, 0.45); text-align: center;
+    }
+    .spoiler-gate h3 { margin: 0 0 6px; font-size: 15px; color: var(--violet); }
+    .spoiler-gate p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); max-width: 470px; margin-inline: auto; }
+
+    dialog {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0; max-width: 440px; width: calc(100% - 32px);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.8);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { background: rgba(4, 6, 10, 0.78); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
+    .dlg-body { padding: 20px; }
+    .dlg-body h1 { margin: 0 0 8px; font-size: 18px; color: var(--violet); }
+    .dlg-body p { margin: 0 0 16px; font-size: 13px; color: #cfd7e0; line-height: 1.55; }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: #090d13; border: 1px solid var(--border-subtle); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 180ms ease; }
+
+    footer.site-foot {
+      max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
+      border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer.site-foot a { color: var(--amber); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-kicker">Subject: Sarah Brennan (21F · 59 kg · 173 cm)</span>
+        <span class="brand-title">SARAH EVOLUTION ENGINE</span>
+      </div>
+      <div class="nav-group">
+        <div class="mode-switch" role="group" aria-label="Spoiler safety mode">
+          <button type="button" id="btn-mode-s1" class="mode-pill" aria-pressed="true">Season 1 (Spoiler-Free)</button>
+          <button type="button" id="btn-mode-novel" class="mode-pill" aria-pressed="false">Novel Ch 37+ (Full)</button>
+        </div>
+        <a href="../index.html" class="btn">Webtoon ↗</a>
+        <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener" class="btn btn-amber">Royal Road Novel ↗</a>
+        <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- LEFT PANE: ANATOMICAL FEMALE BODY ATLAS + REAL SAGITTAL BRAIN SIMULATOR -->
+    <section class="card" aria-label="Sarah Brennan Anatomical Body and Brain Atlas">
+      <div class="card-head">
+        <h2 class="card-title" id="left-title">Female Body Systems Atlas</h2>
+        <div class="canvas-toggle" role="group" aria-label="Atlas View">
+          <button type="button" id="view-body" aria-pressed="true">Body Atlas</button>
+          <button type="button" id="view-brain" aria-pressed="false">Brain &amp; Mind</button>
+        </div>
+      </div>
+
+      <!-- Peelable Biological System Layer Bar (Body Mode) -->
+      <div class="layer-bar" id="body-layer-bar" role="group" aria-label="Toggle Anatomical Systems">
+        <button type="button" class="layer-btn" data-layer="skeletal" aria-pressed="true">Skeleton</button>
+        <button type="button" class="layer-btn" data-layer="organs" aria-pressed="true">Organs</button>
+        <button type="button" class="layer-btn" data-layer="vascular" aria-pressed="true">Vascular</button>
+        <button type="button" class="layer-btn" data-layer="nervous" aria-pressed="true">Nerves &amp; Vagus</button>
+        <button type="button" class="layer-btn" data-layer="thermal" aria-pressed="true">Wounds / Heat</button>
+      </div>
+
+      <!-- Brain Functional State Bar (Brain Mode) -->
+      <div class="layer-bar" id="brain-state-bar" style="display:none;" role="group" aria-label="Brain Operating State">
+        <button type="button" class="layer-btn" data-bstate="research" aria-pressed="true">Deep Research</button>
+        <button type="button" class="layer-btn" data-bstate="threat" aria-pressed="false">Ambush Focus</button>
+        <button type="button" class="layer-btn" data-bstate="sws" aria-pressed="false">NREM SWS Replay</button>
+        <button type="button" class="layer-btn" data-bstate="rem" aria-pressed="false">REM Imagination</button>
+        <button type="button" class="layer-btn" data-bstate="recon" aria-pressed="false">Trauma Decouple</button>
+      </div>
+
+      <div class="visual-stage">
+        <!-- ================================================================
+             ANATOMICALLY PROPORTIONED FEMALE SILHOUETTE + 5 PEELABLE SYSTEMS
+             Sarah Brennan: 21F, 173 cm, 59 kg (lean female build)
+             ================================================================ -->
+        <svg id="svg-body" viewBox="0 0 380 610" role="img" aria-label="Layered anatomical female silhouette of Sarah Brennan showing skeleton, internal organs, vascular tree, vagus and peripheral nerves, and thermal repair blooms">
+          <defs>
+            <radialGradient id="g-amber" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e2b15b" stop-opacity="0.86"/>
+              <stop offset="55%" stop-color="#e2b15b" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="#e2b15b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="g-stall" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#74b3f0" stop-opacity="0.9"/>
+              <stop offset="55%" stop-color="#74b3f0" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="#74b3f0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="g-teal" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4cc4ab" stop-opacity="0.78"/>
+              <stop offset="60%" stop-color="#4cc4ab" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#4cc4ab" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="skin-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#182230"/>
+              <stop offset="50%" stop-color="#131b26"/>
+              <stop offset="100%" stop-color="#0f151f"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Subtle Anatomical Reference Grid -->
+          <g stroke="rgba(212,168,95,0.07)" stroke-width="1">
+            <line x1="190" y1="12" x2="190" y2="596" stroke-dasharray="3,5"/>
+            <line x1="36" y1="108" x2="344" y2="108"/>
+            <line x1="36" y1="224" x2="344" y2="224"/>
+            <line x1="36" y1="306" x2="344" y2="306"/>
+            <line x1="36" y1="454" x2="344" y2="454"/>
+          </g>
+
+          <!-- BASE LAYER: ANATOMICAL FEMALE SILHOUETTE (Graceful 173 cm, 59 kg Female Proportions) -->
+          <g id="layer-skin">
+            <!-- Soft hair bun silhouette hint (Sarah's dark brown hair knotted at nape) -->
+            <path d="M167,29 C165,16 177,11 190,11 C203,11 215,16 213,29 C216,42 214,56 207,65 L173,65 C166,56 164,42 167,29 Z" fill="#101620" stroke="rgba(212,168,95,0.22)" stroke-width="1"/>
+            <!-- Anatomical female body contour -->
+            <path d="
+              M190,18
+              C204,18 211,30 210,46 C209,59 202,70 198,74
+              L199,92
+              C214,96 234,102 243,114
+              C252,126 259,154 267,190
+              L281,252
+              C286,264 294,275 294,288 C294,298 286,306 279,303 C274,300 272,291 271,284
+              L266,274 L250,206 L239,152
+              C237,168 236,184 231,197
+              C226,210 223,222 225,236
+              C228,254 242,271 244,296
+              C246,322 240,350 233,388
+              L225,446 L227,486 L221,554
+              C221,568 228,582 224,589 C219,595 206,594 204,584
+              L201,554 L199,478 L195,414 L191,334
+              L190,330 L189,334
+              L185,414 L181,478 L179,554 L176,584
+              C174,594 161,595 156,589 C152,582 159,568 159,554
+              L153,486 L155,446 L147,388
+              C140,350 134,322 136,296
+              C138,271 152,254 155,236
+              C157,222 154,210 149,197
+              C144,184 143,168 141,152
+              L130,206 L114,274 L109,284
+              C108,291 106,300 101,303 C94,306 86,298 86,288 C86,275 94,264 99,252
+              L113,190 C121,154 128,126 137,114 C146,102 166,96 181,92
+              L182,74 C178,70 171,59 170,46 C169,30 176,18 190,18 Z"
+              fill="url(#skin-grad)" stroke="rgba(226,177,91,0.52)" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- Subtle clavicle & female torso anatomical contour lines -->
+            <path d="M156,112 Q173,118 189,116 Q207,118 224,112" fill="none" stroke="rgba(226,177,91,0.22)" stroke-width="1"/>
+            <path d="M152,167 Q166,183 182,175 M228,167 Q214,183 198,175" fill="none" stroke="rgba(226,177,91,0.18)" stroke-width="1"/>
+          </g>
+
+          <!-- LAYER 1: SKELETAL & MARROW SYSTEM -->
+          <g id="layer-skeletal" opacity="0.46" stroke="#d8d2c5" fill="none" stroke-linecap="round">
+            <!-- Cranium & Mandible -->
+            <ellipse cx="190" cy="41" rx="15" ry="18" stroke-width="1.4" fill="rgba(216,210,197,0.06)"/>
+            <path d="M179,52 Q190,68 201,52" stroke-width="1.2"/>
+            <!-- Cervical, Thoracic, Lumbar Spine -->
+            <line x1="190" y1="68" x2="190" y2="278" stroke-width="4" stroke-dasharray="4,3"/>
+            <!-- Clavicles & Sternum -->
+            <path d="M146,112 Q168,106 190,113 Q212,106 234,112" stroke-width="2.2"/>
+            <path d="M190,114 L190,180" stroke-width="4.2" opacity="0.8"/>
+            <!-- 10 Visible Rib Pairs -->
+            <g stroke-width="1.35" opacity="0.78">
+              <path d="M188,122 C164,122 150,130 152,138 C162,136 176,133 188,132"/>
+              <path d="M192,122 C216,122 230,130 228,138 C218,136 204,133 192,132"/>
+              <path d="M188,135 C158,135 147,147 150,157 C162,153 176,149 188,147"/>
+              <path d="M192,135 C222,135 233,147 230,157 C218,153 204,149 192,147"/>
+              <path d="M188,150 C155,151 146,165 151,176 C164,171 176,166 188,162"/>
+              <path d="M192,150 C225,151 234,165 229,176 C216,171 204,166 192,162"/>
+              <path d="M188,165 C156,168 150,183 156,194 C168,188 178,182 188,177"/>
+              <path d="M192,165 C224,168 230,183 224,194 C212,188 202,182 192,177"/>
+              <path d="M188,181 C162,185 157,199 164,208"/>
+              <path d="M192,181 C218,185 223,199 216,208"/>
+            </g>
+            <!-- Female Pelvis / Iliac Crests (Tier-4 Stem Cell Vault!) -->
+            <path d="M150,262 C142,278 148,308 168,318 C178,322 186,315 190,315 C194,315 202,322 212,318 C232,308 238,278 230,262 C218,255 204,264 190,268 C176,264 162,255 150,262 Z" stroke-width="2" fill="rgba(216,210,197,0.08)"/>
+            <!-- Arms: Humerus, Radius & Ulna -->
+            <path d="M144,116 L124,194 M124,194 L102,272 M127,196 L108,274" stroke-width="2.4"/>
+            <path d="M236,116 L256,194 M256,194 L278,272 M253,196 L272,274" stroke-width="2.4"/>
+            <!-- Legs: Femur, Patella, Tibia/Fibula -->
+            <path d="M161,304 L167,448 M167,458 L167,572" stroke-width="3.2"/>
+            <path d="M219,304 L213,448 M213,458 L213,572" stroke-width="3.2"/>
+            <ellipse cx="167" cy="453" rx="6" ry="7" stroke-width="1.5" fill="rgba(216,210,197,0.14)"/>
+            <ellipse cx="213" cy="453" rx="6" ry="7" stroke-width="1.5" fill="rgba(216,210,197,0.14)"/>
+          </g>
+
+          <!-- LAYER 2: INTERNAL VISCERAL ORGANS (Clickable!) -->
+          <g id="layer-organs">
+            <!-- Brain (Cranial Vault) -->
+            <g class="organ-hit" data-organ="brain" tabindex="0" role="button" aria-label="Inspect Brain and Cortex">
+              <path d="M177,37 C177,25 186,21 190,21 C194,21 203,25 203,37 C203,46 197,50 190,50 C183,50 177,46 177,37 Z" fill="rgba(196,168,255,0.42)" stroke="#c4a8ff" stroke-width="1.3"/>
+            </g>
+            <!-- Thyroid & Supraclavicular Brown Fat (UCP1) -->
+            <g class="organ-hit" data-organ="brownfat" tabindex="0" role="button" aria-label="Inspect Thyroid and UCP1 Brown Fat">
+              <path d="M183,84 Q190,89 197,84 Q196,92 190,91 Q184,92 183,84 Z" fill="rgba(226,177,91,0.55)" stroke="#e2b15b" stroke-width="1"/>
+              <ellipse cx="166" cy="107" rx="9" ry="4" fill="rgba(226,177,91,0.34)" stroke="#e2b15b" stroke-width="0.9"/>
+              <ellipse cx="214" cy="107" rx="9" ry="4" fill="rgba(226,177,91,0.34)" stroke="#e2b15b" stroke-width="0.9"/>
+            </g>
+            <!-- Trachea & Lungs (Animated Breathing!) -->
+            <g class="organ-hit breath-anim" data-organ="lungs" tabindex="0" role="button" aria-label="Inspect Lungs and Respiratory Exchange">
+              <line x1="190" y1="88" x2="190" y2="128" stroke="rgba(116,179,240,0.65)" stroke-width="3.2"/>
+              <!-- Right Lung (viewer's left) -->
+              <path d="M185,122 C170,120 156,136 154,162 C152,184 158,195 170,196 C181,196 185,187 186,175 Z" fill="rgba(116,179,240,0.28)" stroke="#74b3f0" stroke-width="1.3"/>
+              <!-- Left Lung (viewer's right, cardiac notch!) -->
+              <path d="M195,122 C210,120 224,136 226,162 C228,184 222,195 210,196 C202,196 200,185 198,176 C204,170 205,156 196,148 Z" fill="rgba(116,179,240,0.28)" stroke="#74b3f0" stroke-width="1.3"/>
+            </g>
+            <!-- Heart (4-Chamber Silhouette — Live Animated Heartbeat synced to BPM!) -->
+            <g class="organ-hit heartbeat-anim" id="organ-heart" data-organ="heart" tabindex="0" role="button" aria-label="Inspect Heart and Cardiovascular Output">
+              <path d="M186,146 C186,137 196,134 202,141 C209,149 208,167 198,176 C191,180 183,173 182,162 C182,155 184,150 186,146 Z" fill="rgba(217,76,76,0.78)" stroke="#ff8a80" stroke-width="1.4"/>
+            </g>
+            <!-- Liver (Right Upper Quadrant — viewer's left!) -->
+            <g class="organ-hit" data-organ="liver" tabindex="0" role="button" aria-label="Inspect Liver Glycogen and Detox">
+              <path d="M156,198 C166,192 186,194 196,200 C186,212 174,224 157,225 C152,216 152,206 156,198 Z" fill="rgba(176,92,68,0.68)" stroke="#e28b6b" stroke-width="1.25"/>
+            </g>
+            <!-- Stomach (Left Upper Quadrant — viewer's right!) -->
+            <g class="organ-hit" data-organ="stomach" tabindex="0" role="button" aria-label="Inspect Stomach and Larder Absorption">
+              <path d="M194,199 C207,196 220,204 220,218 C220,231 206,236 196,230 C190,226 191,210 194,199 Z" fill="rgba(226,177,91,0.44)" stroke="#e2b15b" stroke-width="1.2"/>
+            </g>
+            <!-- Spleen (Far Left Upper Quadrant — viewer's right edge!) -->
+            <g class="organ-hit" data-organ="spleen" tabindex="0" role="button" aria-label="Inspect Spleen Vagal Reflex and RBC Vault">
+              <ellipse cx="224" cy="210" rx="6.5" ry="11" transform="rotate(14 224 210)" fill="rgba(164,92,212,0.62)" stroke="#c4a8ff" stroke-width="1.2"/>
+            </g>
+            <!-- Kidneys (Bilateral Retroperitoneal) -->
+            <g class="organ-hit" data-organ="kidneys" tabindex="0" role="button" aria-label="Inspect Kidneys and Fluid Balance">
+              <ellipse cx="171" cy="233" rx="6.5" ry="10.5" transform="rotate(-10 171 233)" fill="rgba(192,102,116,0.58)" stroke="#f099a6" stroke-width="1.1"/>
+              <ellipse cx="209" cy="237" rx="6.5" ry="10.5" transform="rotate(10 209 237)" fill="rgba(192,102,116,0.58)" stroke="#f099a6" stroke-width="1.1"/>
+            </g>
+            <!-- Intestines / Nutrient Absorption Matrix -->
+            <g class="organ-hit" data-organ="intestines" tabindex="0" role="button" aria-label="Inspect GI Tract Amino and Lipid Uptake">
+              <path d="M166,242 C164,232 216,232 214,242 L214,274 C214,282 166,282 166,274 Z" fill="rgba(212,168,95,0.22)" stroke="rgba(226,177,91,0.58)" stroke-width="1.2"/>
+              <path d="M172,248 Q190,242 208,248 Q190,256 172,262 Q190,268 208,266" fill="none" stroke="rgba(226,177,91,0.5)" stroke-width="1.6"/>
+            </g>
+            <!-- Female Pelvic Reproductive Organs (Uterus & Ovaries — Clinically Accurate) -->
+            <g class="organ-hit" data-organ="pelvic" tabindex="0" role="button" aria-label="Inspect Female Endocrine Axis and Iliac Marrow">
+              <path d="M183,286 L197,286 L193,302 L187,302 Z" fill="rgba(232,140,168,0.5)" stroke="#f2a7be" stroke-width="1.1"/>
+              <path d="M183,288 Q174,285 170,290 M197,288 Q206,285 210,290" fill="none" stroke="#f2a7be" stroke-width="1.1"/>
+              <circle cx="169" cy="291" r="3.2" fill="#f2a7be"/>
+              <circle cx="211" cy="291" r="3.2" fill="#f2a7be"/>
+            </g>
+          </g>
+
+          <!-- LAYER 3: CARDIOVASCULAR ARTERIAL & VENOUS TREE -->
+          <g id="layer-vascular" fill="none" stroke-linecap="round" opacity="0.72">
+            <!-- Arteries (Crimson) -->
+            <g stroke="#d94c4c">
+              <path d="M192,140 C192,126 184,124 184,138 L184,280" stroke-width="2.6"/>
+              <!-- Carotids -->
+              <path d="M186,128 L184,56 M192,128 L196,56" stroke-width="1.5"/>
+              <!-- Subclavian -> Brachial -> Radial (Pin 01!) -->
+              <path d="M184,126 C158,120 144,126 134,162 L114,242 L101,284" stroke-width="1.6"/>
+              <path d="M194,126 C222,120 236,126 246,162 L266,242 L279,284" stroke-width="1.6"/>
+              <!-- Iliac -> Femoral -> Tibial -->
+              <path d="M184,280 L166,336 L167,448 L166,568" stroke-width="1.9"/>
+              <path d="M184,280 L212,336 L213,448 L214,568" stroke-width="1.9"/>
+            </g>
+            <!-- Veins (Deep Blue) -->
+            <g stroke="#4a82c9" opacity="0.82">
+              <path d="M196,144 L196,280" stroke-width="2.4"/>
+              <path d="M196,130 C162,125 147,132 138,166 L118,244 L106,286" stroke-width="1.3"/>
+              <path d="M196,130 C218,125 232,132 242,166 L262,244 L274,286" stroke-width="1.3"/>
+              <path d="M196,280 L171,338 L171,448 L171,566" stroke-width="1.6"/>
+              <path d="M196,280 L208,338 L209,448 L209,566" stroke-width="1.6"/>
+            </g>
+          </g>
+
+          <!-- LAYER 4: CENTRAL, AUTONOMIC VAGUS & PERIPHERAL NERVOUS SYSTEM -->
+          <g id="layer-nervous" fill="none" stroke-linecap="round">
+            <!-- Spinal Cord & Vagus Nerve (CN X — Glowing Bio-Teal!) -->
+            <path d="M190,48 L190,272" stroke="#5ce1c6" stroke-width="2.4" opacity="0.82"/>
+            <!-- Bilateral Vagus Nerve branching to Heart, Lungs, Liver, Stomach & Spleen -->
+            <path d="M187,64 C183,96 184,126 190,152 C194,174 180,196 174,208" stroke="#5ce1c6" stroke-width="1.5" class="nerve-flow"/>
+            <path d="M193,64 C197,96 198,128 202,156 C206,178 214,198 222,209" stroke="#5ce1c6" stroke-width="1.5" class="nerve-flow"/>
+            <!-- Brachial Plexus & Median/Ulnar Arm Nerves -->
+            <path d="M188,108 C164,112 146,122 132,164 L110,246 L96,288" stroke="#5ce1c6" stroke-width="1.3" class="nerve-flow" opacity="0.78"/>
+            <path d="M192,108 C216,112 234,122 248,164 L270,246 L284,288" stroke="#5ce1c6" stroke-width="1.3" class="nerve-flow" opacity="0.78"/>
+            <!-- Lumbosacral Plexus & Sciatic Leg Nerves -->
+            <path d="M188,266 L162,334 L163,452 L163,568" stroke="#5ce1c6" stroke-width="1.35" class="nerve-flow" opacity="0.75"/>
+            <path d="M192,266 L218,334 L217,452 L217,568" stroke="#5ce1c6" stroke-width="1.35" class="nerve-flow" opacity="0.75"/>
+          </g>
+
+          <!-- LAYER 5: LIVE THERMAL & WOUND BLOOM OVERLAY -->
+          <g id="layer-thermal"></g>
+
+          <!-- Clickable Injury Site Targets -->
+          <g id="wound-pins">
+            <g class="organ-hit" data-organ="palm" tabindex="0" role="button" aria-label="Right Palm Slag Tear">
+              <circle cx="96" cy="288" r="14" fill="transparent"/>
+              <circle cx="96" cy="288" r="4.5" fill="#e2b15b" stroke="#080b10" stroke-width="1.5"/>
+            </g>
+            <g class="organ-hit" data-organ="forearm" tabindex="0" role="button" aria-label="Left Forearm Lye Burn">
+              <circle cx="270" cy="242" r="15" fill="transparent"/>
+              <circle cx="270" cy="242" r="4.5" fill="#e2b15b" stroke="#080b10" stroke-width="1.5"/>
+            </g>
+            <g class="organ-hit" data-organ="ribs" tabindex="0" role="button" aria-label="Left Lower Ribs Hematoma">
+              <circle cx="218" cy="186" r="13" fill="transparent"/>
+              <circle cx="218" cy="186" r="4.2" fill="#e2b15b" stroke="#080b10" stroke-width="1.5"/>
+            </g>
+            <g class="organ-hit" data-organ="knees" tabindex="0" role="button" aria-label="Knees Limestone Scrapes">
+              <circle cx="167" cy="453" r="14" fill="transparent"/>
+              <circle cx="167" cy="453" r="4.2" fill="#74b3f0" stroke="#080b10" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- Crisp Anatomical Margin Labels with Hairline Leader Lines -->
+          <g font-size="8.5" font-family="ui-monospace, monospace" fill="#a8b4c4">
+            <g stroke="rgba(212,168,95,0.34)" stroke-width="0.9" stroke-dasharray="2,2" fill="none">
+              <line x1="204" y1="36" x2="296" y2="36"/>
+              <line x1="224" y1="106" x2="290" y2="106"/>
+              <line x1="154" y1="156" x2="96" y2="156"/>
+              <line x1="208" y1="156" x2="290" y2="156"/>
+              <line x1="155" y1="210" x2="88" y2="210"/>
+              <line x1="230" y1="210" x2="294" y2="210"/>
+              <line x1="274" y1="242" x2="306" y2="242"/>
+              <line x1="90" y1="288" x2="76" y2="288"/>
+              <line x1="234" y1="312" x2="302" y2="342"/>
+              <line x1="160" y1="453" x2="90" y2="453"/>
+            </g>
+            <!-- Left Margin (Viewer Left / Anatomical Right) -->
+            <text x="8" y="159">R. LUNG</text>
+            <text x="8" y="213">LIVER</text>
+            <text x="8" y="284" fill="#e2b15b">R. PALM</text>
+            <text x="8" y="294" font-size="7.5">(PIN 01)</text>
+            <text x="8" y="456">KNEES</text>
+            <!-- Right Margin (Viewer Right / Anatomical Left) -->
+            <text x="372" y="39" text-anchor="end">CORTEX</text>
+            <text x="372" y="109" text-anchor="end">UCP1 FAT</text>
+            <text x="372" y="159" text-anchor="end">HEART / LUNG</text>
+            <text x="372" y="213" text-anchor="end">SPLEEN (α7)</text>
+            <text x="372" y="245" text-anchor="end" fill="#e2b15b">L. FOREARM</text>
+            <text x="372" y="345" text-anchor="end">PELVIS / MARROW</text>
+          </g>
+        </svg>
+
+        <!-- ================================================================
+             REAL SAGITTAL HUMAN BRAIN SIMULATOR (CORTICAL + SUBCORTICAL ATLAS)
+             ================================================================ -->
+        <svg id="svg-brain" viewBox="0 0 420 340" style="display:none;" role="img" aria-label="Sagittal functional human brain simulation of Sarah Brennan showing prefrontal cortex, motor cortex, parietal 3D grid, visual V1/V2, cerebellum, hippocampus, amygdala, locus coeruleus, and Perineuronal Net lattice"></svg>
+
+        <!-- Interactive Organ / Brain Region Inspector -->
+        <div class="inspector-box" id="inspector-box">
+          <div class="insp-head">
+            <span class="insp-title" id="insp-title">Right Palm — Ep 3 Slag Tear</span>
+            <span class="insp-stat" id="insp-stat">Ducts: 0.55 mm · Seal: 22h</span>
+          </div>
+          <p class="insp-text" id="insp-text">Click any internal organ (Brain, Lungs, Heart, Liver, Stomach, Spleen, Kidneys, Pelvis) or wound site on Sarah’s body to inspect live quantitative physiology.</p>
+        </div>
+      </div>
+
+      <!-- Live Animated Waveform (EKG in Body View / Theta-Gamma + SWR EEG in Brain View) -->
+      <div class="telemetry-strip">
+        <div class="t-box wide">
+          <div class="t-label">
+            <span id="wave-title">Live Autonomic Pulse Trace (EKG)</span>
+            <span id="wave-label" style="color:var(--teal);font-weight:700;">56 BPM · STEADY ("RIVER-MUD")</span>
+          </div>
+          <canvas id="wave-canvas" width="420" height="46"></canvas>
+        </div>
+        <div class="t-box">
+          <div class="t-label"><span>Arcane Crystal / Rod</span></div>
+          <div class="t-val" style="color:var(--cyan);">0.000 INERT</div>
+          <div class="t-sub" id="rod-sub">Pink crystal: dead blank</div>
+        </div>
+        <div class="t-box">
+          <div class="t-label"><span id="pilot-label">Energy Rule</span></div>
+          <div class="t-val" id="pilot-val" style="color:var(--amber);">98–99% FOOD</div>
+          <div class="t-sub" id="pilot-sub">100% mass from larder</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: 4 INTERACTIVE SIMULATOR MODULES -->
+    <section class="card" aria-label="Sarah Evolution Engine Interactive Controls">
+      <div role="tablist" aria-label="Engine Modules" class="tablist">
+        <button type="button" role="tab" id="tab-repair" aria-selected="true" class="tab-btn">1. Body &amp; Larder</button>
+        <button type="button" role="tab" id="tab-mind" aria-selected="false" class="tab-btn">2. Real Mind Sim</button>
+        <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">3. Play: Day 7–8</button>
+        <button type="button" role="tab" id="tab-auto" aria-selected="false" class="tab-btn">4. Autonomic &amp; Triad</button>
+      </div>
+
+      <!-- TAB 1: BODY REPAIR & SHARN LARDER -->
+      <div role="tabpanel" id="panel-repair" aria-labelledby="tab-repair" tabindex="0">
+        <div class="panel-wrap">
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin-bottom:6px;">Canon Injury &amp; Stress Scenarios</div>
+            <div class="preset-row" id="preset-row">
+              <button type="button" class="chip active" data-preset="ep3_palm">Ep 3: 2-in Palm Tear</button>
+              <button type="button" class="chip" data-preset="ep5_nap">Ep 5: 62-Word Nap</button>
+              <button type="button" class="chip" data-preset="ep8_lye">Ep 8: 4-in Lye Stall</button>
+              <button type="button" class="chip locked" data-preset="ch26_spar" data-novel="1">Ch 26: Spruce Contusion 🔒</button>
+              <button type="button" class="chip locked" data-preset="ch36_knees" data-novel="1">Ch 36: 16h Palms &amp; Knees 🔒</button>
+              <button type="button" class="chip locked" data-preset="deep_slash" data-novel="1">Deep Blade Slash 🔒</button>
+            </div>
+          </div>
+
+          <div class="larder-bar">
+            <div class="larder-title">Sharn Larder — 98–99% of Energy &amp; 100% of Mass Must Come From External Food</div>
+            <button type="button" class="food-btn" data-food="pork">+ Salt-Pork (+400 kcal, +12g AA)</button>
+            <button type="button" class="food-btn" data-food="rye">+ Dark Rye (+260 kcal)</button>
+            <button type="button" class="food-btn" data-food="broth">+ Marrow Broth (+22g Gly/Pro)</button>
+            <button type="button" class="food-btn" data-food="kraut">+ Sauerkraut (Vit C ✓)</button>
+            <button type="button" class="food-btn" data-food="kiln">+ Vela’s Kiln (24°C)</button>
+            <button type="button" class="food-btn" data-food="starve">❄ Cold Stone Stall</button>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="ctrl"><label for="s-area"><span>Wound Area</span><strong id="v-area">8 cm²</strong></label><input id="s-area" type="range" min="2" max="160" step="1" value="8" /></div>
+            <div class="ctrl"><label for="s-depth"><span>Tissue Depth</span><strong id="v-depth">2.0 mm</strong></label><input id="s-depth" type="range" min="0.2" max="14.0" step="0.2" value="2.0" /></div>
+            <div class="ctrl"><label for="s-glyc"><span>Liver/Muscle Glycogen</span><strong id="v-glyc">850 kcal</strong></label><input id="s-glyc" type="range" min="180" max="1500" step="20" value="850" /></div>
+            <div class="ctrl"><label for="s-aa"><span>Free Amino Acid Pool</span><strong id="v-aa">52 g</strong></label><input id="s-aa" type="range" min="10" max="85" step="1" value="52" /></div>
+            <div class="ctrl"><label for="s-temp"><span>Ambient Room Temp</span><strong id="v-temp">16 °C</strong></label><input id="s-temp" type="range" min="5" max="28" step="1" value="16" /></div>
+            <div class="toggle-row" style="align-items:center;">
+              <label><input id="s-vitc" type="checkbox" checked /> Vitamin C (Collagen)</label>
+              <label><input id="s-full" type="checkbox" /> Full-Thickness</label>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric"><div class="metric-k">Pink Seal Time</div><div class="metric-v" id="o-pink">22.0 h</div><div class="metric-s" id="o-ivory">Ivory: 31.2 h</div></div>
+            <div class="metric"><div class="metric-k">Food Caloric Bill</div><div class="metric-v" id="o-kcal">360 kcal</div><div class="metric-s" id="o-prot">Protein: 17 g</div></div>
+            <div class="metric"><div class="metric-k">Thermal Output</div><div class="metric-v" id="o-watts">84 W</div><div class="metric-s" id="o-core">Core: 37.0 °C</div></div>
+            <div class="metric"><div class="metric-k">Water / Sweat Bill</div><div class="metric-v" id="o-water">0.50 L</div><div class="metric-s">Evap + CSF + tissue</div></div>
+            <div class="metric"><div class="metric-k">AMPK Mitotic Gate</div><div class="metric-v" id="o-gate">99%</div><div class="metric-s">Nutrient × Thermal</div></div>
+            <div class="metric"><div class="metric-k">Normal Human</div><div class="metric-v" id="o-base">10–14 d</div><div class="metric-s">Stiff scar plug</div></div>
+          </div>
+
+          <div class="field-note">
+            <div class="field-note-head">
+              <span class="field-note-title">Sarah’s Somatic Field Note</span>
+              <span class="status-badge" id="o-badge" style="color:var(--teal);">SCARLESS REBUILD</span>
+            </div>
+            <p id="o-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REALISTIC NEURAL & MIND WEIGHT-TRAINING SIMULATOR -->
+      <div role="tabpanel" id="panel-mind" aria-labelledby="tab-mind" hidden="until-found">
+        <div class="panel-wrap" id="mind-s1-wrap">
+          <div class="field-note">
+            <div class="field-note-head">
+              <span class="field-note-title">Season 1 Observation — Ep 5 Fever-Nap Consolidation</span>
+              <span class="status-badge" style="color:var(--cyan);">62 WORDS LOCKED</span>
+            </div>
+            <p>
+              After a 1-hour flat nap on straw ticking, Sarah wakes weirdly hot-skinned with dry chalky thirst—and recalls <strong>62 newly heard Common trade words</strong> in a row.
+              Biophysics: 45 min of boosted hippocampal sharp-wave ripples (~1.4 Hz = <strong>~4,050 bursts</strong>, ~65 replays/word) + 60% glymphatic CSF space expansion (~220 mL fluid shift).
+            </p>
+          </div>
+          <div class="spoiler-gate">
+            <h3>Biological Fog of War — Full Sagittal Brain Engine Locked</h3>
+            <p>
+              In Season 1 (Episodes 1–12), Sarah has not yet mapped her internal cortical weights or discovered her 1–2% bio-energetic pilot light.
+              Unlock <strong>Novel Ch 37+ Mode</strong> to run the full Sagittal Brain Simulation: live Theta-Gamma working memory waves, neuromodulator levels (DA, ACh, NE, GABA/Glu, Oxytocin), Perineuronal Net gating, REM imagination, and cerebellar reflex compilation.
+            </p>
+            <button type="button" class="btn btn-amber" id="btn-unlock-mind">Unlock Full Novel Ch 37+ Mode →</button>
+          </div>
+        </div>
+
+        <div class="panel-wrap" id="mind-novel-wrap" style="display:none;">
+          <!-- Live Neuromodulator Panel -->
+          <div class="nm-grid" aria-label="Live Cortical Neuromodulator Concentrations">
+            <div class="nm-row">
+              <div class="nm-top"><span>Dopamine (DA · Prediction Error)</span><strong id="nm-da">72%</strong></div>
+              <div class="bar-track"><div id="nmb-da" class="bar-fill" style="width:72%;background:var(--amber);"></div></div>
+            </div>
+            <div class="nm-row">
+              <div class="nm-top"><span>Acetylcholine (ACh · Attention/PNN)</span><strong id="nm-ach">84%</strong></div>
+              <div class="bar-track"><div id="nmb-ach" class="bar-fill" style="width:84%;background:var(--teal);"></div></div>
+            </div>
+            <div class="nm-row">
+              <div class="nm-top"><span>Norepinephrine (LC · NE Gain)</span><strong id="nm-ne">2.4 Hz</strong></div>
+              <div class="bar-track"><div id="nmb-ne" class="bar-fill" style="width:32%;background:var(--crimson);"></div></div>
+            </div>
+            <div class="nm-row">
+              <div class="nm-top"><span>GABA / Glutamate (E/I Balance)</span><strong id="nm-ei">1.04 (Safe)</strong></div>
+              <div class="bar-track"><div id="nmb-ei" class="bar-fill" style="width:88%;background:var(--cyan);"></div></div>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="ctrl"><label for="m-mo"><span>Adaptive Training Horizon</span><strong id="mv-mo">Month 12 (Yr 1.0)</strong></label><input id="m-mo" type="range" min="0" max="60" step="1" value="12" /></div>
+            <div class="ctrl"><label for="m-sleep"><span>Two-Phase Sleep (SWS+REM)</span><strong id="mv-sleep">7.5 h</strong></label><input id="m-sleep" type="range" min="3.5" max="9.5" step="0.5" value="7.5" /></div>
+            <div class="ctrl"><label for="m-pnn"><span>Perineuronal Net (PNN) Gate</span><strong id="mv-pnn">65%</strong></label><input id="m-pnn" type="range" min="15" max="95" step="5" value="65" /></div>
+            <div class="ctrl"><label for="m-omega"><span>Omega-3 / Myelin Lipids</span><strong id="mv-omega">90%</strong></label><input id="m-omega" type="range" min="20" max="100" step="5" value="90" /></div>
+            <div class="ctrl"><label for="m-pilot"><span>1–2% Bio-Energetic Pilot Light</span><strong id="mv-pilot">1.5 W (1.4%)</strong></label><input id="m-pilot" type="range" min="0.8" max="2.1" step="0.1" value="1.5" /></div>
+            <div class="toggle-row" style="align-items:center;"><label><input id="m-core" type="checkbox" checked /> Phase 5 Constitutional Core</label></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric"><div class="metric-k">Working Memory</div><div class="metric-v" id="mo-wm">11.0 slots</div><div class="metric-s" id="mo-sim">Sim: 2.4-order</div></div>
+            <div class="metric"><div class="metric-k">Choice Reflex</div><div class="metric-v" id="mo-ref">190 ms</div><div class="metric-s" id="mo-mye">Myelin: 68 m/s</div></div>
+            <div class="metric"><div class="metric-k">SWR / REM Gain</div><div class="metric-v" id="mo-rem">3.1× REM</div><div class="metric-s" id="mo-sws">1.4 Hz SWR</div></div>
+            <div class="metric"><div class="metric-k">Pilot Light (1–2%)</div><div class="metric-v" id="mo-ng">1.44 ng/d</div><div class="metric-s" id="mo-pkcal">31 kcal/d · 0% mass</div></div>
+            <div class="metric"><div class="metric-k">Food Brain Bill</div><div class="metric-v" id="mo-bw">31.6 W</div><div class="metric-s" id="mo-lip">Need: 30 g/wk DHA</div></div>
+            <div class="metric"><div class="metric-k">E/I &amp; Drift Risk</div><div class="metric-v" id="mo-ei">12% E/I</div><div class="metric-s" id="mo-drift">Drift: 6.3%</div></div>
+          </div>
+
+          <div style="background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:10px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
+              <span style="font-weight:700;color:var(--text);">Visual Choice Reflex Latency vs. Hard Mammalian Floor (96.3 ms)</span>
+              <span>Baseline Human: 280 ms</span>
+            </div>
+            <svg id="svg-reflex" viewBox="0 0 600 74" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+
+          <div class="field-note">
+            <div class="field-note-head">
+              <span class="field-note-title">Three-Factor Weight Training Telemetry</span>
+              <span class="status-badge" id="mo-badge" style="color:var(--teal);">OPTIMAL</span>
+            </div>
+            <p id="mo-cue"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PLAYABLE DAY 7-8 LYE BURN STALL MINI-GAME -->
+      <div role="tabpanel" id="panel-game" aria-labelledby="tab-game" hidden="until-found">
+        <div class="panel-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:800;">Playable Survival Pilot · Season 1 (Ep 7–8)</div>
+              <div style="font-size:12.5px;color:var(--muted);">Survive 34 hours with a 4-inch potash lye burn using real Sharn groceries, kiln warmth, and OpSec.</div>
+            </div>
+            <button type="button" id="btn-game-reset" class="btn btn-sm">Restart Run ↺</button>
+          </div>
+
+          <div class="game-hud">
+            <div class="metric"><div class="metric-k">Burn Seal</div><div class="metric-v" id="g-heal">0%</div><div class="bar-track"><div id="g-heal-bar" class="bar-fill" style="width:0%;background:var(--teal);"></div></div></div>
+            <div class="metric"><div class="metric-k">Glycogen</div><div class="metric-v" id="g-glyc">900</div><div class="bar-track"><div id="g-glyc-bar" class="bar-fill" style="width:65%;background:var(--amber);"></div></div></div>
+            <div class="metric"><div class="metric-k">Coin (Kren)</div><div class="metric-v" id="g-coin">10 c</div><div class="metric-s" id="g-temp">Ambient: 16°C</div></div>
+            <div class="metric"><div class="metric-k">OpSec Heat</div><div class="metric-v" id="g-opsec">Low</div><div class="bar-track"><div id="g-opsec-bar" class="bar-fill" style="width:15%;background:var(--crimson);"></div></div></div>
+          </div>
+
+          <div class="game-scene" id="game-scene"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUTONOMIC CONTROL & GENOMIC TRIAD -->
+      <div role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" hidden="until-found">
+        <div class="panel-wrap">
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin-bottom:6px;">
+              Test Live Autonomic Regimes (Drives Live Heartbeat &amp; EKG on Left!)
+            </div>
+            <div class="preset-row" id="auto-btns">
+              <button type="button" class="chip active" data-auto="calm_m1">Calm Rest (56 BPM · Mo 1)</button>
+              <button type="button" class="chip" data-auto="damped">Alley Ambush: Damped (84 BPM)</button>
+              <button type="button" class="chip" data-auto="panic">Baseline Human Panic (168 BPM)</button>
+              <button type="button" class="chip locked" data-auto="tier2_calm" data-novel="1">Tier 2 Rest (44 BPM) 🔒</button>
+              <button type="button" class="chip locked" data-auto="vasovagal" data-novel="1">Tier-1 Vagal Over-Pull (Syncope!) 🔒</button>
+            </div>
+          </div>
+
+          <div class="field-note">
+            <div class="field-note-head">
+              <span class="field-note-title">HPA-Axis, Vagus &amp; Locus Coeruleus Readout</span>
+              <span class="status-badge" id="au-badge" style="color:var(--teal);">STEADY</span>
+            </div>
+            <p id="au-desc"></p>
+          </div>
+
+          <div style="background:var(--surface-2);border:1px solid var(--border-subtle);border-radius:10px;padding:13px;">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:800;margin-bottom:8px;">
+              100-Year Genomic-Integrity Triad (Why Fast Mitosis Doesn’t Trigger Cancer)
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+              <div><div style="display:flex;justify-content:space-between;"><span>Naive 3.5× Fast Regen (10 yr, no extra checkpoints)</span><strong style="color:var(--crimson);">89.3% Tumor Risk</strong></div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--crimson);"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Baseline Adult Human (80 yr, 1× TP53 locus)</span><strong style="color:var(--amber);">40.0% Lifetime Risk</strong></div><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--amber);"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Sarah’s Triad (100 yr · Pol δ/ε + Multi-TP53 + Vmem purge)</span><strong style="color:var(--teal);">0.0045% (14,286× Safer)</strong></div><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--teal);"></div></div></div>
+            </div>
+            <p style="margin:10px 0 0;font-size:11.5px;color:var(--muted);">
+              DNA proofreading &amp; Vmem housekeeping (~1.5–1.8 W) sits cleanly inside Sarah’s strict 1–2% bio-energetic pilot light—zero mass creation, with 98–99% of energy and 100% of structural mass strictly from regular external human food.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span><strong>Sarah Evolution Engine</strong> (Pilot v2.0 · Female Anatomical &amp; Neural Atlas) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span>
+      <a href="../index.html">Webtoon (Season 1)</a> ·
+      <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
+      <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </span>
+  </footer>
+
+  <!-- Native Modal Dialog (Modern Web Guidance compliant) -->
+  <dialog id="spoiler-dialog" aria-labelledby="dlg-title">
+    <div class="dlg-body">
+      <h1 id="dlg-title">Unlock Full Novel Mode (Post-Chapter 37)?</h1>
+      <p>
+        This reveals behind-the-curtain mechanics Sarah does not yet know in Season 1 of the webtoon: the Day-1 Timeless-Astral 1–2% bio-energetic pilot light, the Sagittal Brain weight-training &amp; Perineuronal Net simulator, and later-chapter injuries (Ch 26–36).
+      </p>
+      <form method="dialog" class="dlg-actions">
+        <button value="cancel" class="btn" autofocus>Stay Spoiler-Free</button>
+        <button value="unlock" class="btn btn-amber">Unlock Full Engine</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    let novelMode = new URLSearchParams(location.search).get('mode') === 'novel';
+    let currentView = 'body'; // 'body' | 'brain'
+    let brainState = 'research'; // 'research' | 'threat' | 'sws' | 'rem' | 'recon'
+    let activeOrgan = 'palm';
+    let activeBrainRegion = 'pfc';
+    let currentBpm = 56;
+    let currentEkgMode = 'calm';
+
+    // =========================================================================
+    // SPOILER MODE CONTROLLER
+    // =========================================================================
+    const spoilerDlg = el('spoiler-dialog');
+    const btnS1 = el('btn-mode-s1');
+    const btnNovel = el('btn-mode-novel');
+
+    function applySpoilerMode(isNovel) {
+      novelMode = isNovel;
+      btnS1.setAttribute('aria-pressed', String(!isNovel));
+      btnNovel.setAttribute('aria-pressed', String(isNovel));
+      btnNovel.classList.toggle('novel-active', isNovel);
+      document.querySelectorAll('[data-novel="1"]').forEach(chip => {
+        chip.classList.toggle('locked', !isNovel);
+        const clean = chip.textContent.replace(' 🔒', '');
+        chip.textContent = isNovel ? clean : `${clean} 🔒`;
+      });
+      el('mind-s1-wrap').style.display = isNovel ? 'none' : 'flex';
+      el('mind-novel-wrap').style.display = isNovel ? 'flex' : 'none';
+      if (isNovel) {
+        el('rod-sub').textContent = 'Brass rod: dry cedar / annealed glass';
+        el('pilot-label').textContent = '1–2% Pilot Light';
+        updateMind();
+      } else {
+        el('rod-sub').textContent = 'Pink crystal: dead blank';
+        el('pilot-label').textContent = 'Energy Rule';
+        el('pilot-val').textContent = '98–99% FOOD';
+        el('pilot-sub').textContent = '100% mass from larder';
+      }
+      renderBrainSVG();
+      updateRepair();
+      if (currentView === 'brain') inspectBrainRegion(activeBrainRegion);
+      else inspectOrgan(activeOrgan);
+    }
+
+    btnS1.addEventListener('click', () => applySpoilerMode(false));
+    btnNovel.addEventListener('click', () => { if (!novelMode) spoilerDlg.showModal(); });
+    el('btn-unlock-mind').addEventListener('click', () => spoilerDlg.showModal());
+    spoilerDlg.addEventListener('close', () => {
+      const val = spoilerDlg.returnValue;
+      spoilerDlg.returnValue = '';
+      if (val === 'unlock') applySpoilerMode(true);
+    });
+
+    // =========================================================================
+    // ACCESSIBLE TABLIST CONTROLLER
+    // =========================================================================
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function selectTab(tab, focus = false) {
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+        else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (tab.id === 'tab-mind') setLeftView('brain');
+      else if (tab.id === 'tab-repair' || tab.id === 'tab-game') setLeftView('body');
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+      });
+    });
+    panels.forEach((p, idx) => p.addEventListener('beforematch', () => selectTab(tabs[idx])));
+
+    // =========================================================================
+    // LEFT VIEW SWITCHER (FEMALE BODY ATLAS vs SAGITTAL BRAIN SIMULATOR)
+    // =========================================================================
+    function setLeftView(mode) {
+      currentView = mode;
+      el('view-body').setAttribute('aria-pressed', String(mode === 'body'));
+      el('view-brain').setAttribute('aria-pressed', String(mode === 'brain'));
+      el('svg-body').style.display = mode === 'body' ? 'block' : 'none';
+      el('svg-brain').style.display = mode === 'brain' ? 'block' : 'none';
+      el('body-layer-bar').style.display = mode === 'body' ? 'flex' : 'none';
+      el('brain-state-bar').style.display = mode === 'brain' ? 'flex' : 'none';
+      el('left-title').textContent = mode === 'body' ? 'Female Body Systems Atlas' : 'Sagittal Human Brain Simulator';
+      el('wave-title').textContent = mode === 'body'
+        ? 'Live Autonomic Pulse Trace (EKG)'
+        : 'Live Cortical Oscillations (Theta-Gamma / Hippocampal SWR)';
+      if (mode === 'brain') {
+        renderBrainSVG();
+        inspectBrainRegion(activeBrainRegion);
+      } else {
+        inspectOrgan(activeOrgan);
+      }
+    }
+    el('view-body').addEventListener('click', () => setLeftView('body'));
+    el('view-brain').addEventListener('click', () => setLeftView('brain'));
+
+    // Peelable Biological Layer Toggles
+    document.querySelectorAll('#body-layer-bar .layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        const layerEl = el('layer-' + btn.dataset.layer);
+        if (layerEl) layerEl.style.display = !on ? 'inline' : 'none';
+      });
+    });
+
+    // Brain Functional State Toggles
+    document.querySelectorAll('#brain-state-bar .layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        brainState = btn.dataset.bstate;
+        renderBrainSVG();
+        updateMind();
+      });
+    });
+
+    // =========================================================================
+    // LIVE ORGAN INSPECTOR (CLICK ANY ORGAN ON SARAH'S FEMALE BODY!)
+    // =========================================================================
+    function inspectOrgan(key) {
+      activeOrgan = key;
+      const glyc = +el('s-glyc').value;
+      const aa = +el('s-aa').value;
+      const temp = +el('s-temp').value;
+      const sv = Math.round(4600 / currentBpm);
+      const data = {
+        brain: {
+          title: 'Brain & Cranial Vault (~1.35 kg)',
+          stat: novelMode ? `Power: ${el('mo-bw').textContent} · Myelin: ${el('mo-mye').textContent}` : 'BMR: 20 W (20% resting kcal)',
+          text: 'Consumes ~20% of resting calories despite 2% body mass. Switch to "Brain & Mind" above to inspect live Prefrontal, Hippocampal, Amygdala, Cerebellar, and Perineuronal Net dynamics.'
+        },
+        brownfat: {
+          title: 'Thyroid & UCP1 Brown Adipose Depots',
+          stat: temp < 12 ? `Cold Defense Active (${temp}°C)` : `Idle (${temp}°C)`,
+          text: 'Supraclavicular brown fat uncouples mitochondrial proton gradients (UCP1) to generate non-shivering warmth in freezing Sharn rain—requiring dietary iodine (coastal kelp) and real dietary fat.'
+        },
+        lungs: {
+          title: 'Lungs & Respiratory Exchange (2L / 3R Lobes)',
+          stat: currentBpm > 120 ? 'RR: 26/min (Hypervent)' : 'RR: 12/min · VO₂: 240 mL/min',
+          text: 'Supplies continuous O₂ for 40%-efficient oxidative phosphorylation during accelerated repair. Autonomic clamping prevents panic hyperventilation so blood CO₂ and pH stay razor-stable under fire.'
+        },
+        heart: {
+          title: 'Heart & Arterial Tree (CO ≈ 4.6 L/min)',
+          stat: `${currentBpm} BPM · SV: ${sv} mL · Pin 01 Active`,
+          text: `Vagally governed resting rate (${currentBpm} BPM) with zero sympathetic tremor. Radial artery at the right wrist serves as Sarah's Tier-1 "Pin 01" read-only interoceptive pulse calibration tap.`
+        },
+        liver: {
+          title: 'Liver — Glycogen Vault, Detox & Bilirubin Clearance',
+          stat: `Glycogen: ${glyc} kcal · Cap: 450 mg/d Bilirubin`,
+          text: `Primary AMPK fuel gauge (stalls mitosis below ~460 kcal). Clears 100–225 mg of unconjugated bilirubin overnight when dissolving deep rib/shoulder hematomas, and expands CYP450/metallothionein heavy-metal detox by Tier 3.`
+        },
+        stomach: {
+          title: 'Stomach & Acid Digestion',
+          stat: `AA Pool: ${aa} g · Gastric Turnover: High`,
+          text: 'Because 98–99% of energy and 100% of structural mass must come from regular external food, active tissue rebuilds trigger intense ghrelin/hollow-sternum hunger clearing double rations of salt-pork, oats, and rye.'
+        },
+        spleen: {
+          title: 'Spleen — Vagal α7-nAChR Anti-Inflammatory Hub',
+          stat: 'TNF-α Clamped · RBC Reserve Ready',
+          text: 'Innervated directly by Cranial Nerve X (Vagus). Cholinergic α7-nicotinic signaling halts destructive macrophage TNF-α cytokine storms so wounds shift straight into scarless Acomys-like Collagen III → I repair.'
+        },
+        kidneys: {
+          title: 'Bilateral Kidneys — Fluid & Urobilinogen Filtration',
+          stat: `Water Bill: ${el('o-water').textContent} · Urea Clearance Active`,
+          text: 'Evaporative cooling (~1.4 mL/kcal) + nitrogen turnover demand heavy cistern water intake. Clearing large bruises overnight subtly tints morning urine darker amber from accelerated heme/urobilinogen clearance.'
+        },
+        intestines: {
+          title: 'GI Tract — Amino Acid, DHA & Cofactor Absorption',
+          stat: el('s-vitc').checked ? 'Vit C: OK · Omega-3 / Minerals Active' : 'ALERT: Vit C Deficient!',
+          text: 'Extracts glycine/proline (marrow broth), Vitamin C (sauerkraut), iron/copper/zinc (liver, mussels), and omega-3 DHA (coastal herring). Missing any single cofactor stalls the matching synthesis pathway.'
+        },
+        pelvic: {
+          title: 'Female Pelvic Axis & Iliac Bone Marrow Vault',
+          stat: 'Priority: γ → 1 (Sovereign Persistence)',
+          text: 'Baseline evolution prioritizes short-horizon reproduction (Disposable Soma) and discards the aging vessel. Sarah’s flipped priority maintains balanced female endocrine health without sacrificing somatic longevity, while iliac marrow vaults unmodified baseline stem cells.'
+        },
+        palm: {
+          title: 'Right Palm Heel — Ep 3 Slag Tear (8 cm², 2 mm)',
+          stat: 'Eccrine Ducts: 0.55 mm · Seal: 22–28 h',
+          text: 'Dense palmar sweat ducts act as distributed epithelial stem-cell islands spaced 0.55 mm apart—bridging to a confluent monolayer in ~3 h and sealing smooth scarless pale-pink skin in 22–28 h (+360 kcal from food).'
+        },
+        forearm: {
+          title: 'Left Forearm — Ep 8 Potash Lye Burn (38 cm²)',
+          stat: `AMPK Gate: ${el('o-gate').textContent} · Temp: ${temp}°C`,
+          text: 'Maren’s instant water/vinegar quench kept hair follicles intact. Cold stone (9°C) and an empty gut clamp mitosis to 0% overnight until Day 8 leek cakes (+720 kcal) and Vela’s kiln (24°C) drive a 26h pink / 34h ivory finish.'
+        },
+        ribs: {
+          title: 'Left Lower Ribs — Deep Hematoma & Contusion',
+          stat: '20 mL Blood = 100 mg Bilirubin (Cleared 28 h)',
+          text: 'Upregulated macrophage CD163 + Heme Oxygenase-1 clears extravasated hemoglobin 6–8× faster than baseline (reaching 10-day yellow-green fade overnight), staying safely below the liver’s 450 mg/day cap.'
+        },
+        knees: {
+          title: 'Bilateral Knees — Ch 36 Rooftop Scrapes & Contusion',
+          stat: 'Peak Heat: ~137–162 W ("Bake Brick")',
+          text: 'Sits right at the biophysical speed ceiling: hyperemic local repair radiates unmistakable warmth off wool trousers while clearing ~3,000 kcal of salt-pork, rye, and salted oats across 16 hours.'
+        }
+      };
+      const info = data[key] || data.palm;
+      el('insp-title').textContent = info.title;
+      el('insp-stat').textContent = info.stat;
+      el('insp-text').textContent = info.text;
+    }
+
+    document.querySelectorAll('#svg-body .organ-hit').forEach(node => {
+      const go = () => {
+        const org = node.dataset.organ;
+        inspectOrgan(org);
+        if (org === 'brain') { setLeftView('brain'); selectTab(el('tab-mind')); }
+        else if (org === 'heart') { selectTab(el('tab-auto')); }
+        else if (org === 'forearm' || org === 'palm' || org === 'ribs' || org === 'knees') {
+          const map = { palm:'ep3_palm', forearm:'ep8_lye', ribs:'ep3_palm', knees: novelMode ? 'ch36_knees' : 'ep3_palm' };
+          const p = PRESETS[map[org]];
+          el('s-area').value = p.area; el('s-depth').value = p.depth;
+          updateRepair();
+        }
+      };
+      node.addEventListener('click', go);
+      node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+
+    // =========================================================================
+    // SAGITTAL HUMAN BRAIN SIMULATOR SVG + REGION INSPECTOR
+    // =========================================================================
+    const BRAIN_STATES = {
+      research: { da: 74, ach: 88, ne: 2.3, nePct: 30, ei: '1.02 (Balanced)', eiBar: 88, waveLabel: 'THETA-GAMMA LOCKED · DEEP RESEARCH', active: ['pfc','parietal','hippo','insula'] },
+      threat:   { da: 82, ach: 92, ne: 4.6, nePct: 54, ei: '1.08 (Clamped)',  eiBar: 80, waveLabel: 'LC α2A CLAMPED (4.6 Hz) · CEREBELLAR REFLEX', active: ['pfc','amygdala','lc','cerebellum','motor'] },
+      sws:      { da: 35, ach: 22, ne: 0.8, nePct: 12, ei: '0.94 (Restoring)',eiBar: 96, waveLabel: '1.4 Hz HIPPOCAMPAL SWR REPLAY + GLYMPHATIC WASH', active: ['hippo','pfc','motor','cerebellum'] },
+      rem:      { da: 78, ach: 90, ne: 0.1, nePct: 3,  ei: '1.05 (Generative)',eiBar: 86, waveLabel: 'LC SILENT (0.1 Hz NE) · V1/PARIETAL IMAGINATION', active: ['visual','parietal','hippo','pfc'] },
+      recon:    { da: 64, ach: 80, ne: 1.9, nePct: 24, ei: '1.00 (Decoupling)',eiBar: 92, waveLabel: 'vmPFC → ITC → BLA TRAUMA DECOUPLING (100% TRUTH KEPT)', active: ['pfc','hippo','amygdala','insula'] }
+    };
+
+    function inspectBrainRegion(reg) {
+      activeBrainRegion = reg;
+      const mo = +el('m-mo').value;
+      const fMed = 1 - Math.exp(-mo / 20);
+      const wm = (4.5 + 14.5 * fMed).toFixed(1);
+      const mye = (38 + 67 * fMed).toFixed(0);
+      const map = {
+        pfc:        { title: 'Prefrontal Cortex (dlPFC / vmPFC)', stat: `WM: ${wm} Nested Gamma Slots`, text: 'Executive workspace + vmPFC GABAergic brake over amygdala panic. Widens from 4.5 to ~18.3 parallel frames via fronto-parietal myelination while keeping her autobiographical Iron Core locked.' },
+        motor:      { title: 'Premotor & Primary Motor Cortex', stat: '0.3s Somatic Trigger Bridge', text: 'Repurposed as Sarah’s "Sixth Finger" conscious-to-autonomic bridge—translating subtle motor intent into brainstem/vagal setpoints and compiled tactical drills.' },
+        parietal:   { title: 'Parietal 3D Spatial & Association Cortex', stat: `Myelin: ${mye} m/s`, text: 'Renders 3D mechanical geometry, rooftop footing vectors, and multi-agent social topology—fueling 4th-order strategic counterfactual simulations.' },
+        visual:     { title: 'Occipital Visual Cortex (V1 / V2)', stat: '33% Cortical Bandwidth', text: 'In quiet dark meditation or REM sleep, idle visual cortex becomes Sarah’s memory-built spatial workspace—rendering wet-clay anatomical relief, electrophoresis traces, and physics simulations.' },
+        insula:     { title: 'Anterior Insula & Cingulate (Interoception)', stat: 'Self-Supervised Cortical Decoder', text: 'Trains encoder-decoder weights on waking ground truth (pulse, cold-stone temp, 400× blood) to compile visceral states into ambient audio chords, spatial relief, and tactile valve load.' },
+        hippo:      { title: 'Hippocampus (CA1/CA3 + Dentate Gyrus)', stat: '1.4 Hz SWR · Adult Neurogenesis', text: 'Fires ~4,050 sharp-wave ripple bursts per 45-min NREM nap to transfer waking prediction errors into permanent neocortical weights; adult dentate neurogenesis prevents cross-decade memory interference.' },
+        amygdala:   { title: 'Amygdala (BLA / Intercalated Nuclei)', stat: 'Sovereign Reconsolidation Control', text: 'Never amputated: Sarah keeps full emotional depth, grief, and loyalty while actively decoupling involuntary PTSD motor-hijack loops during calm reconsolidation.' },
+        lc:         { title: 'Locus Coeruleus & Brainstem (NTS / RVLM)', stat: `NE: ${BRAIN_STATES[brainState].ne} Hz`, text: 'Alpha-2A autoreceptors clamp panic below runaway >8 Hz firing (preventing freeze) and drop silent (~0.1 Hz) during REM so imagination can cross-link safely without anxiety.' },
+        cerebellum: { title: 'Cerebellum — Compiled Reflex & Forward Models', stat: `Choice Reflex: ${el('mo-ref').textContent}`, text: 'Compiles slow prefrontal drills (Dren/Tessera footing, bench kinetics) into fast predictive motor primitives—compressing threat latency from 280 ms toward 117 ms (bounded by the 96.3 ms physical floor).' }
+      };
+      const d = map[reg] || map.pfc;
+      el('insp-title').textContent = d.title;
+      el('insp-stat').textContent = d.stat;
+      el('insp-text').textContent = d.text;
+    }
+
+    function renderBrainSVG() {
+      const svg = el('svg-brain');
+      if (!novelMode) {
+        svg.innerHTML = `
+          <defs>
+            <radialGradient id="bfog" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c4a8ff" stop-opacity="0.22"/>
+              <stop offset="65%" stop-color="#74b3f0" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#080b10" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M90,192 C70,152 82,82 138,54 C194,28 274,38 318,86 C350,122 356,178 334,212 C316,238 286,244 268,242 C258,274 226,288 194,274 L182,318 L156,318 L162,250 C128,246 102,222 90,192 Z" fill="url(#bfog)" stroke="rgba(196,168,255,0.35)" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <text x="210" y="152" text-anchor="middle" fill="#c4a8ff" font-size="14" font-weight="800" font-family="ui-monospace,monospace">EPOCH 0 · BIOLOGICAL FOG OF WAR</text>
+          <text x="210" y="174" text-anchor="middle" fill="#98a5b5" font-size="11.5">Season 1: Only Ep 5 62-word fever-nap observed</text>
+          <text x="210" y="196" text-anchor="middle" fill="#e2b15b" font-size="11">Unlock Novel Ch 37+ Mode to inspect live brain architecture</text>
+        `;
+        return;
+      }
+
+      const st = BRAIN_STATES[brainState];
+      const pnn = +el('m-pnn').value / 100;
+      const sleepH = +el('m-sleep').value;
+      const coreOn = el('m-core').checked;
+      const swsF = Math.min(1, Math.max(0, (sleepH - 1.5) / 5.0));
+      const eiRisk = Math.max(0, Math.min(100, (pnn * 75) * (1 - 0.75 * swsF) + Math.max(0, (pnn - 0.8) * 120)));
+      const act = (id) => st.active.includes(id);
+      const fillOf = (id, baseHex) => act(id) ? baseHex : 'rgba(22,30,41,0.85)';
+      const strokeOf = (id, col) => (activeBrainRegion === id) ? '#ffffff' : (act(id) ? col : 'rgba(152,165,181,0.38)');
+      const swOf = (id, baseW) => (activeBrainRegion === id) ? baseW + 0.9 : baseW;
+      const pnnOpacity = Math.max(0.08, (1.0 - pnn) * 0.75);
+      const coreStroke = coreOn ? '#e2b15b' : '#74b3f0';
+
+      svg.innerHTML = `
+        <g class="${eiRisk >= 35 ? 'glitch-jitter' : ''}">
+          <!-- Outer Sagittal Cranial Outline & Anterior/Posterior Orientation Cues -->
+          <path d="M84,186 C64,142 78,70 138,42 C198,16 286,26 330,78 C362,116 368,176 346,214 C328,242 296,248 276,244" fill="none" stroke="rgba(212,168,95,0.22)" stroke-width="1.5" stroke-dasharray="3,4"/>
+          <text x="58" y="218" fill="#6f7d90" font-size="8" font-family="ui-monospace,monospace">ANTERIOR (FRONT)</text>
+          <text x="366" y="242" text-anchor="end" fill="#6f7d90" font-size="8" font-family="ui-monospace,monospace">POSTERIOR</text>
+
+          <!-- 1. PREFRONTAL CORTEX (dlPFC / vmPFC) -->
+          <g class="brain-region" data-breg="pfc" tabindex="0" role="button" aria-label="Prefrontal Cortex">
+            <path d="M88,186 C72,148 82,92 126,64 L168,52 L172,146 L140,192 C116,204 96,202 88,186 Z" fill="${fillOf('pfc','rgba(226,177,91,0.34)')}" stroke="${strokeOf('pfc','#e2b15b')}" stroke-width="${swOf('pfc',1.8)}"/>
+            <path d="M98,128 Q122,110 152,116 M96,156 Q126,146 154,158 M112,92 Q138,84 162,92" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" stroke-linecap="round"/>
+            <text x="126" y="128" text-anchor="middle" fill="#f4f1ea" font-size="9.5" font-weight="800">PFC</text>
+            <text x="126" y="140" text-anchor="middle" fill="#e2b15b" font-size="8">WM / Brake</text>
+          </g>
+
+          <!-- 2. PREMOTOR & MOTOR CORTEX -->
+          <g class="brain-region" data-breg="motor" tabindex="0" role="button" aria-label="Motor Cortex">
+            <path d="M168,52 C192,42 216,40 232,44 L224,132 L172,146 Z" fill="${fillOf('motor','rgba(76,196,171,0.34)')}" stroke="${strokeOf('motor','#4cc4ab')}" stroke-width="${swOf('motor',1.6)}"/>
+            <path d="M180,62 Q196,86 190,116 M206,54 Q218,82 210,118" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" stroke-linecap="round"/>
+            <text x="198" y="88" text-anchor="middle" fill="#f4f1ea" font-size="9" font-weight="800">MOTOR</text>
+            <text x="198" y="100" text-anchor="middle" fill="#4cc4ab" font-size="7.5">6th Finger</text>
+          </g>
+
+          <!-- 3. PARIETAL 3D SPATIAL CORTEX -->
+          <g class="brain-region" data-breg="parietal" tabindex="0" role="button" aria-label="Parietal Spatial Cortex">
+            <path d="M232,44 C268,48 302,68 322,102 L276,158 L224,132 Z" fill="${fillOf('parietal','rgba(116,179,240,0.34)')}" stroke="${strokeOf('parietal','#74b3f0')}" stroke-width="${swOf('parietal',1.6)}"/>
+            <path d="M242,66 Q268,78 292,98 M238,106 Q266,118 286,134" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" stroke-linecap="round"/>
+            <text x="272" y="102" text-anchor="middle" fill="#f4f1ea" font-size="9" font-weight="800">PARIETAL</text>
+            <text x="272" y="114" text-anchor="middle" fill="#74b3f0" font-size="7.5">3D Grid</text>
+          </g>
+
+          <!-- 4. OCCIPITAL VISUAL CORTEX (V1/V2 Workspace) -->
+          <g class="brain-region" data-breg="visual" tabindex="0" role="button" aria-label="Occipital Visual Cortex">
+            <path d="M322,102 C350,136 356,184 334,212 C314,234 288,236 270,224 L276,158 Z" fill="${fillOf('visual','rgba(196,168,255,0.38)')}" stroke="${strokeOf('visual','#c4a8ff')}" stroke-width="${swOf('visual',1.7)}"/>
+            <path d="M286,154 Q316,152 338,166 M282,194 Q308,196 326,208" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" stroke-linecap="round"/>
+            <text x="312" y="172" text-anchor="middle" fill="#f4f1ea" font-size="9" font-weight="800">V1 / V2</text>
+            <text x="312" y="184" text-anchor="middle" fill="#c4a8ff" font-size="7.5">Sim Space</text>
+          </g>
+
+          <!-- CORPUS CALLOSUM WHITE-MATTER ARCH (Interhemispheric Bridge) -->
+          <path d="M148,144 C164,114 236,112 262,146 C266,154 256,160 248,154 C228,132 176,132 158,152 C152,158 144,152 148,144 Z" fill="rgba(232,226,212,0.16)" stroke="rgba(232,226,212,0.36)" stroke-width="1.1"/>
+
+          <!-- 5. ANTERIOR INSULA & IRON CORE RING (Constitutional Core!) -->
+          <g class="brain-region" data-breg="insula" tabindex="0" role="button" aria-label="Anterior Insula and Constitutional Iron Core">
+            <ellipse cx="192" cy="156" rx="34" ry="22" fill="${fillOf('insula','rgba(226,177,91,0.24)')}" stroke="${activeBrainRegion==='insula' ? '#ffffff' : coreStroke}" stroke-width="${swOf('insula',2.2)}" stroke-dasharray="${coreOn ? 'none' : '5,4'}"/>
+            <text x="192" y="154" text-anchor="middle" fill="${coreStroke}" font-size="8.5" font-weight="800">INSULA / CORE</text>
+            <text x="192" y="165" text-anchor="middle" fill="#98a5b5" font-size="7.5">${coreOn ? 'PNN Locked' : 'DRIFT RISK'}</text>
+          </g>
+
+          <!-- 6. HIPPOCAMPUS (C-shaped Arch — SWR Replay!) -->
+          <g class="brain-region ${brainState==='sws'?'swr-glow':''}" data-breg="hippo" tabindex="0" role="button" aria-label="Hippocampus CA1 and CA3">
+            <path d="M174,196 C192,182 224,180 242,196 C252,206 244,218 228,214 C212,210 194,208 178,214 Z" fill="${fillOf('hippo','rgba(76,196,171,0.52)')}" stroke="${strokeOf('hippo','#4cc4ab')}" stroke-width="${swOf('hippo',1.8)}"/>
+            <text x="212" y="203" text-anchor="middle" fill="#f4f1ea" font-size="8" font-weight="800">HIPPOCAMPUS</text>
+          </g>
+
+          <!-- 7. AMYGDALA (BLA / ITC) -->
+          <g class="brain-region" data-breg="amygdala" tabindex="0" role="button" aria-label="Amygdala">
+            <ellipse cx="164" cy="206" rx="14" ry="11" fill="${fillOf('amygdala','rgba(224,90,82,0.55)')}" stroke="${strokeOf('amygdala','#e05a52')}" stroke-width="${swOf('amygdala',1.6)}"/>
+            <text x="164" y="209" text-anchor="middle" fill="#f4f1ea" font-size="7.2" font-weight="800">AMYG</text>
+          </g>
+
+          <!-- 8. CEREBELLUM (Compiled Reflexes & Arbor Vitae Folia) -->
+          <g class="brain-region" data-breg="cerebellum" tabindex="0" role="button" aria-label="Cerebellum">
+            <path d="M236,232 C264,224 294,234 296,258 C298,282 268,296 240,288 C226,282 222,256 236,232 Z" fill="${fillOf('cerebellum','rgba(76,196,171,0.42)')}" stroke="${strokeOf('cerebellum','#4cc4ab')}" stroke-width="${swOf('cerebellum',1.8)}"/>
+            <path d="M240,248 Q266,244 292,252 M238,262 Q264,258 290,264 M242,276 Q262,274 282,278" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <text x="264" y="262" text-anchor="middle" fill="#f4f1ea" font-size="8.5" font-weight="800">CEREBELLUM</text>
+          </g>
+
+          <!-- 9. BRAINSTEM & LOCUS COERULEUS (Pons / Medulla / Vagus Origin) -->
+          <g class="brain-region" data-breg="lc" tabindex="0" role="button" aria-label="Locus Coeruleus and Brainstem">
+            <path d="M188,222 C180,236 180,256 190,268 L192,318 L218,318 L222,226 Z" fill="${fillOf('lc','rgba(224,90,82,0.34)')}" stroke="${strokeOf('lc','#e05a52')}" stroke-width="${swOf('lc',1.6)}"/>
+            <circle cx="212" cy="252" r="5" fill="${brainState==='rem' ? '#4cc4ab' : '#e05a52'}"/>
+            <text x="205" y="294" text-anchor="middle" fill="#f4f1ea" font-size="7.5" font-weight="800">LC / VAGUS</text>
+          </g>
+
+          <!-- LIVE WHITE-MATTER MYELINATED TRACTS (Animated Action Potentials!) -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M136,112 Q204,68 272,102 Q308,132 312,164" stroke="#4cc4ab" stroke-width="2.2" class="nerve-flow"/>
+            <path d="M212,196 Q172,172 136,136" stroke="#c4a8ff" stroke-width="2" class="nerve-flow"/>
+            <path d="M132,168 Q144,192 156,202" stroke="#e2b15b" stroke-width="2.2" class="nerve-flow"/>
+            <path d="M198,104 Q244,176 260,240 L212,262 L205,316" stroke="#5ce1c6" stroke-width="2.4" class="nerve-flow"/>
+          </g>
+
+          <!-- PERINEURONAL NET (PNN) RIM LATTICE OVERLAY (Fades as PNN Gate Opens!) -->
+          <g stroke="#74b3f0" stroke-width="1" stroke-dasharray="2,3" fill="none" opacity="${pnnOpacity.toFixed(2)}">
+            <path d="M98,140 L122,94 L168,70 L226,64 L286,86 L326,144"/>
+            <path d="M110,164 L152,118 L216,104 L276,124 L318,176"/>
+          </g>
+
+          <!-- Glymphatic CSF Wash Overlay during NREM SWS -->
+          ${brainState === 'sws' ? `<path d="M90,120 Q190,48 320,120 M110,180 Q210,118 330,188" fill="none" stroke="#74b3f0" stroke-width="4" opacity="0.28" class="nerve-flow"/>` : ''}
+        </g>
+      `;
+
+      svg.querySelectorAll('.brain-region').forEach(r => {
+        const pick = () => { inspectBrainRegion(r.dataset.breg); renderBrainSVG(); };
+        r.addEventListener('click', pick);
+        r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: BODY REPAIR & LARDER BIOPHYSICS
+    // =========================================================================
+    const PRESETS = {
+      ep3_palm:   { site:'palm',    area:8,  depth:2.0, glyc:850,  aa:52, temp:16, vitc:true, full:false },
+      ep5_nap:    { site:'brain',   area:2,  depth:0.4, glyc:720,  aa:44, temp:16, vitc:true, full:false },
+      ep8_lye:    { site:'forearm', area:38, depth:0.6, glyc:300,  aa:18, temp:9,  vitc:true, full:false },
+      ch26_spar:  { site:'ribs',    area:45, depth:3.5, glyc:920,  aa:54, temp:14, vitc:true, full:false },
+      ch36_knees: { site:'knees',   area:20, depth:0.8, glyc:1380, aa:72, temp:18, vitc:true, full:false },
+      deep_slash: { site:'forearm', area:14, depth:12.0, glyc:1050, aa:62, temp:17, vitc:true, full:true }
+    };
+    const WOUND_COORDS = { palm:[96,288], forearm:[270,242], ribs:[218,186], knees:[167,453], brain:[190,37] };
+
+    function renderThermalOverlay(state) {
+      const [cx, cy] = WOUND_COORDS[activeOrgan] || [96, 288];
+      const fill = state === 'stall' ? 'url(#g-stall)' : (state === 'teal' ? 'url(#g-teal)' : 'url(#g-amber)');
+      const stroke = state === 'stall' ? '#74b3f0' : (state === 'hot' ? '#e05a52' : '#e2b15b');
+      const r = state === 'hot' ? 42 : 32;
+      const extra = activeOrgan === 'knees'
+        ? `<circle cx="213" cy="453" r="${r}" fill="${fill}" class="pulse-ring"/>`
+        : (activeOrgan === 'palm' ? `<circle cx="218" cy="186" r="24" fill="url(#g-teal)" opacity="0.55"/>` : '');
+      el('layer-thermal').innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" class="pulse-ring"/>
+        <circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="3,2"/>
+        ${extra}
+      `;
+    }
+
+    function updateRepair() {
+      const area = +el('s-area').value, depth = +el('s-depth').value, glyc = +el('s-glyc').value;
+      const aa = +el('s-aa').value, temp = +el('s-temp').value, vitc = el('s-vitc').checked, full = el('s-full').checked;
+      el('v-area').textContent = `${area} cm²`; el('v-depth').textContent = `${depth.toFixed(1)} mm`;
+      el('v-glyc').textContent = `${glyc} kcal`; el('v-aa').textContent = `${aa} g`; el('v-temp').textContent = `${temp} °C`;
+
+      const gate = (1/(1+Math.exp(-(glyc-460)/55))) * (1/(1+Math.exp(-(aa-22)/3.5))) * (temp<12?0.25:1) * (vitc?1:0.35);
+      const massG = area * (depth / 10.0) * 1.09;
+      const migDist = full ? Math.sqrt((area * 100) / Math.PI) : (area <= 22 ? 0.275 : 0.65);
+      const migH = (migDist * 1000) / 90.0;
+      const basePink = full ? Math.max(migH + 10, 48 + massG * 1.2) : Math.max(migH + 2.0, (depth <= 0.45 && area <= 6) ? 8.5 : 18.0 + Math.max(0, depth - 0.8) * 3.5);
+
+      let hours = basePink / Math.max(0.06, gate);
+      const extraKcal = massG * 21.0 + (basePink / 24.0) * 380.0 + (full ? massG * 14.0 : 0);
+      let extraW = (extraKcal * 4184) / (hours * 3600);
+      const shiverW = Math.max(0, (16 - temp) * 5.5);
+      let throttled = false;
+      if (extraW > 110) { throttled = true; hours = (extraKcal * 4184) / (110 * 3600); extraW = 110; }
+
+      const totalW = 68.1 + shiverW + extraW;
+      const tCore = Math.min(38.6, Math.max(35.8, 36.8 + (extraW / 145) - (shiverW > 20 ? 0.7 : 0)));
+      const dietProt = Math.round(massG * 0.24 * 2.6 + (basePink / 24) * 14);
+      const waterL = (extraKcal * 1.35 + massG * 0.7) / 1000;
+
+      el('o-pink').textContent = hours < 72 ? `${hours.toFixed(1)} h` : `${(hours / 24).toFixed(1)} d`;
+      const matH = hours * 1.42;
+      el('o-ivory').textContent = matH < 72 ? `Ivory: ${matH.toFixed(1)} h` : `Ivory: ${(matH / 24).toFixed(1)} d`;
+      el('o-kcal').textContent = `${Math.round(extraKcal).toLocaleString()} kcal`;
+      el('o-prot').textContent = `Protein: ${dietProt} g`;
+      el('o-watts').textContent = `${Math.round(totalW)} W`;
+      el('o-core').textContent = `Core: ${tCore.toFixed(2)} °C`;
+      el('o-water').textContent = `${waterL.toFixed(2)} L`;
+      el('o-gate').textContent = `${Math.round(gate * 100)}%`;
+      el('o-base').textContent = full ? (massG > 30 ? '45–90 d' : '21–35 d') : (area > 25 ? '14–21 d' : '10–14 d');
+
+      const badge = el('o-badge');
+      let note = '', visualState = 'optimal';
+      if (!vitc) { visualState = 'stall'; badge.textContent = 'VIT-C STALL'; badge.style.color = 'var(--crimson)'; note = 'Collagen prolyl-hydroxylase stalls without ascorbate: new pink tissue refuses to cross-link. Sharp craving for pickled cabbage, sauerkraut, or rose-hip tea.'; }
+      else if (gate < 0.25) { visualState = 'stall'; badge.textContent = 'AMPK METABOLIC STALL'; badge.style.color = 'var(--cyan)'; note = 'Cold stone and empty gut trip the liver/cellular AMPK stall gate: mitosis clamps near zero. The wound stays raw and throbbing until real dietary fat, protein, and warmth hit the stomach.'; }
+      else if (throttled || totalW > 150) { visualState = 'hot'; badge.textContent = 'THERMAL CEILING'; badge.style.color = 'var(--amber)'; note = 'Approaching the 155–190 W human heat-dissipation ceiling: skin throws stove-iron warmth off wool ("enough to bake brick"), core rises toward 37.7°C, and thirst spikes sharply.'; }
+      else if (activeOrgan === 'brain') { visualState = 'teal'; badge.textContent = 'SWR CONSOLIDATION'; badge.style.color = 'var(--violet)'; note = '1-hour consolidation nap: ~4,050 hippocampal sharp-wave ripple bursts lock 62 newly heard trade words while cutaneous vasodilation sheds heat and glymphatic flush leaves a dry, chalky palate.'; }
+      else { badge.textContent = 'SCARLESS REBUILD'; badge.style.color = 'var(--teal)'; note = novelMode ? 'Acomys-pathway Collagen III → I resurfacing via distributed sweat-duct islands (≥6.0 h S-phase floor). 98–99% of calories and 100% of structural mass drawn strictly from regular external human food.' : '"Pine resin doesn’t synthesize fresh palm skin in 28 hours, and Maren’s pink crystal read completely blank. Whatever is fixing me is burning real food and water—fast."'; }
+      el('o-note').textContent = note;
+      renderThermalOverlay(visualState);
+      if (currentView === 'body') inspectOrgan(activeOrgan);
+    }
+
+    ['s-area','s-depth','s-glyc','s-aa','s-temp','s-vitc','s-full'].forEach(id => {
+      el(id).addEventListener('input', updateRepair); el(id).addEventListener('change', updateRepair);
+    });
+    document.querySelectorAll('#preset-row .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.novel === '1' && !novelMode) { spoilerDlg.showModal(); return; }
+        document.querySelectorAll('#preset-row .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        const p = PRESETS[btn.dataset.preset]; activeOrgan = p.site;
+        el('s-area').value = p.area; el('s-depth').value = p.depth; el('s-glyc').value = p.glyc;
+        el('s-aa').value = p.aa; el('s-temp').value = p.temp; el('s-vitc').checked = p.vitc; el('s-full').checked = p.full;
+        updateRepair();
+      });
+    });
+    document.querySelectorAll('.food-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.food, g = +el('s-glyc').value, a = +el('s-aa').value;
+        if (f === 'pork') { el('s-glyc').value = Math.min(1500, g + 400); el('s-aa').value = Math.min(85, a + 12); }
+        else if (f === 'rye') { el('s-glyc').value = Math.min(1500, g + 260); }
+        else if (f === 'broth') { el('s-aa').value = Math.min(85, a + 22); el('s-glyc').value = Math.min(1500, g + 120); }
+        else if (f === 'kraut') { el('s-vitc').checked = true; }
+        else if (f === 'kiln') { el('s-temp').value = 24; }
+        else if (f === 'starve') { el('s-glyc').value = 260; el('s-aa').value = 16; el('s-temp').value = 9; }
+        updateRepair();
+      });
+    });
+
+    // =========================================================================
+    // TAB 2: REAL MIND & WEIGHT-TRAINING SIMULATOR
+    // =========================================================================
+    function updateMind() {
+      const mo = +el('m-mo').value, sleepH = +el('m-sleep').value, pnn = +el('m-pnn').value / 100;
+      const omega = +el('m-omega').value / 100, pilotW = +el('m-pilot').value, coreOn = el('m-core').checked;
+      el('mv-mo').textContent = `Month ${mo} (Yr ${(mo/12).toFixed(1)})`; el('mv-sleep').textContent = `${sleepH.toFixed(1)} h`;
+      el('mv-pnn').textContent = `${Math.round(pnn*100)}%`; el('mv-omega').textContent = `${Math.round(omega*100)}%`;
+      el('mv-pilot').textContent = `${pilotW.toFixed(1)} W (${((pilotW/105)*100).toFixed(1)}%)`;
+
+      const fFast = 1 - Math.exp(-mo / 10), fMed = 1 - Math.exp(-mo / 20), fSlow = 1 - Math.exp(-mo / 34);
+      const wm = 4.5 + 14.5 * fMed, mye = 38.0 + 67.0 * fMed, simOrd = 1.5 + 3.0 * fSlow;
+      // Scale nerve animation speed visually to real myelin velocity!
+      const nerveDur = Math.max(0.45, 2.2 - (mye - 38) / 42);
+      document.documentElement.style.setProperty('--nerve-dur', `${nerveDur.toFixed(2)}s`);
+
+      const tRet = 42 - 10 * fMed, tRoute = 155 - 121 * (0.45 * fFast + 0.55 * fMed), tCs = 22 - 12.5 * fMed, tPer = 16 - 6.5 * fMed, tEmd = 45 - 13 * fSlow;
+      const totalRef = tRet + tRoute + tCs + tPer + tEmd;
+      const ngDay = (pilotW * 86400 / (2.99792458e8 ** 2)) * 1e12, pilotKcal = Math.round(pilotW * 86400 / 4184);
+      const brainW = 20.0 + 10.5 * Math.exp(-(((mo - 14) / 14) ** 2)) + 9.5 * fSlow;
+      const foodBrainW = Math.max(18.0, brainW - pilotW), lipidWk = 5.0 + 22.0 * Math.exp(-(((mo - 12) / 13) ** 2)) + 7.0 * fMed;
+      const swsF = Math.min(1, Math.max(0, (sleepH - 1.5) / 5.0)), remF = Math.min(1, Math.max(0, (sleepH - 4.0) / 3.5));
+      const remMult = 1.0 + 3.2 * remF * omega * (0.3 + 0.7 * pnn);
+      const eiRisk = Math.max(0, Math.min(100, (pnn * 75) * (1 - 0.75 * swsF) + Math.max(0, (pnn - 0.8) * 120)));
+      const drift = coreOn ? Math.min(14, 2 + 11 * (1 - Math.exp(-mo / 24))) : Math.min(92, 4 + 88 * (1 - Math.exp(-mo / 28)));
+
+      // Update neuromodulator bars from live brain state
+      const st = BRAIN_STATES[brainState];
+      el('nm-da').textContent = `${st.da}%`; el('nmb-da').style.width = `${st.da}%`;
+      el('nm-ach').textContent = `${st.ach}%`; el('nmb-ach').style.width = `${st.ach}%`;
+      el('nm-ne').textContent = `${st.ne} Hz`; el('nmb-ne').style.width = `${st.nePct}%`;
+      const eiRatio = (1.0 + eiRisk / 160).toFixed(2);
+      el('nm-ei').textContent = eiRisk >= 35 ? `${eiRatio} (HYPER)` : `${eiRatio} (Safe)`;
+      el('nmb-ei').style.width = `${Math.max(18, 100 - eiRisk)}%`;
+      el('nmb-ei').style.background = eiRisk >= 35 ? 'var(--crimson)' : 'var(--cyan)';
+
+      el('mo-wm').textContent = `${wm.toFixed(1)} slots`; el('mo-sim').textContent = `Sim: ${simOrd.toFixed(1)}-order`;
+      el('mo-ref').textContent = `${totalRef.toFixed(0)} ms`; el('mo-mye').textContent = `Myelin: ${mye.toFixed(0)} m/s`;
+      el('mo-rem').textContent = `${remMult.toFixed(2)}× REM`; el('mo-sws').textContent = `${(0.4 + 1.0 * swsF).toFixed(1)} Hz SWR`;
+      el('mo-ng').textContent = `${ngDay.toFixed(2)} ng/d`; el('mo-pkcal').textContent = `${pilotKcal} kcal/d · 0% mass`;
+      el('mo-bw').textContent = `${foodBrainW.toFixed(1)} W`; el('mo-lip').textContent = `Need: ${lipidWk.toFixed(0)} g/wk DHA`;
+      el('mo-ei').textContent = `${eiRisk.toFixed(0)}% E/I`; el('mo-drift').textContent = `Drift: ${drift.toFixed(1)}%`;
+
+      if (novelMode) { el('pilot-val').textContent = `${pilotW.toFixed(1)} W (${((pilotW/105)*100).toFixed(1)}%)`; el('pilot-sub').textContent = `${ngDay.toFixed(2)} ng/d waste E=mc² · 0% mass`; }
+
+      const svg = el('svg-reflex'), x0 = 10, sc = 520 / 300;
+      const segs = [[tRet,'#74b3f0'],[tRoute,'#e05a52'],[tCs,'#c4a8ff'],[tPer,'#4cc4ab'],[tEmd,'#e2b15b']];
+      let cx = x0;
+      const bars = segs.map(([w, col]) => { const rx = cx; const rw = w * sc; cx += rw; return `<rect x="${rx.toFixed(1)}" y="16" width="${rw.toFixed(1)}" height="22" fill="${col}" stroke="#10151d" stroke-width="1"/>`; }).join('');
+      const fx = x0 + 96.3 * sc;
+      svg.innerHTML = `${bars}<text x="${(cx+8).toFixed(1)}" y="32" fill="#f4f1ea" font-size="12" font-weight="800" font-family="ui-monospace,monospace">${totalRef.toFixed(0)} ms</text><line x1="${fx.toFixed(1)}" y1="4" x2="${fx.toFixed(1)}" y2="52" stroke="#e05a52" stroke-width="2" stroke-dasharray="4,3"/><text x="${fx.toFixed(1)}" y="66" fill="#e05a52" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">96.3 ms Hard Floor (120 m/s axon + 28 ms muscle EMD)</text>`;
+
+      const badge = el('mo-badge');
+      let cue = '';
+      if (eiRisk >= 35) { badge.textContent = 'E/I INSTABILITY'; badge.style.color = 'var(--crimson)'; cue = 'Perineuronal Nets opened too wide for current sleep duration: cortical hyperexcitability triggers synesthetic static, intrusive memory bleed, and migraine-like mental cramp until GABAergic sleep restores balance.'; }
+      else if (!coreOn && drift >= 30) { badge.textContent = 'EFFICIENCY DRIFT'; badge.style.color = 'var(--amber)'; cue = 'Constitutional Core checksums disabled: optimizing neural weights solely for cold survival begins pruning warmth, humor, and patience (Ship-of-Theseus drift).'; }
+      else if (omega < 0.55) { badge.textContent = 'LIPID BOTTLENECK'; badge.style.color = 'var(--amber)'; cue = 'The 1–2% pilot light creates 0% mass: lacking dietary omega-3 DHA stalls oligodendrocyte myelination with "dry temple static" and fierce cravings for oily herring and egg yolks.'; }
+      else { badge.textContent = 'OPTIMAL TRAINING'; badge.style.color = 'var(--teal)'; cue = `Active State (${brainState.toUpperCase()}): ${sleepH.toFixed(1)}h two-phase sleep compiles cerebellar reflexes to ${totalRef.toFixed(0)} ms and widens working memory to ${wm.toFixed(1)} frames, funded 98–99% by regular food (${foodBrainW.toFixed(1)} W) + ${lipidWk.toFixed(0)} g/wk DHA.`; }
+      el('mo-cue').textContent = cue;
+      if (currentView === 'brain') { renderBrainSVG(); inspectBrainRegion(activeBrainRegion); }
+    }
+    ['m-mo','m-sleep','m-pnn','m-omega','m-pilot','m-core'].forEach(id => { el(id).addEventListener('input', updateMind); el(id).addEventListener('change', updateMind); });
+
+    // =========================================================================
+    // TAB 3: PLAYABLE DAY 7-8 LYE BURN STALL MINI-GAME
+    // =========================================================================
+    let game = {};
+    function resetGame() { game = { step: 0, heal: 0, glyc: 900, aa: 48, temp: 16, coin: 10, opsec: 15 }; activeOrgan = 'forearm'; renderGame(); }
+    const GAME_STEPS = [
+      {
+        title: 'Phase 1 — Day 7, 10:00 AM (Master Drev’s Bay)',
+        text: 'Boiling potash lye splashes four inches across your bare left forearm. Maren slams your wrist into cold water and neutralizes it with vinegar before Kip can finish shouting. You have 10 coppers (kren) and a half-day of bridge-tar work left.',
+        choices: [
+          { label: 'Wrap snug in gray linen & finish Drev’s batch calmly', sub: 'Preserves OpSec • Uses -240 kcal • Starts debridement (+35% heal)', fn: () => { game.heal += 35; game.glyc -= 240; game.aa -= 8; game.coin += 4; } },
+          { label: 'Stop early, spend 4c on hot pork pie & rest by coals', sub: 'High fuel (+380 kcal, +14g AA, +45% heal) • Kip notices you slacking (+20 OpSec)', fn: () => { game.heal += 45; game.glyc += 260; game.aa += 14; game.coin -= 4; game.opsec += 20; } },
+          { label: 'Leave arm uncovered to air-cool & keep skimming', sub: 'Faster cooling (+30% heal) • Kip sees blisters fading weirdly fast (+35 OpSec!)', fn: () => { game.heal += 30; game.glyc -= 220; game.opsec += 35; } }
+        ]
+      },
+      {
+        title: 'Phase 2 — Day 7 Night (Root-Warren Escape, 9°C Wet Stone)',
+        text: 'Trouble forces you down open cliff grates into the freezing lower galleries. Adrenaline dumps your stomach, ambient stone sits at 9°C, and shivering is burning +38 W just to defend core temperature.',
+        choices: [
+          { label: 'Huddle under shared wool with Maren & wait out dawn (Canon)', sub: 'Zero coin spent • AMPK Stall clamps repair (+2% only) • Glycogen drops to 260 kcal', fn: () => { game.heal += 2; game.glyc = Math.max(220, game.glyc - 420); game.aa = Math.max(15, game.aa - 12); game.temp = 9; } },
+          { label: 'Buy a 6c hot brazier-corner & dried salt-pork off a watch-crib', sub: 'Avoids AMPK Stall (+28% heal, warm 18°C) • Watch corporal logs your face (+22 OpSec)', fn: () => { if (game.coin >= 6) { game.coin -= 6; game.heal += 28; game.glyc += 180; game.aa += 10; game.temp = 18; game.opsec += 22; } else { game.heal += 2; game.glyc = 220; game.temp = 9; } } }
+        ]
+      },
+      {
+        title: 'Phase 3 — Day 8, 8:00 AM (Sunlit Lower Northedge)',
+        text: 'You climb out of the cisterns chilled and bone-hollow. Beneath soot-blackened linen, your forearm sits stalled mid-mend. A griddle-woman flips hot lard-fried leek & oat cakes for 2 coppers, and glazier Vela offers a warm kiln shed out back.',
+        choices: [
+          { label: 'Spend 2c on 2 scalding leek cakes + water, then take Vela’s warm kiln', sub: 'Reopens AMPK gate (+720 kcal, 24°C kiln) → Rapid +42% burst to glossy pink seal!', fn: () => { game.coin -= 2; game.glyc = Math.min(1400, game.glyc + 650); game.aa += 18; game.temp = 24; game.heal += 42; } },
+          { label: 'Hoard every copper — skip breakfast & work straight in the cold alley', sub: 'Zero coin spent • Glycogen stays below 460 kcal → AMPK STALL persists (+4% only)', fn: () => { game.temp = 11; game.heal += 4; game.glyc = Math.max(180, game.glyc - 120); } }
+        ]
+      },
+      {
+        title: 'Phase 4 — Day 8, Noon (Unwinding the Soot-Stained Linen)',
+        text: 'Behind Vela’s bolted shed door, you unwind the dirty linen. Your forearm is already smooth pale-pink—three weeks of healing in 26 hours. You still have evening pottage to decide, and Maren is staring at your bare skin.',
+        choices: [
+          { label: 'Burn Kip’s bandage in the brazier, keep cuff buttoned & eat pork/oat pottage (3c)', sub: 'Destroys trace evidence (-10 OpSec) • Completes mature pale-ivory seal (+25% heal)', fn: () => { game.coin = Math.max(0, game.coin - 3); game.opsec = Math.max(0, game.opsec - 10); game.glyc += 400; game.aa += 24; if (game.glyc >= 460) game.heal += 25; } },
+          { label: 'Work bare-armed in Vela’s front lane to stay cool', sub: 'Better heat shedding (+20% heal) • Vela clocks an impossible 26-hour burn vanish (+45 OpSec!)', fn: () => { game.opsec += 45; if (game.glyc >= 460) game.heal += 20; } }
+        ]
+      }
+    ];
+    function renderGame() {
+      const h = Math.min(100, Math.round(game.heal));
+      el('g-heal').textContent = `${h}%`; el('g-heal-bar').style.width = `${h}%`;
+      el('g-glyc').textContent = `${Math.round(game.glyc)}`; el('g-glyc-bar').style.width = `${Math.min(100, (game.glyc / 1400) * 100)}%`;
+      el('g-coin').textContent = `${game.coin} c`; el('g-temp').textContent = `Ambient: ${game.temp}°C`;
+      el('g-opsec').textContent = game.opsec >= 65 ? 'BLOWN' : (game.opsec >= 38 ? 'Watched' : 'Low');
+      el('g-opsec-bar').style.width = `${Math.min(100, game.opsec)}%`;
+      renderThermalOverlay(game.glyc < 460 || game.temp < 12 ? 'stall' : 'optimal');
+
+      const box = el('game-scene');
+      if (game.step < GAME_STEPS.length) {
+        const s = GAME_STEPS[game.step];
+        box.innerHTML = `<h3>${s.title}</h3><p>${s.text}</p><div class="choice-list">${s.choices.map((c, idx) => `<button type="button" class="choice-btn" data-ch="${idx}"><strong>${c.label}</strong><span>${c.sub}</span></button>`).join('')}</div>`;
+        box.querySelectorAll('.choice-btn').forEach(b => b.addEventListener('click', () => { s.choices[+b.dataset.ch].fn(); game.step++; renderGame(); }));
+      } else {
+        let verdict = '', col = 'var(--teal)';
+        if (game.opsec >= 65) { verdict = 'COVER BLOWN — Too many sharp eyes clocked your impossible healing speed. Syndicates or House Jorasco now have a trail.'; col = 'var(--crimson)'; }
+        else if (game.heal < 80) { verdict = 'METABOLIC STALL — Without enough food calories, protein, and kiln warmth, your forearm stayed raw and blistered past 34 hours. Conservation of matter wins.'; col = 'var(--cyan)'; }
+        else { verdict = 'CANON SURVIVAL ACHIEVED! Smooth, dry pale-ivory skin in 34 hours with zero scar tissue, real larder bills paid, and your cover completely intact.'; }
+        box.innerHTML = `<h3 style="color:${col};">Day 8 Evening — Run Complete</h3><p>${verdict}</p><p style="font-size:12px;color:var(--muted);">Final Telemetry: Seal <strong>${h}%</strong> • Glycogen <strong>${Math.round(game.glyc)} kcal</strong> • Remaining Coin <strong>${game.coin} c</strong> • OpSec Heat <strong>${game.opsec}%</strong></p><button type="button" class="btn btn-amber" id="btn-play-again">Play Again ↺</button>`;
+        el('btn-play-again').addEventListener('click', resetGame);
+      }
+    }
+    el('btn-game-reset').addEventListener('click', resetGame);
+
+    // =========================================================================
+    // TAB 4: AUTONOMIC CONTROL + LIVE HEARTBEAT ANIMATION & DUAL-MODE WAVEFORM
+    // =========================================================================
+    const AUTO_MODES = {
+      calm_m1:    { bpm:56,  ekg:'calm',    badge:'STEADY · 56 BPM',          col:'var(--teal)',    label:'56 BPM · STEADY ("RIVER-MUD")', desc:'Month 1 baseline (unathletic 21yo female build): vagally damped resting pulse sits slow and heavy at ~56 BPM vs. anxious 75–90 BPM bystanders—earning Ssketh’s "slow as river-mud" read without violating stroke-volume physics.' },
+      damped:     { bpm:84,  ekg:'damped',  badge:'COMBAT FOCUS · 84 BPM',    col:'var(--amber)',   label:'84 BPM · α2A CLAMPED FOCUS',   desc:'Under acute threat (alley ambush or icy rooftop ledge), vmPFC inhibition and locus coeruleus α2A autoreceptors clamp norepinephrine inside optimal Yerkes-Dodson focus—zero hand tremor, clear peripheral sight, 20–45 min wet cortisol decompression lag afterward.' },
+      panic:      { bpm:168, ekg:'panic',   badge:'BASELINE PANIC · 168 BPM', col:'var(--crimson)', label:'168 BPM · PREFRONTAL FREEZE',  desc:'Unmodified baseline human threat spiral: amygdala-LC positive feedback drives norepinephrine past 11 Hz, flooding prefrontal α1 receptors, inducing fine-motor tremor and cognitive tunnel vision.' },
+      tier2_calm: { bpm:44,  ekg:'calm',    badge:'TIER 2 · 44 BPM',          col:'var(--cyan)',    label:'44 BPM · ATHLETIC REMODEL',    desc:'Months 4–18 cardiac remodeling: eccentric left-ventricular stroke volume expands from ~82 mL to ~105 mL, dropping resting heart rate cleanly to 44 BPM—an opsec tell if anyone holds her wrist.' },
+      vasovagal:  { bpm:34,  ekg:'syncope', badge:'SYNCOPE · 46.9 mmHg',      col:'var(--violet)',  label:'34 BPM · BLACKOUT (<55 mmHg)', desc:'Tier-1 Commissioning Bug: consciously pulling the cardiac vagal brake too hard plunges HR <38 BPM and Mean Arterial Pressure -38 mmHg below the 55 mmHg cerebral perfusion floor—instant 5-second floor-plant onto the wash-basin!' }
+    };
+
+    function setAutoMode(key) {
+      const m = AUTO_MODES[key];
+      currentBpm = m.bpm;
+      currentEkgMode = m.ekg;
+      document.documentElement.style.setProperty('--hb-dur', `${(60 / currentBpm).toFixed(2)}s`);
+      el('au-badge').textContent = m.badge; el('au-badge').style.color = m.col;
+      el('au-desc').textContent = m.desc;
+      if (currentView === 'body') {
+        el('wave-label').textContent = m.label;
+        el('wave-label').style.color = m.col;
+        inspectOrgan(activeOrgan);
+      }
+    }
+    document.querySelectorAll('#auto-btns .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.novel === '1' && !novelMode) { spoilerDlg.showModal(); return; }
+        document.querySelectorAll('#auto-btns .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        setAutoMode(btn.dataset.auto);
+      });
+    });
+
+    // Dual-Mode Real-Time Waveform Canvas: EKG (Body View) vs Theta-Gamma / SWR EEG (Brain View)
+    const waveCanvas = el('wave-canvas');
+    const ctx = waveCanvas.getContext('2d');
+    const waveBuf = new Array(210).fill(0);
+    let phase = 0;
+
+    function ekgSample(p) {
+      if (p > 0.12 && p < 0.20) return 0.16 * Math.sin(((p - 0.12) / 0.08) * Math.PI);
+      if (p > 0.24 && p < 0.27) return -0.18;
+      if (p >= 0.27 && p < 0.31) return 1.0 - Math.abs((p - 0.29) / 0.02);
+      if (p >= 0.31 && p < 0.34) return -0.28;
+      if (p > 0.44 && p < 0.60) return 0.26 * Math.sin(((p - 0.44) / 0.16) * Math.PI);
+      return 0;
+    }
+
+    function eegSample(t) {
+      const mo = +el('m-mo').value;
+      const wm = 4.5 + 14.5 * (1 - Math.exp(-mo / 20));
+      if (!novelMode) return 0.35 * Math.sin(t * 7) + 0.22 * (Math.random() - 0.5);
+      if (brainState === 'sws') {
+        // Slow delta oscillation + sharp-wave ripple burst!
+        const delta = 0.55 * Math.sin(t * 2.2);
+        const burst = (Math.sin(t * 2.2) > 0.72) ? 0.45 * Math.sin(t * 48) : 0;
+        return delta + burst;
+      }
+      if (brainState === 'rem') return 0.42 * Math.sin(t * 8.5) + 0.32 * Math.sin(t * 21);
+      if (brainState === 'threat') return 0.32 * Math.sin(t * 14) + 0.35 * Math.sin(t * 36);
+      // Nested Theta-Gamma Working Memory wave (more nested gamma ripples as WM grows!)
+      const gammaMult = Math.round(wm * 1.4);
+      return 0.45 * Math.sin(t * 4.5) + 0.28 * Math.sin(t * 4.5 * (gammaMult / 4)) * (0.6 + 0.4 * Math.sin(t * 4.5));
+    }
+
+    function tickWave() {
+      let val = 0, col = '#4cc4ab';
+      if (currentView === 'body') {
+        phase = (phase + (currentBpm / 60.0) * 0.032) % 1.0;
+        const noise = currentEkgMode === 'panic' ? (Math.random() - 0.5) * 0.12 : 0;
+        const amp = currentEkgMode === 'syncope' ? 0.52 : 1.0;
+        val = ekgSample(phase) * amp + noise;
+        col = currentEkgMode === 'panic' ? '#e05a52' : (currentEkgMode === 'damped' ? '#e2b15b' : (currentEkgMode === 'syncope' ? '#c4a8ff' : '#4cc4ab'));
+      } else {
+        phase += 0.055;
+        val = eegSample(phase);
+        col = !novelMode ? '#98a5b5' : (brainState === 'sws' ? '#74b3f0' : (brainState === 'rem' ? '#c4a8ff' : (brainState === 'threat' ? '#e2b15b' : '#4cc4ab')));
+        el('wave-label').textContent = novelMode ? BRAIN_STATES[brainState].waveLabel : 'EPOCH 0 · UNCALIBRATED STATIC';
+        el('wave-label').style.color = col;
+      }
+
+      waveBuf.shift();
+      waveBuf.push(val);
+
+      const w = waveCanvas.width, h = waveCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, h * 0.56); ctx.lineTo(w, h * 0.56); ctx.stroke();
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < waveBuf.length; i++) {
+        const x = (i / (waveBuf.length - 1)) * w;
+        const y = h * 0.56 - waveBuf[i] * (h * 0.42);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      requestAnimationFrame(tickWave);
+    }
+
+    // Boot
+    applySpoilerMode(novelMode);
+    setAutoMode('calm_m1');
+    resetGame();
+    updateRepair();
+    updateMind();
+    inspectOrgan('palm');
+    requestAnimationFrame(tickWave);
+  </script>
+</body>
+</html>
