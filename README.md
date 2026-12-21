@@ -1,8 +1,9 @@
 # Engine of Change — Webtoon (Season 1)
 
-Painterly Arcane-Noir vertical-scroll webtoon adapting the *Engine of Change* Eberron Chronicle (Prologue through Chapter 5 — 12 Episodes).
+Painterly Arcane-Noir vertical-scroll webtoon adapting the *Engine of Change [Eberron]* web novel (Prologue through Chapter 5 — 12 Episodes).
 
-**Read Live on GitHub Pages:** https://yuriv-net.github.io/engine-of-change-webtoon/
+- **Read Webtoon Live (GitHub Pages):** https://yuriv-net.github.io/engine-of-change-webtoon/
+- **Read Full Novel (Royal Road):** https://www.royalroad.com/fiction/211980/engine-of-change-eberron
 
 ### Features
 - Vertical-scroll mobile & desktop Webtoon reader (`episodes/ep01.html`, `episodes/ep02.html`, …)
