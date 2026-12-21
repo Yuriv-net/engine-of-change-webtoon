@@ -68,8 +68,8 @@ export function createSarahBrain3D(container, callbacks = {}) {
   // ===========================================================================
   const cortexUniforms = {
     uRim: { value: new THREE.Color(0xc4a8ff) },
-    uCore: { value: new THREE.Color(0x161d2e) },
-    uOpacity: { value: 0.34 },
+    uCore: { value: new THREE.Color(0x1b2840) },
+    uOpacity: { value: 0.44 },
     uGlow: { value: 0.0 }
   };
   const cortexMat = new THREE.ShaderMaterial({
@@ -78,9 +78,12 @@ export function createSarahBrain3D(container, callbacks = {}) {
     depthWrite: false,
     side: THREE.DoubleSide,
     vertexShader: `
+      attribute float aSulcus;
       varying vec3 vNormal;
       varying vec3 vView;
+      varying float vSulcus;
       void main() {
+        vSulcus = aSulcus;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vNormal = normalize(normalMatrix * normal);
         vView = normalize(-mv.xyz);
@@ -94,29 +97,42 @@ export function createSarahBrain3D(container, callbacks = {}) {
       uniform float uGlow;
       varying vec3 vNormal;
       varying vec3 vView;
+      varying float vSulcus;
       void main() {
         float ndv = abs(dot(normalize(vNormal), normalize(vView)));
-        float f = pow(1.0 - ndv, 2.2);
-        vec3 col = mix(uCore, uRim, f * (0.95 + 0.25 * uGlow));
-        float a = clamp(uOpacity * (0.14 + f * 1.45), 0.04, 0.72);
+        float f = pow(1.0 - ndv, 1.85);
+        float gyrusShade = smoothstep(-0.55, 0.72, vSulcus);
+        vec3 sulciDark = uCore * 0.35;
+        vec3 gyriCrown = mix(uCore * 1.65, uRim * 0.62, 0.38);
+        vec3 baseCol = mix(sulciDark, gyriCrown, gyrusShade);
+        vec3 col = mix(baseCol, uRim * (0.88 + 0.42 * gyrusShade), f * (0.95 + 0.25 * uGlow));
+        float a = clamp(uOpacity * (0.24 + f * 1.40 + 0.22 * gyrusShade), 0.06, 0.80);
         gl_FragColor = vec4(col, a);
       }
     `
   });
 
   function buildHemisphere(side) {
-    const geo = new THREE.SphereGeometry(0.68, 42, 32);
+    const geo = new THREE.SphereGeometry(0.68, 58, 44);
     const p = geo.attributes.position;
+    const sulciArr = new Float32Array(p.count);
     for (let i = 0; i < p.count; i++) {
       let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      // Flatten longitudinal fissure wall
-      if (side * x < 0) x *= 0.22;
-      // Temporal lobe bulge inferiorly on lateral sides
-      const tempBulge = (y < -0.05 && Math.abs(x) > 0.22 && z > -0.25 && z < 0.35) ? 0.12 : 0;
-      // Organic gyri/sulci folding
-      const sulci = 1.0 + 0.045 * Math.sin(z * 16 + y * 11) * Math.cos(x * 15 - z * 9);
-      p.setXYZ(i, (x * 0.78 + side * tempBulge) * sulci, y * 0.86 * sulci, z * 1.16 * sulci);
+      // Flatten longitudinal fissure wall cleanly
+      if (side * x < 0) x *= 0.20;
+      // Temporal lobe bulge + subtle Sylvian fissure indent
+      const tempBulge = (y < -0.04 && Math.abs(x) > 0.20 && z > -0.26 && z < 0.36) ? 0.13 : 0;
+      const sylvian = Math.exp(-Math.pow((y + 0.04 - z * 0.18) / 0.075, 2)) * (Math.abs(x) > 0.25 ? 0.055 : 0);
+      // Multi-octave organic cortical gyri/sulci folding (ridged wave interference)
+      const f1 = Math.sin(z * 17.5 + y * 11.5 + side * 0.8) * Math.cos(x * 16.0 - z * 10.5);
+      const f2 = Math.sin(y * 25.0 - z * 19.0 + x * 14.0) * 0.55;
+      const f3 = Math.cos(x * 28.0 + y * 21.0 + z * 12.0) * 0.30;
+      const ridge = (f1 + f2 + f3) * 0.54; // ~[-1, 1]
+      const fold = 1.0 + ridge * 0.052 - sylvian;
+      sulciArr[i] = ridge - sylvian * 9.0;
+      p.setXYZ(i, (x * 0.78 + side * tempBulge) * fold, y * 0.86 * fold, z * 1.16 * fold);
     }
+    geo.setAttribute('aSulcus', new THREE.BufferAttribute(sulciArr, 1));
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, cortexMat);
     m.position.set(side * 0.27, 0.14, 0.0);
@@ -130,6 +146,19 @@ export function createSarahBrain3D(container, callbacks = {}) {
   const cc = makeTube([[0, 0.05, 0.32], [0, 0.22, 0.08], [0, 0.18, -0.26]], 0.085, ccMat, 20, 10).mesh;
   cc.scale.set(2.2, 0.75, 1.0);
   gBrain.add(cc);
+
+  // Dorsal Primary Motor Cortex (M1) Arch + Myelinated Cortico-Cerebellar Reflex Tracts
+  const m1Mat = new THREE.MeshStandardMaterial({ color: 0x5ce1c6, emissive: 0x16806c, emissiveIntensity: 0.58, transparent: true, opacity: 0.50 });
+  const m1Arch = makeTube([[-0.44, 0.34, 0.06], [-0.22, 0.54, 0.04], [0, 0.60, 0.02], [0.22, 0.54, 0.04], [0.44, 0.34, 0.06]], 0.042, m1Mat, 26, 10).mesh;
+  gBrain.add(tagPick(m1Arch, 'region', 'parietal'));
+
+  const reflexTractMat = new THREE.MeshStandardMaterial({ color: 0x74f0ff, emissive: 0x1b7c8f, emissiveIntensity: 0.68, transparent: true, opacity: 0.48 });
+  const reflexTracts = [];
+  [-1, 1].forEach(s => {
+    const tr = makeTube([[s * 0.24, 0.48, 0.04], [s * 0.14, 0.06, -0.06], [s * 0.16, -0.32, -0.34]], 0.014, reflexTractMat, 20, 7).mesh;
+    gBrain.add(tr);
+    reflexTracts.push(tr);
+  });
 
   // Prefrontal Cortex Executive Beacon (+Z anterior)
   const pfcMat = new THREE.MeshStandardMaterial({ color: 0xe2b15b, emissive: 0x8f6218, emissiveIntensity: 0.6, transparent: true, opacity: 0.55 });
@@ -182,10 +211,20 @@ export function createSarahBrain3D(container, callbacks = {}) {
   ironRing.position.set(0, 0.04, 0.12);
   gBrain.add(ironRing);
 
-  // Striated 3D Cerebellum (Compiled Reflex Primitives!)
-  const cerebMat = new THREE.MeshStandardMaterial({ color: 0x4cc4ab, emissive: 0x165e4e, emissiveIntensity: 0.55, roughness: 0.5 });
-  const cereb = tagPick(new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 18), cerebMat), 'region', 'cerebellum');
-  cereb.scale.set(1.42, 0.72, 0.85);
+  // Striated 3D Cerebellum with Procedural Foliar Ridges (Compiled Reflex Primitives!)
+  const cerebMat = new THREE.MeshStandardMaterial({ color: 0x4cc4ab, emissive: 0x165e4e, emissiveIntensity: 0.58, roughness: 0.46 });
+  const cerebGeo = new THREE.SphereGeometry(0.28, 34, 26);
+  {
+    const cp = cerebGeo.attributes.position;
+    for (let i = 0; i < cp.count; i++) {
+      const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i);
+      const folia = 1.0 + 0.055 * Math.sin(y * 58.0); // horizontal cerebellar folia grooves
+      const vermis = 1.0 - 0.12 * Math.exp(-Math.pow(x / 0.055, 2)); // central vermis cleft
+      cp.setXYZ(i, x * 1.42 * folia, y * 0.72 * folia, z * 0.86 * folia * vermis);
+    }
+    cerebGeo.computeVertexNormals();
+  }
+  const cereb = tagPick(new THREE.Mesh(cerebGeo, cerebMat), 'region', 'cerebellum');
   cereb.position.set(0, -0.34, -0.38);
   gBrain.add(cereb);
 
@@ -566,6 +605,30 @@ export function createSarahBrain3D(container, callbacks = {}) {
     garbageRatio: 0.3
   };
 
+  // Multi-region custom circuit pulse waves (used when training custom skills/memories!)
+  const REGION_COORDS = {
+    visual:     new THREE.Vector3( 0.00,  0.06, -0.58),
+    insula:     new THREE.Vector3( 0.00,  0.04,  0.12),
+    hippo:      new THREE.Vector3( 0.20, -0.04,  0.02),
+    pfc:        new THREE.Vector3( 0.00,  0.16,  0.54),
+    parietal:   new THREE.Vector3( 0.24,  0.48,  0.04),
+    cerebellum: new THREE.Vector3( 0.00, -0.34, -0.38),
+    amygdala:   new THREE.Vector3( 0.19, -0.16,  0.22)
+  };
+  function pulseCircuit(regionKeys = ['visual', 'insula', 'hippo', 'pfc'], colorHex = 0x5ce1c6) {
+    const pts = regionKeys.map(k => (REGION_COORDS[k] || REGION_COORDS.insula).clone());
+    if (pts.length < 2) return;
+    const curve = new THREE.CatmullRomCurve3(pts);
+    for (let i = 0; i < 6; i++) {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.036, 12, 10),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      gSignals.add(mesh);
+      perceptionPulses.push({ curve, t: -i * 0.14, mesh });
+    }
+  }
+
   function updateBrainState(next) {
     Object.assign(state, next);
     pnnMat.opacity = Math.max(0.05, (1.0 - state.pnnOpen) * 0.42);
@@ -579,6 +642,11 @@ export function createSarahBrain3D(container, callbacks = {}) {
     // Myelin sheath thickness visibly scales with conduction velocity (38 -> 105 m/s)
     const mScale = 0.78 + ((state.myelinMs - 38) / 67) * 0.55;
     myelinSheaths.forEach(sh => sh.scale.set(mScale, 1.0, mScale));
+    // Cortico-cerebellar reflex tracts also thicken & brighten with myelination!
+    const rScale = 0.85 + ((state.myelinMs - 38) / 67) * 0.95;
+    reflexTracts.forEach(tr => tr.scale.set(rScale, 1.0, rScale));
+    reflexTractMat.opacity = Math.min(0.88, 0.34 + ((state.myelinMs - 38) / 67) * 0.52);
+
     // Trash spines visibly shrink as garbage is pruned!
     spineTrashMeshes.forEach(sp => {
       const s = Math.max(0.05, state.garbageRatio * 1.15);
@@ -603,6 +671,7 @@ export function createSarahBrain3D(container, callbacks = {}) {
   const tmpV = new THREE.Vector3();
   const tmpC = new THREE.Color();
   let lastZ = 1;
+  let lastSpikeNode = -1;
 
   function animate() {
     requestAnimationFrame(animate);
@@ -642,8 +711,15 @@ export function createSarahBrain3D(container, callbacks = {}) {
       const u = (t * sSpeed) % 1.0;
       axonRes.curve.getPointAt(u, tmpV);
       saltatoryPulse.position.copy(tmpV);
+      // Fire subtle biophysical audio click at each Node of Ranvier jump when audio is opted in
+      const nodeIdx = Math.floor(u * 4);
+      if (nodeIdx !== lastSpikeNode) {
+        lastSpikeNode = nodeIdx;
+        if (callbacks.onSynapticSpike) callbacks.onSynapticSpike(0.85 + nodeIdx * 0.14);
+      }
       spineKeepMeshes.forEach((sp, idx) => sp.scale.setScalar(0.95 + 0.18 * Math.sin(t * 3 + idx)));
     } else {
+      lastSpikeNode = -1;
       // Animate Iron Core & Engram rings
       ironRing.rotation.z = t * 0.35;
       engramObjs.forEach((o, i) => {
@@ -680,7 +756,7 @@ export function createSarahBrain3D(container, callbacks = {}) {
         sigGeo.attributes.color.needsUpdate = true;
       }
 
-      // Animate Perception Input Pulses
+      // Animate Perception & Custom Circuit Input Pulses
       for (let i = perceptionPulses.length - 1; i >= 0; i--) {
         const pp = perceptionPulses[i];
         pp.t += dt * 0.72;
@@ -721,6 +797,7 @@ export function createSarahBrain3D(container, callbacks = {}) {
     rebuildEngramGraph,
     updateBrainState,
     firePerceptionPulse,
+    pulseCircuit,
     triggerSWRWave,
     spawnMicrogliaSweep,
     spawnNeurogenesisBurst,

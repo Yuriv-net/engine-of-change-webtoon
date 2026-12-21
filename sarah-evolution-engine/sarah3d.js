@@ -452,6 +452,17 @@ export function createSarah3D(container, callbacks = {}) {
     lungsGroup.add(tagPick(lung, 'organ', 'lungs'));
   });
 
+  // Live Breathing 3D Thoracic Diaphragm Dome (contracts downward on inhalation!)
+  const diaphMat = new THREE.MeshStandardMaterial({
+    color: 0xd47b6a, emissive: 0x6b281c, emissiveIntensity: 0.36,
+    roughness: 0.5, transparent: true, opacity: 0.58, side: THREE.DoubleSide
+  });
+  const diaphGeo = new THREE.SphereGeometry(0.125, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.44);
+  const diaphMesh = new THREE.Mesh(diaphGeo, diaphMat);
+  diaphMesh.scale.set(1.06, 0.42, 0.72);
+  diaphMesh.position.set(0, 1.158, 0.004);
+  gOrgans.add(tagPick(diaphMesh, 'organ', 'lungs'));
+
   // 3D. LIVE BEATING 4-CHAMBER 3D HEART (anatomical left = +X)
   const heartGroup = new THREE.Group();
   heartGroup.position.set(0.022, 1.245, 0.032);
@@ -662,6 +673,68 @@ export function createSarah3D(container, callbacks = {}) {
   thermalHalo.position.copy(WOUND_POS.palm);
   gThermal.add(thermalHalo);
 
+  // Visible 3D Right-Palm Slag Tear + Scarless Collagen III -> I Cross-Lacing Fibers!
+  const palmWoundGroup = new THREE.Group();
+  palmWoundGroup.position.set(-0.294, 0.84, 0.056);
+  palmWoundGroup.rotation.set(0.18, -0.45, -0.32);
+  gThermal.add(palmWoundGroup);
+
+  const hyperemiaMat = new THREE.MeshBasicMaterial({
+    color: 0xe05a52, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const hyperemiaDisc = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 12), hyperemiaMat);
+  hyperemiaDisc.scale.set(1.2, 1.85, 0.35);
+  palmWoundGroup.add(tagPick(hyperemiaDisc, 'organ', 'palm'));
+
+  const woundCleftMat = new THREE.MeshStandardMaterial({
+    color: 0x9e1c1c, emissive: 0x6b1111, emissiveIntensity: 0.85, roughness: 0.35
+  });
+  const woundCleft = new THREE.Mesh(new THREE.CapsuleGeometry(0.0055, 0.038, 6, 10), woundCleftMat);
+  woundCleft.scale.set(1.0, 1.0, 0.35);
+  palmWoundGroup.add(tagPick(woundCleft, 'organ', 'palm'));
+
+  // 7 Living Collagen III -> I Cross-Weaving Fiber Bridges across the 2-inch Slag Tear
+  const collagenFibers = [];
+  const collagenMat = new THREE.MeshStandardMaterial({
+    color: 0xe2b15b, emissive: 0x5ce1c6, emissiveIntensity: 0.72, transparent: true, opacity: 0.85
+  });
+  for (let i = 0; i < 7; i++) {
+    const fy = -0.018 + (i / 6) * 0.036;
+    const fib = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 0.017, 6), collagenMat);
+    fib.position.set(0, fy, 0.0022);
+    fib.rotation.z = Math.PI / 2 + (i % 2 === 0 ? 0.24 : -0.24);
+    palmWoundGroup.add(fib);
+    collagenFibers.push(fib);
+  }
+
+  // Live Brain -> Vagus Nerve -> Heart / Hands Reflex Pulses!
+  const gReflexPulses = new THREE.Group();
+  world.add(gReflexPulses);
+  const reflexPulses = [];
+  function triggerReflexPulse(kind = 'vagal_damp') {
+    const colorMap = {
+      vagal_damp: 0x5ce1c6,
+      adrenaline: 0xe05a52,
+      motor_reflex: 0x74f0ff,
+      heal_dispatch: 0xe2b15b
+    };
+    const col = colorMap[kind] || 0x5ce1c6;
+    // Target vagus (indices 1,2), spinal (0), or brachial arm nerves (3,4)
+    const curveIndices = kind === 'vagal_damp' ? [1, 2, 1, 2] :
+      kind === 'heal_dispatch' ? [0, 3, 4, 1] :
+      kind === 'motor_reflex' ? [0, 3, 4, 5, 6] : [0, 1, 2, 3, 4];
+    curveIndices.forEach((ci, idx) => {
+      const curve = nerveCurves[ci % nerveCurves.length];
+      if (!curve) return;
+      const orb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.014, 10, 8),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95 })
+      );
+      gReflexPulses.add(orb);
+      reflexPulses.push({ mesh: orb, curve, t: -idx * 0.14, speed: kind === 'motor_reflex' ? 1.55 : 1.05 });
+    });
+  }
+
   const pin01RingMat = new THREE.MeshBasicMaterial({ color: 0x5ce1c6, transparent: true, opacity: 0.0 });
   const pin01Ring = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.0028, 10, 32), pin01RingMat);
   pin01Ring.position.set(-0.284, 0.90, 0.040);
@@ -748,7 +821,7 @@ export function createSarah3D(container, callbacks = {}) {
     chest:   { focus: [0.01, 1.25, 0.02], dist: 0.78, yaw: 0.20, pitch: 0.05, spin: false },
     gut:     { focus: [0, 1.04, 0.01],    dist: 0.76, yaw: -0.18, pitch: 0.06, spin: false },
     brain:   { focus: [0, 1.635, 0.004],  dist: 0.44, yaw: 0.92, pitch: 0.06, spin: false },
-    palm:    { focus: [-0.29, 0.85, 0.05],dist: 0.56, yaw: -0.35, pitch: 0.12, spin: false },
+    palm:    { focus: [-0.294, 0.84, 0.056], dist: 0.36, yaw: -0.45, pitch: 0.14, spin: false },
     forearm: { focus: [0.27, 1.00, 0.03], dist: 0.58, yaw: 0.38, pitch: 0.10, spin: false },
     cell:    { focus: [0, 1.24, 0.02],    dist: 0.34, yaw: 0.32, pitch: 0.16, spin: false }
   };
@@ -883,6 +956,7 @@ export function createSarah3D(container, callbacks = {}) {
     ironCore: true,
     isStall: false,
     activeWound: 'palm',
+    palmHealPct: 45,
     evolved: new Set(),
     mindEyePure: true
   };
@@ -1000,10 +1074,12 @@ export function createSarah3D(container, callbacks = {}) {
     skinUniforms.uPulse.value = beat;
     if (heartRingMat.opacity > 0.01) heartRing.scale.setScalar(1.0 + beat * 0.18);
 
-    // 2. Live 3D Breathing Lungs (12/min calm -> 26/min panic)
+    // 2. Live 3D Breathing Lungs + Thoracic Diaphragm Dome (12/min calm -> 26/min panic)
     const respHz = phys.bpm > 120 ? 0.42 : 0.21;
     const breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * respHz);
     lungsGroup.scale.set(1 + breath * 0.055, 1 + breath * 0.03, 1 + breath * 0.065);
+    diaphMesh.position.y = 1.158 - breath * 0.015; // Diaphragm flattens downward on inhalation
+    diaphMesh.scale.set(1.06 + breath * 0.04, 0.42 - breath * 0.09, 0.72 + breath * 0.04);
 
     // 3. Live Traveling Blood Pulse Packets along 3D Arteries
     if (gVascular.visible && bloodCurves.length) {
@@ -1035,8 +1111,31 @@ export function createSarah3D(container, callbacks = {}) {
       sparkGeo.attributes.position.needsUpdate = true;
     }
 
-    // 5. Thermal halo, Pin 01, UCP1, CYP450 & Marrow pulses
+    // 4B. Live Brain -> Vagus / Spinal Reflex Pulse Waves
+    for (let i = reflexPulses.length - 1; i >= 0; i--) {
+      const rp = reflexPulses[i];
+      rp.t += dt * rp.speed;
+      if (rp.t < 0) { rp.mesh.visible = false; continue; }
+      rp.mesh.visible = true;
+      if (rp.t >= 1) { gReflexPulses.remove(rp.mesh); reflexPulses.splice(i, 1); continue; }
+      rp.curve.getPointAt(rp.t, rp.mesh.position);
+      rp.mesh.scale.setScalar(0.85 + 0.45 * Math.sin(rp.t * Math.PI));
+    }
+
+    // 5. Thermal halo, Visible 3D Palm Scarless Collagen III->I Weaving, Pin 01, UCP1, CYP450 & Marrow pulses
     thermalHalo.scale.setScalar(0.92 + 0.22 * Math.sin(t * 3.1));
+    const hFrac = Math.max(0, Math.min(1, (phys.palmHealPct || 0) / 100));
+    woundCleft.scale.set(Math.max(0.08, 1.05 - hFrac * 0.96), Math.max(0.15, 1.0 - hFrac * 0.82), 0.35);
+    hyperemiaMat.opacity = phys.isStall ? 0.14 : (0.48 * (1 - hFrac * 0.72) * (0.85 + 0.15 * Math.sin(t * 3.4)));
+    hyperemiaMat.color.setHex(phys.isStall ? 0x74b3f0 : (hFrac > 0.75 ? 0x5ce1c6 : 0xe05a52));
+    collagenFibers.forEach((fib, idx) => {
+      const threshold = idx / collagenFibers.length;
+      const knit = Math.max(0.05, Math.min(1, (hFrac - threshold * 0.55) / 0.45));
+      fib.scale.set(1, knit, 1);
+      fib.visible = hFrac > 0.05;
+    });
+    collagenMat.emissiveIntensity = phys.isStall ? 0.15 : (0.55 + 0.35 * Math.sin(t * 4.2));
+
     if (pin01RingMat.opacity > 0.01) pin01Ring.scale.setScalar(0.88 + 0.25 * Math.sin(t * 4.0));
     if (cypAuraMat.opacity > 0.01) cypAura.rotation.y = t * 0.45;
     if (marrowShieldMat.opacity > 0.01) marrowShield.rotation.z = t * 0.35;
@@ -1051,6 +1150,7 @@ export function createSarah3D(container, callbacks = {}) {
     setZoomFactor,
     setLayerVisible,
     updateState,
+    triggerReflexPulse,
     resize,
     setAutoSpin: (v) => { camState.autoSpin = Boolean(v); }
   };

@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sarah Evolution Engine — Anatomical &amp; Neural Pilot | Engine of Change</title>
-  <meta name="description" content="Interactive anatomical female body systems atlas and realistic neuro-energetic mind simulator for Sarah Brennan (Engine of Change)." />
+  <meta name="description" content="Interactive 3D anatomical female body, sculpted 3D brain, neuroplasticity trainer, and real-time Sharn crisis simulator for Sarah Brennan (Engine of Change)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23080b10' stroke='%23e2b15b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235ce1c6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e2b15b'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #080b10;
@@ -660,6 +661,69 @@
       background: rgba(8, 11, 16, 0.72); border-left: 3px solid var(--violet); line-height: 1.45;
     }
 
+    /* v7.0 Masterpiece UI: Bio-Audio Toggle, Reflex Pulse Strip, Custom Skill Trainer & Live Crisis Arena */
+    .btn-audio {
+      border-color: rgba(76, 196, 171, 0.35); color: var(--muted); font-size: 11.5px; padding: 6px 10px;
+    }
+    .btn-audio[aria-pressed="true"] {
+      background: rgba(76, 196, 171, 0.2); border-color: var(--teal); color: var(--teal);
+      box-shadow: 0 0 12px rgba(76, 196, 171, 0.25);
+    }
+    .reflex-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center;
+      padding: 5px 8px; border-radius: 8px; background: rgba(15, 22, 34, 0.85);
+      border: 1px solid rgba(92, 225, 198, 0.2);
+    }
+    .reflex-bar-lbl {
+      font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--teal); margin-right: 4px;
+    }
+    .custom-trainer {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      background: rgba(8, 12, 18, 0.78); border: 1px solid rgba(196, 168, 255, 0.25);
+      border-radius: 8px; padding: 8px;
+    }
+    .custom-trainer input[type="text"], .custom-trainer select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-subtle);
+      border-radius: 6px; padding: 6px 8px; font-size: 11.5px; font-family: inherit;
+    }
+    .custom-trainer input[type="text"] { flex: 1 1 190px; min-width: 150px; }
+    .custom-trainer select { flex: 0 1 180px; }
+
+    .crisis-arena {
+      background: linear-gradient(160deg, rgba(28, 16, 20, 0.92), rgba(14, 20, 30, 0.95));
+      border: 1px solid rgba(224, 90, 82, 0.42); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .crisis-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .crisis-kicker {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--crimson);
+    }
+    .crisis-clock-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .crisis-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 6px;
+      background: rgba(8, 11, 16, 0.85); border: 1px solid var(--border-subtle); color: var(--amber);
+    }
+    .crisis-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 7px;
+    }
+    .crisis-triage-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;
+      background: rgba(8, 12, 18, 0.68); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px;
+    }
+    .crisis-log {
+      font-size: 11.5px; color: #eae3d8; padding: 8px 10px; border-radius: 8px;
+      background: rgba(8, 11, 16, 0.82); border-left: 3px solid var(--crimson); line-height: 1.45;
+    }
+    .crisis-divider {
+      border: 0; border-top: 1px dashed var(--border-subtle); margin: 4px 0;
+    }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -677,6 +741,7 @@
       </div>
       <div class="nav-group">
         <span id="lv-badge" class="lv-badge">Lv 1 · Ch 2 (Spoiler-Free)</span>
+        <button type="button" id="btn-audio-toggle" class="btn btn-audio" aria-pressed="false" title="Toggle procedural Web Audio heartbeat, breath, SWR & synaptic soundscape">🔇 Bio-Audio</button>
         <a href="../index.html" class="btn">Webtoon ↗</a>
         <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener" class="btn btn-amber">Royal Road Novel ↗</a>
         <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
@@ -786,9 +851,17 @@
             <button type="button" class="cam-btn" data-cam="chest" aria-pressed="false">Heart &amp; Lungs</button>
             <button type="button" class="cam-btn" data-cam="gut" aria-pressed="false">Liver &amp; Gut</button>
             <button type="button" class="cam-btn" data-cam="brain" aria-pressed="false">3D Brain</button>
-            <button type="button" class="cam-btn" data-cam="palm" aria-pressed="false">R. Palm</button>
+            <button type="button" class="cam-btn" data-cam="palm" aria-pressed="false">R. Palm Tear</button>
             <button type="button" class="cam-btn" data-cam="forearm" aria-pressed="false">L. Forearm</button>
             <button type="button" class="cam-btn" data-cam="cell" aria-pressed="false">Micro Cell (12×)</button>
+          </div>
+
+          <!-- Live Brain -> Vagus / Brachial Nerve Reflex Pulses -->
+          <div class="reflex-bar" role="group" aria-label="Trigger Brain to Body Nerve Reflex Pulses">
+            <span class="reflex-bar-lbl">Brain → Body Pulse:</span>
+            <button type="button" class="mop-btn mop-teal" id="btn-rfx-vagal">⚡ Vagal Damp → Heart</button>
+            <button type="button" class="mop-btn mop-amber" id="btn-rfx-heal">🧬 Collagen Dispatch → R. Palm</button>
+            <button type="button" class="mop-btn mop-violet" id="btn-rfx-motor">🔥 Reflex Surge → Limbs</button>
           </div>
 
           <!-- Smooth Continuous Multi-Scale Zoom Slider -->
@@ -1156,7 +1229,7 @@
         <button type="button" role="tab" id="tab-evolve" aria-selected="true" class="tab-btn">1. Evolve Sarah</button>
         <button type="button" role="tab" id="tab-repair" aria-selected="false" class="tab-btn">2. Body &amp; Larder</button>
         <button type="button" role="tab" id="tab-mind" aria-selected="false" class="tab-btn">3. Real Mind Sim</button>
-        <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">4. Play: Day 7–8</button>
+        <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">4. Crisis Arena &amp; Story</button>
         <button type="button" role="tab" id="tab-auto" aria-selected="false" class="tab-btn">5. Autonomic &amp; Triad</button>
       </div>
 
@@ -1440,8 +1513,24 @@
               </div>
             </div>
 
+            <!-- Step 2B: Custom Skill & Memory Circuit Trainer ("Train Sarah's Weights") -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">2B. Train Sarah’s Weights — Type Any Custom Skill, Language, Alchemy, or Junk</span>
+              <div class="custom-trainer">
+                <input type="text" id="custom-engram-input" maxlength="64" placeholder="e.g., Goblin Trade Cant, Knife Parry, Phosphor Alchemy, Tavern Rumor..." aria-label="Custom skill or memory name" />
+                <select id="custom-engram-kind" aria-label="Target Brain Circuit">
+                  <option value="knowledge">Knowledge (V1 → Insula → Hippo → PFC)</option>
+                  <option value="motor">Combat / Motor Reflex (V1 → M1 → Cerebellum)</option>
+                  <option value="alchemy">Alchemy / Craft (V1 → dlPFC → Hippo)</option>
+                  <option value="garbage">Garbage Noise (Low-Salience Buffer)</option>
+                </select>
+                <button type="button" class="mop-btn mop-teal" id="btn-custom-encode">+ Encode Circuit</button>
+                <button type="button" class="mop-btn mop-amber" id="btn-myelin-cycle" title="Simulate 14 days of spaced repetition & sleep myelination using real food & DHA">⏩ 14-Day Myelinate</button>
+              </div>
+            </div>
+
             <div class="mind-feedback" id="mind-feedback">
-              Incoming perception enters posterior sensory cortex, passes Sarah’s Anterior Insula salience filter, and splits into <strong>Gold/Teal High-Value Engrams</strong> vs. <strong>Gray Garbage Noise</strong>. Run <strong>🌙 NREM SWR Replay &amp; Prune Garbage</strong> to lock perfect recall and watch 3D Microglia dissolve clutter—or zoom <strong>12×</strong> onto a living Pyramidal Neuron!
+              Incoming perception enters posterior sensory cortex, passes Sarah’s Anterior Insula salience filter, and splits into <strong>Gold/Teal High-Value Engrams</strong> vs. <strong>Gray Garbage Noise</strong>. Type your own custom skill above or run <strong>🌙 NREM SWR Replay &amp; Prune Garbage</strong>—and zoom <strong>12×</strong> onto a living Pyramidal Neuron!
             </div>
 
             <!-- Step 3: Interactive Engram Filter (Lock Perfect Memory vs Discard Garbage!) -->
@@ -1530,15 +1619,95 @@
         </div>
       </div>
 
-      <!-- TAB 3: PLAYABLE DAY 7-8 LYE BURN STALL MINI-GAME -->
+      <!-- TAB 4: LIVE INTERACTIVE SHARN CRISIS ARENA + PLAYABLE DAY 7-8 STORY -->
       <div role="tabpanel" id="panel-game" aria-labelledby="tab-game" hidden="until-found">
         <div class="panel-wrap">
+          <!-- REAL-TIME SHARN CRISIS TRIAGE ARENA (Drives 3D Body, 3D Palm, 3D Brain & Audio Live!) -->
+          <div class="crisis-arena" id="crisis-arena">
+            <div class="crisis-head">
+              <div>
+                <div class="crisis-kicker">Live Real-Time Sharn Crisis Arena — Biological Triage</div>
+                <div style="font-size:12px;color:var(--muted);">Route Sarah’s real ATP, glucose, O₂ &amp; vagal tone live—watch her 3D Body, 3D Palm, and Heartbeat react!</div>
+              </div>
+              <div class="crisis-clock-bar">
+                <span class="crisis-timer" id="cr-clock">T+00:00</span>
+                <button type="button" class="mop-btn mop-teal" id="btn-cr-toggle">▶ Start Crisis</button>
+                <button type="button" class="mop-btn" id="btn-cr-speed">1× Speed</button>
+                <button type="button" class="mop-btn" id="btn-cr-reset">↺ Reset</button>
+              </div>
+            </div>
+
+            <!-- 5 Playable Sharn Emergency Scenarios -->
+            <div class="preset-row" id="cr-scenarios" role="group" aria-label="Select Sharn Emergency">
+              <button type="button" class="chip active" data-cr="slag_palm">Ch 2 · Slag Palm Tear &amp; Crystal</button>
+              <button type="button" class="chip" data-cr="lye_burn">Ch 4 · Lye Burn &amp; Starvation</button>
+              <button type="button" class="chip" data-cr="ambush">Sharn Rain · Knife Ambush</button>
+              <button type="button" class="chip" data-cr="fever62">Ch 3 · 62-Word Fever Overload</button>
+              <button type="button" class="chip" data-cr="neurotoxin">Lower Dura · Daask Neurotoxin</button>
+            </div>
+
+            <!-- 6 Live Biological Triage Telemetry KPIs -->
+            <div class="crisis-kpi-grid">
+              <div class="metric">
+                <div class="metric-k" id="cr-obj-lbl">Palm Seal</div>
+                <div class="metric-v" id="cr-obj" style="color:var(--teal);">12%</div>
+                <div class="bar-track"><div id="cr-obj-bar" class="bar-fill" style="width:12%;background:var(--teal);"></div></div>
+              </div>
+              <div class="metric">
+                <div class="metric-k">Glycogen / ATP</div>
+                <div class="metric-v" id="cr-atp" style="color:var(--amber);">760 kcal</div>
+                <div class="bar-track"><div id="cr-atp-bar" class="bar-fill" style="width:68%;background:var(--amber);"></div></div>
+              </div>
+              <div class="metric">
+                <div class="metric-k">Core Temp</div>
+                <div class="metric-v" id="cr-temp" style="color:var(--text);">37.1°C</div>
+                <div class="metric-s" id="cr-temp-s">Safe &lt; 39.2°C</div>
+              </div>
+              <div class="metric">
+                <div class="metric-k">Heart / Cortisol</div>
+                <div class="metric-v" id="cr-bpm" style="color:var(--crimson);">118 BPM</div>
+                <div class="metric-s" id="cr-cort">Cortisol: High</div>
+              </div>
+              <div class="metric">
+                <div class="metric-k">Blood O₂ / H₂O</div>
+                <div class="metric-v" id="cr-o2" style="color:var(--cyan);">96% SpO₂</div>
+                <div class="metric-s" id="cr-h2o">H₂O: 84%</div>
+              </div>
+              <div class="metric">
+                <div class="metric-k">Arcane Crystal</div>
+                <div class="metric-v" style="color:var(--cyan);">0.000</div>
+                <div class="metric-s">1–2% Pilot INERT</div>
+              </div>
+            </div>
+
+            <!-- Real-Time Biological Priority Triage Sliders -->
+            <div class="crisis-triage-grid">
+              <div class="ctrl"><label for="cr-s-heal"><span>Tissue / Detox Priority</span><strong id="cr-v-heal">60%</strong></label><input id="cr-s-heal" type="range" min="0" max="100" step="5" value="60" /></div>
+              <div class="ctrl"><label for="cr-s-vagal"><span>Vagal Panic Damp (CN X)</span><strong id="cr-v-vagal">55%</strong></label><input id="cr-s-vagal" type="range" min="0" max="100" step="5" value="55" /></div>
+              <div class="ctrl"><label for="cr-s-cool"><span>Thermal Vent / Vasodilation</span><strong id="cr-v-cool">45%</strong></label><input id="cr-s-cool" type="range" min="0" max="100" step="5" value="45" /></div>
+            </div>
+
+            <!-- Instant Field Actions -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn mop-amber" id="btn-cr-eat">🍞 Eat Ration (+240 kcal)</button>
+              <button type="button" class="mop-btn mop-teal" id="btn-cr-water">💧 Drink Water (+18% H₂O, -0.3°C)</button>
+              <button type="button" class="mop-btn mop-violet" id="btn-cr-breath">🫁 Vagal Box-Breath (-24 BPM)</button>
+              <button type="button" class="mop-btn mop-crimson" id="btn-cr-surge">⚡ Controlled Adrenaline Burst</button>
+            </div>
+
+            <div class="crisis-log" id="cr-log">
+              <strong>Ch 2 · Slag Palm Tear &amp; Maren’s Pink Crystal:</strong> Press <strong>▶ Start Crisis</strong> to route Sarah’s real biochemistry live. Seal the 2-inch slag laceration to 100%, damp her pulse below 72 BPM before Maren’s crystal touches her wrist, and never drop below 350 kcal (AMPK Stall)!
+            </div>
+          </div>
+
+          <hr class="crisis-divider" />
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:800;">Playable Survival Pilot · Season 1 (Ep 7–8)</div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:800;">Story Mode · Season 1 (Ep 7–8 Narrative Run)</div>
               <div style="font-size:12.5px;color:var(--muted);">Survive 34 hours with a 4-inch potash lye burn using real Sharn groceries, kiln warmth, and OpSec.</div>
             </div>
-            <button type="button" id="btn-game-reset" class="btn btn-sm">Restart Run ↺</button>
+            <button type="button" id="btn-game-reset" class="btn btn-sm">Restart Story ↺</button>
           </div>
 
           <div class="game-hud">
@@ -1595,7 +1764,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v6.0 · Zoomable 3D Female Body, Living 3D Brain, Neurogenesis &amp; Cell Mind-Map) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v7.0 Masterpiece · 3D Body &amp; Palm Healing, Sculpted 3D Brain, Custom Weight Trainer, Sharn Crisis Arena &amp; Bio-Audio) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -1620,8 +1789,10 @@
   <script type="module">
     import { createSarah3D } from './sarah3d.js';
     import { createSarahBrain3D } from './sarahBrain3D.js';
+    import { createSarahAudio } from './sarahAudio.js';
 
     const el = (id) => document.getElementById(id);
+    const bioAudio = createSarahAudio();
     let novelMode = new URLSearchParams(location.search).get('mode') === 'novel';
     let currentView = '3d'; // '3d' | 'body' | 'brain' | 'cell'
     let brainState = 'research'; // 'research' | 'threat' | 'sws' | 'rem' | 'recon'
@@ -1688,7 +1859,8 @@
       if (focus) tab.focus();
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (tab.id === 'tab-mind') setLeftView('brain');
-      else if (tab.id === 'tab-repair' || tab.id === 'tab-game') setLeftView('body');
+      else if (tab.id === 'tab-game') setLeftView('3d');
+      else if (tab.id === 'tab-repair') setLeftView('body');
     }
 
     tabs.forEach((tab, idx) => {
@@ -1712,7 +1884,12 @@
     function push3DState() {
       const hasEvo = typeof evo !== 'undefined' && typeof getEvoStats === 'function';
       const st = hasEvo ? getEvoStats() : { myelinMs: 38, restBpm: 56 };
-      const isStall = cellState === 'stall' || (hasEvo && evo.kcalBank < 400);
+      const hasCrisis = typeof crisisSim !== 'undefined';
+      const crisisStall = hasCrisis && crisisSim.running && crisisSim.atp < 350;
+      const isStall = cellState === 'stall' || (hasEvo && evo.kcalBank < 400) || crisisStall;
+      const palmHealPct = (hasCrisis && (crisisSim.running || crisisSim.elapsed > 0))
+        ? crisisSim.obj
+        : (hasEvo && evo.evolved.has('scarless_c3') ? 94 : 42);
       if (sarah3d) {
         sarah3d.updateState({
           bpm: currentBpm,
@@ -1721,6 +1898,7 @@
           pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.35,
           ironCore: el('m-core') ? el('m-core').checked : true,
           isStall,
+          palmHealPct,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
         });
@@ -1736,6 +1914,12 @@
           garbageRatio: live.length ? garb / live.length : 0
         });
       }
+      bioAudio.updatePhysiology({
+        bpm: currentBpm,
+        brainMode: brainState,
+        isStall,
+        crisisActive: hasCrisis && crisisSim.running
+      });
     }
 
     function initSarah3D() {
@@ -1770,12 +1954,14 @@
           onSelectEngram: (eid) => {
             if (typeof inspectEngram === 'function') inspectEngram(eid);
           },
+          onSynapticSpike: (pitch) => bioAudio.playSynapticSpike(pitch),
           onZoomChange: (zx, isNeuron) => {
             el('zoom-b3d-slider').value = String(zx);
             const lbl = isNeuron ? '12× LIVING NEURON & SYNAPSES'
                       : zx >= 4.5 ? 'HIPPOCAMPUS & ENGRAM WEB'
                       : 'WHOLE 3D BRAIN';
             el('zoom-b3d-pill').textContent = `${zx.toFixed(1)}× · ${lbl}`;
+            bioAudio.updatePhysiology({ isNeuronZoom: isNeuron });
           }
         });
         if (typeof mindSim !== 'undefined') brain3d.rebuildEngramGraph(mindSim.engrams);
@@ -3873,6 +4059,7 @@
         }
       });
       setMindFeedback(`<strong>⚡ 3-FACTOR STDP REWIRING COMPLETE:</strong> Useful synapses thickened (LTP) and myelin speed climbed to <strong>${mindSim.myelinMs} m/s</strong>, while untagged garbage synapses shrank via LTD (-85 kcal from food). Zoom <strong>12×</strong> to see swollen Gold spines & thicker Myelin!`, 'var(--teal)');
+      bioAudio.playSynapticSpike(1.2);
       syncBrain3DNow();
       renderEvolutionUI();
     });
@@ -3900,6 +4087,8 @@
         brain3d.triggerSWRWave();
         if (garbageTargets.length) brain3d.spawnMicrogliaSweep(garbageTargets);
       }
+      bioAudio.playSWRChime();
+      if (prunedNow > 0) bioAudio.playMicrogliaPrune();
       setMindFeedback(`<strong>🌙 45-MIN NREM SWR REPLAY &amp; MICROGLIAL PRUNING:</strong> ~4,050 sharp-wave ripples locked all high-value engrams to <strong>99–100% Perfect Recall</strong> while 3D Microglia dissolved <strong>${prunedNow} garbage engram(s)</strong> (-140 kcal food, +0.4 L cistern water).`, 'var(--amber)');
       syncBrain3DNow();
       renderEvolutionUI();
@@ -3923,6 +4112,7 @@
         status: 'newborn', weight: 82, retention: 94, immutable: false, pruned: false
       });
       if (brain3d) { brain3d.spawnNeurogenesisBurst(8); brain3d.flyTo('hippo'); }
+      bioAudio.playNeurogenesisChime();
       setMindFeedback(`<strong>🌱 ADULT NEUROGENESIS (DENTATE GYRUS):</strong> Cleared senescent cells (now <strong>${mindSim.senescentPct}%</strong>) and spawned <strong>+4,200 glowing cyan Neural Stem Cells</strong> migrating into fresh pattern-separation slots (-2.5g DHA, -8g AA from real food). Zero old memories overwritten!`, 'var(--cyan)');
       syncBrain3DNow();
       renderEvolutionUI();
@@ -3933,6 +4123,7 @@
       brainState = 'rem';
       document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bstate === 'rem')));
       if (brain3d) brain3d.flyTo('visual');
+      bioAudio.playSWRChime();
       setMindFeedback(`<strong>✨ REM GENERATIVE IMAGINATION (LC SILENT · 0.1 Hz NE):</strong> Norepinephrine drops near zero so V1/V2 Visual Cortex and Parietal 3D Grid safely cross-link distant Gold/Teal engrams to simulate novel chemistry and tactics without anxiety.`, 'var(--violet)');
       push3DState();
       updateMind();
@@ -3948,14 +4139,387 @@
           en.status = 'decoupled'; en.region = 'Factual Truth Kept (Fear Muted)'; en.retention = 100; fixed++;
         }
       });
+      bioAudio.playVagalCalm();
       setMindFeedback(fixed
         ? `<strong>🛡 vmPFC → ITC RECONSOLIDATION COMPLETE:</strong> Decoupled <strong>${fixed} trauma loop(s)</strong>—Sarah retains <strong>100% factual memory</strong> (in Gold) while severing involuntary amygdala panic &amp; motor freeze.`
         : `<strong>🛡 NO ACTIVE TRAUMA HIJACKS:</strong> Click <em>+ Trauma Flashback</em> above to test how Sarah keeps 100% factual truth while suppressing involuntary panic.`, 'var(--amber)');
       syncBrain3DNow();
     });
 
+    // =========================================================================
+    // v7.0 MASTERPIECE: OPT-IN BIO-AUDIO, BRAIN->BODY REFLEX PULSES,
+    // CUSTOM SKILL/MEMORY TRAINER & LIVE INTERACTIVE SHARN CRISIS ARENA
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    // 1. Procedural Bio-Audio Toggle (Opt-In, Muted by Default)
+    el('btn-audio-toggle').addEventListener('click', () => {
+      const on = bioAudio.toggle();
+      const b = el('btn-audio-toggle');
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? '🔊 Bio-Audio ON' : '🔇 Bio-Audio';
+      push3DState();
+    });
+
+    // 2. Live Brain -> Vagus / Brachial Nerve Reflex Pulses on 3D Body
+    el('btn-rfx-vagal').addEventListener('click', () => {
+      if (currentView !== '3d') setLeftView('3d');
+      currentBpm = Math.max(48, Math.min(currentBpm, 56));
+      currentEkgMode = 'calm';
+      if (sarah3d) { sarah3d.triggerReflexPulse('vagal_damp'); sarah3d.flyTo('chest'); }
+      bioAudio.playVagalCalm();
+      el('wave-label').textContent = `${currentBpm} BPM · VAGAL DAMP PULSE (CN X)`;
+      el('insp-title').textContent = 'Vagus Nerve (CN X) — Live Parasympathetic Clamp';
+      el('insp-stat').textContent = `${currentBpm} BPM · LC Gain Damped`;
+      el('insp-text').textContent = 'Descending vagal acetylcholine wave fired from Sarah’s brainstem directly to the SA node, clamping resting pulse steady without arcane output.';
+      push3DState();
+    });
+
+    el('btn-rfx-heal').addEventListener('click', () => {
+      if (currentView !== '3d') setLeftView('3d');
+      activeOrgan = 'palm';
+      if (sarah3d) { sarah3d.triggerReflexPulse('heal_dispatch'); sarah3d.flyTo('palm'); }
+      bioAudio.playSynapticSpike(1.05);
+      el('insp-title').textContent = 'Right Palm — 3D Scarless Collagen III → I Weaving';
+      el('insp-stat').textContent = 'Vmem: -44 mV · 0% Scar Fibrosis';
+      el('insp-text').textContent = 'Brachial trophic signal + hyperemia capillary flush driving cross-lacing Collagen III → I fibers across the 2-inch slag tear strictly from dietary amino acids.';
+      push3DState();
+    });
+
+    el('btn-rfx-motor').addEventListener('click', () => {
+      if (currentView !== '3d') setLeftView('3d');
+      if (sarah3d) { sarah3d.triggerReflexPulse('motor_reflex'); sarah3d.flyTo('full'); }
+      bioAudio.playSynapticSpike(1.45);
+      el('insp-title').textContent = 'Cortico-Spinal & Cerebellar Reflex Surge';
+      el('insp-stat').textContent = `Myelin: ${Math.max(mindSim.myelinMs, getEvoStats().myelinMs)} m/s`;
+      el('insp-text').textContent = 'High-velocity saltatory motor command racing down myelinated brachial & sciatic tracts—no glowing aura, pure biophysical nerve conduction.';
+      push3DState();
+    });
+
+    // 3. Custom Skill & Memory Circuit Trainer ("Train Sarah's Weights")
+    function encodeCustomCircuit() {
+      ensureBrainView();
+      const inp = el('custom-engram-input');
+      const kind = el('custom-engram-kind').value;
+      const raw = (inp.value || '').trim();
+      const label = escapeHtml(raw || (kind === 'motor' ? 'Left-Hand Dagger Parry' : kind === 'alchemy' ? 'Zinc-Sulfur Lantern Mix' : kind === 'garbage' ? 'Overheard Toll Argument' : 'Lower Dura Alley Map'));
+
+      const cfgMap = {
+        knowledge: { anchor: 'vocab', region: 'V1 → Insula → Hippo → PFC', status: 'perfect', circuit: ['visual', 'insula', 'hippo', 'pfc'], col: 0xe2b15b },
+        motor:     { anchor: 'footwork', region: 'V1 → M1 → Cerebellum Reflex', status: 'perfect', circuit: ['visual', 'parietal', 'cerebellum'], col: 0x5ce1c6 },
+        alchemy:   { anchor: 'chem', region: 'V1 → dlPFC → Hippocampus', status: 'perfect', circuit: ['visual', 'pfc', 'hippo'], col: 0x74f0ff },
+        garbage:   { anchor: 'noise1', region: 'Low-Salience Trash Buffer', status: 'garbage', circuit: ['visual', 'insula', 'amygdala'], col: 0x7a8594 }
+      };
+      const cfg = cfgMap[kind] || cfgMap.knowledge;
+
+      mindSim.engrams.push({
+        id: `e_cust_${++engramSeq}`,
+        name: label,
+        anchor: cfg.anchor,
+        region: cfg.region,
+        status: cfg.status,
+        weight: cfg.status === 'garbage' ? 42 : 80,
+        retention: cfg.status === 'garbage' ? 35 : 88,
+        immutable: false,
+        pruned: false
+      });
+
+      if (brain3d) brain3d.pulseCircuit(cfg.circuit, cfg.col);
+      bioAudio.playSynapticSpike(cfg.status === 'garbage' ? 0.72 : 1.28);
+      setMindFeedback(`<strong>CUSTOM CIRCUIT ENCODED:</strong> <em>${label}</em> routed live along <strong>${cfg.region}</strong>. Click <strong>⏩ 14-Day Myelinate</strong> to compress it into ultra-fast myelin &amp; prune junk!`, cfg.status === 'garbage' ? 'var(--crimson)' : 'var(--teal)');
+      inp.value = '';
+      syncBrain3DNow();
+    }
+
+    el('btn-custom-encode').addEventListener('click', encodeCustomCircuit);
+    el('custom-engram-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); encodeCustomCircuit(); }
+    });
+
+    el('btn-myelin-cycle').addEventListener('click', () => {
+      ensureBrainView();
+      if (evo.dhaG < 2.0) {
+        setMindFeedback('<strong>DHA LIPID SHORTAGE:</strong> 14-day oligodendrocyte myelination needs at least 2.0 g dietary Omega-3 DHA (herring/fish oil) to wrap thicker myelin sheaths!', 'var(--crimson)');
+        return;
+      }
+      evo.dhaG = Math.max(0.5, +(evo.dhaG - 2.0).toFixed(1));
+      evo.kcalBank = Math.max(220, evo.kcalBank - 180);
+      evo.day += 14;
+      mindSim.myelinMs = Math.min(105, mindSim.myelinMs + 12);
+
+      let compiled = 0, pruned = 0;
+      mindSim.engrams.forEach(en => {
+        if (en.pruned) return;
+        if (en.status === 'garbage') { en.pruned = true; pruned++; mindSim.prunedCount++; }
+        else if (!en.immutable) {
+          en.weight = Math.min(100, en.weight + 14);
+          en.retention = Math.min(100, Math.max(99, en.retention + 10));
+          if (en.region.includes('Cerebellum') || en.anchor === 'footwork') {
+            en.region = `Compiled Reflex (${mindSim.myelinMs} m/s)`;
+          }
+          compiled++;
+        }
+      });
+
+      if (brain3d) {
+        brain3d.triggerSWRWave();
+        brain3d.pulseCircuit(['visual', 'parietal', 'cerebellum'], 0x74f0ff);
+        brain3d.pulseCircuit(['hippo', 'pfc', 'insula'], 0xe2b15b);
+      }
+      bioAudio.playSWRChime();
+      if (pruned > 0) bioAudio.playMicrogliaPrune();
+      setMindFeedback(`<strong>⏩ 14-DAY MYELINATION &amp; SLEEP CONSOLIDATION (+14 Days):</strong> Oligodendrocytes wrapped thicker myelin sheaths (<strong>${mindSim.myelinMs} m/s</strong>), locked <strong>${compiled} skill/memory circuits</strong> into reflex speed, and pruned <strong>${pruned} garbage trace(s)</strong> (-2.0g DHA, -180 kcal food). Zoom <strong>12×</strong> to see thickened sheaths!`, 'var(--amber)');
+      syncBrain3DNow();
+      renderEvolutionUI();
+    });
+
+    // 4. LIVE INTERACTIVE SHARN CRISIS ARENA (Real-Time Biological Triage!)
+    const CRISIS_SCENARIOS = {
+      slag_palm: {
+        name: 'Ch 2 · Slag Palm Tear & Maren’s Pink Crystal',
+        objLabel: 'Palm Seal',
+        cam: 'palm',
+        init: { obj: 12, atp: 780, temp: 37.1, bpm: 124, o2: 96, h2o: 84, cort: 76 },
+        intro: '<strong>Ch 2 · Slag Palm Tear &amp; Maren’s Pink Crystal:</strong> Press <strong>▶ Start Crisis</strong> to route real biochemistry live. Seal the 2-inch slag cut to 100%, keep heart damped below 75 BPM, and never drop under 350 kcal (AMPK Stall)!',
+        win: '<strong>SURVIVED &amp; PASSED CRYSTAL TEST!</strong> Sarah’s right palm knit scarlessly via Collagen III → I, her resting pulse held steady, and Maren’s pink detection crystal stayed <strong>0.000 INERT</strong>.'
+      },
+      lye_burn: {
+        name: 'Ch 4 · Caustic Lye Burn & Caloric Stall',
+        objLabel: 'Burn Seal',
+        cam: 'forearm',
+        init: { obj: 8, atp: 490, temp: 36.7, bpm: 108, o2: 95, h2o: 72, cort: 68 },
+        intro: '<strong>Ch 4 · Caustic Lye Burn &amp; Starvation Stall:</strong> Glycogen starts dangerously low (490 kcal)! Eat rations before crossing the 350 kcal AMPK cold-stall cliff while sealing the 4-inch potash burn.',
+        win: '<strong>METABOLIC STALL AVERTED!</strong> Balanced food calories and steady thermal venting sealed the caustic burn without triggering hypothermic AMPK shutdown.'
+      },
+      ambush: {
+        name: 'Sharn Rain · Knife Ambush & Cortisol Spike',
+        objLabel: 'Hemostasis',
+        cam: 'chest',
+        init: { obj: 15, atp: 860, temp: 37.0, bpm: 152, o2: 92, h2o: 86, cort: 94 },
+        intro: '<strong>Sharn Rain · Knife Ambush:</strong> Adrenaline surged to 152 BPM! Clamp the Locus Coeruleus with Vagal Panic Damp &amp; Box-Breath so Sarah moves cleanly instead of freezing, while sealing bleeding.',
+        win: '<strong>AMBUSH NEUTRALIZED!</strong> Descending vagal tone crushed the panic spiral, myelinated reflexes fired cleanly, and rapid hemostasis stopped blood loss.'
+      },
+      fever62: {
+        name: 'Ch 3 · 62-Word Fever-Nap Overload',
+        objLabel: '62-Word Lock',
+        cam: 'brain',
+        init: { obj: 10, atp: 720, temp: 38.0, bpm: 92, o2: 97, h2o: 66, cort: 52 },
+        intro: '<strong>Ch 3 · 62-Word Fever-Nap Overload:</strong> 1.4 Hz Hippocampal SWR replay is generating intense heat &amp; CSF dehydration! Raise Thermal Venting and Drink Water so core temp stays under 39.2°C!',
+        win: '<strong>62 COMMON WORDS LOCKED AT 99.6% RECALL!</strong> Glymphatic fluid balance held, core temperature stayed below heatstroke, and Sarah woke clear-headed.'
+      },
+      neurotoxin: {
+        name: 'Lower Dura · Daask Neurotoxin & Hypoxia',
+        objLabel: 'CYP450 Detox',
+        cam: 'gut',
+        init: { obj: 10, atp: 820, temp: 37.3, bpm: 138, o2: 88, h2o: 78, cort: 84 },
+        intro: '<strong>Lower Dura · Daask Neurotoxin:</strong> Hepatic CYP450 clearance burns heavy ATP and O₂! Balance Detox Priority against Vagal Calm so Blood O₂ never collapses below 78%.',
+        win: '<strong>NEUROTOXIN CLEARED!</strong> Hepatic P450 enzymes neutralized the Daask compound while Sarah protected cerebral oxygenation and her Constitutional Iron Core.'
+      }
+    };
+
+    const crisisSim = {
+      id: 'slag_palm',
+      running: false,
+      speed: 1,
+      elapsed: 0,
+      timer: null,
+      obj: 12, atp: 780, temp: 37.1, bpm: 124, o2: 96, h2o: 84, cort: 76,
+      outcome: null
+    };
+
+    function renderCrisisUI(msg, borderCol) {
+      const sc = CRISIS_SCENARIOS[crisisSim.id];
+      const mm = String(Math.floor(crisisSim.elapsed / 60)).padStart(2, '0');
+      const ss = String(crisisSim.elapsed % 60).padStart(2, '0');
+      el('cr-clock').textContent = `T+${mm}:${ss}`;
+      el('cr-obj-lbl').textContent = sc.objLabel;
+      el('cr-obj').textContent = `${Math.round(crisisSim.obj)}%`;
+      el('cr-obj-bar').style.width = `${Math.min(100, Math.round(crisisSim.obj))}%`;
+      el('cr-atp').textContent = `${Math.round(crisisSim.atp)} kcal`;
+      el('cr-atp').style.color = crisisSim.atp < 350 ? 'var(--cyan)' : 'var(--amber)';
+      el('cr-atp-bar').style.width = `${Math.max(4, Math.min(100, Math.round(crisisSim.atp / 12)))}%`;
+      el('cr-atp-bar').style.background = crisisSim.atp < 350 ? 'var(--cyan)' : 'var(--amber)';
+      el('cr-temp').textContent = `${crisisSim.temp.toFixed(1)}°C`;
+      el('cr-temp').style.color = crisisSim.temp >= 39.0 ? 'var(--crimson)' : (crisisSim.temp <= 35.8 ? 'var(--cyan)' : 'var(--text)');
+      el('cr-temp-s').textContent = crisisSim.temp >= 39.0 ? 'HYPERTHERMIA RISK!' : (crisisSim.atp < 350 ? 'AMPK COLD STALL' : 'Safe < 39.2°C');
+      el('cr-bpm').textContent = `${Math.round(crisisSim.bpm)} BPM`;
+      el('cr-bpm').style.color = crisisSim.bpm > 115 ? 'var(--crimson)' : (crisisSim.bpm < 78 ? 'var(--teal)' : 'var(--amber)');
+      el('cr-cort').textContent = crisisSim.cort > 70 ? 'Cortisol: Spike' : (crisisSim.cort > 40 ? 'Cortisol: Guarded' : 'Cortisol: Damped');
+      el('cr-o2').textContent = `${Math.round(crisisSim.o2)}% SpO₂`;
+      el('cr-h2o').textContent = `H₂O: ${Math.round(crisisSim.h2o)}%`;
+      el('btn-cr-toggle').textContent = crisisSim.running ? '⏸ Pause Crisis' : (crisisSim.outcome ? '▶ Replay Crisis' : '▶ Start Crisis');
+
+      if (msg) {
+        const log = el('cr-log');
+        log.innerHTML = msg;
+        if (borderCol) log.style.borderLeftColor = borderCol;
+      }
+
+      // Sync live Crisis vitals directly to Sarah's 3D Body, EKG waveform & Bio-Audio!
+      if (crisisSim.running || crisisSim.elapsed > 0) {
+        currentBpm = Math.round(crisisSim.bpm);
+        currentEkgMode = crisisSim.bpm > 125 ? 'panic' : (crisisSim.bpm > 80 ? 'damped' : 'calm');
+        if (currentView !== 'brain') {
+          el('wave-label').textContent = `${currentBpm} BPM · LIVE CRISIS TRIAGE`;
+        }
+        push3DState();
+      }
+    }
+
+    function loadCrisisScenario(id) {
+      stopCrisisClock();
+      crisisSim.id = id;
+      const sc = CRISIS_SCENARIOS[id] || CRISIS_SCENARIOS.slag_palm;
+      Object.assign(crisisSim, sc.init, { elapsed: 0, outcome: null, running: false });
+      document.querySelectorAll('#cr-scenarios .chip').forEach(c => c.classList.toggle('active', c.dataset.cr === id));
+      if (sarah3d && currentView === '3d') sarah3d.flyTo(sc.cam);
+      renderCrisisUI(sc.intro, 'var(--crimson)');
+    }
+
+    function stopCrisisClock() {
+      crisisSim.running = false;
+      if (crisisSim.timer) { clearInterval(crisisSim.timer); crisisSim.timer = null; }
+    }
+
+    function stepCrisisTick() {
+      if (!crisisSim.running) return;
+      const pHeal = +el('cr-s-heal').value / 100;
+      const pVagal = +el('cr-s-vagal').value / 100;
+      const pCool = +el('cr-s-cool').value / 100;
+      const sc = CRISIS_SCENARIOS[crisisSim.id];
+
+      crisisSim.elapsed += 1;
+      const stalled = crisisSim.atp < 350;
+
+      // 1. Real metabolic & thermodynamic rate balance
+      const healRate = stalled ? 0.4 : (1.5 + pHeal * 5.2) * (crisisSim.o2 / 96) * (crisisSim.h2o > 45 ? 1.0 : 0.55);
+      crisisSim.obj = Math.min(100, crisisSim.obj + healRate);
+
+      // ATP burn from repair + fever + panic (98-99% food, strict!)
+      const atpBurn = (stalled ? 3 : (8 + pHeal * 18)) + (crisisSim.cort > 70 ? 6 : 2);
+      crisisSim.atp = Math.max(160, crisisSim.atp - atpBurn);
+
+      // Core temperature: metabolic repair heat vs evaporative cooling
+      const heatGen = (stalled ? -0.06 : 0.04 + pHeal * 0.14) + (crisisSim.id === 'fever62' ? 0.06 : 0);
+      const coolOut = pCool * 0.16 * (crisisSim.h2o > 35 ? 1.0 : 0.35);
+      crisisSim.temp = Math.max(35.2, Math.min(40.2, crisisSim.temp + heatGen - coolOut));
+
+      // Hydration & Blood O2
+      crisisSim.h2o = Math.max(20, crisisSim.h2o - (0.5 + pCool * 1.4 + (crisisSim.id === 'fever62' ? 0.8 : 0)));
+      const o2Drag = (crisisSim.id === 'neurotoxin' ? 1.3 : 0.4) + (crisisSim.bpm > 140 ? 0.6 : 0);
+      const o2Gain = pVagal * 1.45 + 0.35;
+      crisisSim.o2 = Math.max(70, Math.min(99, crisisSim.o2 + o2Gain - o2Drag));
+
+      // Cortisol & Heart Rate (Vagal Panic Damp pulls BPM down!)
+      const cortDrift = (crisisSim.id === 'ambush' ? 2.5 : 1.0) - pVagal * 4.8;
+      crisisSim.cort = Math.max(12, Math.min(100, crisisSim.cort + cortDrift));
+      const targetBpm = 54 + crisisSim.cort * 0.88 + (crisisSim.temp - 37.0) * 14 - pVagal * 18;
+      crisisSim.bpm = Math.max(46, Math.min(172, crisisSim.bpm + (targetBpm - crisisSim.bpm) * 0.32));
+
+      // Visual 3D nerve & collagen pulses every 3 ticks
+      if (sarah3d && crisisSim.elapsed % 3 === 0) {
+        sarah3d.triggerReflexPulse(pVagal > 0.6 ? 'vagal_damp' : 'heal_dispatch');
+      }
+
+      // Check win / critical failure states
+      if (crisisSim.obj >= 100) {
+        stopCrisisClock();
+        crisisSim.outcome = 'win';
+        bioAudio.playNeurogenesisChime();
+        renderCrisisUI(sc.win, 'var(--teal)');
+        return;
+      }
+      if (crisisSim.temp >= 39.6) {
+        stopCrisisClock();
+        crisisSim.outcome = 'fail';
+        bioAudio.playCrisisAlert();
+        renderCrisisUI('<strong>HYPERTHERMIC ABORT (39.6°C)!</strong> Repair waste heat outran evaporative cooling. Raise <em>Thermal Venting</em> and click <strong>💧 Drink Water</strong> earlier!', 'var(--crimson)');
+        return;
+      }
+      if (crisisSim.o2 <= 76) {
+        stopCrisisClock();
+        crisisSim.outcome = 'fail';
+        bioAudio.playCrisisAlert();
+        renderCrisisUI('<strong>HYPOXIA BLACKOUT (76% SpO₂)!</strong> Cerebral O₂ dropped too low. Raise <em>Vagal Panic Damp</em> and use <strong>🫁 Vagal Box-Breath</strong> to stabilize breathing!', 'var(--crimson)');
+        return;
+      }
+
+      const statusNote = stalled
+        ? '<strong>🧊 AMPK COLD STALL (&lt;350 kcal):</strong> Glycogen depleted! Tissue repair dropped to near-zero—click <strong>🍞 Eat Ration</strong> immediately!'
+        : crisisSim.temp >= 38.8
+          ? '<strong>🔥 FEVER WARNING:</strong> Metabolic heat climbing fast—raise <em>Thermal Venting</em> or <strong>💧 Drink Water</strong>!'
+          : `<strong>LIVE TRIAGE RUNNING:</strong> ${sc.objLabel} at <strong>${Math.round(crisisSim.obj)}%</strong> · Core ${crisisSim.temp.toFixed(1)}°C · ${Math.round(crisisSim.bpm)} BPM · Arcane Crystal <strong>0.000 INERT</strong>.`;
+      renderCrisisUI(statusNote, stalled ? 'var(--cyan)' : (crisisSim.temp >= 38.8 ? 'var(--crimson)' : 'var(--amber)'));
+    }
+
+    function startCrisisClock() {
+      if (crisisSim.outcome) loadCrisisScenario(crisisSim.id);
+      if (currentView !== '3d') setLeftView('3d');
+      crisisSim.running = true;
+      if (sarah3d) sarah3d.flyTo(CRISIS_SCENARIOS[crisisSim.id].cam);
+      bioAudio.playCrisisAlert();
+      if (crisisSim.timer) clearInterval(crisisSim.timer);
+      crisisSim.timer = setInterval(stepCrisisTick, crisisSim.speed === 3 ? 340 : 1000);
+      renderCrisisUI(`<strong>CRISIS ACTIVE:</strong> ${CRISIS_SCENARIOS[crisisSim.id].name} — adjust triage sliders &amp; field actions in real time!`, 'var(--crimson)');
+    }
+
+    document.querySelectorAll('#cr-scenarios .chip').forEach(btn => {
+      btn.addEventListener('click', () => loadCrisisScenario(btn.dataset.cr));
+    });
+    el('btn-cr-toggle').addEventListener('click', () => {
+      if (crisisSim.running) { stopCrisisClock(); renderCrisisUI('<strong>PAUSED:</strong> Inspect Sarah’s 3D anatomy or adjust triage sliders, then resume.', 'var(--amber)'); }
+      else startCrisisClock();
+    });
+    el('btn-cr-speed').addEventListener('click', () => {
+      crisisSim.speed = crisisSim.speed === 1 ? 3 : 1;
+      el('btn-cr-speed').textContent = `${crisisSim.speed}× Speed`;
+      if (crisisSim.running) {
+        clearInterval(crisisSim.timer);
+        crisisSim.timer = setInterval(stepCrisisTick, crisisSim.speed === 3 ? 340 : 1000);
+      }
+    });
+    el('btn-cr-reset').addEventListener('click', () => loadCrisisScenario(crisisSim.id));
+
+    ['heal', 'vagal', 'cool'].forEach(k => {
+      el(`cr-s-${k}`).addEventListener('input', () => {
+        el(`cr-v-${k}`).textContent = `${el(`cr-s-${k}`).value}%`;
+      });
+    });
+
+    el('btn-cr-eat').addEventListener('click', () => {
+      crisisSim.atp = Math.min(1200, crisisSim.atp + 240);
+      bioAudio.playSynapticSpike(0.95);
+      renderCrisisUI('<strong>🍞 RATION DIGESTED (+240 kcal):</strong> Glucose &amp; amino acids restored—AMPK stall lifted so mTORC1 tissue repair resumes!', 'var(--amber)');
+    });
+    el('btn-cr-water').addEventListener('click', () => {
+      crisisSim.h2o = Math.min(100, crisisSim.h2o + 18);
+      crisisSim.temp = Math.max(36.4, crisisSim.temp - 0.3);
+      bioAudio.playVagalCalm(0.6);
+      renderCrisisUI('<strong>💧 CISTERN WATER (+18% H₂O, -0.3°C):</strong> Evaporative sweat cooling and glymphatic CSF pressure stabilized.', 'var(--teal)');
+    });
+    el('btn-cr-breath').addEventListener('click', () => {
+      crisisSim.bpm = Math.max(52, crisisSim.bpm - 24);
+      crisisSim.cort = Math.max(14, crisisSim.cort - 22);
+      crisisSim.o2 = Math.min(99, crisisSim.o2 + 4);
+      if (sarah3d) sarah3d.triggerReflexPulse('vagal_damp');
+      bioAudio.playVagalCalm();
+      renderCrisisUI('<strong>🫁 VAGAL BOX-BREATH (-24 BPM):</strong> Slow diaphragmatic exhale fired CN X vagal pulse directly to Sarah’s heart and calmed LC cortisol.', 'var(--violet)');
+    });
+    el('btn-cr-surge').addEventListener('click', () => {
+      crisisSim.obj = Math.min(100, crisisSim.obj + 14);
+      crisisSim.atp = Math.max(160, crisisSim.atp - 75);
+      crisisSim.bpm = Math.min(168, crisisSim.bpm + 22);
+      crisisSim.temp = Math.min(40.0, crisisSim.temp + 0.35);
+      if (sarah3d) sarah3d.triggerReflexPulse('adrenaline');
+      bioAudio.playSynapticSpike(1.5);
+      renderCrisisUI('<strong>⚡ CONTROLLED ADRENALINE BURST (+14% Progress):</strong> Mobilized hepatic glycogen for rapid repair/reflexes at real caloric &amp; thermal cost (-75 kcal, +0.35°C).', 'var(--crimson)');
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
+    loadCrisisScenario('slag_palm');
     renderMindLab();
     let restored = false;
     try {
