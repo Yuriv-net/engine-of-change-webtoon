@@ -707,6 +707,17 @@ export function createSarah3D(container, callbacks = {}) {
     collagenFibers.push(fib);
   }
 
+  // 24 Live Capillary Micro-Flow RBCs swirling around Right-Palm hyperemia healing bed!
+  const CAP_COUNT = 24;
+  const capPos = new Float32Array(CAP_COUNT * 3);
+  const capGeo = new THREE.BufferGeometry();
+  capGeo.setAttribute('position', new THREE.BufferAttribute(capPos, 3));
+  const capMat = new THREE.PointsMaterial({
+    color: 0xff6e63, size: 0.0045, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const palmCapPoints = new THREE.Points(capGeo, capMat);
+  palmWoundGroup.add(palmCapPoints);
+
   // Live Brain -> Vagus Nerve -> Heart / Hands Reflex Pulses!
   const gReflexPulses = new THREE.Group();
   world.add(gReflexPulses);
@@ -755,12 +766,50 @@ export function createSarah3D(container, callbacks = {}) {
   const cellMem = tagPick(new THREE.Mesh(new THREE.SphereGeometry(1.0, 36, 28), cellMemMat), 'cell', 'vmem');
   gMicro.add(cellMem);
 
-  // 3D Nucleus + Spinning Multi-TP53 Proofreading Ring + Double Helix
+  // 3D Translucent Nucleus + Animated 3D DNA Double-Helix + Multi-TP53 Proofreading Scanners!
   const nucMesh = tagPick(new THREE.Mesh(
-    new THREE.SphereGeometry(0.36, 26, 20),
-    new THREE.MeshStandardMaterial({ color: 0xc4a8ff, emissive: 0x4a2e85, emissiveIntensity: 0.65, transparent: true, opacity: 0.78 })
+    new THREE.SphereGeometry(0.38, 26, 20),
+    new THREE.MeshStandardMaterial({ color: 0xc4a8ff, emissive: 0x4a2e85, emissiveIntensity: 0.55, transparent: true, opacity: 0.30, depthWrite: false })
   ), 'cell', 'nucleus');
   gMicro.add(nucMesh);
+
+  // Twin-strand 3D DNA Double-Helix inside the Nucleus
+  const dnaGroup = new THREE.Group();
+  const strandPtsA = [], strandPtsB = [];
+  const HELIX_R = 0.115, HELIX_H = 0.52;
+  for (let i = 0; i <= 24; i++) {
+    const f = i / 24;
+    const ang = f * Math.PI * 3.6;
+    const y = (f - 0.5) * HELIX_H;
+    strandPtsA.push([Math.cos(ang) * HELIX_R, y, Math.sin(ang) * HELIX_R]);
+    strandPtsB.push([Math.cos(ang + Math.PI) * HELIX_R, y, Math.sin(ang + Math.PI) * HELIX_R]);
+  }
+  const dnaStrandMatA = new THREE.MeshStandardMaterial({ color: 0x74f0ff, emissive: 0x2689a3, emissiveIntensity: 0.9 });
+  const dnaStrandMatB = new THREE.MeshStandardMaterial({ color: 0xd9c2ff, emissive: 0x6f42c1, emissiveIntensity: 0.9 });
+  dnaGroup.add(makeTube(strandPtsA, 0.015, dnaStrandMatA, 32, 6).mesh);
+  dnaGroup.add(makeTube(strandPtsB, 0.015, dnaStrandMatB, 32, 6).mesh);
+  // 12 Color-coded Base-Pair Rungs (A-T gold / G-C teal)
+  const rungMatAT = new THREE.MeshBasicMaterial({ color: 0xe2b15b });
+  const rungMatGC = new THREE.MeshBasicMaterial({ color: 0x4cc4ab });
+  for (let i = 1; i <= 12; i++) {
+    const f = i / 13;
+    const ang = f * Math.PI * 3.6;
+    const y = (f - 0.5) * HELIX_H;
+    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, HELIX_R * 2, 5), i % 2 === 0 ? rungMatAT : rungMatGC);
+    rung.position.set(0, y, 0);
+    rung.rotation.z = Math.PI / 2;
+    rung.rotation.y = -ang;
+    dnaGroup.add(rung);
+  }
+  // 2 Glowing Emerald Multi-TP53 / Pol δ·ε Proofreading Scanner Rings sliding along the DNA strand!
+  const tp53ScannerMat = new THREE.MeshBasicMaterial({ color: 0x5ce1c6, transparent: true, opacity: 0.95 });
+  const tp53Scanners = [0, 1].map(() => {
+    const sc = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.014, 8, 28), tp53ScannerMat);
+    sc.rotation.x = Math.PI / 2;
+    dnaGroup.add(sc);
+    return sc;
+  });
+  gMicro.add(dnaGroup);
 
   const tp53Torus = tagPick(new THREE.Mesh(
     new THREE.TorusGeometry(0.46, 0.022, 12, 48),
@@ -972,8 +1021,11 @@ export function createSarah3D(container, callbacks = {}) {
       skinUniforms.uRimColor.value.setHex(0xe2b15b); // Warm arcane-amber vitality
     }
 
-    // Bone reinforcement visibility
-    boneMat.opacity = phys.evolved.has('trabecular') ? 0.86 : 0.54;
+    // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
+    boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
+    boneMat.emissive.setHex(phys.evolved.has('trabecular') ? 0x6b5628 : 0x201c16);
+    const leanFactor = (phys.evolved.has('myofibril_t2') ? 0.025 : 0) + (phys.evolved.has('tendon_col') ? 0.015 : 0) + Math.min(0.03, Math.max(0, ((phys.leanKg || 59) - 59) * 0.005));
+    gSkin.scale.set(1 + leanFactor, 1 + leanFactor * 0.12, 1 + leanFactor * 0.7);
 
     // Evolved organ visuals
     heartRingMat.opacity = phys.evolved.has('cardiac_sv') ? 0.72 : 0.0;
@@ -1054,6 +1106,9 @@ export function createSarah3D(container, callbacks = {}) {
     gMicro.visible = showMicro;
     if (showMicro) {
       gMicro.rotation.y = t * 0.22;
+      dnaGroup.rotation.y = -t * 0.95;
+      tp53Scanners[0].position.y = Math.sin(t * 1.15) * 0.22;
+      tp53Scanners[1].position.y = Math.sin(t * 1.15 + Math.PI) * 0.22;
       tp53Torus.rotation.z = t * 0.7;
       tp53Torus.rotation.x = Math.sin(t * 0.5) * 0.45;
       pilotOrb.rotation.y = -t * 1.1;
@@ -1135,6 +1190,16 @@ export function createSarah3D(container, callbacks = {}) {
       fib.visible = hFrac > 0.05;
     });
     collagenMat.emissiveIntensity = phys.isStall ? 0.15 : (0.55 + 0.35 * Math.sin(t * 4.2));
+    capMat.color.setHex(phys.isStall ? 0x74b3f0 : (hFrac > 0.78 ? 0x5ce1c6 : 0xff6e63));
+    const capSpeed = phys.isStall ? 0.35 : (1.2 + (phys.bpm / 60) * 0.9);
+    for (let i = 0; i < CAP_COUNT; i++) {
+      const a = t * capSpeed + (i / CAP_COUNT) * Math.PI * 2;
+      const rad = 0.011 + 0.013 * (0.5 + 0.5 * Math.sin(i * 2.1 + t));
+      capPos[i * 3]     = Math.cos(a) * rad;
+      capPos[i * 3 + 1] = Math.sin(a) * rad * 1.65;
+      capPos[i * 3 + 2] = 0.003 + 0.002 * Math.cos(a * 2);
+    }
+    capGeo.attributes.position.needsUpdate = true;
 
     if (pin01RingMat.opacity > 0.01) pin01Ring.scale.setScalar(0.88 + 0.25 * Math.sin(t * 4.0));
     if (cypAuraMat.opacity > 0.01) cypAura.rotation.y = t * 0.45;

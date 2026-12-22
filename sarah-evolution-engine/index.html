@@ -724,6 +724,62 @@
       border: 0; border-top: 1px dashed var(--border-subtle); margin: 4px 0;
     }
 
+    /* v8.0 Living Simulation UI: Unified Day-Night Cycle, REM Synthesizer & Reflex Benchmark */
+    .day-cycle-card {
+      background: linear-gradient(155deg, rgba(16, 24, 38, 0.94), rgba(11, 16, 26, 0.96));
+      border: 1px solid rgba(226, 177, 91, 0.34); border-radius: 11px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .dc-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .dc-phases {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    }
+    .dc-phase {
+      font-size: 10px; font-weight: 800; text-align: center; padding: 5px 4px; border-radius: 6px;
+      background: rgba(8, 12, 18, 0.72); border: 1px solid var(--border-subtle); color: var(--muted);
+    }
+    .dc-phase.active {
+      border-color: var(--amber); color: var(--amber); background: rgba(226, 177, 91, 0.14);
+    }
+    .dc-phase.done {
+      border-color: rgba(76, 196, 171, 0.45); color: var(--teal);
+    }
+    .dc-log {
+      font-size: 11.5px; color: #e6e0d5; padding: 6px 9px; border-radius: 7px;
+      background: rgba(8, 11, 16, 0.76); border-left: 3px solid var(--amber); line-height: 1.42;
+    }
+    .rem-synth-box {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      background: rgba(22, 14, 34, 0.74); border: 1px solid rgba(196, 168, 255, 0.35);
+      border-radius: 8px; padding: 8px;
+    }
+    .rem-synth-box select {
+      flex: 1 1 150px; min-width: 135px; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border-subtle); border-radius: 6px; padding: 6px 8px; font-size: 11.5px;
+    }
+    .reflex-bench {
+      background: rgba(10, 16, 26, 0.85); border: 1px solid rgba(92, 225, 198, 0.3);
+      border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .reflex-pad {
+      width: 100%; padding: 14px 12px; border-radius: 8px; font-size: 13px; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer; border: 1.5px solid rgba(92, 225, 198, 0.45);
+      background: rgba(18, 28, 42, 0.9); color: var(--text); transition: background 0.08s, transform 0.06s;
+    }
+    .reflex-pad.wait {
+      background: rgba(92, 54, 16, 0.85); border-color: var(--amber); color: #ffe1a8;
+    }
+    .reflex-pad.go {
+      background: rgba(34, 178, 146, 0.95); border-color: #9fffe9; color: #051310;
+      box-shadow: 0 0 22px rgba(92, 225, 198, 0.55);
+    }
+    .reflex-pad.early {
+      background: rgba(138, 32, 32, 0.9); border-color: var(--crimson); color: #ffd4d1;
+    }
+    .engram-row.st-insight { border-left: 3px solid var(--violet); background: rgba(196, 168, 255, 0.08); }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -742,6 +798,7 @@
       <div class="nav-group">
         <span id="lv-badge" class="lv-badge">Lv 1 · Ch 2 (Spoiler-Free)</span>
         <button type="button" id="btn-audio-toggle" class="btn btn-audio" aria-pressed="false" title="Toggle procedural Web Audio heartbeat, breath, SWR & synaptic soundscape">🔇 Bio-Audio</button>
+        <button type="button" id="btn-export-dossier" class="btn" title="Download shareable 1200×675 Field Dossier Card PNG for Royal Road or Discord">📸 Dossier PNG</button>
         <a href="../index.html" class="btn">Webtoon ↗</a>
         <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener" class="btn btn-amber">Royal Road Novel ↗</a>
         <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
@@ -1253,6 +1310,26 @@
             </div>
           </div>
 
+          <!-- UNIFIED LIVING SHARN DAY-NIGHT CYCLE (Links Body + Brain + Larder + Sleep + OpSec!) -->
+          <div class="day-cycle-card" id="day-cycle-card">
+            <div class="dc-head">
+              <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);">
+                Living Sharn Day-Night Cycle — Unified Body · Brain · Larder · Sleep
+              </span>
+              <span id="dc-badge" style="font-size:10.5px;font-weight:800;color:var(--teal);">Phase 1/4 · Dawn</span>
+            </div>
+            <div class="dc-phases" id="dc-phases">
+              <div class="dc-phase active" data-dcp="0">🌅 1. Dawn Action</div>
+              <div class="dc-phase" data-dcp="1">☀ 2. Sharn Stress</div>
+              <div class="dc-phase" data-dcp="2">🍽 3. Larder Meal</div>
+              <div class="dc-phase" data-dcp="3">🌙 4. SWS + REM Sleep</div>
+            </div>
+            <div class="mind-ops-row" id="dc-actions"></div>
+            <div class="dc-log" id="dc-log">
+              <strong>Dawn in Lower Dura:</strong> Choose Sarah’s morning focus—every decision draws real calories, protein, and Omega-3 DHA across both her 3D Body and 3D Brain!
+            </div>
+          </div>
+
           <!-- DYNAMIC EBERRON ENVIRONMENTAL CRISIS BANNER (Pops during evolution or on ⚡ Sharn Event!) -->
           <div class="event-banner" id="event-banner" role="region" aria-live="polite" aria-label="Live Sharn Environmental Event">
             <div class="event-head">
@@ -1529,6 +1606,28 @@
               </div>
             </div>
 
+            <!-- Step 2C: REM Imagination Synthesizer ("Combine Two Memories -> Emergent Eberron Insight") -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">2C. REM Imagination Synthesizer — Combine 2 Memories to Spark New Insight</span>
+              <div class="rem-synth-box">
+                <select id="rem-eng-a" aria-label="First Memory Engram"></select>
+                <span style="font-weight:800;color:var(--violet);">+</span>
+                <select id="rem-eng-b" aria-label="Second Memory Engram"></select>
+                <button type="button" class="mop-btn mop-violet" id="btn-rem-synth">✨ Synthesize in REM</button>
+              </div>
+            </div>
+
+            <!-- Step 2D: Playable Visual Choice-Reflex Latency Benchmark (Human 280ms vs Sarah's Live Myelin!) -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title">2D. Interactive Reflex Test — Feel Your Human Reflex vs. Sarah’s Live Myelin</span>
+              <div class="reflex-bench">
+                <button type="button" class="reflex-pad" id="btn-reflex-pad">⚡ Click to Test Visual Choice Reflex (Compare vs. Sarah’s Live Myelin)</button>
+                <div id="reflex-result" style="font-size:11.5px;color:var(--muted);line-height:1.4;">
+                  Baseline human average: <strong>280 ms</strong> (38 m/s). Sarah’s current myelinated latency: <strong id="rfx-sarah-live" style="color:var(--teal);">242 ms</strong>.
+                </div>
+              </div>
+            </div>
+
             <div class="mind-feedback" id="mind-feedback">
               Incoming perception enters posterior sensory cortex, passes Sarah’s Anterior Insula salience filter, and splits into <strong>Gold/Teal High-Value Engrams</strong> vs. <strong>Gray Garbage Noise</strong>. Type your own custom skill above or run <strong>🌙 NREM SWR Replay &amp; Prune Garbage</strong>—and zoom <strong>12×</strong> onto a living Pyramidal Neuron!
             </div>
@@ -1764,7 +1863,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v7.0 Masterpiece · 3D Body &amp; Palm Healing, Sculpted 3D Brain, Custom Weight Trainer, Sharn Crisis Arena &amp; Bio-Audio) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v8.0 Living Simulation · 3D Phenotype Morph &amp; DNA Helix, REM Synthesizer, Reflex Test, Living Sharn Day-Night Cycle &amp; Dossier PNG) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -1790,6 +1889,7 @@
     import { createSarah3D } from './sarah3d.js';
     import { createSarahBrain3D } from './sarahBrain3D.js';
     import { createSarahAudio } from './sarahAudio.js';
+    import { exportSarahDossierPNG } from './sarahDossier.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -1883,7 +1983,7 @@
 
     function push3DState() {
       const hasEvo = typeof evo !== 'undefined' && typeof getEvoStats === 'function';
-      const st = hasEvo ? getEvoStats() : { myelinMs: 38, restBpm: 56 };
+      const st = hasEvo ? getEvoStats() : { myelinMs: 38, restBpm: 56, massKg: 59.0 };
       const hasCrisis = typeof crisisSim !== 'undefined';
       const crisisStall = hasCrisis && crisisSim.running && crisisSim.atp < 350;
       const isStall = cellState === 'stall' || (hasEvo && evo.kcalBank < 400) || crisisStall;
@@ -1895,6 +1995,7 @@
           bpm: currentBpm,
           ekgMode: currentEkgMode,
           myelinMs: st.myelinMs,
+          leanKg: st.massKg || 59.0,
           pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.35,
           ironCore: el('m-core') ? el('m-core').checked : true,
           isStall,
@@ -3945,13 +4046,29 @@
       el('mk-mye').textContent = `${effMyelin} m/s`;
       el('mk-fuel').textContent = `DHA: ${evo.dhaG.toFixed(1)}g · 1.5W pilot`;
 
+      const sarahRfx = Math.max(108, Math.round(280 - ((effMyelin - 38) / 67) * 168));
+      const rfxLive = el('rfx-sarah-live');
+      if (rfxLive) rfxLive.textContent = `${sarahRfx} ms (${effMyelin} m/s)`;
+
+      // Keep REM Imagination Synthesizer dropdowns synced with active high-value engrams
+      const selA = el('rem-eng-a'), selB = el('rem-eng-b');
+      if (selA && selB && keeps.length >= 2) {
+        const prevA = selA.value, prevB = selB.value;
+        const opts = keeps.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+        selA.value = keeps.some(e => e.id === prevA) ? prevA : keeps[1].id;
+        selB.value = keeps.some(e => e.id === prevB && e.id !== selA.value) ? prevB : (keeps[2] ? keeps[2].id : keeps[0].id);
+      }
+
       const list = el('engram-list');
       list.innerHTML = live.map(en => {
         const badgeTxt = en.immutable ? '🔒 IRON CORE'
-          : (en.status === 'perfect' ? '★ PERFECT'
-            : (en.status === 'newborn' ? '🌱 NEWBORN'
-              : (en.status === 'trauma' ? '⚠ HIJACK'
-                : (en.status === 'decoupled' ? '🛡 TRUTH KEPT' : '✕ GARBAGE'))));
+          : (en.status === 'insight' ? '✦ REM INSIGHT'
+            : (en.status === 'perfect' ? '★ PERFECT'
+              : (en.status === 'newborn' ? '🌱 NEWBORN'
+                : (en.status === 'trauma' ? '⚠ HIJACK'
+                  : (en.status === 'decoupled' ? '🛡 TRUTH KEPT' : '✕ GARBAGE')))));
         const acts = en.immutable
           ? `<span style="font-size:10px;font-weight:800;color:var(--amber);">PNN LOCKED</span>`
           : `<button type="button" class="eg-pill keep" data-eg-keep="${en.id}">★ Perfect</button>
@@ -4517,10 +4634,309 @@
       renderCrisisUI('<strong>⚡ CONTROLLED ADRENALINE BURST (+14% Progress):</strong> Mobilized hepatic glycogen for rapid repair/reflexes at real caloric &amp; thermal cost (-75 kcal, +0.35°C).', 'var(--crimson)');
     });
 
+    // =========================================================================
+    // v8.0 LIVING SIMULATION: DOSSIER PNG EXPORT, REM MEMORY SYNTHESIZER,
+    // INTERACTIVE CHOICE-REFLEX BENCHMARK & UNIFIED SHARN DAY-NIGHT CYCLE
+    // =========================================================================
+
+    // 1. One-Click Shareable Field Dossier PNG Card Export
+    el('btn-export-dossier').addEventListener('click', () => {
+      const st = getEvoStats();
+      const live = mindSim.engrams.filter(e => !e.pruned);
+      const keeps = live.filter(e => e.status !== 'garbage' && e.status !== 'trauma');
+      const trashes = live.filter(e => e.status === 'garbage');
+      const kw = keeps.reduce((s, e) => s + e.weight, 0);
+      const nw = trashes.reduce((s, e) => s + e.weight, 0);
+      const snrPct = Math.min(99.6, Math.max(20, (kw / Math.max(1, kw + nw)) * 100)).toFixed(1);
+      const effMyelin = Math.max(st.myelinMs, mindSim.myelinMs);
+      const reflexMs = Math.max(108, Math.round(280 - ((effMyelin - 38) / 67) * 168));
+      const evolvedNames = (typeof TRAITS !== 'undefined' ? TRAITS : [])
+        .filter(t => evo.evolved.has(t.id))
+        .map(t => t.name);
+      const code = typeof encodeBuildCode === 'function' ? encodeBuildCode() : 'SEE4-SARAH';
+
+      exportSarahDossierPNG({
+        day: evo.day,
+        massKg: st.massKg || 59.0,
+        tier: el('ev-tier') ? el('ev-tier').textContent : 'Tier 0 · Unconscious',
+        milestoneLabel: el('lv-badge') ? el('lv-badge').textContent : 'Lv 1 · Ch 2',
+        myelinMs: effMyelin,
+        reflexMs,
+        snrPct,
+        prunedCount: mindSim.prunedCount,
+        bpm: currentBpm,
+        vo2: st.vo2Max || 39,
+        newbornNeurons: mindSim.newbornNeurons,
+        senescentPct: mindSim.senescentPct.toFixed(1),
+        kcalBank: evo.kcalBank,
+        proteinG: evo.proteinG,
+        dhaG: evo.dhaG.toFixed(1),
+        opsecLabel: evo.opsec > 60 ? 'High' : (evo.opsec > 30 ? 'Guarded' : 'Low'),
+        evolvedNames,
+        topEngrams: keeps,
+        buildCode: code
+      });
+      bioAudio.playNeurogenesisChime();
+      const b = el('btn-export-dossier');
+      const old = b.textContent;
+      b.textContent = '✓ Dossier Saved!';
+      setTimeout(() => { b.textContent = old; }, 2200);
+    });
+
+    // 2. REM Imagination Synthesizer ("Combine Two Memories -> Emergent Eberron Insight")
+    const REM_RECIPES = [
+      { keys: ['chem', 'vocab'],    title: 'Eberron Reagents Cross-Glossary (Zero-Waste Alchemy)' },
+      { keys: ['chem', 'footwork'], title: 'On-the-Move Acid/Alkali Counter-Formulation' },
+      { keys: ['footwork', 'faces'],title: 'Micro-Expression Pre-Attack Telegraph Prediction' },
+      { keys: ['core', 'chem'],     title: 'Non-Arcane Thermodynamic Proof of Pilot Light' },
+      { keys: ['vocab', 'faces'],   title: 'Sharn Ward Dialect & House Accent Triangulation' },
+      { keys: ['footwork', 'spatial'], title: '3D Skybridge Vertical Escape Geometry' }
+    ];
+
+    el('btn-rem-synth').addEventListener('click', () => {
+      ensureBrainView();
+      const idA = el('rem-eng-a').value;
+      const idB = el('rem-eng-b').value;
+      if (!idA || !idB || idA === idB) {
+        setMindFeedback('<strong>SELECT 2 DISTINCT MEMORIES:</strong> Pick two different Gold/Teal engrams above so REM Imagination can cross-link them!', 'var(--amber)');
+        return;
+      }
+      const enA = mindSim.engrams.find(e => e.id === idA);
+      const enB = mindSim.engrams.find(e => e.id === idB);
+      if (!enA || !enB) return;
+
+      brainState = 'rem';
+      document.querySelectorAll('#brain-state-bar .layer-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bstate === 'rem')));
+
+      const pair = [enA.anchor, enB.anchor];
+      const match = REM_RECIPES.find(r => (pair.includes(r.keys[0]) && pair.includes(r.keys[1])));
+      const shortA = enA.name.split('(')[0].trim().split(' ').slice(0, 3).join(' ');
+      const shortB = enB.name.split('(')[0].trim().split(' ').slice(0, 3).join(' ');
+      const insightTitle = match ? match.title : `REM Synthesis: ${shortA} × ${shortB}`;
+
+      const newId = `e_ins_${++engramSeq}`;
+      mindSim.engrams.push({
+        id: newId,
+        name: insightTitle,
+        anchor: 'spatial',
+        region: 'REM V1/V2 + Parietal Synthesis',
+        status: 'insight',
+        weight: 96,
+        retention: 99,
+        immutable: false,
+        pruned: false
+      });
+
+      syncBrain3DNow();
+      if (brain3d) {
+        brain3d.spawnSynthesisBridge(idA, idB);
+        brain3d.flyTo('visual');
+      }
+      bioAudio.playSWRChime();
+      setMindFeedback(`<strong>✨ REM IMAGINATION SYNTHESIS SPARKED!</strong> With Locus Coeruleus silent (0.1 Hz NE), Sarah fused <em>${enA.name}</em> + <em>${enB.name}</em> → <strong>${insightTitle}</strong> (glowing violet bridge live in 3D Brain!).`, 'var(--violet)');
+    });
+
+    // 3. Interactive Visual Choice-Reflex Speed Test (Human 280 ms vs Sarah's Live Myelin!)
+    const rfxBench = { state: 'idle', startTs: 0, timer: null };
+    const rfxPad = el('btn-reflex-pad');
+
+    rfxPad.addEventListener('click', () => {
+      const effMyelin = Math.max(getEvoStats().myelinMs, mindSim.myelinMs);
+      const sarahMs = Math.max(108, Math.round(280 - ((effMyelin - 38) / 67) * 168));
+
+      if (rfxBench.state === 'idle' || rfxBench.state === 'done') {
+        rfxBench.state = 'wait';
+        rfxPad.className = 'reflex-pad wait';
+        rfxPad.textContent = '⏳ WAIT FOR BIO-TEAL FLASH... (DO NOT CLICK EARLY)';
+        const delay = 1100 + Math.random() * 1700;
+        rfxBench.timer = setTimeout(() => {
+          rfxBench.state = 'go';
+          rfxBench.startTs = performance.now();
+          rfxPad.className = 'reflex-pad go';
+          rfxPad.textContent = '⚡ FLASH! CLICK NOW TO PARRY!';
+          bioAudio.playSynapticSpike(1.55);
+        }, delay);
+      } else if (rfxBench.state === 'wait') {
+        clearTimeout(rfxBench.timer);
+        rfxBench.state = 'idle';
+        rfxPad.className = 'reflex-pad early';
+        rfxPad.textContent = '✕ FALSE START! Click again to retry';
+        el('reflex-result').innerHTML = `<strong>Amygdala Premature Trigger!</strong> Sarah’s prefrontal inhibitory gating holds steady until the real visual cue arrives. Try again!`;
+      } else if (rfxBench.state === 'go') {
+        const userMs = Math.max(70, Math.round(performance.now() - rfxBench.startTs));
+        rfxBench.state = 'done';
+        rfxPad.className = 'reflex-pad';
+        rfxPad.textContent = `✓ Your Reflex: ${userMs} ms · Click to Test Again`;
+        const diff = userMs - sarahMs;
+        // At a 7 m/s alley dagger thrust, every 100ms = 70 cm of blade travel!
+        const cmAdv = Math.abs(Math.round((diff / 1000) * 700));
+        const verdict = diff > 0
+          ? `Sarah’s <strong>${effMyelin} m/s</strong> myelin beats your human reflex by <strong>${diff} ms</strong> (~<strong>${cmAdv} cm</strong> earlier parry clearance against an alley blade!).`
+          : `You matched or beat Sarah’s current tier by <strong>${Math.abs(diff)} ms</strong>—run <strong>⏩ 14-Day Myelinate</strong> to push her myelin toward 105 m/s (~112 ms)!`;
+        el('reflex-result').innerHTML = `<strong>Your Reflex: ${userMs} ms</strong> · Baseline Human: 280 ms · <strong style="color:var(--teal);">Sarah Live: ${sarahMs} ms</strong>. ${verdict}`;
+        if (sarah3d) sarah3d.triggerReflexPulse('motor_reflex');
+        bioAudio.playVagalCalm(0.7);
+      }
+    });
+
+    // 4. Unified Living Sharn Day-Night Cycle (Links Body + Brain + Larder + Sleep + OpSec!)
+    const dayCycle = { phase: 0, log: '' };
+
+    const DC_STEPS = [
+      {
+        label: 'Phase 1/4 · Dawn',
+        choices: [
+          {
+            txt: '⚗ Wet-Lab Bench (+Skill, -140 kcal)', cls: 'mop-amber',
+            run: () => {
+              evo.kcalBank = Math.max(200, evo.kcalBank - 140);
+              mindSim.engrams.push({ id: `e_dc_${++engramSeq}`, name: `Day ${evo.day} Potash-Ink Batch Notes`, anchor: 'chem', region: 'dlPFC · Wet-Lab', status: 'perfect', weight: 82, retention: 88, immutable: false, pruned: false });
+              if (brain3d) brain3d.firePerceptionPulse('useful');
+              return '<strong>Dawn Bench Shift:</strong> Synthesized clean iron-tannate notes (+1 High-Signal Engram, -140 kcal food).';
+            }
+          },
+          {
+            txt: '🐟 Dockside Market (+450 kcal, +4g DHA)', cls: 'mop-teal',
+            run: () => {
+              evo.kcalBank = Math.min(2600, evo.kcalBank + 450);
+              evo.proteinG = Math.min(180, evo.proteinG + 26);
+              evo.dhaG = Math.min(22, +(evo.dhaG + 4.0).toFixed(1));
+              return '<strong>Dockside Market Forage:</strong> Bought smoked coastal herring & dried lentils (+450 kcal, +26g AA, +4.0g Omega-3 DHA for myelin/neurogenesis!).';
+            }
+          },
+          {
+            txt: '🗡 Rooftop Footwork (+4 m/s Myelin, -190 kcal)', cls: 'mop-violet',
+            run: () => {
+              evo.kcalBank = Math.max(200, evo.kcalBank - 190);
+              mindSim.myelinMs = Math.min(105, mindSim.myelinMs + 4);
+              if (sarah3d) sarah3d.triggerReflexPulse('motor_reflex');
+              return `<strong>Dawn Rooftop Drill:</strong> Compiled wet-stone balance vectors (+4 m/s Myelin → <strong>${mindSim.myelinMs} m/s</strong>, -190 kcal).`;
+            }
+          }
+        ]
+      },
+      {
+        label: 'Phase 2/4 · Sharn Stress',
+        choices: [
+          {
+            txt: '💎 Maren’s Pink Crystal Check (Vagal Damp)', cls: 'mop-teal',
+            run: () => {
+              currentBpm = 54;
+              evo.opsec = Math.max(4, evo.opsec - 6);
+              if (sarah3d) sarah3d.triggerReflexPulse('vagal_damp');
+              bioAudio.playVagalCalm();
+              return '<strong>Maren’s Inspection Passed:</strong> CN X Vagal clamp held pulse at <strong>54 BPM</strong>; Pink Crystal stayed <strong>0.000 INERT</strong> (-6% OpSec Heat).';
+            }
+          },
+          {
+            txt: '🌧 Freezing Lower Dura Rain (UCP1 Test)', cls: 'mop-amber',
+            run: () => {
+              evo.kcalBank = Math.max(200, evo.kcalBank - 180);
+              evo.stress = Math.min(100, (evo.stress || 20) + 12);
+              return '<strong>Cold Rain Hormesis:</strong> Brown-fat UCP1 thermogenesis defended core temp at 36.9°C (-180 kcal glycogen from real food).';
+            }
+          },
+          {
+            txt: '🗣 Overheard Crowd Clutter (+Garbage Noise)', cls: 'mop-crimson',
+            run: () => {
+              mindSim.engrams.push({ id: `e_dcg_${++engramSeq}`, name: `Day ${evo.day} Bridge-Toll Crowd Clutter`, anchor: 'noise1', region: 'Garbage Buffer', status: 'garbage', weight: 46, retention: 40, immutable: false, pruned: false });
+              if (brain3d) brain3d.firePerceptionPulse('garbage');
+              return '<strong>Crowded Skybridge:</strong> Low-salience chatter entered Sarah’s sensory buffer (+1 Garbage Engram—prune it tonight during NREM sleep!).';
+            }
+          }
+        ]
+      },
+      {
+        label: 'Phase 3/4 · Evening Larder',
+        choices: [
+          {
+            txt: '🍲 Herring & Bone Broth (+620 kcal, +38g AA, +3.5g DHA)', cls: 'mop-teal',
+            run: () => {
+              evo.kcalBank = Math.min(2600, evo.kcalBank + 620);
+              evo.proteinG = Math.min(180, evo.proteinG + 38);
+              evo.dhaG = Math.min(22, +(evo.dhaG + 3.5).toFixed(1));
+              return '<strong>Full Biological Refuel:</strong> Glycogen, glycine/proline collagen precursors, and Omega-3 DHA topped off for overnight scarless repair & neurogenesis!';
+            }
+          },
+          {
+            txt: '🥣 Cheap Porridge (+320 kcal, Low DHA)', cls: 'mop-amber',
+            run: () => {
+              evo.kcalBank = Math.min(2600, evo.kcalBank + 320);
+              evo.proteinG = Math.min(180, evo.proteinG + 10);
+              return '<strong>Sparse Rations:</strong> Enough glucose to avoid AMPK stall, but low protein/DHA will limit overnight myelin wrapping.';
+            }
+          },
+          {
+            txt: '🧊 Skip Dinner (Save Coin · AMPK Risk!)', cls: 'mop-crimson',
+            run: () => {
+              evo.kcalBank = Math.max(180, evo.kcalBank - 210);
+              return '<strong>Caloric Deficit Warning:</strong> Glycogen dropped sharply—if below 400 kcal, AMPK will clamp tissue repair into cold stasis tonight!';
+            }
+          }
+        ]
+      },
+      {
+        label: 'Phase 4/4 · SWS + REM Sleep',
+        choices: [
+          {
+            txt: '🌙 Sleep 8h: NREM Prune + DG Neurogenesis (+1 Day)', cls: 'mop-violet',
+            run: () => {
+              evo.day += 1;
+              let pruned = 0;
+              mindSim.engrams.forEach(en => {
+                if (!en.pruned && en.status === 'garbage') { en.pruned = true; pruned++; mindSim.prunedCount++; }
+                else if (!en.pruned && !en.immutable && en.status !== 'trauma') {
+                  en.retention = Math.min(100, Math.max(99, en.retention + 5));
+                  en.weight = Math.min(100, en.weight + 6);
+                }
+              });
+              let neuroTxt = 'DHA too low (<2.0g) for neurogenesis';
+              if (evo.dhaG >= 2.0 && evo.kcalBank >= 400) {
+                evo.dhaG = Math.max(0.5, +(evo.dhaG - 2.0).toFixed(1));
+                evo.kcalBank = Math.max(220, evo.kcalBank - 160);
+                mindSim.newbornNeurons += 2800;
+                mindSim.senescentPct = Math.max(0.8, +(mindSim.senescentPct - 1.8).toFixed(1));
+                mindSim.myelinMs = Math.min(105, mindSim.myelinMs + 2);
+                neuroTxt = `+2,800 newborn DG neurons & +2 m/s myelin`;
+              }
+              if (brain3d) { brain3d.triggerSWRWave(); brain3d.spawnNeurogenesisBurst(5); }
+              if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+              bioAudio.playSWRChime();
+              if (pruned > 0) bioAudio.playMicrogliaPrune();
+              return `<strong>🌅 WOKE ON DAY ${evo.day} (TWO-PHASE SLEEP COMPLETE):</strong> 1.4 Hz SWR replay locked perfect memories, 3D Microglia pruned <strong>${pruned} garbage trace(s)</strong>, and overnight build yielded <strong>${neuroTxt}</strong>!`;
+            }
+          }
+        ]
+      }
+    ];
+
+    function renderDayCycle(msgHtml) {
+      const step = DC_STEPS[dayCycle.phase];
+      el('dc-badge').textContent = `${step.label} · Day ${evo.day}`;
+      document.querySelectorAll('#dc-phases .dc-phase').forEach(node => {
+        const idx = +node.dataset.dcp;
+        node.classList.toggle('active', idx === dayCycle.phase);
+        node.classList.toggle('done', idx < dayCycle.phase);
+      });
+      const box = el('dc-actions');
+      box.innerHTML = step.choices.map((c, idx) => `<button type="button" class="mop-btn ${c.cls}" data-dc-act="${idx}">${c.txt}</button>`).join('');
+      box.querySelectorAll('[data-dc-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const out = step.choices[+btn.dataset.dcAct].run();
+          dayCycle.phase = (dayCycle.phase + 1) % 4;
+          syncBrain3DNow();
+          renderEvolutionUI();
+          renderDayCycle(out);
+        });
+      });
+      if (msgHtml) el('dc-log').innerHTML = msgHtml;
+    }
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
     renderMindLab();
+    renderDayCycle();
     let restored = false;
     try {
       const saved = localStorage.getItem('sarah_evo_v4');

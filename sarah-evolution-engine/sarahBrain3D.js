@@ -268,6 +268,7 @@ export function createSarahBrain3D(container, callbacks = {}) {
   function statusColor(st) {
     if (st === 'locked')    return 0xe2b15b; // Gold: Constitutional / Perfect Locked Memory
     if (st === 'perfect')   return 0x4cc4ab; // Bio-Teal: Consolidated High-Value Memory
+    if (st === 'insight')   return 0xc4a8ff; // Luminous Violet: REM Synthesized Emergent Insight!
     if (st === 'newborn')   return 0x74f0ff; // Electric Cyan: Fresh Neurogenesis Neuron Cluster
     if (st === 'trauma')    return 0xe05a52; // Crimson: Active Amygdala Hijack
     if (st === 'decoupled') return 0xd4a85f; // Warm Gold: Truth Kept, Fear Muted
@@ -629,6 +630,30 @@ export function createSarahBrain3D(container, callbacks = {}) {
     }
   }
 
+  // Glowing Violet REM Imagination Synthesis Bridge between any two engram nodes!
+  function spawnSynthesisBridge(idA, idB) {
+    const a = engramObjs.find(o => o.id === idA) || engramObjs[0];
+    const b = engramObjs.find(o => o.id === idB) || engramObjs[1];
+    if (!a || !b || a === b) return;
+    const mid = a.pos.clone().lerp(b.pos, 0.5);
+    mid.y += 0.24;
+    const curve = new THREE.CatmullRomCurve3([a.pos.clone(), mid, b.pos.clone()]);
+    const bridgeTube = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 22, 0.011, 8, false),
+      new THREE.MeshBasicMaterial({ color: 0xc4a8ff, transparent: true, opacity: 0.85 })
+    );
+    gEngrams.add(bridgeTube);
+    synapseCurves.push({ curve, status: 'insight', weight: 100, col: 0xd9c2ff });
+    for (let i = 0; i < 10; i++) {
+      const sp = new THREE.Mesh(
+        new THREE.SphereGeometry(0.038, 12, 10),
+        new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xd9c2ff : 0xe2b15b })
+      );
+      gSignals.add(sp);
+      perceptionPulses.push({ curve, t: -i * 0.11, mesh: sp });
+    }
+  }
+
   function updateBrainState(next) {
     Object.assign(state, next);
     pnnMat.opacity = Math.max(0.05, (1.0 - state.pnnOpen) * 0.42);
@@ -798,6 +823,7 @@ export function createSarahBrain3D(container, callbacks = {}) {
     updateBrainState,
     firePerceptionPulse,
     pulseCircuit,
+    spawnSynthesisBridge,
     triggerSWRWave,
     spawnMicrogliaSweep,
     spawnNeurogenesisBurst,
