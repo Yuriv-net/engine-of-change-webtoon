@@ -275,6 +275,18 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; font-weight: 800;
       color: #6ee7b7;
     }
+    .lgp-stress-card {
+      padding: 6px 8px; border-radius: 8px; background: rgba(10, 16, 28, 0.94);
+      border: 1px solid rgba(251, 191, 36, 0.24); display: flex; flex-direction: column; gap: 5px;
+    }
+    .lgp-bio-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; font-weight: 800;
+    }
+    .lgp-stress-out {
+      padding: 5px 7px; border-radius: 6px; background: rgba(6, 10, 18, 0.88);
+      border-left: 3px solid #34d399; font-size: 10.5px; line-height: 1.42; color: #cbd5e1;
+    }
 
     /* Anatomical System Layer Toggles */
     .layer-bar {
@@ -1886,12 +1898,32 @@
           <div class="lgp-cascade-wrap">
             <div class="lgp-cascade-head">
               <span id="lgp-cascade-title">🧬 GENE → CELL FUNCTION → ORGAN CASCADE</span>
-              <div style="display:flex;gap:4px;">
-                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-cell" style="color:#fbbf24;padding:2px 6px;">🔬 In Cell →</button>
-                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-organs" style="color:#34d399;padding:2px 6px;">🫀 In Organs →</button>
+              <div style="display:flex;gap:3px;">
+                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-3d" style="color:#7dd3fc;padding:2px 5px;">👁️ 3D →</button>
+                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-cell" style="color:#fbbf24;padding:2px 5px;">🔬 Cell →</button>
+                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-organs" style="color:#34d399;padding:2px 5px;">🫀 Organs →</button>
               </div>
             </div>
             <canvas id="left-gp-cascade" width="620" height="218" style="width:100%;height:auto;cursor:pointer;display:block;" role="img" aria-label="Live animated causal network linking Sarah Brennan's genetic loci to 6 cell functions and 7 living organs. Click any gene to inspect on helix, any cell function to open the Cell view, or any organ to open the 2D Organ Atlas."></canvas>
+          </div>
+
+          <!-- 3b. Biophysical Trade-Offs & Interactive Organ Stress-Test Simulator -->
+          <div class="lgp-stress-card" id="lgp-stress-card">
+            <div class="lgp-bio-strip">
+              <span id="lgp-bio-kcal" style="color:#fbbf24;">🍖 1,540 kcal/d (+0)</span>
+              <span id="lgp-bio-heat" style="color:#34d399;">🔥 Heat: 94 W</span>
+              <span id="lgp-bio-guard" style="color:#7dd3fc;">🛡️ TP53 SAFE</span>
+            </div>
+            <div class="lgp-perturb-row" role="group" aria-label="Stress-Test Current Genetic Edits Against Real Organ Challenges">
+              <button type="button" class="lgp-mini-btn lgp-stress-btn" data-stress="laceration" aria-pressed="true">🩸 Slag Cut</button>
+              <button type="button" class="lgp-mini-btn lgp-stress-btn" data-stress="cold_rain" aria-pressed="false">🥶 4°C Rain</button>
+              <button type="button" class="lgp-mini-btn lgp-stress-btn" data-stress="potash_toxin" aria-pressed="false">☠️ Potash</button>
+              <button type="button" class="lgp-mini-btn lgp-stress-btn" data-stress="ambush_combat" aria-pressed="false">⚡ Ambush</button>
+              <button type="button" class="lgp-mini-btn lgp-stress-btn" data-stress="famine_48h" aria-pressed="false">🍽️ 48h Famine</button>
+            </div>
+            <div class="lgp-stress-out" id="lgp-stress-out">
+              <strong>🩸 Slag Palm Laceration:</strong> Click any stress test above to simulate how your current genetic changes affect Sarah’s living cells &amp; organs.
+            </div>
           </div>
 
           <!-- 4. Live Dual-Source Energy Split (98–99% Food ATP vs 1–2% Astral Core) -->
@@ -3910,6 +3942,7 @@
           genesis: genesisMorph,
           dnaHelix,
           genome: gp3d,
+          genomeCascade: gp3d ? gp3d.cascade : null,
           subjectMorph: activeSubject ? activeSubject.morph3D : null,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
@@ -3918,14 +3951,15 @@
       if (brain3d && typeof mindSim !== 'undefined') {
         const live = mindSim.engrams.filter(e => !e.pruned);
         const garb = live.filter(e => e.status === 'garbage').length;
+        const gpMyelin = gp3d && gp3d.cascade ? Math.round(38 + gp3d.cascade.brainScore * 0.68) : 38;
         brain3d.updateBrainState({
           brainMode: brainState,
-          myelinMs: Math.max(st.myelinMs, mindSim.myelinMs),
+          myelinMs: Math.max(st.myelinMs, mindSim.myelinMs, gpMyelin),
           pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.45,
           ironCore: el('m-core') ? el('m-core').checked : true,
           arcaneKappa,
           bioField,
-          cryptoVision: installedOrgs.has('crypto_vision') || (gp3d && gp3d.stageIdx >= 3),
+          cryptoVision: installedOrgs.has('crypto_vision') || (gp3d && (gp3d.stageIdx >= 3 || (gp3d.cascade && gp3d.cascade.piezoCrystals > 0))),
           garbageRatio: live.length ? garb / live.length : 0
         });
       }
@@ -9273,6 +9307,7 @@
       else if (currentView === 'body') { inspectOrgan(activeOrgan); }
     }
 
+    let activeStressChallenge = 'laceration';
     function renderLeftGenomeStage(preRes, triggerSweep = false) {
       if (!geneticProfile || currentView !== 'genome') return;
       const res = preRes || geneticProfile.evaluateProfile(collectGeneticLiveInputs());
@@ -9324,6 +9359,40 @@
         el('lgp-cascade-title').textContent = cnt > 0
           ? `🧬 GENE → CELL → ORGAN CASCADE (${cnt} EDITED)`
           : '🧬 GENE → CELL FUNCTION → ORGAN CASCADE';
+      }
+
+      // 2c. Live Biophysical Trade-Offs & Active Organ Stress-Test Verdict
+      if (res.cascade && res.cascade.biophysics) {
+        const bio = res.cascade.biophysics;
+        const deltaStr = bio.extraFoodKcalDay >= 0 ? `+${bio.extraFoodKcalDay}` : `${bio.extraFoodKcalDay}`;
+        if (el('lgp-bio-kcal')) {
+          el('lgp-bio-kcal').textContent = `🍖 ${bio.totalDailyKcal.toLocaleString()} kcal/d (${deltaStr})`;
+          el('lgp-bio-kcal').style.color = bio.extraFoodKcalDay >= 450 ? '#fb923c' : (bio.extraFoodKcalDay < 0 ? '#60a5fa' : '#fbbf24');
+        }
+        if (el('lgp-bio-heat')) {
+          el('lgp-bio-heat').textContent = bio.bakeBrickWarn ? `🔥 BAKE-BRICK ${bio.skinHeatW}W!` : `🔥 Heat: ${bio.skinHeatW} W`;
+          el('lgp-bio-heat').style.color = bio.bakeBrickWarn ? '#fb923c' : (res.cascade.ampkLocked ? '#60a5fa' : '#34d399');
+        }
+        if (el('lgp-bio-guard')) {
+          if (bio.tp53DriftRisk) {
+            el('lgp-bio-guard').textContent = '⚠️ TP53 DRIFT RISK!';
+            el('lgp-bio-guard').style.color = '#ef4444';
+          } else if (bio.stealthAlert) {
+            el('lgp-bio-guard').textContent = '📡 JORASCO ALERT!';
+            el('lgp-bio-guard').style.color = '#fb7185';
+          } else if (res.cascade.ampkLocked) {
+            el('lgp-bio-guard').textContent = '❄️ AMPK MASS LOCK';
+            el('lgp-bio-guard').style.color = '#60a5fa';
+          } else {
+            el('lgp-bio-guard').textContent = '🛡️ TP53 SAFE';
+            el('lgp-bio-guard').style.color = '#7dd3fc';
+          }
+        }
+        if (el('lgp-stress-out') && typeof geneticProfile.runOrganStressTest === 'function') {
+          const stRes = geneticProfile.runOrganStressTest(activeStressChallenge, collectGeneticLiveInputs());
+          el('lgp-stress-out').style.borderLeftColor = stRes.color;
+          el('lgp-stress-out').innerHTML = `<strong style="color:${stRes.color};">${stRes.icon} ${stRes.verdict}:</strong> ${stRes.summary}`;
+        }
       }
 
       // 3. Dual-Source Energy Split Bar (98–99% Food ATP vs 1–2% Astral Core)
@@ -9379,6 +9448,15 @@
       }
     }
 
+    document.querySelectorAll('.lgp-stress-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStressChallenge = btn.dataset.stress || 'laceration';
+        document.querySelectorAll('.lgp-stress-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        leftGenomeVfx.sweep = 0;
+        renderLeftGenomeStage(null, true);
+      });
+    });
+
     if (el('btn-ev-open-genome')) {
       el('btn-ev-open-genome').addEventListener('click', () => {
         setLeftView('genome');
@@ -9387,6 +9465,12 @@
     }
     if (el('btn-cell-to-genome')) {
       el('btn-cell-to-genome').addEventListener('click', () => setLeftView('genome'));
+    }
+    if (el('btn-lgp-goto-3d')) {
+      el('btn-lgp-goto-3d').addEventListener('click', () => {
+        setLeftView('3d');
+        if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+      });
     }
     if (el('btn-lgp-goto-cell')) {
       el('btn-lgp-goto-cell').addEventListener('click', () => setLeftView('cell'));

@@ -1305,9 +1305,34 @@ export function createGeneticProfileEngine() {
       }
     };
 
+    // Real Biophysical Trade-Offs (0.000g free mass · 98-99% food ATP · Multi-TP53 drift guard)
+    const extraFoodKcalDay = ampkLockBias
+      ? -440
+      : Math.round(
+          Math.max(0, mitoScore - 45) * 6.5 +
+          (ucpHeatActive ? 340 : 0) +
+          Math.max(0, collagenScore - 50) * 5.2 +
+          Math.max(0, brainScore - 55) * 4.0 +
+          Math.max(0, liverScore - 55) * 2.8
+        );
+    const skinHeatW = ampkLockBias
+      ? 54
+      : Math.round(82 + (ucpHeatActive ? 36 : 0) + Math.max(0, mitoScore - 50) * 0.55 + Math.max(0, collagenScore - 55) * 0.45 + backlashHeatW);
+    const bakeBrickWarn = skinHeatW >= 128;
+    const tp53DriftRisk = gAct('TP53') < 42 && !ampkLockBias && (collagenScore >= 48 || mitoScore >= 52);
+    const stealthAlert = externalRodMTh >= 5.0;
+
     const cascade = {
       cellFunctions,
       organs,
+      biophysics: {
+        extraFoodKcalDay,
+        totalDailyKcal: Math.max(950, bmrKcal + extraFoodKcalDay),
+        skinHeatW,
+        bakeBrickWarn,
+        tp53DriftRisk,
+        stealthAlert
+      },
       activeOverridesCount: Object.keys(geneOverrides).length,
       activeScenarioId,
       ampkLocked: ampkLockBias
@@ -2044,6 +2069,7 @@ export function createGeneticProfileEngine() {
   function get3DGenomePayload(live = {}) {
     const res = evaluateProfile(live);
     const mtLocus = res.loci.find(l => l.id === 'MT_CO1');
+    const c = res.cascade;
     return {
       pilotW: res.pilotW,
       coherence: res.coherence,
@@ -2056,7 +2082,105 @@ export function createGeneticProfileEngine() {
       mtCopyFrac: mtLocus ? clamp((mtLocus.cnv - 1400) / 1400, 0, 1) : 0,
       stealthMTh: res.externalRodMTh,
       activeLocusSymbol: res.activeLocus ? res.activeLocus.symbol : 'TP53',
-      activeChannelColor: res.activeLocus ? res.activeLocus.channelSpec.color : '#60a5fa'
+      activeChannelColor: res.activeLocus ? res.activeLocus.channelSpec.color : '#60a5fa',
+      cascade: c ? {
+        brainScore: c.organs.brain.score,
+        heartScore: c.organs.heart.score,
+        batScore: c.organs.brownfat.score,
+        liverScore: c.organs.liver.score,
+        skinScore: c.organs.skin.score,
+        marrowScore: c.organs.marrow.score,
+        spleenScore: c.organs.spleen.score,
+        ucpHeatActive: c.cellFunctions.atp_mito.ucpHeatActive,
+        ampkLocked: c.ampkLocked,
+        piezoCrystals: c.cellFunctions.quantum_piezo.crystals,
+        tp53DriftRisk: c.biophysics.tp53DriftRisk,
+        bakeBrickWarn: c.biophysics.bakeBrickWarn,
+        activeOverridesCount: c.activeOverridesCount
+      } : null
+    };
+  }
+
+  function runOrganStressTest(challengeId, live = {}) {
+    const res = evaluateProfile(live);
+    const c = res.cascade;
+    const org = c.organs;
+    const cf = c.cellFunctions;
+    const bio = c.biophysics;
+
+    if (challengeId === 'laceration') {
+      if (c.ampkLocked) {
+        return {
+          id: 'laceration', icon: '🩸', title: 'Slag Palm Laceration (8 cm²)',
+          verdict: 'AMPK STASIS HOLD', color: '#60a5fa', focusOrgan: 'palm', focusCell: 'ampk',
+          summary: `PRKAA2 AMPK lockdown holds mitosis at 0% (Vmem -72 mV) to prevent tissue catabolism. Zero scarless seal until AMPK opens and +360 kcal food enters the larder.`
+        };
+      }
+      const hrs = Math.max(10, Math.round(48 - org.skin.score * 0.34));
+      const scarless = org.skin.score >= 66 && cf.vmem_gap.score >= 58;
+      const driftWarn = bio.tp53DriftRisk ? ' ⚠️ WARNING: TP53 silenced — rapid blastema division raises somatic mutation drift!' : '';
+      return {
+        id: 'laceration', icon: '🩸', title: 'Slag Palm Laceration (8 cm²)',
+        verdict: bio.tp53DriftRisk ? 'FAST SEAL · DRIFT RISK' : (scarless ? `SCARLESS SEAL (${hrs}h)` : `SLOW FIBROTIC (${hrs}h)`),
+        color: bio.tp53DriftRisk ? '#fb7185' : (scarless ? '#34d399' : '#fbbf24'),
+        focusOrgan: 'palm', focusCell: 'ribosome',
+        summary: `COL3A1 ER Collagen (${cf.collagen_er.score}%) + GJA1 Vmem (${cf.vmem_gap.vmemMv} mV) close the 8 cm² wound in ${hrs}h (~360 kcal food mass). ${scarless ? 'Smooth fingerprint ridges restored.' : 'Insufficient COL3A1/GJA1 leaves fibrotic scar plug.'}${driftWarn}`
+      };
+    }
+
+    if (challengeId === 'cold_rain') {
+      const heatW = Math.round(org.brownfat.score * 0.48);
+      const safe = cf.atp_mito.ucpHeatActive || org.brownfat.score >= 65;
+      const coreTemp = safe ? '36.9°C STABLE' : (c.ampkLocked ? '35.4°C TORPOR' : '35.8°C SHIVERING');
+      return {
+        id: 'cold_rain', icon: '🥶', title: '4°C Lower Dura Freezing Rain',
+        verdict: safe ? `UCP1 WARM (${coreTemp})` : (c.ampkLocked ? `TORPOR SURVIVAL (${coreTemp})` : `COLD STRAIN (${coreTemp})`),
+        color: safe ? '#fbbf24' : (c.ampkLocked ? '#60a5fa' : '#fb7185'),
+        focusOrgan: 'brownfat', focusCell: 'mito',
+        summary: `Supraclavicular BAT (${org.brownfat.score}%) generates +${heatW} W across ${cf.atp_mito.mitoCount}× cell mitochondria. ${safe ? 'UCP1 proton uncoupling blocks hypothermia without shivering (+340 kcal/d dietary fat cost).' : 'Boost UCP1 / MT-CO1 (🔥 Mito/UCP1) for non-shivering thermogenesis.'}`
+      };
+    }
+
+    if (challengeId === 'potash_toxin') {
+      const clr = Math.round(180 + org.liver.score * 5.2);
+      const hrs = Math.max(6, Math.round(38 - org.liver.score * 0.28));
+      const pass = org.liver.score >= 65 && org.spleen.score >= 52;
+      return {
+        id: 'potash_toxin', icon: '☠️', title: 'Potash Alkali & Heavy-Metal Load',
+        verdict: pass ? `CLEARED IN ${hrs}h (${clr} mg/d)` : `TOXIN OVERLOAD (${hrs}h)`,
+        color: pass ? '#2dd4bf' : '#fb7185',
+        focusOrgan: 'liver', focusCell: 'nucleus',
+        summary: `Hepatic CYP3A4 + G6PD redox shield (${org.liver.score}%) + Splenic α7 cytokine clamp (${org.spleen.score}%) neutralize toxins in ${hrs}h. ${pass ? 'Zero hepatocyte necrosis; Multi-TP53 purges adducted cells.' : 'Amplify CYP3A4/G6PD/TP53 (🛡️ Detox/TP53) to prevent oxidative damage.'}`
+      };
+    }
+
+    if (challengeId === 'ambush_combat') {
+      const myelin = Math.round(38 + org.brain.score * 0.68);
+      const bpm = Math.max(40, Math.round(72 - org.heart.score * 0.28));
+      const latency = Math.max(118, Math.round(285 - org.brain.score * 1.45));
+      const elite = org.brain.score >= 70 && org.heart.score >= 65;
+      return {
+        id: 'ambush_combat', icon: '⚡', title: 'Sharn Alley Ambush & Adrenaline',
+        verdict: elite ? `CLAMPED (${latency} ms · ${bpm} BPM)` : `BASELINE (${latency} ms · ${bpm} BPM)`,
+        color: elite ? '#c4a8ff' : '#fbbf24',
+        focusOrgan: 'brain', focusCell: 'vmem',
+        summary: `MBP/BDNF cortical myelin runs at ${myelin} m/s (${latency} ms reflex) while Heart/Vagus (${org.heart.score}%) clamps pulse tremor at ${bpm} BPM. ${cf.quantum_piezo.crystals > 0 ? 'CRY1/FTH1 magnetite nodes add spatial threat awareness!' : 'Boost 🧠 Myelin or ✨ Quantum for peak ambush reflex.'}`
+      };
+    }
+
+    // Default: 'famine_48h' — showcases the REAL thermodynamic trade-off!
+    const burn = bio.totalDailyKcal;
+    const survived = c.ampkLocked || burn <= 1850;
+    return {
+      id: 'famine_48h', icon: '🍽️', title: '48-Hour Zero-Food Famine Stress',
+      verdict: c.ampkLocked ? `AMPK SURVIVED (${burn} kcal/d)` : (survived ? `TIGHT RESERVE (${burn} kcal/d)` : `HYPOGLYCEMIC CRASH (${burn} kcal/d)`),
+      color: c.ampkLocked ? '#34d399' : (survived ? '#fbbf24' : '#ef4444'),
+      focusOrgan: 'liver', focusCell: 'ampk',
+      summary: c.ampkLocked
+        ? `PRKAA2 AMPK Lockdown cuts daily burn to ${burn} kcal/d and holds 1.50 W Astral floor so zero tissue necroses across 48h without food.`
+        : (survived
+            ? `Moderate ${burn} kcal/d metabolic burn stretches liver glycogen through 48h, though mitosis pauses after hour 30.`
+            : `High genetic overdrive demands ${burn} kcal/d (+${bio.extraFoodKcalDay} kcal extra)! With 0 food intake, glycogen crashes at hour 19 — toggle ❄️ AMPK Lock to survive famine!`)
     };
   }
 
@@ -2390,22 +2514,82 @@ export function createGeneticProfileEngine() {
     ctx.fillText(`TP53 · ${rnaCodon}`, bx + 38, H - 37);
     ctx.restore();
 
-    // 7. Floating mRNA Transcription Codon Particles (High-Expression Visual Effect)
-    if (actNorm > 0.3) {
+    // 7. Floating mRNA Transcription Codon Particles (scales up on CNV Amplify, silenced on -50% Knockdown!)
+    const pert = locus ? (locus.perturbation || 0) : 0;
+    const isSilenced = pert <= -30;
+    const isAmplified = pert >= 60;
+    const tp53Drift = Boolean(res.cascade && res.cascade.biophysics && res.cascade.biophysics.tp53DriftRisk);
+
+    if (actNorm > 0.25 && !isSilenced) {
       ctx.save();
-      const numTags = pilotW > 0 ? 5 : 2;
+      const numTags = isAmplified ? 9 : (pilotW > 0 ? 5 : 2);
       for (let m = 0; m < numTags; m++) {
-        const life = (tSec * 0.28 + m / numTags) % 1;
+        const life = (tSec * (isAmplified ? 0.42 : 0.28) + m / numTags) % 1;
         const mx = leftX + 45 + ((m * 119 + Math.floor(tSec * 0.28 + m / numTags) * 37) % (spanX - 90));
         const my = cy - 42 - life * 58;
         const alpha = Math.sin(life * Math.PI) * (0.45 + 0.45 * actNorm);
         const cStart = (m * 6 + baseOffset) % seq.length;
         const tag = (seq + seq).slice(cStart, cStart + 3).replace(/T/g, 'U');
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = roadColor;
-        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.fillStyle = isAmplified ? '#fbbf24' : roadColor;
+        ctx.font = `${isAmplified ? 800 : 700} 9px ui-monospace, monospace`;
         ctx.textAlign = 'center';
         ctx.fillText(`mRNA:${tag}`, mx, my);
+      }
+      ctx.restore();
+    }
+
+    // 7b. Epigenetic Silencing Clamps (m5C Lock), CNV Super-Enhancer Halo & TP53 8-oxoG Mismatch Lesions!
+    if (isSilenced) {
+      ctx.save();
+      for (let c = 0; c < 4; c++) {
+        const cx = leftX + (c + 0.5) * (spanX / 4);
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.72)';
+        ctx.fillStyle = 'rgba(30, 58, 138, 0.42)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(cx - 20, cy - 66, 40, 132, 8) : ctx.rect(cx - 20, cy - 66, 40, 132);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#bfdbfe';
+        ctx.font = '800 8px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('m5C LOCK', cx, cy - 70);
+      }
+      ctx.restore();
+    } else if (isAmplified) {
+      ctx.save();
+      const pulse = 0.5 + 0.5 * Math.sin(tSec * 5.2);
+      const ampGrad = ctx.createRadialGradient(W * 0.5, cy, 10, W * 0.5, cy, spanX * 0.48);
+      ampGrad.addColorStop(0, `rgba(251, 191, 36, ${(0.14 + pulse * 0.10).toFixed(3)})`);
+      ampGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = ampGrad;
+      ctx.fillRect(leftX, cy - 82, spanX, 164);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '800 8.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`✦ CNV AMPLIFIED (+${pert}%) · SUPER-ENHANCER TRANSCRIPTION ✦`, W * 0.5, 36);
+      ctx.restore();
+    }
+
+    if (tp53Drift) {
+      ctx.save();
+      const blink = 0.45 + 0.55 * Math.abs(Math.sin(tSec * 9.5));
+      for (let l = 0; l < 3; l++) {
+        const rIdx = (l * 8 + 4) % rungs.length;
+        const rg = rungs[rIdx];
+        ctx.strokeStyle = '#ef4444';
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
+        ctx.globalAlpha = blink;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(rg.x, (rg.yA + rg.yB) * 0.5, 13 + blink * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fecaca';
+        ctx.font = '800 8px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('8-oxoG', rg.x, (rg.yA + rg.yB) * 0.5 - 16);
       }
       ctx.restore();
     }
@@ -2708,6 +2892,7 @@ export function createGeneticProfileEngine() {
     getSimulationModifiers,
     absorbLiveEvent,
     get3DGenomePayload,
+    runOrganStressTest,
     getLocusGeneticMotif,
     renderLiveHelixVFX,
     renderGeneCellOrganCascadeCanvas,

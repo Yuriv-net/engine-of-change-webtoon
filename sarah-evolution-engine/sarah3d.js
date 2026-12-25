@@ -1157,32 +1157,36 @@ export function createSarah3D(container, callbacks = {}) {
     const k = phys.arcaneKappa || 0;
     const isBurnout = k >= 0.81;
     const pCol = isBurnout ? 0xe05a52 : (PLANE_HEX[phys.plane] || 0x74f0ff);
+    const gc = phys.genomeCascade || null;
+    const stallNow = Boolean(phys.isStall || (gc && gc.ampkLocked));
 
-    // Skin rim hue reflects real physiological state + Bio-Arcane coupling!
+    // Skin rim hue reflects real physiological state + Genetic Cascade + Bio-Arcane coupling!
     if (isBurnout) {
       skinUniforms.uRimColor.value.setHex(0xe05a52); // Dielectric tissue burnout crimson!
-    } else if (phys.isStall) {
+    } else if (stallNow) {
       skinUniforms.uRimColor.value.setHex(0x74b3f0); // Cold AMPK ice-blue stasis
+    } else if (gc && gc.bakeBrickWarn) {
+      skinUniforms.uRimColor.value.setHex(0xfb923c); // "Bake-Brick" elevated thermal output!
     } else if (k >= 0.14) {
       skinUniforms.uRimColor.value.setHex(pCol);     // Active Planar Bio-Arcane Resonance
-    } else if (phys.evolved.has('scarless_c3')) {
-      skinUniforms.uRimColor.value.setHex(0x6bd6be); // Evolved scarless bio-teal dermal lattice
+    } else if (phys.evolved.has('scarless_c3') || (gc && gc.skinScore >= 70)) {
+      skinUniforms.uRimColor.value.setHex(0x34d399); // Evolved scarless bio-teal dermal lattice
     } else {
       skinUniforms.uRimColor.value.setHex(0xe2b15b); // Warm amber vitality
     }
 
     // v10.0 3D Piezo-Shard Fascia Lattice, Cryptochrome Vision Halo & Planar Motes
-    const hasPiezo = k >= 0.04 || (phys.organelles && (phys.organelles.has('piezo_lattice') || phys.organelles.has('fernia_sink') || phys.organelles.has('irian_vmem')));
-    const hasCrypto = k >= 0.02 || (phys.organelles && phys.organelles.has('crypto_vision'));
+    const hasPiezo = k >= 0.04 || (gc && gc.piezoCrystals > 0) || (phys.organelles && (phys.organelles.has('piezo_lattice') || phys.organelles.has('fernia_sink') || phys.organelles.has('irian_vmem')));
+    const hasCrypto = k >= 0.02 || (gc && gc.piezoCrystals > 0) || (phys.organelles && phys.organelles.has('crypto_vision'));
     piezoNodeMat.color.setHex(pCol);
     piezoNodeMat.emissive.setHex(pCol);
-    piezoNodeMat.opacity = hasPiezo ? Math.min(0.95, 0.35 + k * 0.7) : 0.0;
+    piezoNodeMat.opacity = hasPiezo ? Math.min(0.95, 0.42 + k * 0.7) : 0.0;
     piezoLineMat.color.setHex(pCol);
-    piezoLineMat.opacity = hasPiezo ? Math.min(0.75, 0.18 + k * 0.65) : 0.0;
+    piezoLineMat.opacity = hasPiezo ? Math.min(0.75, 0.24 + k * 0.65) : 0.0;
     cryptoHaloMat.color.setHex(isBurnout ? 0xe05a52 : 0xc4a8ff);
-    cryptoHaloMat.opacity = hasCrypto ? Math.min(0.88, 0.45 + k * 0.45) : 0.0;
+    cryptoHaloMat.opacity = hasCrypto ? Math.min(0.88, 0.48 + k * 0.45) : 0.0;
     planeMat.color.setHex(pCol);
-    planeMat.opacity = (k >= 0.04 || (phys.organelles && phys.organelles.size > 0)) ? Math.min(0.92, 0.28 + k * 0.7) : 0.0;
+    planeMat.opacity = (k >= 0.04 || (gc && gc.piezoCrystals > 0) || (phys.organelles && phys.organelles.size > 0)) ? Math.min(0.92, 0.30 + k * 0.7) : 0.0;
 
     // v12.0 3D Coupled Bio-Energetic Field (always internally alive at 1–2% cap; scales with C_E & R_E!)
     const bf = phys.bioField;
@@ -1209,18 +1213,21 @@ export function createSarah3D(container, callbacks = {}) {
     epochShellMat.opacity = epNum >= 5 ? 0.16 : (epNum >= 4 ? 0.09 : 0.0);
     epochShellMat.color.setHex(epNum >= 5 ? 0xe879f9 : 0x22d3ee);
 
-    // v15.0 Live 12x 3D DNA Double-Helix Base-Pair Synchronization & Multi-TP53 Purge Flash!
+    // v15.0 Live 12x 3D DNA Double-Helix Base-Pair Synchronization & Multi-TP53 Purge/Drift Flash!
     const dh = phys.dnaHelix;
     if (dh && Array.isArray(dh.colors)) {
       for (let i = 0; i < dnaRungMats.length && i < dh.colors.length; i++) {
         dnaRungMats[i].color.setHex(dh.colors[i]);
       }
-      tp53ScannerMat.color.setHex(dh.purgedFlash ? 0xf87171 : 0x5ce1c6);
+      tp53ScannerMat.color.setHex((dh.purgedFlash || (gc && gc.tp53DriftRisk)) ? 0xf87171 : 0x5ce1c6);
+    } else if (gc && gc.tp53DriftRisk) {
+      tp53ScannerMat.color.setHex(0xf87171);
     }
 
     // Bone reinforcement & v16.0 Parametric 3D Subject Morphing (Height, Mass, Frame + Lean Athletic Tone!)
-    boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
-    boneMat.emissive.setHex(phys.evolved.has('trabecular') ? 0x6b5628 : 0x201c16);
+    const strongBone = phys.evolved.has('trabecular') || Boolean(gc && gc.marrowScore >= 72);
+    boneMat.opacity = strongBone ? 0.88 : 0.54;
+    boneMat.emissive.setHex(strongBone ? 0x6b5628 : 0x201c16);
     const sm = phys.subjectMorph || { heightScale: 1.0, widthScale: 1.0, depthScale: 1.0 };
     const wS = sm.widthScale || 1.0;
     const hS = sm.heightScale || 1.0;
@@ -1229,12 +1236,12 @@ export function createSarah3D(container, callbacks = {}) {
     gSkin.scale.set(wS * (1 + leanFactor), hS * (1 + leanFactor * 0.12), dS * (1 + leanFactor * 0.7));
     [gSkeletal, gOrgans, gVascular, gNervous, gThermal, gEvoFX].forEach(grp => grp.scale.set(wS, hS, dS));
 
-    // Evolved organ visuals
-    heartRingMat.opacity = phys.evolved.has('cardiac_sv') ? 0.72 : 0.0;
-    cypAuraMat.opacity = phys.evolved.has('cyp450_detox') ? 0.42 : 0.0;
-    marrowShieldMat.opacity = phys.evolved.has('tp53_vault') ? 0.52 : 0.0;
-    pin01RingMat.opacity = (phys.evolved.has('pin01_tap') || phys.evolved.has('sixth_finger')) ? 0.85 : 0.0;
-    brownFatMat.emissiveIntensity = phys.evolved.has('ucp1_bat') ? 1.15 : 0.25;
+    // Evolved + Live Genetically Remodeled 3D Organ Visuals!
+    heartRingMat.opacity = (phys.evolved.has('cardiac_sv') || (gc && gc.heartScore >= 68)) ? 0.78 : 0.0;
+    cypAuraMat.opacity = (phys.evolved.has('cyp450_detox') || (gc && gc.liverScore >= 68)) ? 0.52 : 0.0;
+    marrowShieldMat.opacity = (phys.evolved.has('tp53_vault') || (gc && gc.marrowScore >= 68)) ? 0.60 : 0.0;
+    pin01RingMat.opacity = (phys.evolved.has('pin01_tap') || phys.evolved.has('sixth_finger') || (gc && gc.piezoCrystals > 0)) ? 0.88 : 0.0;
+    brownFatMat.emissiveIntensity = (phys.evolved.has('ucp1_bat') || (gc && (gc.ucpHeatActive || gc.batScore >= 68))) ? 1.45 : 0.25;
 
     // Brain PNN & Constitutional Iron Core
     pnnCageMat.opacity = Math.max(0.06, (1.0 - phys.pnnOpen) * 0.42);
@@ -1243,13 +1250,13 @@ export function createSarah3D(container, callbacks = {}) {
     // Thermal wound halo position & state
     const wp = WOUND_POS[phys.activeWound] || WOUND_POS.palm;
     thermalHalo.position.copy(wp);
-    thermalHaloMat.color.setHex(phys.isStall ? 0x74b3f0 : 0xe2b15b);
+    thermalHaloMat.color.setHex(stallNow ? 0x74b3f0 : 0xe2b15b);
 
-    // Microscopic 3D Cell AMPK Gate & UCP1 state
-    ampkMat.color.setHex(phys.isStall ? 0x74b3f0 : 0x4cc4ab);
-    ampkMat.emissive.setHex(phys.isStall ? 0x264e7a : 0x22826c);
-    cellMemMat.color.setHex(phys.isStall ? 0x74b3f0 : 0x4cc4ab);
-    microMitoMat.color.setHex(phys.evolved.has('ucp1_bat') ? 0xe2b15b : 0xe05a52);
+    // Microscopic 3D Cell AMPK Gate & UCP1 state (driven live by PRKAA2 + UCP1!)
+    ampkMat.color.setHex(stallNow ? 0x74b3f0 : 0x4cc4ab);
+    ampkMat.emissive.setHex(stallNow ? 0x264e7a : 0x22826c);
+    cellMemMat.color.setHex(stallNow ? 0x74b3f0 : 0x4cc4ab);
+    microMitoMat.color.setHex((phys.evolved.has('ucp1_bat') || (gc && gc.ucpHeatActive)) ? 0xfbbf24 : 0xe05a52);
   }
 
   function setLayerVisible(name, vis) {
