@@ -853,6 +853,51 @@
     .bio-mode-btn.active[data-bmode="adapt"]   { border-color: #60a5fa; background: rgba(96, 165, 250, 0.18); color: #eff6ff; }
     .bio-mode-btn.active[data-bmode="evolve"]  { border-color: #c084fc; background: rgba(192, 132, 252, 0.18); color: #faf5ff; }
 
+    /* v13.0 GENESIS OPEN-ENDED BIO-ENERGETIC EVOLUTION ENGINE (TAB 7) */
+    .genesis-card {
+      background: linear-gradient(155deg, rgba(12, 16, 30, 0.96), rgba(22, 12, 34, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .phylo-box {
+      background: radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.08), rgba(6, 10, 18, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px; padding: 8px;
+      overflow-x: auto;
+    }
+    #svg-phylo { width: 100%; min-width: 520px; height: 220px; display: block; }
+    .phylo-node { cursor: pointer; transition: transform 0.15s; }
+    .phylo-node:hover circle.p-core { stroke-width: 3px; }
+    .crucible-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 6px; }
+    .crucible-btn {
+      font-size: 10.5px; font-weight: 800; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(9, 14, 24, 0.88); color: #cbd5e1;
+      text-align: left; transition: all 0.18s;
+    }
+    .crucible-btn:hover { border-color: rgba(192, 132, 252, 0.65); color: #fff; }
+    .crucible-btn.active {
+      border-color: #c084fc; background: rgba(192, 132, 252, 0.18); color: #faf5ff;
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.25);
+    }
+    .dn-organ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; }
+    .dn-organ-card {
+      background: rgba(8, 13, 24, 0.88); border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .dn-organ-card.custom { border-color: rgba(232, 121, 249, 0.55); background: rgba(24, 12, 34, 0.88); }
+    .dn-organ-head { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+    .dn-organ-name { font-size: 11px; font-weight: 800; color: #f8fafc; }
+    .dn-organ-tag { font-family: ui-monospace, monospace; font-size: 9.5px; font-weight: 800; color: #67e8f9; }
+    .dn-organ-meta { font-size: 9.5px; color: var(--amber); font-weight: 700; }
+    .dn-organ-desc { font-size: 10px; color: #cbd5e1; line-height: 1.3; }
+    .fusion-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; align-items: center;
+      background: rgba(14, 10, 26, 0.88); border: 1px solid rgba(232, 121, 249, 0.38); border-radius: 9px; padding: 8px;
+    }
+    .fusion-bar select {
+      background: #0d1322; color: #f1f5f9; border: 1px solid rgba(148,163,184,0.32);
+      border-radius: 6px; padding: 5px 6px; font-size: 11px; font-weight: 700; width: 100%;
+    }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -1364,6 +1409,7 @@
         <button type="button" role="tab" id="tab-game" aria-selected="false" class="tab-btn">4. Crisis Arena &amp; Story</button>
         <button type="button" role="tab" id="tab-auto" aria-selected="false" class="tab-btn">5. Autonomic &amp; Triad</button>
         <button type="button" role="tab" id="tab-math" aria-selected="false" class="tab-btn">6. Math &amp; Magic Lab</button>
+        <button type="button" role="tab" id="tab-genesis" aria-selected="false" class="tab-btn" style="color:#e879f9;">7. 🌌 Genesis OEE</button>
       </div>
 
       <!-- TAB 1: REAL EVOLUTION ENGINE (LIVE BIOLOGICAL & NEURAL EVOLUTION SANDBOX) -->
@@ -2161,11 +2207,119 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 7: v13.0 GENESIS ENGINE — OPEN-ENDED BIO-ENERGETIC EVOLUTION (OEE) -->
+      <div role="tabpanel" id="panel-genesis" aria-labelledby="tab-genesis" hidden="until-found">
+        <div class="panel-wrap">
+          <div class="genesis-card">
+            <div class="dc-head">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.11em;color:#e879f9;">
+                  🌌 Genesis Engine (v13.0) — Open-Ended Bio-Energetic Evolution &amp; De Novo Organogenesis
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  24 competing somatic lineages · Ohno Gene Duplication &amp; Exon Shuffling · Multi-TP53 Purging · Interactive Phylogenetic Tree with Time-Forking (strictly ≤ 2.0% Energy Core · 0.000 g free mass).
+                </div>
+              </div>
+              <span id="gen-epoch-badge" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:#fbbf24;">Epoch 1 · Gen 0</span>
+            </div>
+
+            <!-- Live Lineage Telemetry Metrics -->
+            <div class="bio-metrics-grid">
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Current Epoch</span><span id="gen-gen-tag">Gen 0</span></div>
+                <div class="bio-metric-v" id="gen-epoch-val" style="color:#e879f9;">Epoch 1</div>
+                <div class="bio-metric-s" id="gen-epoch-sub">Baseline Human + Astral Spark</div>
+              </div>
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Crucible Survival</span><span id="gen-org-cnt">0 Organs</span></div>
+                <div class="bio-metric-v" id="gen-surv-val" style="color:#34d399;">58.0%</div>
+                <div class="bio-metric-s" id="gen-purged-sub">0 TP53 lethal variants purged</div>
+              </div>
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Bio-Energetic Core</span><span id="gen-ecap-tag">1.43% ≤ 2%</span></div>
+                <div class="bio-metric-v" id="gen-ce-val" style="color:#22d3ee;">C_E 22% · R_E 16%</div>
+                <div class="bio-metric-s" id="gen-eta-sub">η_cat 1.25×/mW · Q_conf 99.5%</div>
+              </div>
+            </div>
+
+            <!-- Interactive Living Phylogenetic Lineage Tree (Click Any Node to Inspect or Time-Fork!) -->
+            <div class="phylo-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:10px;color:var(--muted);">
+                <strong style="color:#cbd5e1;text-transform:uppercase;letter-spacing:0.07em;">🌿 Living Phylogenetic Tree — Click Any Historical Node to Time-Fork Alternate Clades</strong>
+                <span id="gen-tree-stat">1 Node · Active: Day-1 Root</span>
+              </div>
+              <svg id="svg-phylo" viewBox="0 0 640 220" role="img" aria-label="Interactive Phylogenetic Evolution Tree of Sarah Brennan showing branching clades, De Novo Organ births, and Multi-TP53 pruned dead ends"></svg>
+            </div>
+
+            <!-- 5 Extreme Eberron & Planar Evolutionary Crucibles -->
+            <div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#cbd5e1;margin-bottom:5px;">
+                1. Choose Evolutionary Crucible (Or Dial Custom Selection Pressures)
+              </div>
+              <div class="crucible-row" id="gen-crucibles">
+                <button type="button" class="crucible-btn active" data-cruc="sharn_dura">🌧 Sharn Dura<div style="font-size:9px;font-weight:500;opacity:0.8;">Canon Stealth · OpSec</div></button>
+                <button type="button" class="crucible-btn" data-cruc="mournland_mist">🌫 Mournland Mist<div style="font-size:9px;font-weight:500;opacity:0.8;">Dead-Magic · Blight</div></button>
+                <button type="button" class="crucible-btn" data-cruc="fernia_foundry">🌋 Fernia Crucible<div style="font-size:9px;font-weight:500;opacity:0.8;">85°C Heat · Sulfur</div></button>
+                <button type="button" class="crucible-btn" data-cruc="khyber_abyss">🕳 Khyber Abyss<div style="font-size:9px;font-weight:500;opacity:0.8;">Pressure · Venom</div></button>
+                <button type="button" class="crucible-btn" data-cruc="astral_void">🌌 Astral Sea Void<div style="font-size:9px;font-weight:500;opacity:0.8;">Vacuum · Epoch 5</div></button>
+              </div>
+            </div>
+
+            <!-- 4 Quick Custom Crucible Sliders -->
+            <div class="sliders-grid">
+              <div class="ctrl"><label for="gen-s-heat"><span>Thermal / Hazard Load</span><strong id="genv-heat">15%</strong></label><input id="gen-s-heat" type="range" min="0" max="100" step="5" value="15" /></div>
+              <div class="ctrl"><label for="gen-s-tox"><span>Toxin &amp; Trauma Load</span><strong id="genv-tox">68%</strong></label><input id="gen-s-tox" type="range" min="0" max="100" step="5" value="68" /></div>
+              <div class="ctrl"><label for="gen-s-hyp"><span>Hypoxia / Vacuum Stress</span><strong id="genv-hyp">10%</strong></label><input id="gen-s-hyp" type="range" min="0" max="100" step="5" value="10" /></div>
+              <div class="ctrl"><label for="gen-s-arc"><span>Planar Flux / OpSec Open</span><strong id="genv-arc">12%</strong></label><input id="gen-s-arc" type="range" min="0" max="100" step="5" value="12" /></div>
+            </div>
+
+            <!-- Open-Ended Evolution & Time-Forking Controls -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn mop-teal" id="btn-gen-e15">🧬 Evolve +15 Gens</button>
+              <button type="button" class="mop-btn mop-violet" id="btn-gen-e50">🚀 Evolve +50 Gens (Speciate)</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-gen-fork">🌿 Branch From Root</button>
+              <button type="button" class="mop-btn" id="btn-gen-reset">↺ Reset Phylogeny</button>
+            </div>
+
+            <!-- Live Genesis Speciation & Organogenesis Log -->
+            <div class="mind-feedback" id="gen-log" style="border-left-color:#e879f9;">
+              <strong>Genesis Open-Ended Engine Ready:</strong> Select any Eberron or Planar Crucible above and run <strong>🚀 Evolve +50 Gens</strong> to watch 24 competing somatic lineages run Ohno Exon-Shuffling, purge lethal mutations via Multi-TP53, synthesize brand-new De Novo Organs, and light up Sarah’s 3D Body!
+            </div>
+
+            <!-- Directed Ohno Gene Duplication & Exon-Shuffling Synthesizer (264+ Custom De Novo Fusions!) -->
+            <div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#e879f9;margin-bottom:5px;">
+                2. Directed Ohno Exon-Shuffling Synthesizer (Combine Any 2 Loci + Bio-Energetic Motif → 264+ Novel Organs)
+              </div>
+              <div class="fusion-bar">
+                <select id="gen-fus-a" aria-label="Parent Gene Locus A"></select>
+                <select id="gen-fus-b" aria-label="Parent Gene Locus B"></select>
+                <select id="gen-fus-m" aria-label="Bio-Energetic Field Motif"></select>
+                <button type="button" class="mop-btn mop-violet" id="btn-gen-fuse">⚡ Synthesize Fusion</button>
+              </div>
+            </div>
+
+            <!-- Synthesized De Novo Organs & Custom Fusions Grid -->
+            <div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#67e8f9;margin-bottom:5px;">
+                3. Synthesized De Novo Organs &amp; Exon-Shuffled Fusions (Active on Selected Lineage &amp; 3D Sarah)
+              </div>
+              <div class="dn-organ-grid" id="gen-organs-grid">
+                <div class="dn-organ-card" style="opacity:0.75;">
+                  <div class="dn-organ-head"><span class="dn-organ-name">No De Novo Organs Synthesized Yet</span><span class="dn-organ-tag">EPOCH 1</span></div>
+                  <div class="dn-organ-desc">Run +15 or +50 Generations in any Crucible (or fuse two parent loci above) to witness Ohno Gene Duplication &amp; Exon-Shuffled Organogenesis!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v12.0 Coupled Bio-Energetic Co-Evolution Engine · 98–99% Food Biology + 1–2% Coherent Astral Core · Self-Restore, Self-Adapt &amp; Self-Evolve · 3D Body &amp; Brain) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v13.0 Genesis Open-Ended Bio-Energetic Evolution Engine · 24-Lineage Population Genetics, Ohno Exon-Shuffling De Novo Organogenesis, Phylogenetic Time-Forking &amp; 3D Morphing) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2193,6 +2347,7 @@
     import { createSarahAudio } from './sarahAudio.js';
     import { exportSarahDossierPNG } from './sarahDossier.js';
     import { createRealEvolutionEngine, ENV_PRESETS, BIO_MODE_SPECS } from './sarahEvoEngine.js';
+    import { createGenesisEngine, GENESIS_CRUCIBLES, DE_NOVO_ORGANS, FUSION_LOCI, ENERGY_MOTIFS } from './sarahGenesis.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2207,6 +2362,7 @@
     let brain3d = null;
     let brainUse2D = false;
     let realEvo = null;
+    let genesis = null;
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -2263,7 +2419,7 @@
       if (focus) tab.focus();
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (tab.id === 'tab-mind') setLeftView('brain');
-      else if (tab.id === 'tab-game') setLeftView('3d');
+      else if (tab.id === 'tab-game' || tab.id === 'tab-genesis') setLeftView('3d');
       else if (tab.id === 'tab-repair') setLeftView('body');
     }
 
@@ -2298,6 +2454,7 @@
       const plane = el('mm-plane') ? el('mm-plane').value : 'syrania';
       const installedOrgs = typeof installedOrganelles !== 'undefined' ? installedOrganelles : new Set();
       const bioField = realEvo ? realEvo.getBioField() : null;
+      const genesisMorph = genesis ? genesis.get3DMorphPayload() : null;
       if (sarah3d) {
         sarah3d.updateState({
           bpm: currentBpm,
@@ -2312,6 +2469,7 @@
           plane,
           organelles: installedOrgs,
           bioField,
+          genesis: genesisMorph,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
         });
@@ -5779,6 +5937,252 @@
       el('ge-log').innerHTML = '<strong>Bio-Energetic System Reset to Day 2 Baseline:</strong> Pick a Bio-Energetic Mode (Self-Restore / Self-Adapt / Self-Evolve) or Life Preset A / B / C and run cycles to watch both halves co-evolve!';
     });
 
+    // =========================================================================
+    // v13.0 GENESIS ENGINE — OPEN-ENDED BIO-ENERGETIC EVOLUTION (TAB 7)
+    // 24-Lineage Population Genetics · Ohno Exon Shuffling · Living Phylogeny Tree
+    // =========================================================================
+    genesis = createGenesisEngine();
+
+    // Populate Directed Ohno Exon-Shuffling Synthesizer selects (12 x 11 / 2 x 4 = 264+ Fusions!)
+    el('gen-fus-a').innerHTML = FUSION_LOCI.map((l, i) => `<option value="${l.id}" ${i === 0 ? 'selected' : ''}>A: ${l.id} (${l.short})</option>`).join('');
+    el('gen-fus-b').innerHTML = FUSION_LOCI.map((l, i) => `<option value="${l.id}" ${i === 7 ? 'selected' : ''}>B: ${l.id} (${l.short})</option>`).join('');
+    el('gen-fus-m').innerHTML = Object.values(ENERGY_MOTIFS).map(m => `<option value="${m.id}">Motif: ${m.label}</option>`).join('');
+
+    function syncGenesisSliders() {
+      const env = genesis.getCustomEnv();
+      el('gen-s-heat').value = String(Math.round(env[1] * 100));
+      el('genv-heat').textContent = `${Math.round(env[1] * 100)}%`;
+      const toxTrauma = Math.round(((env[2] + env[3]) / 2) * 100);
+      el('gen-s-tox').value = String(toxTrauma);
+      el('genv-tox').textContent = `${toxTrauma}%`;
+      el('gen-s-hyp').value = String(Math.round(env[4] * 100));
+      el('genv-hyp').textContent = `${Math.round(env[4] * 100)}%`;
+      el('gen-s-arc').value = String(Math.round(env[6] * 100));
+      el('genv-arc').textContent = `${Math.round(env[6] * 100)}%`;
+      const cid = genesis.getCrucibleId();
+      document.querySelectorAll('.crucible-btn').forEach(b => b.classList.toggle('active', b.dataset.cruc === cid));
+    }
+
+    function renderPhyloSVG() {
+      const allNodes = genesis.getNodes();
+      const active = genesis.getActiveNode();
+      const maxDepth = Math.max(1, ...allNodes.map(n => n.depth));
+      const W = Math.max(640, 120 + maxDepth * 125);
+      const H = 220;
+      const svg = el('svg-phylo');
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+      // Compute clean tree layout by grouping nodes per depth column
+      const byDepth = {};
+      allNodes.forEach(n => { (byDepth[n.depth] = byDepth[n.depth] || []).push(n); });
+      const coords = {};
+      Object.entries(byDepth).forEach(([dStr, list]) => {
+        const d = Number(dStr);
+        const x = 58 + d * Math.min(130, (W - 120) / Math.max(1, maxDepth));
+        list.forEach((n, idx) => {
+          const y = list.length === 1 ? H / 2 : (36 + (idx / (list.length - 1)) * (H - 72));
+          coords[n.id] = { x, y };
+        });
+      });
+
+      let parts = [];
+      // Faint Epoch guide gridlines
+      for (let d = 0; d <= maxDepth; d++) {
+        const gx = 58 + d * Math.min(130, (W - 120) / Math.max(1, maxDepth));
+        parts.push(`<line x1="${gx}" y1="16" x2="${gx}" y2="${H - 16}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3 4"/>`);
+      }
+
+      // Draw lineage edges + Multi-TP53 pruned dead-end stubs
+      allNodes.forEach(n => {
+        const c = coords[n.id];
+        if (n.parentId && coords[n.parentId]) {
+          const p = coords[n.parentId];
+          const mx = (p.x + c.x) / 2;
+          const isAnc = n.id === active.id;
+          parts.push(`<path d="M ${p.x} ${p.y} C ${mx} ${p.y}, ${mx} ${c.y}, ${c.x} ${c.y}" fill="none" stroke="${n.color}" stroke-width="${isAnc ? 3 : 2}" stroke-opacity="${isAnc ? 0.95 : 0.65}"/>`);
+        }
+        if (n.prunedDeadEnds > 0) {
+          parts.push(`<line x1="${c.x}" y1="${c.y}" x2="${c.x + 22}" y2="${c.y + 18}" stroke="#f87171" stroke-width="1.2" stroke-dasharray="2 2" stroke-opacity="0.55"/>`);
+          parts.push(`<circle cx="${c.x + 22}" cy="${c.y + 18}" r="2.2" fill="#f87171" fill-opacity="0.65"/>`);
+        }
+      });
+
+      // Draw interactive phylogenetic nodes (click to inspect / Time-Fork!)
+      allNodes.forEach(n => {
+        const { x, y } = coords[n.id];
+        const isSel = n.id === active.id;
+        const orgTot = n.organs.length + n.customFusions.length;
+        parts.push(`
+          <g class="phylo-node" data-nid="${n.id}" tabindex="0" role="button" aria-label="${n.label} Epoch ${n.epoch.num} ${orgTot} De Novo Organs">
+            ${isSel ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${n.color}" stroke-width="1.6" stroke-opacity="0.7" stroke-dasharray="3 2"/>` : ''}
+            <circle class="p-core" cx="${x}" cy="${y}" r="${isSel ? 10 : 7.5}" fill="#0c1220" stroke="${n.color}" stroke-width="${isSel ? 2.6 : 1.8}"/>
+            <text x="${x}" y="${y + 3.2}" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="800" font-family="ui-monospace,monospace">E${n.epoch.num}</text>
+            <text x="${x}" y="${y - 14}" text-anchor="middle" fill="${isSel ? '#f8fafc' : '#94a3b8'}" font-size="9" font-weight="${isSel ? '800' : '600'}">${n.label}</text>
+            <text x="${x}" y="${y + 22}" text-anchor="middle" fill="#67e8f9" font-size="8" font-family="ui-monospace,monospace">${orgTot} org · ${Math.round(n.survPct)}%</text>
+          </g>`);
+      });
+
+      svg.innerHTML = parts.join('');
+      svg.querySelectorAll('.phylo-node').forEach(g => {
+        const pick = () => {
+          const picked = genesis.selectNode(g.dataset.nid);
+          if (!picked) return;
+          renderGenesisUI();
+          el('gen-log').style.borderLeftColor = picked.color;
+          el('gen-log').innerHTML = `<strong>🌿 TIME-FORK SELECTED — ${picked.label} (${picked.epoch.name}):</strong> Switched active lineage back to Generation ${picked.gen} (${picked.organs.length + picked.customFusions.length} De Novo Organs · C_E ${picked.ce}%). Choose a different Crucible and click <strong>🚀 Evolve +50 Gens</strong> to branch an alternate evolutionary clade!`;
+        };
+        g.addEventListener('click', pick);
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      });
+    }
+
+    function renderGenesisUI(syncToBody = true) {
+      const node = genesis.getActiveNode();
+      const orgTotal = node.organs.length + node.customFusions.length;
+
+      el('gen-epoch-badge').textContent = `Epoch ${node.epoch.num} · Gen ${node.gen} · ${orgTotal} De Novo Organs`;
+      el('gen-epoch-badge').style.color = node.epoch.color;
+      el('gen-gen-tag').textContent = `Gen ${node.gen}`;
+      el('gen-epoch-val').textContent = `Epoch ${node.epoch.num}`;
+      el('gen-epoch-val').style.color = node.epoch.color;
+      el('gen-epoch-sub').textContent = node.epoch.name.replace(/^Epoch \d · /, '');
+      el('gen-org-cnt').textContent = `${orgTotal} Organs`;
+      el('gen-surv-val').textContent = `${node.survPct.toFixed(1)}%`;
+      el('gen-purged-sub').textContent = `${node.purgedCount.toLocaleString()} TP53 lethal variants purged`;
+      el('gen-ecap-tag').textContent = `${node.energyPct.toFixed(2)}% ≤ 2%`;
+      el('gen-ce-val').textContent = `C_E ${node.ce.toFixed(0)}% · R_E ${node.re.toFixed(0)}%`;
+      el('gen-eta-sub').textContent = `η_cat ${node.etaCat.toFixed(2)}×/mW · Q_conf ${node.qConf.toFixed(0)}%`;
+      el('gen-tree-stat').textContent = `${genesis.getNodes().length} Node(s) · Active: ${node.label}`;
+
+      // Render Synthesized De Novo Organs + Custom Exon-Shuffled Fusions
+      const cards = [];
+      node.organs.forEach(oid => {
+        const spec = DE_NOVO_ORGANS.find(o => o.id === oid);
+        if (!spec) return;
+        cards.push(`
+          <div class="dn-organ-card" style="border-color:${spec.color}66;">
+            <div class="dn-organ-head">
+              <span class="dn-organ-name" style="color:${spec.color};">🧬 ${spec.name}</span>
+              <span class="dn-organ-tag">${spec.id} · ${spec.anchor.toUpperCase()}</span>
+            </div>
+            <div class="dn-organ-meta">Exon Fusion: ${spec.parents} · ${spec.kcalCost} kcal/d · OpSec ${spec.opsecRisk === 0 ? '0.000 INERT' : '+' + spec.opsecRisk + '%'}</div>
+            <div class="dn-organ-desc">${spec.desc}</div>
+          </div>`);
+      });
+      node.customFusions.forEach(f => {
+        cards.push(`
+          <div class="dn-organ-card custom">
+            <div class="dn-organ-head">
+              <span class="dn-organ-name" style="color:${f.color};">⚡ ${f.name}</span>
+              <span class="dn-organ-tag">CUSTOM · ${f.anchor.toUpperCase()}</span>
+            </div>
+            <div class="dn-organ-meta">${f.parents} · ${f.kcalCost} kcal/d · OpSec ${f.opsecRisk === 0 ? '0.000 INERT' : '+' + f.opsecRisk + '%'}</div>
+            <div class="dn-organ-desc">${f.desc}</div>
+          </div>`);
+      });
+      el('gen-organs-grid').innerHTML = cards.length ? cards.join('') : `
+        <div class="dn-organ-card" style="opacity:0.75;">
+          <div class="dn-organ-head"><span class="dn-organ-name">No De Novo Organs Synthesized Yet</span><span class="dn-organ-tag">EPOCH 1</span></div>
+          <div class="dn-organ-desc">Run +15 or +50 Generations in any Crucible (or fuse two parent loci above) to witness Ohno Gene Duplication &amp; Exon-Shuffled Organogenesis!</div>
+        </div>`;
+
+      renderPhyloSVG();
+
+      if (syncToBody) {
+        // Mirror active Genesis Bio-Energetic state cleanly onto 3D Sarah Body & Brain!
+        const morph = genesis.get3DMorphPayload(node);
+        realEvo.energyCore.coherence = Math.max(realEvo.energyCore.coherence, node.ce);
+        realEvo.energyCore.resolution = Math.max(realEvo.energyCore.resolution, node.re);
+        realEvo.energyCore.etaCat = Math.max(realEvo.energyCore.etaCat, node.etaCat);
+        realEvo.energyCore.confinement = node.qConf;
+        if (morph.arcaneKappa > 0.05) {
+          el('mm-plane').value = morph.plane;
+          el('mm-kappa').value = String(morph.arcaneKappa);
+        } else {
+          el('mm-kappa').value = '0';
+        }
+        renderBioEnergeticDeck();
+        updateMathMagicLab();
+        push3DState();
+      }
+    }
+
+    document.querySelectorAll('.crucible-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = genesis.setCrucible(btn.dataset.cruc);
+        if (!c) return;
+        syncGenesisSliders();
+        el('gen-log').style.borderLeftColor = c.color;
+        el('gen-log').innerHTML = `<strong>${c.icon} CRUCIBLE LOADED — ${c.name.toUpperCase()}:</strong> ${c.desc} Click <strong>🚀 Evolve +50 Gens</strong> to run Open-Ended Evolution from <em>${genesis.getActiveNode().label}</em>!`;
+      });
+    });
+
+    ['gen-s-heat', 'gen-s-tox', 'gen-s-hyp', 'gen-s-arc'].forEach(id => {
+      el(id).addEventListener('input', () => {
+        const h = +el('gen-s-heat').value / 100;
+        const tx = +el('gen-s-tox').value / 100;
+        const hy = +el('gen-s-hyp').value / 100;
+        const ar = +el('gen-s-arc').value / 100;
+        genesis.setCustomAxis(1, h);
+        genesis.setCustomAxis(2, tx);
+        genesis.setCustomAxis(3, tx);
+        genesis.setCustomAxis(4, hy);
+        genesis.setCustomAxis(6, ar);
+        genesis.setCustomAxis(7, Math.max(0.15, 1.0 - ar * 0.8));
+        el('genv-heat').textContent = `${Math.round(h * 100)}%`;
+        el('genv-tox').textContent = `${Math.round(tx * 100)}%`;
+        el('genv-hyp').textContent = `${Math.round(hy * 100)}%`;
+        el('genv-arc').textContent = `${Math.round(ar * 100)}%`;
+      });
+    });
+
+    function runGenesisBurst(gens) {
+      const { node, crucible, newlyBorn } = genesis.evolveEpoch(gens);
+      renderGenesisUI(true);
+      const bornNames = newlyBorn.map(id => {
+        const s = DE_NOVO_ORGANS.find(o => o.id === id);
+        return s ? `<strong>${s.name} (${s.id})</strong>` : id;
+      });
+      const bornHtml = bornNames.length
+        ? `<br/>✨ <strong>NEW DE NOVO ORGANOGENESIS:</strong> ${bornNames.join(', ')} synthesized via Ohno Exon Shuffling &amp; projected onto 3D Sarah!`
+        : '';
+      el('gen-log').style.borderLeftColor = crucible.color;
+      el('gen-log').innerHTML = `<strong>${crucible.icon} ${node.label} (${node.epoch.name}):</strong> Evolved +${gens} gens across 24 competing lineages → Viability <strong>${node.survPct.toFixed(1)}%</strong> · Energy Core <strong>${node.energyPct.toFixed(2)}% ≤ 2% cap (0% free mass)</strong> · Multi-TP53 purged <strong>${node.cyclePurged}</strong> lethal mutations (${node.prunedDeadEnds} dead branches pruned).${bornHtml}`;
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+      bioAudio.playNeurogenesisChime();
+    }
+
+    el('btn-gen-e15').addEventListener('click', () => runGenesisBurst(15));
+    el('btn-gen-e50').addEventListener('click', () => runGenesisBurst(50));
+    el('btn-gen-fork').addEventListener('click', () => {
+      const root = genesis.selectNode('n1');
+      if (!root) return;
+      renderGenesisUI(true);
+      el('gen-log').style.borderLeftColor = '#fbbf24';
+      el('gen-log').innerHTML = '<strong>🌿 BRANCHING FROM DAY-1 ROOT:</strong> Active lineage reset to <em>Day-1 Root (Sarah)</em> while preserving your previous clades on the Phylogenetic Tree! Pick a different Crucible and evolve to compare divergent species side-by-side!';
+    });
+    el('btn-gen-reset').addEventListener('click', () => {
+      genesis.reset();
+      genesis.setCrucible('sharn_dura');
+      syncGenesisSliders();
+      renderGenesisUI(true);
+      el('gen-log').style.borderLeftColor = '#e879f9';
+      el('gen-log').innerHTML = '<strong>Phylogeny Reset to Day-1 Root:</strong> Ready for a fresh Open-Ended Evolution experiment!';
+    });
+    el('btn-gen-fuse').addEventListener('click', () => {
+      const res = genesis.synthesizeFusion(el('gen-fus-a').value, el('gen-fus-b').value, el('gen-fus-m').value);
+      if (!res.ok) {
+        el('gen-log').style.borderLeftColor = 'var(--crimson)';
+        el('gen-log').innerHTML = `<strong>✕ EXON-SHUFFLING BLOCKED:</strong> ${res.reason}`;
+        return;
+      }
+      renderGenesisUI(true);
+      el('gen-log').style.borderLeftColor = res.fusion.color;
+      el('gen-log').innerHTML = `<strong>⚡ DIRECTED OHNO EXON-SHUFFLING SUCCESS — ${res.fusion.name}:</strong> ${res.fusion.desc} <em>Mounted onto Sarah’s 3D ${res.fusion.anchor.toUpperCase()} locus!</em>`;
+      if (sarah3d) sarah3d.triggerReflexPulse('motor_reflex');
+      bioAudio.playNeurogenesisChime();
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
@@ -5787,6 +6191,8 @@
     renderOrganelleBay();
     syncRealEvoInputsFromModel();
     renderRealGenomeUI();
+    syncGenesisSliders();
+    renderGenesisUI(false);
     updateMathMagicLab();
     let restored = false;
     try {

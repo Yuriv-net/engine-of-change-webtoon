@@ -845,6 +845,44 @@ export function createSarah3D(container, callbacks = {}) {
     return { mesh: ring, mat, phase: idx / 3 };
   });
 
+  // v13.0 GENESIS OPEN-ENDED EVOLUTION: 8 ANATOMICAL DE NOVO ORGAN NODES + EPOCH 4–5 HARMONIC SHELL
+  const gGenesis = new THREE.Group();
+  gEvoFX.add(gGenesis);
+  const GENESIS_ANCHOR_POS = {
+    torso:   [ 0.00, 1.18,  0.082],
+    liver:   [-0.07, 1.07,  0.068],
+    spine:   [ 0.00, 1.24, -0.072],
+    head:    [ 0.00, 1.66,  0.020],
+    sternum: [ 0.00, 1.29,  0.078],
+    limbs:   [ 0.24, 0.98,  0.036],
+    ribs:    [ 0.11, 1.16,  0.055],
+    nexus:   [ 0.00, 1.24,  0.056]
+  };
+  const GENESIS_ANCHOR_HEX = {
+    torso: 0x22d3ee, liver: 0xfb923c, spine: 0x34d399, head: 0xa78bfa,
+    sternum: 0x60a5fa, limbs: 0xfbbf24, ribs: 0xe2e8f0, nexus: 0xe879f9
+  };
+  const genesisNodes = {};
+  Object.entries(GENESIS_ANCHOR_POS).forEach(([key, [x, y, z]]) => {
+    const col = GENESIS_ANCHOR_HEX[key];
+    const mat = new THREE.MeshStandardMaterial({
+      color: col, emissive: col, emissiveIntensity: 1.35, roughness: 0.15, metalness: 0.3,
+      transparent: true, opacity: 0.0, depthWrite: false
+    });
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.022, 0), mat);
+    m.position.set(x, y, z);
+    gGenesis.add(m);
+    genesisNodes[key] = { mesh: m, mat, active: false };
+  });
+  const epochShellMat = new THREE.MeshBasicMaterial({
+    color: 0xe879f9, wireframe: true, transparent: true, opacity: 0.0,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const epochShell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), epochShellMat);
+  epochShell.scale.set(0.95, 2.35, 0.72);
+  epochShell.position.set(0, 1.06, 0.01);
+  gGenesis.add(epochShell);
+
   // ===========================================================================
   // 7. TRUE 3D MICROSCOPIC LIVING CELL (Cross-fades in at Deep Zoom > 8x!)
   // ===========================================================================
@@ -1159,6 +1197,17 @@ export function createSarah3D(container, callbacks = {}) {
     pilotBeamMat.opacity = Math.min(0.85, 0.28 + bfCoh * 0.52);
     bioWaveRings.forEach(w => w.mat.color.setHex(bfCol));
 
+    // v13.0 Genesis Open-Ended Evolution De Novo Organ Nodes & Epoch 4–5 Geodesic Harmonic Shell!
+    const gen = phys.genesis;
+    const activeAnchors = new Set((gen && gen.anchors) || []);
+    Object.entries(genesisNodes).forEach(([key, obj]) => {
+      obj.active = activeAnchors.has(key);
+      obj.mat.opacity = obj.active ? 0.92 : 0.0;
+    });
+    const epNum = (gen && gen.epochNum) || 1;
+    epochShellMat.opacity = epNum >= 5 ? 0.16 : (epNum >= 4 ? 0.09 : 0.0);
+    epochShellMat.color.setHex(epNum >= 5 ? 0xe879f9 : 0x22d3ee);
+
     // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
     boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
     boneMat.emissive.setHex(phys.evolved.has('trabecular') ? 0x6b5628 : 0x201c16);
@@ -1392,6 +1441,22 @@ export function createSarah3D(container, callbacks = {}) {
     });
     if (gMicro.visible) {
       pilotBeamMat.opacity = (0.28 + bfCoh * 0.46) * (0.78 + 0.22 * Math.sin(t * 5.2));
+    }
+    // 8. v13.0 Animate Active De Novo Organ Nodes & Epoch 4–5 Geodesic Shell
+    let gIdx = 0;
+    for (const key in genesisNodes) {
+      const gn = genesisNodes[key];
+      if (gn.active) {
+        gn.mesh.rotation.y = t * 1.6 + gIdx;
+        gn.mesh.rotation.x = t * 0.9 + gIdx * 0.5;
+        gn.mesh.scale.setScalar(0.88 + 0.22 * Math.sin(t * 3.4 + gIdx));
+      }
+      gIdx++;
+    }
+    if (epochShellMat.opacity > 0.005) {
+      epochShell.rotation.y = t * 0.24;
+      const ePulse = 1.0 + 0.025 * Math.sin(t * 1.8);
+      epochShell.scale.set(0.95 * ePulse, 2.35 * ePulse, 0.72 * ePulse);
     }
 
     renderer.render(scene, camera);
