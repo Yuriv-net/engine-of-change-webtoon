@@ -1035,6 +1035,24 @@
     .holo-guild-row { display: grid; grid-template-columns: 145px 1fr 48px; align-items: center; gap: 8px; font-size: 10.5px; }
     .holo-bar-track { height: 9px; background: rgba(30, 41, 59, 0.85); border-radius: 99px; overflow: hidden; }
     .holo-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+    /* v19.0 DEEP-TIME 1,000-YEAR LONGEVITY & NEURAL IDENTITY SIMULATOR */
+    .chr-card {
+      background: linear-gradient(155deg, rgba(7, 12, 24, 0.97), rgba(16, 13, 31, 0.97));
+      border: 1px solid rgba(253, 224, 71, 0.38); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .chr-proto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 6px; }
+    .chr-proto-btn {
+      padding: 7px 8px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(12, 18, 32, 0.85); color: var(--muted); font-size: 10px; font-weight: 800;
+      cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .chr-proto-btn.on { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.65); color: #f8fafc; }
+    .chr-proto-btn.danger-off { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.85); color: #fda4af; }
+    #chr-chart, #chr-rings {
+      width: 100%; height: 192px; display: block; border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25); background: #070c18;
+    }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -1584,6 +1602,7 @@
         <button type="button" role="tab" id="tab-genesis" aria-selected="false" class="tab-btn" style="color:#e879f9;">7. 🌌 Genesis OEE</button>
         <button type="button" role="tab" id="tab-dna" aria-selected="false" class="tab-btn" style="color:#67e8f9;">8. 🧬 Molecular DNA</button>
         <button type="button" role="tab" id="tab-ecology" aria-selected="false" class="tab-btn" style="color:#fb7185;">9. 🦠 Ecology &amp; Red Queen</button>
+        <button type="button" role="tab" id="tab-chronos" aria-selected="false" class="tab-btn" style="color:#fde047;">10. ⏳ Deep Time 1000y</button>
       </div>
 
       <!-- TAB 1: REAL EVOLUTION ENGINE (LIVE BIOLOGICAL & NEURAL EVOLUTION SANDBOX) -->
@@ -2721,11 +2740,73 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 10: v19.0 DEEP-TIME 1,000-YEAR LONGEVITY, REJUVENATION & NEURAL IDENTITY -->
+      <div role="tabpanel" id="panel-chronos" aria-labelledby="tab-chronos" hidden="until-found">
+        <div class="panel-wrap">
+          <div class="chr-card">
+            <div class="dc-head">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.11em;color:#fde047;">
+                  ⏳ Deep-Time 1,000-Year Longevity &amp; Neural Identity Engine (v19.0 — Individual Growth Across Time)
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  Defeat Disposable Soma aging across decades, centuries, and a millennium! Toggle real cellular interventions (TERT, Multi-TP53, Partial OSK, PINK1 Mitophagy, Senolysis, SWS Pruning), test biological failure modes, or load an older Subject Forge profile to watch biological age rejuvenate backward!
+                </div>
+              </div>
+              <span id="chr-epoch-badge" style="font-family:ui-monospace,monospace;font-size:10px;font-weight:800;color:#67e8f9;">EPOCH 1–2 · Yr 0</span>
+            </div>
+
+            <!-- Live 5-Metric Deep-Time Telemetry -->
+            <div class="pareto-grid">
+              <div class="bio-metric"><div class="bio-metric-k"><span>Chron / Bio Age</span></div><div class="bio-metric-v" id="chr-bio-age" style="color:#34d399;">21.0 yr</div><div class="bio-metric-s" id="chr-chron-sub">Chron Age 21 yr (+0y)</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Telomeres</span></div><div class="bio-metric-v" id="chr-tel" style="color:#22d3ee;">9.80 kb</div><div class="bio-metric-s" id="chr-epig">Epig Drift 1.5%</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Cancer Risk</span></div><div class="bio-metric-v" id="chr-canc" style="color:#34d399;">0.01%</div><div class="bio-metric-s" id="chr-het">mtDNA Het 2.0%</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>1000y Mind</span></div><div class="bio-metric-v" id="chr-iid" style="color:#fde047;">100.0%</div><div class="bio-metric-s" id="chr-syn">Syn Load 24% · 1.0× Know</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Real Food Upkeep</span></div><div class="bio-metric-v" id="chr-cost" style="color:#c084fc;">+148 kcal/d</div><div class="bio-metric-s" id="chr-prot">+19.0 g/d protein · 0% free</div></div>
+            </div>
+
+            <!-- Time-Travel Controls & Quick Regime Presets -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn mop-teal" id="btn-chr-25">⏩ +25 Years</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-chr-100">⏩ +100 Years</button>
+              <button type="button" class="mop-btn mop-violet" id="btn-chr-1000">🌌 Fast-Forward 1,000 Years</button>
+              <button type="button" class="mop-btn mop-crimson" id="btn-chr-naive">☠ Test Blind TERT (No p53)</button>
+              <button type="button" class="mop-btn" id="btn-chr-base">👴 Baseline Human</button>
+              <button type="button" class="mop-btn" id="btn-chr-reset">↺ Reset Year 0</button>
+            </div>
+
+            <!-- 6 Interactive Cellular & Neural Maintenance Switches -->
+            <div>
+              <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#cbd5e1;margin-bottom:5px;">
+                1. Toggle Real Longevity Protocols (Click Any System OFF to Test Real Biological Failure Modes!)
+              </div>
+              <div class="chr-proto-grid" id="chr-proto-grid"></div>
+            </div>
+
+            <!-- Dual Visualizers: Millennium Biological Age Curve + 5-Hallmark Concentric Youth Rings -->
+            <div class="eco-canvases">
+              <div>
+                <div style="font-size:9.5px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2. Biological vs. Chronological Age (0 → 1,000 Years)</div>
+                <canvas id="chr-chart" width="320" height="192" aria-label="1000-Year Biological Age vs Baseline Disposable Soma Curve"></canvas>
+              </div>
+              <div>
+                <div style="font-size:9.5px;font-weight:800;color:#fde047;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">3. 5-Hallmark Cellular Youth &amp; Identity Dials</div>
+                <canvas id="chr-rings" width="280" height="192" aria-label="Concentric Cellular Youth and PNN Identity Rings"></canvas>
+              </div>
+            </div>
+
+            <div class="mind-feedback" id="chr-log" style="border-left-color:#fde047;">
+              <strong>Millennium Chronos Engine Ready:</strong> Click <strong>🌌 Fast-Forward 1,000 Years</strong> to watch Sarah (or your custom Subject Forge profile!) hold youthful cellular biology (~24 yr) and 99%+ PNN Constitutional Iron Core identity across a full millennium—or click <strong>☠ Test Blind TERT (No p53)</strong> to see why unproofread immortality collapses into oncogenesis!
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v18.0 Co-Evolutionary Red Queen &amp; Holobiont Microbiome, Wrightian Fitness Landscape, Shareable URLs, Subject Forge, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v19.0 Deep-Time 1,000-Year Longevity &amp; Neural Identity, Co-Evolutionary Red Queen &amp; Holobiont, Wrightian Fitness Landscape, Shareable URLs, Subject Forge, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2833,6 +2914,7 @@
     import { CANON_SARAH_PROFILE, PRESET_SUBJECTS, SUBJECT_ARCHETYPES, ORIGIN_ENVIRONMENTS, computeSubjectPhysiology, saveCustomSubject, loadCustomSubject } from './sarahSubjects.js';
     import { LANDSCAPE_ENVS, createFitnessLandscape, computeParetoTradeoffs, encodeShareableSubjectURL, decodeShareableSubjectHash } from './sarahLandscape.js';
     import { RED_QUEEN_ADVERSARIES, createEcologyEngine } from './sarahEcology.js';
+    import { LONGEVITY_PROTOCOLS, createChronosEngine } from './sarahChronos.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2852,6 +2934,7 @@
     let dnaEngine = null;
     let landscape = null;
     let ecology = null;
+    let chronos = null;
     let activeSubject = computeSubjectPhysiology(CANON_SARAH_PROFILE);
 
     // =========================================================================
@@ -2911,6 +2994,7 @@
       if (tab.id === 'tab-mind') setLeftView('brain');
       else if (tab.id === 'tab-dna') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); }
       else if (tab.id === 'tab-ecology') { setLeftView('3d'); if (sarah3d) sarah3d.setCameraPreset('gut'); }
+      else if (tab.id === 'tab-chronos') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
       else if (tab.id === 'tab-game' || tab.id === 'tab-genesis') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
       else if (tab.id === 'tab-repair') setLeftView('body');
     }
@@ -7147,6 +7231,10 @@
         if (LANDSCAPE_ENVS[p.origin]) landscape.setEnvironment(p.origin);
         renderLandscapeUI();
       }
+      if (chronos) {
+        chronos.initForStartAge(p.age);
+        renderChronosUI();
+      }
       push3DState();
 
       el('ge-log').style.borderLeftColor = p.isCanon ? 'var(--teal)' : '#fbbf24';
@@ -7402,6 +7490,109 @@
       el('eco-log').innerHTML = `<strong>Ecology Reset:</strong> Red Queen arms race and 3-guild gut microbiome restored to Day-1 baseline.`;
     });
 
+    // =========================================================================
+    // v19.0 DEEP-TIME 1,000-YEAR LONGEVITY, REJUVENATION & NEURAL IDENTITY
+    // =========================================================================
+    chronos = createChronosEngine(activeSubject ? activeSubject.profile.age : 21);
+
+    function renderChronosUI() {
+      if (!chronos) return;
+      const bmr = activeSubject ? activeSubject.bmrKcal : 1405;
+      const st = chronos.getState(bmr);
+
+      el('chr-epoch-badge').textContent = `${st.epoch.code} · Yr ${st.elapsedYears}`;
+      el('chr-epoch-badge').style.color = st.epoch.color;
+
+      el('chr-bio-age').textContent = `${st.bioAge.toFixed(1)} yr`;
+      el('chr-bio-age').style.color = st.bioAge < 30 ? '#34d399' : (st.bioAge < 65 ? '#fbbf24' : '#f43f5e');
+      const rejuvTxt = st.rejuvDelta > 0.5 ? ` · Rejuvenated −${st.rejuvDelta}y!` : '';
+      el('chr-chron-sub').textContent = `Chron Age ${st.chronAge} yr (+${st.elapsedYears}y)${rejuvTxt}`;
+
+      el('chr-tel').textContent = `${st.telKb.toFixed(2)} kb`;
+      el('chr-epig').textContent = `Epig Drift ${st.epigPct}%`;
+
+      el('chr-canc').textContent = `${st.cancPct}%`;
+      el('chr-canc').style.color = st.cancPct < 5 ? '#34d399' : '#f43f5e';
+      el('chr-het').textContent = `mtDNA Het ${st.hetPct}%`;
+
+      el('chr-iid').textContent = `${st.ironIdPct}%`;
+      el('chr-iid').style.color = st.ironIdPct > 90 ? '#fde047' : '#fb923c';
+      el('chr-syn').textContent = `Syn ${st.synPct}% · ${st.knowMult}× Know`;
+
+      el('chr-cost').textContent = `+${st.cost.kcalPerDay} kcal/d`;
+      el('chr-prot').textContent = `+${st.cost.proteinGPerDay} g/d protein · 0% free`;
+
+      // Render 6 interactive protocol toggle switches (5 hallmarks + Multi-TP53 safety gate)
+      const grid = el('chr-proto-grid');
+      const protoButtons = LONGEVITY_PROTOCOLS.map(p => {
+        const on = st.protocols[p.id];
+        return `<button type="button" class="chr-proto-btn ${on ? 'on' : ''}" data-pid="${p.id}" title="${p.desc}">
+          <span style="color:${on ? p.color : '#64748b'};">${on ? '✓' : '○'} ${p.short}</span>
+          <div style="font-size:8.5px;font-weight:500;opacity:0.8;">${on ? `+${p.kcal} kcal/d · ACTIVE` : 'OFF (Aging Active)'}</div>
+        </button>`;
+      });
+      protoButtons.push(`<button type="button" class="chr-proto-btn ${st.tp53SafetyLock ? 'on' : 'danger-off'}" data-pid="tp53" title="20-copy Multi-TP53 + 1-2% core kinetic proofreading. Turning OFF with TERT/OSK active triggers rapid oncogenesis!">
+        <span style="color:${st.tp53SafetyLock ? '#34d399' : '#fb7185'};">${st.tp53SafetyLock ? '🛡' : '☠'} Multi-TP53 Guard</span>
+        <div style="font-size:8.5px;font-weight:500;opacity:0.85;">${st.tp53SafetyLock ? 'LOCKED · Oncogenesis <0.3%' : 'OFF — CANCER RISK!'}</div>
+      </button>`);
+      grid.innerHTML = protoButtons.join('');
+
+      grid.querySelectorAll('.chr-proto-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chronos.toggleProtocol(btn.dataset.pid);
+          renderChronosUI();
+        });
+      });
+
+      chronos.renderMillenniumChart(el('chr-chart'));
+      chronos.renderHallmarkRings(el('chr-rings'));
+    }
+
+    function stepChronos(yrs) {
+      const c01 = realEvo ? Math.min(1, realEvo.energyCore.coherence / 100) : 0.65;
+      const bmr = activeSubject ? activeSubject.bmrKcal : 1405;
+      chronos.advanceYears(yrs, c01);
+      const st = chronos.getState(bmr);
+      renderChronosUI();
+      const name = activeSubject ? activeSubject.profile.name : 'Sarah Brennan';
+      el('chr-log').style.borderLeftColor = st.epoch.color;
+      if (st.cancPct > 45) {
+        el('chr-log').innerHTML = `<strong>🚨 ONCOGENIC FAILURE MODE (${name.toUpperCase()} · CHRON AGE ${st.chronAge}):</strong> Blind TERT/OSK without 20-copy Multi-TP53 pushed cumulative cancer risk to <strong>${st.cancPct}%</strong>! Real immortality requires strict bio-energetic proofreading.`;
+        bioAudio.playCrisisAlert();
+      } else if (st.bioAge > 85) {
+        el('chr-log').innerHTML = `<strong>👴 DISPOSABLE SOMA CLIFF (${name.toUpperCase()} · CHRON AGE ${st.chronAge}):</strong> With longevity protocols OFF, Biological Age reached <strong>${st.bioAge} yr</strong> (Telomeres ${st.telKb} kb · Senescent ${st.senPct}%).`;
+      } else {
+        const rejuvMsg = st.rejuvDelta > 0.5 ? ` (<strong>cellular rejuvenation −${st.rejuvDelta} yr</strong> backward from starting age ${st.startAge}!)` : '';
+        el('chr-log').innerHTML = `<strong>⏳ ${st.epoch.label.toUpperCase()} (${name.toUpperCase()} · CHRON AGE ${st.chronAge} YR):</strong> Biological Age locked at <strong>${st.bioAge} yr</strong>${rejuvMsg} · Telomeres <strong>${st.telKb} kb</strong> · Cancer Risk <strong>${st.cancPct}%</strong> · Synaptic Load <strong>${st.synPct}%</strong> (<strong>${st.knowMult}×</strong> deep knowledge) · PNN Iron Core Identity <strong>${st.ironIdPct}%</strong> · Real upkeep: <strong>+${st.cost.kcalPerDay} kcal/d</strong> (0% free mass).`;
+        bioAudio.playNeurogenesisChime();
+      }
+      if (sarah3d) sarah3d.triggerReflexPulse(st.cancPct > 45 ? 'reflex_surge' : 'heal_dispatch');
+    }
+
+    el('btn-chr-25').addEventListener('click', () => stepChronos(25));
+    el('btn-chr-100').addEventListener('click', () => stepChronos(100));
+    el('btn-chr-1000').addEventListener('click', () => {
+      const rem = Math.max(1, 1000 - chronos.getState().elapsedYears);
+      stepChronos(rem);
+    });
+    el('btn-chr-naive').addEventListener('click', () => {
+      chronos.initForStartAge(activeSubject ? activeSubject.profile.age : 21);
+      chronos.setPreset('naive');
+      stepChronos(120);
+    });
+    el('btn-chr-base').addEventListener('click', () => {
+      chronos.initForStartAge(activeSubject ? activeSubject.profile.age : 21);
+      chronos.setPreset('baseline');
+      stepChronos(80);
+    });
+    el('btn-chr-reset').addEventListener('click', () => {
+      chronos.setPreset('sarah');
+      chronos.initForStartAge(activeSubject ? activeSubject.profile.age : 21);
+      renderChronosUI();
+      el('chr-log').style.borderLeftColor = '#fde047';
+      el('chr-log').innerHTML = `<strong>Chronos Reset (Year 0):</strong> All 5 Bio-Energetic Longevity Protocols + Multi-TP53 Guard armed for ${activeSubject ? activeSubject.profile.name : 'Sarah Brennan'} (Age ${activeSubject ? activeSubject.profile.age : 21}).`;
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore shared #s= URL / saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
@@ -7415,6 +7606,7 @@
     syncGauntletSelectors();
     renderLandscapeUI();
     renderEcologyUI();
+    renderChronosUI();
     drawAutoScope();
     renderDNALabUI(false);
     updateMathMagicLab();
