@@ -812,6 +812,46 @@
     .emergent-chip.arc {
       border-color: rgba(196, 168, 255, 0.65); background: rgba(196, 168, 255, 0.16); color: #e3d4ff;
     }
+    .emergent-chip.bio {
+      border-color: rgba(34, 211, 238, 0.68); background: rgba(34, 211, 238, 0.14); color: #a5f3fc;
+    }
+    /* v12.0 COUPLED BIO-ENERGETIC SYSTEM CONTROL DECK */
+    .bio-core-card {
+      background: linear-gradient(145deg, rgba(8, 24, 34, 0.94), rgba(14, 18, 34, 0.94));
+      border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 10px; padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .bio-split-bar {
+      display: flex; height: 8px; border-radius: 999px; overflow: hidden;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .bio-split-food { background: linear-gradient(90deg, #d97706, #fbbf24); height: 100%; }
+    .bio-split-core { background: linear-gradient(90deg, #22d3ee, #c084fc); height: 100%; min-width: 12px; }
+    .bio-metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px;
+    }
+    .bio-metric {
+      background: rgba(6, 12, 20, 0.82); border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .bio-metric-k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
+    .bio-metric-k > span:last-child { text-align: right; }
+    .bio-metric-v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 800; color: #67e8f9; }
+    .bio-metric-s { font-size: 9.5px; color: #cbd5e1; line-height: 1.2; }
+    .bio-mode-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 6px; }
+    .bio-mode-btn {
+      font-size: 10.5px; font-weight: 800; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(10, 16, 28, 0.85); color: #cbd5e1;
+      transition: all 0.18s; text-align: left;
+    }
+    .bio-mode-btn:hover { border-color: rgba(34, 211, 238, 0.65); color: #f8fafc; }
+    .bio-mode-btn.active {
+      border-color: #22d3ee; background: rgba(34, 211, 238, 0.18); color: #ecfeff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+    }
+    .bio-mode-btn.active[data-bmode="restore"] { border-color: #34d399; background: rgba(52, 211, 153, 0.18); color: #ecfdf5; }
+    .bio-mode-btn.active[data-bmode="adapt"]   { border-color: #60a5fa; background: rgba(96, 165, 250, 0.18); color: #eff6ff; }
+    .bio-mode-btn.active[data-bmode="evolve"]  { border-color: #c084fc; background: rgba(192, 132, 252, 0.18); color: #faf5ff; }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -1346,18 +1386,62 @@
             </div>
           </div>
 
-          <!-- v11.0 REAL BOTTOM-UP GENETIC & EPIGENETIC EVOLUTION ENGINE (Responds to Environment + Choices!) -->
+          <!-- v12.0 COUPLED BIO-ENERGETIC CO-EVOLUTION ENGINE (98-99% Biology + 1-2% Embedded Astral Core!) -->
           <div class="gene-engine-card" id="real-genome-engine">
             <div class="dc-head">
               <div>
                 <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.11em;color:var(--teal);">
-                  Real Somatic Evolution Engine — Environment + Choices → Genetic &amp; Epigenetic Divergence
+                  Coupled Bio-Energetic Evolution Engine — Self-Restore · Self-Adapt · Self-Evolve
                 </div>
                 <div style="font-size:11.5px;color:var(--muted);">
-                  Not pre-scripted perks: set Sarah’s real Sharn environment &amp; diet below, then evolve to watch her 12 gene loci remodel chromatin, screen somatic variants via Multi-TP53, and organically emerge new traits!
+                  Sarah is a unified hybrid organism: <strong>98–99% biological matter</strong> (100% structural mass &amp; bulk ATP from food) coupled to her <strong>1–2% embedded Astral energy field</strong> (~1.5 W, ~1.44 ng/d waste E=mc², 0% mass) acting as her coherent proofreading, telemetry &amp; co-evolution backplane!
                 </div>
               </div>
               <span id="ge-week-badge" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--amber);">Wk 0 · 0 Screened · 0 TP53 Purged</span>
+            </div>
+
+            <!-- v12.0 LIVE BIO-ENERGETIC HALF PANEL (Co-evolves Coherence, Resolution, Catalytic Gain & Confinement!) -->
+            <div class="bio-core-card" id="bio-core-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#67e8f9;">
+                  ⚡ Bio-Energetic Core — 1–2% Coherent Negentropy Backplane (0% Free Mass)
+                </span>
+                <span id="bio-split-label" style="font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#fbbf24;">
+                  98.57% Food ATP (100% Mass) · 1.43% Energy Core (1.50 W · 1.442 ng/d)
+                </span>
+              </div>
+              <div class="bio-split-bar" title="Strict conservation law: 98-99% power and 100% structural mass from food; 1-2% coherent bio-energetic core drives 4,734+ guided proofreading ops/cell/s">
+                <div class="bio-split-food" id="bio-split-food" style="width:98.57%;"></div>
+                <div class="bio-split-core" id="bio-split-core" style="width:1.43%;"></div>
+              </div>
+              <div class="bio-metrics-grid">
+                <div class="bio-metric">
+                  <div class="bio-metric-k"><span>Field Coherence (C_E)</span><span id="bio-vm-tag">Vm 48%</span></div>
+                  <div class="bio-metric-v" id="bio-ce-val">22.0%</div>
+                  <div class="bio-metric-s" id="bio-ce-sub">Self-Restore Vm lock · 1.07×</div>
+                </div>
+                <div class="bio-metric">
+                  <div class="bio-metric-k"><span>Resolution (R_E)</span><span id="bio-res-tier">Coarse Organ</span></div>
+                  <div class="bio-metric-v" id="bio-re-val">16.0%</div>
+                  <div class="bio-metric-s" id="bio-re-sub">4,734 Hopfield ops/cell/s</div>
+                </div>
+                <div class="bio-metric">
+                  <div class="bio-metric-k"><span>Catalytic Gain (η_cat)</span><span>≤2% Cap</span></div>
+                  <div class="bio-metric-v" id="bio-eta-val">1.25×/mW</div>
+                  <div class="bio-metric-s" id="bio-eta-sub">Err load: 3.80% · 0% mass</div>
+                </div>
+                <div class="bio-metric">
+                  <div class="bio-metric-k"><span>Confinement (Q_conf)</span><span id="bio-sig-tag">0.000 INERT</span></div>
+                  <div class="bio-metric-v" id="bio-q-val">99.2%</div>
+                  <div class="bio-metric-s" id="bio-q-sub">Internally phase-locked</div>
+                </div>
+              </div>
+              <div class="bio-mode-row" role="group" aria-label="Bio-Energetic System Allocation Mode">
+                <button type="button" class="bio-mode-btn active" id="btn-bio-balanced" data-bmode="balanced">⚖ Balanced Triad<div style="font-size:9.5px;font-weight:500;opacity:0.85;">34% Restore · 33% Adapt · 33% Evolve</div></button>
+                <button type="button" class="bio-mode-btn" id="btn-bio-restore" data-bmode="restore">💚 Self-Restore<div style="font-size:9.5px;font-weight:500;opacity:0.85;">Vm Blueprint · Scarless · Stasis Lock</div></button>
+                <button type="button" class="bio-mode-btn" id="btn-bio-adapt" data-bmode="adapt">🧠 Self-Adapt<div style="font-size:9.5px;font-weight:500;opacity:0.85;">Insula↔Organ Telemetry · SWR Bus</div></button>
+                <button type="button" class="bio-mode-btn" id="btn-bio-evolve" data-bmode="evolve">🧬 Self-Evolve<div style="font-size:9.5px;font-weight:500;opacity:0.85;">Co-Evolve C_E, R_E, η_cat &amp; Genome</div></button>
+              </div>
             </div>
 
             <!-- 3 Contrasting Sharn Life Presets (Watch Same Genome Diverge into 3 Different Organisms!) -->
@@ -2081,7 +2165,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v11.0 Real Genetic &amp; Epigenetic Evolution Engine · 12-Locus Replicator-Mutator Selection, Multi-TP53 Purging, 3D Bio-Arcane Body &amp; Brain) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v12.0 Coupled Bio-Energetic Co-Evolution Engine · 98–99% Food Biology + 1–2% Coherent Astral Core · Self-Restore, Self-Adapt &amp; Self-Evolve · 3D Body &amp; Brain) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2108,7 +2192,7 @@
     import { createSarahBrain3D } from './sarahBrain3D.js';
     import { createSarahAudio } from './sarahAudio.js';
     import { exportSarahDossierPNG } from './sarahDossier.js';
-    import { createRealEvolutionEngine, ENV_PRESETS } from './sarahEvoEngine.js';
+    import { createRealEvolutionEngine, ENV_PRESETS, BIO_MODE_SPECS } from './sarahEvoEngine.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2122,6 +2206,7 @@
     let sarah3d = null;
     let brain3d = null;
     let brainUse2D = false;
+    let realEvo = null;
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -2212,6 +2297,7 @@
       const arcaneKappa = el('mm-kappa') ? +el('mm-kappa').value : 0.0;
       const plane = el('mm-plane') ? el('mm-plane').value : 'syrania';
       const installedOrgs = typeof installedOrganelles !== 'undefined' ? installedOrganelles : new Set();
+      const bioField = realEvo ? realEvo.getBioField() : null;
       if (sarah3d) {
         sarah3d.updateState({
           bpm: currentBpm,
@@ -2225,6 +2311,7 @@
           arcaneKappa,
           plane,
           organelles: installedOrgs,
+          bioField,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
         });
@@ -2238,6 +2325,7 @@
           pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.45,
           ironCore: el('m-core') ? el('m-core').checked : true,
           arcaneKappa,
+          bioField,
           cryptoVision: installedOrgs.has('crypto_vision'),
           garbageRatio: live.length ? garb / live.length : 0
         });
@@ -5499,11 +5587,37 @@
     });
 
     // =========================================================================
-    // v11.0 REAL BOTTOM-UP SOMATIC GENETIC & EPIGENETIC EVOLUTION ENGINE
-    // Environment + Choices -> Chromatin Remodeling -> Multi-TP53 Purge ->
-    // Clonal Sweep -> Emergent Phenotypes -> Live 3D Body, DNA & Brain Mutation!
+    // v12.0 COUPLED BIO-ENERGETIC CO-EVOLUTION ENGINE
+    // 98–99% Biological Matter Half + 1–2% Embedded Astral Energy Core (~1.5 W, 0% mass)
+    // Self-Restore (Vm Blueprint) · Self-Adapt (Telemetry Bus) · Self-Evolve (Co-Evolution)!
     // =========================================================================
-    const realEvo = createRealEvolutionEngine();
+    realEvo = createRealEvolutionEngine();
+
+    function renderBioEnergeticDeck() {
+      const bf = realEvo.getBioField();
+      el('bio-split-label').textContent = `${bf.foodPct.toFixed(2)}% Food ATP (100% Mass) · ${bf.pctCap.toFixed(2)}% Energy Core (${bf.powerW.toFixed(2)} W · ${bf.wasteNgDay.toFixed(3)} ng/d)`;
+      el('bio-split-food').style.width = `${bf.foodPct}%`;
+      el('bio-split-core').style.width = `${bf.pctCap}%`;
+      el('bio-ce-val').textContent = `${bf.coherence.toFixed(1)}%`;
+      el('bio-vm-tag').textContent = `Vm ${Math.round(bf.vmLockPct)}%`;
+      el('bio-ce-sub').textContent = bf.stasisActive
+        ? `AMPK Stasis Lock · 0% free mass`
+        : `Self-Restore Vm lock · ${bf.vmRepairBoost.toFixed(2)}×`;
+      el('bio-re-val').textContent = `${bf.resolution.toFixed(1)}%`;
+      el('bio-res-tier').textContent = bf.resTier;
+      el('bio-re-sub').textContent = `${bf.opsPerCellSec.toLocaleString()} Hopfield ops/cell/s`;
+      el('bio-eta-val').textContent = `${bf.etaCat.toFixed(2)}×/mW`;
+      el('bio-eta-sub').textContent = `Err load: ${bf.mutErrorPct.toFixed(2)}% · 0% mass`;
+      el('bio-q-val').textContent = `${bf.confinement.toFixed(1)}%`;
+      const isInert = bf.confinement >= 95.0;
+      el('bio-sig-tag').textContent = isInert ? '0.000 INERT' : 'OPEN COUPLING';
+      el('bio-sig-tag').style.color = isInert ? '#34d399' : '#c084fc';
+      el('bio-q-sub').textContent = isInert ? 'Internally phase-locked' : `Bidirectional ${realEvo.env.plane.toUpperCase()} flux`;
+
+      document.querySelectorAll('.bio-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bmode === bf.bioMode);
+      });
+    }
 
     function syncRealEvoInputsFromModel() {
       el('ge-temp').value = String(realEvo.env.tempC);
@@ -5519,12 +5633,14 @@
       el('ge-opsec').value = String(realEvo.choices.opsecStrict);
       el('gev-opsec').textContent = realEvo.choices.opsecStrict >= 75 ? `${realEvo.choices.opsecStrict}% (Inert)` : (realEvo.choices.opsecStrict <= 30 ? `${realEvo.choices.opsecStrict}% (Open)` : `${realEvo.choices.opsecStrict}%`);
       el('ge-focus').value = realEvo.choices.focus;
+      renderBioEnergeticDeck();
     }
 
     function renderRealGenomeUI(cycleRes = null) {
       const loci = realEvo.getLoci();
       const totals = realEvo.getTotals();
       const emergent = realEvo.getEmergentPhenotypes();
+      renderBioEnergeticDeck();
 
       el('ge-week-badge').textContent = `Wk ${totals.totalWeeks} · ${totals.totalScreened.toLocaleString()} Screened · ${totals.totalPurgedTP53.toLocaleString()} TP53 Purged`;
 
@@ -5547,12 +5663,16 @@
       }).join('');
 
       el('ge-emergent').innerHTML = emergent.length
-        ? emergent.map(em => `<span class="emergent-chip ${em.kind !== 'pure' ? 'arc' : ''}" title="${em.desc}">${em.kind === 'active_arc' ? '⚡ ' : (em.kind === 'stealth_arc' ? '👁 ' : '🧬 ')}${em.name}</span>`).join('')
-        : `<span class="emergent-chip" style="opacity:0.75;">🔒 Baseline Genome Active — Run Evolution Cycles to Emerge New Traits</span>`;
+        ? emergent.map(em => {
+            const cls = em.kind === 'bioenergetic' ? 'bio' : (em.kind !== 'pure' ? 'arc' : '');
+            const ico = em.kind === 'bioenergetic' ? '💠 ' : (em.kind === 'active_arc' ? '⚡ ' : (em.kind === 'stealth_arc' ? '👁 ' : '🧬 '));
+            return `<span class="emergent-chip ${cls}" title="${em.desc}">${ico}${em.name}</span>`;
+          }).join('')
+        : `<span class="emergent-chip" style="opacity:0.75;">🔒 Baseline Bio-Energetic Genome Active — Run Cycles to Co-Evolve Both Halves</span>`;
 
       if (cycleRes) {
-        const { summary, derived } = cycleRes;
-        // Apply organically evolved genetic phenotype directly to Sarah's live 3D Body, 3D Brain & Organelles!
+        const { summary, derived, bioField } = cycleRes;
+        // Apply organically evolved bio-energetic & genetic phenotype directly to Sarah's live 3D Body, 3D Brain & Organelles!
         evo.day += (summary.week > 0 ? 28 : 0);
         mindSim.myelinMs = Math.max(38, derived.myelinMs);
         currentBpm = derived.restBpm;
@@ -5575,9 +5695,9 @@
         }
 
         const swTxt = summary.sweeps.length ? `<strong>Clonal Sweeps:</strong> ${summary.sweeps.join(', ')}. ` : '';
-        const stTxt = summary.starvedNames.length ? `<span style="color:var(--cyan);"><strong>Starved Out by AMPK:</strong> ${summary.starvedNames.join(', ')} (food too low!).</span> ` : '';
+        const stTxt = summary.starvedNames.length ? `<span style="color:var(--cyan);"><strong>Starved Out by AMPK:</strong> ${summary.starvedNames.join(', ')} (food too low — 1.5 W Energy Field locked Stasis without free mass!).</span> ` : '';
         el('ge-log').style.borderLeftColor = derived.torporActive ? 'var(--cyan)' : (derived.piezoActive ? 'var(--violet)' : 'var(--teal)');
-        el('ge-log').innerHTML = `<strong>🧬 WEEK ${summary.week} SOMATIC EVOLUTION CYCLE:</strong> Screened <strong>${summary.cycleScreened}</strong> stem-cell variants → Multi-TP53 purged <strong>${summary.cyclePurged}</strong> deleterious/oncogenic errors by apoptosis. ${swTxt}${stTxt}<strong>${emergent.length} Emergent Phenotype(s)</strong> active on 3D Sarah!`;
+        el('ge-log').innerHTML = `<strong>⚡ WEEK ${summary.week} BIO-ENERGETIC CO-EVOLUTION:</strong> Energy Core evolved to <strong>C_E ${bioField.coherence.toFixed(0)}%</strong> · <strong>R_E ${bioField.resolution.toFixed(0)}% (${bioField.resTier})</strong> · <strong>${bioField.etaCat.toFixed(2)}×/mW</strong> (${bioField.opsPerCellSec.toLocaleString()} Hopfield ops/cell/s inside strict ${bioField.pctCap}% cap). Screened <strong>${summary.cycleScreened}</strong> stem-cell variants → Multi-TP53 purged <strong>${summary.cyclePurged}</strong> errors. ${swTxt}${stTxt}<strong>${emergent.length} Emergent Phenotype(s)</strong> live on 3D Sarah!`;
 
         renderOrganelleBay();
         updateMathMagicLab();
@@ -5586,6 +5706,31 @@
         if (sarah3d) sarah3d.triggerReflexPulse(derived.torporActive ? 'vagal_damp' : 'heal_dispatch');
         bioAudio.playNeurogenesisChime();
       }
+    }
+
+    // Wire 4 Bio-Energetic Mode Buttons (Balanced / Self-Restore / Self-Adapt / Self-Evolve)
+    document.querySelectorAll('.bio-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.bmode;
+        realEvo.setBioMode(mode);
+        renderBioEnergeticDeck();
+        push3DState();
+        const spec = BIO_MODE_SPECS[mode];
+        if (spec) {
+          el('ge-log').style.borderLeftColor = spec.color;
+          el('ge-log').innerHTML = `<strong>⚡ BIO-ENERGETIC CORE → ${spec.label.toUpperCase()}:</strong> ${spec.desc} <em>(Strict 1–2% energy cap · 0% free mass · 3D Standing-Wave Field updated!)</em>`;
+        }
+        if (sarah3d) sarah3d.triggerReflexPulse(mode === 'restore' ? 'heal_dispatch' : (mode === 'adapt' ? 'vagal_damp' : 'motor_reflex'));
+      });
+    });
+
+    // Sync Mind Tab's 1-2% Pilot Light slider directly into the Bio-Energetic Core!
+    if (el('m-pilot')) {
+      el('m-pilot').addEventListener('input', () => {
+        realEvo.setPilotPower(+el('m-pilot').value);
+        renderBioEnergeticDeck();
+        push3DState();
+      });
     }
 
     ['ge-temp', 'ge-food', 'ge-combat', 'ge-toxin', 'ge-flux', 'ge-opsec', 'ge-focus'].forEach(id => {
@@ -5611,7 +5756,8 @@
       syncRealEvoInputsFromModel();
       const res = realEvo.stepCycle(16);
       renderRealGenomeUI(res);
-      el('ge-log').innerHTML = `<strong>${p.label} (16-Week Organic Divergence):</strong> ${p.desc} <br/><em>Multi-TP53 purged ${res.summary.cyclePurged} lethal edits; ${res.emergent.length} emergent phenotype(s) swept to fixation automatically!</em>`;
+      const bf = res.bioField;
+      el('ge-log').innerHTML = `<strong>${p.label} (16-Week Bio-Energetic Divergence):</strong> ${p.desc} <br/><em>Energy Core: C_E ${bf.coherence.toFixed(0)}% · R_E ${bf.resolution.toFixed(0)}% (${bf.resTier}) · ${bf.etaCat.toFixed(2)}×/mW · Q_conf ${bf.confinement.toFixed(0)}%. Multi-TP53 purged ${res.summary.cyclePurged} lethal edits; ${res.emergent.length} emergent phenotype(s) active!</em>`;
     }
 
     el('btn-ge-lifeA').addEventListener('click', () => runLifePreset('starving_alley'));
@@ -5630,7 +5776,7 @@
       renderOrganelleBay();
       updateMathMagicLab();
       push3DState();
-      el('ge-log').innerHTML = '<strong>Genome Reset to Day 2 Baseline:</strong> Adjust Environment &amp; Choices above (or click Life A / B / C) and run evolution cycles to watch Sarah diverge organically!';
+      el('ge-log').innerHTML = '<strong>Bio-Energetic System Reset to Day 2 Baseline:</strong> Pick a Bio-Energetic Mode (Self-Restore / Self-Adapt / Self-Evolve) or Life Preset A / B / C and run cycles to watch both halves co-evolve!';
     });
 
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present

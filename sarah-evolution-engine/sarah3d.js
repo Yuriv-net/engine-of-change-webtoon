@@ -809,6 +809,42 @@ export function createSarah3D(container, callbacks = {}) {
   const planeMotes = new THREE.Points(planeGeo, planeMat);
   gArcane.add(planeMotes);
 
+  // v12.0 3D COUPLED BIO-ENERGETIC SYSTEM FIELD (1–2% Astral Core · 0% Mass · 0.000 INERT when confined!)
+  const gBioField = new THREE.Group();
+  gEvoFX.add(gBioField);
+  const BIO_MODE_HEX = { balanced: 0x22d3ee, restore: 0x34d399, adapt: 0x60a5fa, evolve: 0xc084fc };
+  const bioNexusMat = new THREE.MeshStandardMaterial({
+    color: 0x22d3ee, emissive: 0x22d3ee, emissiveIntensity: 1.05, roughness: 0.16, metalness: 0.2,
+    transparent: true, opacity: 0.58, depthWrite: false
+  });
+  const bioNexus = new THREE.Mesh(new THREE.TorusKnotGeometry(0.036, 0.0045, 48, 8, 2, 3), bioNexusMat);
+  bioNexus.position.set(0, 1.24, 0.048);
+  gBioField.add(bioNexus);
+
+  const bioMeridianMat = new THREE.MeshBasicMaterial({
+    color: 0x22d3ee, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const bioMeridianPaths = [
+    [[0, 1.24, 0.048], [0, 1.44, 0.025], [0, 1.62, 0.01]],                           // Nexus -> Brain (Insula/ACC Telemetry)
+    [[0, 1.24, 0.048], [0.14, 1.32, 0.035], [0.24, 1.04, 0.03], [0.295, 0.82, 0.055]], // Nexus -> Right Palm (Vm Restore)
+    [[0, 1.24, 0.048], [-0.14, 1.32, 0.035], [-0.24, 1.04, 0.03], [-0.28, 0.84, 0.05]], // Nexus -> Left Arm
+    [[0, 1.24, 0.048], [0.06, 1.12, 0.042], [0, 0.94, 0.03], [0, 0.72, 0.01]]          // Nexus -> Liver / Viscera / Marrow
+  ];
+  bioMeridianPaths.forEach(pts => gBioField.add(makeTube(pts, 0.0022, bioMeridianMat, 22, 5).mesh));
+
+  // 3 Vertical Bio-Energetic Standing-Wave Scanning Rings (Vm Blueprint / Telemetry / Co-Evolution sweeps)
+  const bioWaveRings = [0, 1, 2].map(idx => {
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x22d3ee, transparent: true, opacity: 0.16, side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.0028, 8, 42), mat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(0, 0.45 + idx * 0.42, 0.01);
+    gBioField.add(ring);
+    return { mesh: ring, mat, phase: idx / 3 };
+  });
+
   // ===========================================================================
   // 7. TRUE 3D MICROSCOPIC LIVING CELL (Cross-fades in at Deep Zoom > 8x!)
   // ===========================================================================
@@ -902,13 +938,18 @@ export function createSarah3D(container, callbacks = {}) {
   }
   gMicro.add(riboGroup);
 
-  // 3D Strict 1–2% Bio-Energetic Pilot Light Core (0% mass · 0.000 INERT)
+  // 3D Strict 1–2% Bio-Energetic Pilot Light Core (0% mass · 0.000 INERT) + Hopfield Proofreading Beam -> DNA
   const pilotOrb = tagPick(new THREE.Mesh(
     new THREE.OctahedronGeometry(0.14, 1),
     new THREE.MeshStandardMaterial({ color: 0xd9c2ff, emissive: 0x9b6eff, emissiveIntensity: 1.15, roughness: 0.15 })
   ), 'cell', 'pilot');
   pilotOrb.position.set(0.38, -0.52, -0.28);
   gMicro.add(pilotOrb);
+  const pilotBeamMat = new THREE.MeshBasicMaterial({
+    color: 0x22d3ee, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const pilotBeam = makeTube([[0.38, -0.52, -0.28], [0.22, -0.28, -0.14], [0.0, 0.0, 0.0]], 0.018, pilotBeamMat, 16, 6).mesh;
+  gMicro.add(pilotBeam);
 
   // ===========================================================================
   // 8. SMOOTH 3D ORBIT, CONTINUOUS ZOOM & CAMERA PRESETS
@@ -1103,6 +1144,20 @@ export function createSarah3D(container, callbacks = {}) {
     cryptoHaloMat.opacity = hasCrypto ? Math.min(0.88, 0.45 + k * 0.45) : 0.0;
     planeMat.color.setHex(pCol);
     planeMat.opacity = (k >= 0.04 || (phys.organelles && phys.organelles.size > 0)) ? Math.min(0.92, 0.28 + k * 0.7) : 0.0;
+
+    // v12.0 3D Coupled Bio-Energetic Field (always internally alive at 1–2% cap; scales with C_E & R_E!)
+    const bf = phys.bioField;
+    const bfCol = isBurnout ? 0xe05a52 : ((bf && BIO_MODE_HEX[bf.bioMode]) || 0x22d3ee);
+    const bfCoh = bf ? Math.max(0.20, (bf.coherence || 22) / 100) : 0.24;
+    const bfRes = bf ? Math.max(0.16, (bf.resolution || 16) / 100) : 0.18;
+    bioNexusMat.color.setHex(bfCol);
+    bioNexusMat.emissive.setHex(bfCol);
+    bioNexusMat.opacity = Math.min(0.92, 0.34 + bfCoh * 0.55);
+    bioMeridianMat.color.setHex(bfCol);
+    bioMeridianMat.opacity = Math.min(0.68, 0.14 + bfRes * 0.48);
+    pilotBeamMat.color.setHex(bfCol);
+    pilotBeamMat.opacity = Math.min(0.85, 0.28 + bfCoh * 0.52);
+    bioWaveRings.forEach(w => w.mat.color.setHex(bfCol));
 
     // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
     boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
@@ -1316,6 +1371,27 @@ export function createSarah3D(container, callbacks = {}) {
         planePos[i * 3 + 2] = Math.sin(a) * r;
       }
       planeGeo.attributes.position.needsUpdate = true;
+    }
+
+    // 7. v12.0 Live 3D Coupled Bio-Energetic Field Standing-Wave & Cellular Proofreading Pulse
+    const bf = phys.bioField;
+    const bfCoh = bf ? Math.max(0.20, (bf.coherence || 22) / 100) : 0.24;
+    const waveSpd = (bf && bf.bioMode === 'adapt') ? 0.55 : ((bf && bf.bioMode === 'restore') ? 0.34 : 0.42);
+    bioNexus.rotation.y = t * 1.1;
+    bioNexus.rotation.x = t * 0.65;
+    bioNexus.scale.setScalar(0.90 + 0.16 * Math.sin(t * 3.1));
+    bioWaveRings.forEach(w => {
+      const prog = (t * waveSpd + w.phase) % 1.0;
+      const yPos = 0.22 + prog * 1.48;
+      w.mesh.position.y = yPos;
+      // Gently hug Sarah's female torso/head/limb envelope radius!
+      const envR = yPos > 1.52 ? 0.115 : (yPos > 1.05 ? 0.195 : (yPos > 0.72 ? 0.175 : 0.145));
+      w.mesh.scale.setScalar(envR / 0.185);
+      const fade = Math.sin(prog * Math.PI);
+      w.mat.opacity = fade * (0.10 + bfCoh * 0.28);
+    });
+    if (gMicro.visible) {
+      pilotBeamMat.opacity = (0.28 + bfCoh * 0.46) * (0.78 + 0.22 * Math.sin(t * 5.2));
     }
 
     renderer.render(scene, camera);

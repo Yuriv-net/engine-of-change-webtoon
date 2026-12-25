@@ -249,6 +249,20 @@ export function createSarahBrain3D(container, callbacks = {}) {
   pnnMesh.position.set(0, 0.12, 0);
   gBrain.add(pnnMesh);
 
+  // v12.0 Bio-Energetic Mind-Field Coherence Dual-Ring (1–2% Astral Core -> Insula/Hippocampus Bus)
+  const bioMindMat = new THREE.MeshBasicMaterial({
+    color: 0x22d3ee, transparent: true, opacity: 0.24, side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const bioMindRingA = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.008, 10, 48), bioMindMat);
+  bioMindRingA.position.set(0, 0.08, 0.02);
+  bioMindRingA.rotation.x = Math.PI / 2.2;
+  gBrain.add(bioMindRingA);
+  const bioMindRingB = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.006, 10, 44), bioMindMat);
+  bioMindRingB.position.set(0, 0.08, 0.02);
+  bioMindRingB.rotation.y = Math.PI / 3.0;
+  gBrain.add(bioMindRingB);
+
   // ===========================================================================
   // 2. DYNAMIC 3D MEMORY ENGRAMS, SYNAPTIC WIRING & GARBAGE PRUNING WEB
   // ===========================================================================
@@ -666,6 +680,12 @@ export function createSarahBrain3D(container, callbacks = {}) {
     const hasCrypto = Boolean(state.cryptoVision) || (state.arcaneKappa || 0) >= 0.02;
     v1CryptoMat.opacity = hasCrypto ? Math.min(0.88, 0.42 + (state.arcaneKappa || 0) * 0.45) : 0.0;
     v1CryptoMat.color.setHex((state.arcaneKappa || 0) >= 0.81 ? 0xe05a52 : 0x74f0ff);
+    // v12.0 Bio-Energetic Mind-Field Coherence Dual-Ring responds to C_E & active Bio-Mode!
+    const bf = state.bioField;
+    const bmHex = { balanced: 0x22d3ee, restore: 0x34d399, adapt: 0x60a5fa, evolve: 0xc084fc };
+    const cFrac = bf ? Math.max(0.18, (bf.coherence || 22) / 100) : 0.25;
+    bioMindMat.color.setHex((bf && bmHex[bf.bioMode]) || 0x22d3ee);
+    bioMindMat.opacity = Math.min(0.68, 0.14 + cFrac * 0.48);
     // Cortex hue reflects operating state (Visual Mind-Eye!)
     if (state.brainMode === 'sws') cortexUniforms.uRim.value.setHex(0x74b3f0);
     else if (state.brainMode === 'rem') cortexUniforms.uRim.value.setHex(0xc4a8ff);
@@ -822,6 +842,15 @@ export function createSarahBrain3D(container, callbacks = {}) {
         nb.mesh.scale.setScalar(0.6 + 0.6 * Math.sin(nb.t * Math.PI));
       }
     }
+
+    // v12.0 Animate Bio-Energetic Mind-Field Coherence Dual-Ring
+    const bfSpd = (state.bioField && state.bioField.bioMode === 'adapt') ? 0.95 : ((state.bioField && state.bioField.bioMode === 'evolve') ? 0.72 : 0.45);
+    bioMindRingA.rotation.z = t * bfSpd;
+    bioMindRingB.rotation.x = t * bfSpd * 0.78;
+    bioMindRingB.rotation.z = -t * bfSpd * 0.52;
+    const bfPulse = 0.97 + 0.045 * Math.sin(t * 2.6);
+    bioMindRingA.scale.setScalar(bfPulse);
+    bioMindRingB.scale.setScalar(1.0 + 0.04 * Math.cos(t * 2.2));
 
     cortexUniforms.uGlow.value = 0.5 + 0.5 * Math.sin(t * 2.4);
     renderer.render(scene, camera);

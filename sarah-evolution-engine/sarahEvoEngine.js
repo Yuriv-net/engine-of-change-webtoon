@@ -1,11 +1,14 @@
 // =============================================================================
-// SARAH EVOLUTION ENGINE v11.0 — REAL BOTTOM-UP SOMATIC EVOLUTION ENGINE
-// Models HOW an organism actually evolves in response to Environment + Choices:
-//   1. 8-Axis Environmental & Behavioral Selection Vector S(t)
-//   2. Epigenetic Chromatin Remodeling (TFs: PGC-1a, YAP/TAZ, Nrf2, MYRF, CREB, CRY1/2)
-//   3. Guided Somatic Variation (Enhancer Edits, CNV Amplifications, Splice/Codon Variants)
-//   4. Intra-Tissue Replicator-Mutator Selection + Real Food/DHA Cost + Multi-TP53 Purge
-//   5. Emergent Phenotypes & Bio-Arcane Organelles arising organically from 12 Gene Loci!
+// SARAH EVOLUTION ENGINE v12.0 — COUPLED BIO-ENERGETIC CO-EVOLUTION ENGINE
+// Models Sarah Brennan as a unified hybrid Bio-Energetic Organism:
+//   • 98–99% Biological Matter Half (Real food ATP + 100% structural mass + 12 Gene Loci)
+//   • 1–2% Embedded Astral Energy Half (~1.5 W, ~1.44 ng/d autophagic waste E=mc², 0% mass)
+// Both halves co-evolve together to drive three closed-loop living capabilities:
+//   1. SELF-RESTORE: Holographic Vm morphogenetic blueprint + Hopfield/TP53 proofreading
+//   2. SELF-ADAPT:   Phase-locked neural↔organ↔chromatin Active Inference telemetry bus
+//   3. SELF-EVOLVE:  Co-evolution of Field Coherence (C_E), Chromatin Resolution (R_E),
+//                    Catalytic Gain (η_cat per mW), Boundary Confinement (Q_conf),
+//                    and 12-Locus Replicator-Mutator somatic clonal sweeps!
 // =============================================================================
 
 export const GENE_LOCI_SPEC = [
@@ -74,27 +77,66 @@ export const GENE_LOCI_SPEC = [
 export const ENV_PRESETS = {
   starving_alley: {
     label: 'Life A: Freezing Starving Alley',
-    desc: 'Sub-zero rain, empty larder, strict OpSec. Expensive muscle/UCP1 variants starve out while AMPK Cold-Torpor, Vagal Bradycardia & Iron Core preservation dominate!',
+    desc: 'Sub-zero rain, empty larder, strict OpSec. Expensive muscle/UCP1 variants starve out while AMPK Cold-Torpor, Vagal Bradycardia & the 1.5 W Bio-Energetic Stasis Field preserve her Iron Core (0% free mass)!',
     env: { tempC: 2, toxin: 25, combat: 28, trauma: 52, manifestFlux: 8, plane: 'dolurrh' },
-    choices: { foodLevel: 26, sleepHours: 6.5, opsecStrict: 95, focus: 'survival' }
+    choices: { foodLevel: 26, sleepHours: 6.5, opsecStrict: 95, focus: 'survival', bioMode: 'restore' }
   },
   alchemist_fighter: {
     label: 'Life B: Fed Alchemist & Fighter',
-    desc: 'Rich protein + coastal herring DHA, potash wet-lab toxins, rooftop combat, strict stealth. Evolves Scarless Acid-Proof Skin, CYP450 Detox & Sub-145ms Reflexes (0.000 INERT)!',
+    desc: 'Rich protein + coastal herring DHA, potash wet-lab toxins, rooftop combat, strict stealth. Evolves Scarless Acid-Proof Skin, CYP450 Detox, Sub-145ms Reflexes & 100% Confined Bio-Energetic Telemetry (0.000 INERT)!',
     env: { tempC: 19, toxin: 88, combat: 92, trauma: 76, manifestFlux: 12, plane: 'irian' },
-    choices: { foodLevel: 95, sleepHours: 8.0, opsecStrict: 90, focus: 'reflex' }
+    choices: { foodLevel: 95, sleepHours: 8.0, opsecStrict: 90, focus: 'reflex', bioMode: 'adapt' }
   },
   syrania_pioneer: {
     label: 'Life C: Syrania Manifest Pioneer',
-    desc: 'Rich food + silica/Ca²⁺ minerals, strong Sharn Syrania manifest zone, relaxed OpSec. Organically evolves Cryptochrome Arcane-Vision & 12-Node Piezo-Shard Fascia Lattice!',
+    desc: 'Rich food + silica/Ca²⁺ minerals, strong Sharn Syrania manifest zone, relaxed OpSec. Co-evolves open Bio-Energetic Boundary Coupling, Cryptochrome Arcane-Vision & 12-Node Piezo-Shard Fascia Lattice!',
     env: { tempC: 17, toxin: 32, combat: 68, trauma: 45, manifestFlux: 96, plane: 'syrania' },
-    choices: { foodLevel: 92, sleepHours: 8.5, opsecStrict: 15, focus: 'arcane' }
+    choices: { foodLevel: 92, sleepHours: 8.5, opsecStrict: 15, focus: 'arcane', bioMode: 'evolve' }
+  }
+};
+
+export const BIO_MODE_SPECS = {
+  balanced: {
+    label: 'Balanced Triad',
+    alloc: { restore: 34, adapt: 33, evolve: 33 },
+    color: '#22d3ee',
+    desc: 'Equal 3-way split of the 1.5 W bio-energetic backplane across Vm Restoration, Interoceptive Adaptation & Coupled Co-Evolution.'
+  },
+  restore: {
+    label: 'Self-Restore (Vm Blueprint)',
+    alloc: { restore: 62, adapt: 20, evolve: 18 },
+    color: '#34d399',
+    desc: 'Locks holographic Vm membrane templates, speeds scarless Collagen III→I alignment, and holds zero-necrosis stasis during starvation.'
+  },
+  adapt: {
+    label: 'Self-Adapt (Telemetry Bus)',
+    alloc: { restore: 20, adapt: 62, evolve: 18 },
+    color: '#60a5fa',
+    desc: 'Maximizes Insula↔Organ↔Vagal Active Inference bandwidth, 1.4 Hz SWR neural weight-training, and rapid epigenetic TF routing.'
+  },
+  evolve: {
+    label: 'Self-Evolve (Co-Evolution)',
+    alloc: { restore: 18, adapt: 20, evolve: 62 },
+    color: '#c084fc',
+    desc: 'Deepens Astral Field Coherence (C_E), sharpens Chromatin Resolution (R_E), raises Catalytic Gain (η_cat/mW), and accelerates clonal sweeps.'
   }
 };
 
 export function createRealEvolutionEngine() {
   const env = { tempC: 16, toxin: 35, combat: 40, trauma: 50, manifestFlux: 10, plane: 'syrania' };
-  const choices = { foodLevel: 72, sleepHours: 7.5, opsecStrict: 88, focus: 'auto' };
+  const choices = { foodLevel: 72, sleepHours: 7.5, opsecStrict: 88, focus: 'auto', bioMode: 'balanced' };
+
+  // Embedded 1–2% Astral Bio-Energetic Half (strictly <= 2.0% power, 0% structural mass)
+  const energyCore = {
+    powerW: 1.50,        // Strictly clamped 1.0–2.1 W (1.0%–2.0% of 105 W basal)
+    coherence: 22.0,     // C_E (%): phase-lock with cellular Vm & mitochondrial delta-psi
+    resolution: 16.0,    // R_E (%): Organ -> Tissue -> Cellular -> Chromatin locus addressing
+    etaCat: 1.25,        // Catalytic negentropy gain (1.0 -> 4.8x per mW inside 1-2% cap!)
+    confinement: 99.2,   // Q_conf (%): 100% = 0.000 INERT dielectric internal confinement
+    mutErrorPct: 3.80,   // Residual somatic error load suppressed by Hopfield/TP53 proofreading
+    vmLockPct: 48.0,     // Holographic Vm morphogenetic blueprint integrity
+    bioMode: 'balanced'
+  };
 
   let totalWeeks = 0;
   let totalScreened = 0;
@@ -116,6 +158,14 @@ export function createRealEvolutionEngine() {
     totalPurgedTP53 = 0;
     totalStarvedOut = 0;
     historyLog = [];
+    energyCore.powerW = 1.50;
+    energyCore.coherence = 22.0;
+    energyCore.resolution = 16.0;
+    energyCore.etaCat = 1.25;
+    energyCore.confinement = 99.2;
+    energyCore.mutErrorPct = 3.80;
+    energyCore.vmLockPct = 48.0;
+    energyCore.bioMode = choices.bioMode || 'balanced';
     loci = GENE_LOCI_SPEC.map(s => ({
       ...s,
       epig: s.baseE,
@@ -123,6 +173,45 @@ export function createRealEvolutionEngine() {
       cnv: s.id === 'CSPG_PNN' ? 2.8 : 1.0,
       lastDelta: 0
     }));
+  }
+
+  function setBioMode(mode) {
+    if (!BIO_MODE_SPECS[mode]) return;
+    choices.bioMode = mode;
+    energyCore.bioMode = mode;
+  }
+
+  function setPilotPower(watts) {
+    // Hard biophysical invariant: strictly 1.0–2.0% of 105 W basal (1.05–2.10 W), 0% free mass
+    energyCore.powerW = Math.max(1.05, Math.min(2.10, +watts || 1.50));
+  }
+
+  function computeEnergyMetrics() {
+    const cLight = 2.99792458e8;
+    const kB = 1.380649e-23;
+    const T = 310.15;
+    const basalW = 105.0;
+    const pctCap = +((energyCore.powerW / basalW) * 100).toFixed(2);
+    const wasteNgDay = +((energyCore.powerW * 86400 / (cLight * cLight)) * 1e12).toFixed(3);
+    // Hopfield 20 k_B T kinetic proofreading ops/cell/s at 1% baseline coupling scaled by etaCat
+    const baseOpsCell = (energyCore.powerW / (20.0 * kB * T)) * 0.01 / 3.7e13;
+    const opsPerCellSec = Math.round(baseOpsCell * (energyCore.etaCat / 1.25));
+    const resTier = energyCore.resolution >= 80 ? 'Chromatin Enhancer' :
+                    energyCore.resolution >= 55 ? 'Single-Cell Niche' :
+                    energyCore.resolution >= 32 ? 'Tissue Vascular' : 'Coarse Organ';
+    const alloc = (BIO_MODE_SPECS[energyCore.bioMode] || BIO_MODE_SPECS.balanced).alloc;
+    const stasisActive = choices.foodLevel < 40;
+    return {
+      ...energyCore,
+      pctCap,
+      foodPct: +(100 - pctCap).toFixed(2),
+      wasteNgDay,
+      opsPerCellSec,
+      resTier,
+      alloc,
+      stasisActive,
+      vmRepairBoost: +(1.0 + 0.65 * (energyCore.coherence / 100) * (energyCore.etaCat / 2.2) * (alloc.restore / 34)).toFixed(2)
+    };
   }
 
   function computeSelectionVector() {
@@ -138,26 +227,43 @@ export function createRealEvolutionEngine() {
 
     const S = { cold, heat, scarcity, trauma, combat, toxin, arcane, opsec, learning };
 
-    // Conscious Visual Mind-Eye Interoceptive Focus adds real targeted transcription bias (+0.22)!
-    if (choices.focus === 'repair')   { S.trauma = Math.min(1, S.trauma + 0.25); }
-    if (choices.focus === 'reflex')   { S.combat = Math.min(1, S.combat + 0.25); S.learning = Math.min(1, S.learning + 0.18); }
-    if (choices.focus === 'detox')    { S.toxin  = Math.min(1, S.toxin + 0.28); }
-    if (choices.focus === 'survival') { S.scarcity = Math.min(1, S.scarcity + 0.22); S.cold = Math.min(1, S.cold + 0.18); S.opsec = Math.min(1, S.opsec + 0.15); }
-    if (choices.focus === 'arcane')   { S.arcane = Math.min(1, S.arcane + 0.30); }
+    // Conscious Visual Mind-Eye Interoceptive Focus amplified by Bio-Energetic Resolution R_E!
+    const focusGain = 1.0 + 0.35 * (energyCore.resolution / 100);
+    if (choices.focus === 'repair')   { S.trauma = Math.min(1, S.trauma + 0.24 * focusGain); }
+    if (choices.focus === 'reflex')   { S.combat = Math.min(1, S.combat + 0.24 * focusGain); S.learning = Math.min(1, S.learning + 0.18 * focusGain); }
+    if (choices.focus === 'detox')    { S.toxin  = Math.min(1, S.toxin + 0.26 * focusGain); }
+    if (choices.focus === 'survival') { S.scarcity = Math.min(1, S.scarcity + 0.22 * focusGain); S.cold = Math.min(1, S.cold + 0.18 * focusGain); S.opsec = Math.min(1, S.opsec + 0.15); }
+    if (choices.focus === 'arcane')   { S.arcane = Math.min(1, S.arcane + 0.28 * focusGain); }
     return S;
   }
 
   function getEmergentPhenotypes() {
     const f = Object.fromEntries(loci.map(l => [l.id, l.fixation]));
     const list = [];
+    if (energyCore.coherence >= 58 && (f.COL3A1 >= 45 || choices.foodLevel < 40)) {
+      list.push({
+        id: 'bio_blueprint',
+        name: 'Holographic Vm Bio-Energetic Blueprint (0.000 INERT)',
+        kind: 'bioenergetic',
+        desc: `1.5 W coherent field (${energyCore.coherence.toFixed(0)}% C_E) locks scarless Vm repair when fed and prevents necrotic decay during starvation.`
+      });
+    }
+    if (energyCore.resolution >= 58 && energyCore.etaCat >= 2.2) {
+      list.push({
+        id: 'bio_telemetry',
+        name: `Chromatin-Scale Bio-Energetic Bus (${energyCore.etaCat.toFixed(2)}×/mW)`,
+        kind: 'bioenergetic',
+        desc: 'Phase-locked Insula↔Chromatin telemetry delivers >8,000 Hopfield-guided proofreading ops/cell/s inside the strict 1–2% energy cap.'
+      });
+    }
     if (f.PRKAA2 >= 62 && f.CNX_LC >= 60) {
-      list.push({ id: 'ampk_torpor', name: 'Deep AMPK Cold-Torpor & Bradycardic Conservation', kind: 'pure', desc: 'Starvation-selected PRKAA2 + CN X clamp cuts BMR 65% without losing Iron Core.' });
+      list.push({ id: 'ampk_torpor', name: 'Deep AMPK Cold-Torpor & Bradycardic Conservation', kind: 'pure', desc: 'Starvation-selected PRKAA2 + CN X clamp cuts BMR 65% while 1.5 W field protects Iron Core.' });
     }
     if (f.UCP1 >= 60 && f.PRKAA2 < 75) {
       list.push({ id: 'ucp1_furnace', name: 'Supraclavicular UCP1 Thermogenic Furnace', kind: 'pure', desc: 'Fed cold-exposure selected PGC-1α/UCP1 brown-fat uncoupling.' });
     }
     if (f.COL3A1 >= 65 && f.TP53 >= 55) {
-      list.push({ id: 'scarless_matrix', name: 'Cancer-Proof Scarless Collagen III→I Matrix', kind: 'pure', desc: 'COL3A1 fetal enhancer + Multi-TP53 retrogene enables 3.5× scarless seal.' });
+      list.push({ id: 'scarless_matrix', name: 'Cancer-Proof Scarless Collagen III→I Matrix', kind: 'pure', desc: 'COL3A1 fetal enhancer + Multi-TP53 retrogene guided by Vm blueprint enables 3.5× scarless seal.' });
     }
     if (f.CYP3A4 >= 65) {
       list.push({ id: 'detox_liver', name: 'Broad-Spectrum CYP3A4 / Nrf2 Toxin Immunity', kind: 'pure', desc: 'Constitutive Nrf2 + hepatic P450 amplification clears lye & Daask venoms.' });
@@ -178,11 +284,14 @@ export function createRealEvolutionEngine() {
   }
 
   function stepCycle(weeks = 4) {
+    energyCore.bioMode = choices.bioMode || energyCore.bioMode || 'balanced';
+    const modeSpec = BIO_MODE_SPECS[energyCore.bioMode] || BIO_MODE_SPECS.balanced;
     const S = computeSelectionVector();
     const food = choices.foodLevel / 100;
     const dha  = Math.min(1, (choices.foodLevel / 100) * (choices.sleepHours / 8.0));
     const opsec = choices.opsecStrict / 100;
     const sleepMul = Math.max(0.45, Math.min(1.15, choices.sleepHours / 7.5));
+    const envStress = Math.min(1, (S.cold + S.trauma + S.combat + S.toxin + S.arcane + S.scarcity) / 3.0);
 
     let cycleScreened = 0;
     let cyclePurged = 0;
@@ -190,31 +299,69 @@ export function createRealEvolutionEngine() {
     const sweeps = [];
     const starvedNames = [];
 
-    // Integrate in 1-week substeps for smooth Replicator-Mutator accuracy
+    // Integrate in 1-week substeps: Coupled Bio-Energetic Field + 12-Locus Somatic Genome!
     for (let step = 0; step < weeks; step++) {
       totalWeeks += 1;
+
+      // --- A. CO-EVOLVE THE 1–2% BIO-ENERGETIC HALF (Quality & Coherence grow; Power Cap NEVER breaks!) ---
+      const meanBioFix = loci.reduce((acc, l) => acc + l.fixation, 0) / (loci.length * 100);
+      const restoreBias = modeSpec.alloc.restore / 33;
+      const adaptBias   = modeSpec.alloc.adapt / 33;
+      const evolveBias  = modeSpec.alloc.evolve / 33;
+
+      const C = energyCore.coherence / 100;
+      const R = energyCore.resolution / 100;
+      const sleepFrac = Math.min(1, choices.sleepHours / 8.2);
+
+      const dC = (0.085 * sleepFrac * (0.45 + 0.55 * meanBioFix) * (0.85 + 0.25 * evolveBias) * (0.98 - C)
+                - 0.010 * (1 - sleepFrac) * C) * 100;
+      energyCore.coherence = Math.max(15, Math.min(98.5, +(energyCore.coherence + dC).toFixed(1)));
+
+      const dR = (0.072 * (energyCore.coherence / 100) * (0.35 + 0.65 * envStress) * (0.85 + 0.30 * Math.max(adaptBias, evolveBias)) * (0.97 - R)) * 100;
+      energyCore.resolution = Math.max(12, Math.min(97.5, +(energyCore.resolution + dR).toFixed(1)));
+
+      const targetEta = 1.0 + 3.8 * Math.pow(energyCore.coherence / 100, 1.1) * Math.pow(energyCore.resolution / 100, 0.9);
+      energyCore.etaCat = Math.max(1.05, Math.min(4.80, +(energyCore.etaCat + 0.11 * (targetEta - energyCore.etaCat)).toFixed(2)));
+
+      const targetQ = opsec > 0.62 ? 100.0 : Math.max(36.0, 100.0 - 65.0 * S.arcane * (1.0 - opsec));
+      energyCore.confinement = Math.max(35.0, Math.min(100.0, +(energyCore.confinement + 0.16 * (targetQ - energyCore.confinement)).toFixed(1)));
+
+      const targetVm = Math.min(99.5, 44.0 + 55.5 * (energyCore.coherence / 100) * (0.9 + 0.15 * restoreBias));
+      energyCore.vmLockPct = +(energyCore.vmLockPct + 0.22 * (targetVm - energyCore.vmLockPct)).toFixed(1);
+
+      // Hopfield proofreading suppresses residual somatic mutation error load cleanly
+      const targetErr = Math.max(0.02, 3.8 * (1.0 - 0.94 * (energyCore.coherence / 100) * (energyCore.resolution / 100)) / (0.6 + energyCore.etaCat / 2.2));
+      energyCore.mutErrorPct = +(energyCore.mutErrorPct + 0.25 * (targetErr - energyCore.mutErrorPct)).toFixed(2);
+
+      // --- B. EVOLVE THE 98–99% BIOLOGICAL HALF (Guided by Bio-Energetic R_E & η_cat, Gated Strictly by Real Food!) ---
+      const bioGuideBoost = 1.0 + 0.26 * (energyCore.resolution / 100) * (energyCore.etaCat / 2.6) * (0.85 + 0.18 * evolveBias);
+      const tfSpeed = 0.28 * (0.9 + 0.22 * adaptBias);
+
       loci.forEach(l => {
         const sVal = S[l.skey] ?? 0.2;
-        // 1. Epigenetic Chromatin Openness (fast TF response)
+        // 1. Epigenetic Chromatin Openness (faster & sharper with high Bio-Energetic Resolution!)
         let targetE = Math.min(100, Math.max(l.baseE, 12 + 88 * sVal));
-        if (l.arcSig > 0.5 && opsec > 0.55) targetE *= (1 - 0.75 * opsec);
+        if (l.arcSig > 0.5 && opsec > 0.55) targetE *= (1 - 0.78 * opsec);
         if (l.id === 'CSPG_PNN') targetE = Math.max(88, targetE); // Iron Core protected
-        l.epig = +(l.epig + 0.28 * (targetE - l.epig)).toFixed(1);
+        l.epig = +(l.epig + tfSpeed * (targetE - l.epig)).toFixed(1);
 
-        // 2. Guided Somatic Hyper-Variation & Multi-TP53 Proofreading Screen
+        // 2. Guided Somatic Hyper-Variation & Hopfield + Multi-TP53 Proofreading Screen
         const candidates = Math.round(12 + (l.epig / 100) * 48 * (0.4 + sVal));
-        const tp53Fidelity = 0.32 + (loci[1].fixation / 100) * 0.08; // ~35-40% deleterious purged cleanly!
-        const purged = Math.round(candidates * tp53Fidelity);
+        const tp53Fidelity = 0.31 + (loci[1].fixation / 100) * 0.06 + (energyCore.coherence / 100) * 0.05;
+        const purged = Math.round(candidates * Math.min(0.42, tp53Fidelity));
         cycleScreened += candidates;
         cyclePurged += purged;
 
-        // 3. Replicator-Mutator Clonal Selection (Fitness = Benefit - MetabolicCost - OpSecPenalty)
-        const metabPenalty = (l.kCost * Math.max(0, 0.85 - food) * 0.85) + (l.dCost * Math.max(0, 0.80 - dha) * 0.72);
-        const opsecPenalty = (l.arcSig > 0.5) ? (l.arcSig * 0.42 * opsec) : 0;
-        const netFit = (sVal * (l.epig / 100) * 1.22 * sleepMul) - metabPenalty - opsecPenalty - 0.20;
+        // 3. Replicator-Mutator Clonal Selection (Fitness = Bio-Guided Benefit - Real Food Cost - OpSec Penalty)
+        const metabPenalty = (l.kCost * Math.max(0, 0.85 - food) * 0.88) + (l.dCost * Math.max(0, 0.80 - dha) * 0.74);
+        const opsecPenalty = (l.arcSig > 0.5) ? (l.arcSig * 0.44 * opsec) : 0;
+        const modeLocusBoost = (l.id === 'COL3A1' || l.id === 'TP53') ? (0.92 + 0.14 * restoreBias)
+                             : (l.id === 'CNX_LC' || l.id === 'BDNF_SOX2' || l.id === 'MBP_MYRF') ? (0.92 + 0.14 * adaptBias)
+                             : 1.0;
+        const netFit = (sVal * (l.epig / 100) * 1.18 * sleepMul * bioGuideBoost * modeLocusBoost) - metabPenalty - opsecPenalty - 0.20;
 
         const p = l.fixation / 100;
-        const muIn = 0.006 * (l.epig / 100) * Math.max(0, sVal - 0.22);
+        const muIn = 0.006 * (l.epig / 100) * Math.max(0, sVal - 0.20) * (1 + 0.45 * (energyCore.resolution / 100));
         const dp = (p * (1 - p) * (netFit * 0.42) + muIn * (1 - p)) * 100;
 
         if (step === weeks - 1) l.lastDelta = +dp.toFixed(1);
@@ -238,6 +385,7 @@ export function createRealEvolutionEngine() {
 
     const emergent = getEmergentPhenotypes();
     const f = Object.fromEntries(loci.map(l => [l.id, l.fixation]));
+    const bioField = computeEnergyMetrics();
     const summary = {
       week: totalWeeks,
       cycleScreened,
@@ -245,16 +393,22 @@ export function createRealEvolutionEngine() {
       cycleStarved,
       sweeps: sweeps.slice(0, 4),
       starvedNames: starvedNames.slice(0, 3),
-      emergentCount: emergent.length
+      emergentCount: emergent.length,
+      coherence: bioField.coherence,
+      resolution: bioField.resolution,
+      etaCat: bioField.etaCat,
+      bioMode: bioField.bioMode
     };
     historyLog.unshift(summary);
     if (historyLog.length > 8) historyLog.pop();
 
-    // Derived live biophysical outputs that reshape 3D Sarah & 3D Brain!
+    // Derived live biophysical outputs that reshape 3D Sarah Body, 3D Bio-Energetic Field & 3D Brain!
+    const qKappa = energyCore.confinement < 95 ? ((100 - energyCore.confinement) / 85) : 0.0;
+    const locusKappa = f.RUNX2_SPP1 >= 45 ? ((f.RUNX2_SPP1 - 35) / 170) : 0.0;
     const derived = {
       myelinMs: Math.round(38 + (f.MBP_MYRF / 100) * 67),
       restBpm: Math.max(42, Math.round(62 - (f.CNX_LC / 100) * 14 - (f.PRKAA2 > 70 ? 6 : 0))),
-      arcaneKappa: f.RUNX2_SPP1 >= 45 ? +((f.RUNX2_SPP1 - 35) / 170).toFixed(2) : 0.0,
+      arcaneKappa: +(Math.max(locusKappa, qKappa * (f.RUNX2_SPP1 >= 45 ? 1 : 0.35))).toFixed(2),
       plane: env.plane,
       cryptoVision: f.CRY1_CRY2 >= 58,
       piezoActive: f.RUNX2_SPP1 >= 58,
@@ -263,10 +417,11 @@ export function createRealEvolutionEngine() {
       detoxActive: f.CYP3A4 >= 60,
       ucp1Active: f.UCP1 >= 55,
       tp53Active: f.TP53 >= 55,
-      torporActive: f.PRKAA2 >= 65 && choices.foodLevel < 45
+      torporActive: f.PRKAA2 >= 65 && choices.foodLevel < 45,
+      bioField
     };
 
-    return { summary, loci, emergent, derived, totals: { totalWeeks, totalScreened, totalPurgedTP53, totalStarvedOut } };
+    return { summary, loci, emergent, derived, bioField, totals: { totalWeeks, totalScreened, totalPurgedTP53, totalStarvedOut } };
   }
 
   function applyPreset(key) {
@@ -274,6 +429,7 @@ export function createRealEvolutionEngine() {
     if (!p) return null;
     Object.assign(env, p.env);
     Object.assign(choices, p.choices);
+    if (p.choices.bioMode) energyCore.bioMode = p.choices.bioMode;
     return p;
   }
 
@@ -285,6 +441,10 @@ export function createRealEvolutionEngine() {
   return {
     env,
     choices,
+    energyCore,
+    setBioMode,
+    setPilotPower,
+    getBioField: computeEnergyMetrics,
     getLoci: () => loci,
     getEmergentPhenotypes,
     getVariantLabel,
