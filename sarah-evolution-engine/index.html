@@ -1381,33 +1381,38 @@
       background: linear-gradient(135deg, rgba(14, 116, 144, 0.72), rgba(109, 40, 217, 0.58));
       color: #f8fafc; box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
     }
-    body.visual-mode #auto-hud { display: none; }
+    body.visual-mode .milestone-wrap,
+    body.visual-mode #auto-hud,
+    body.visual-mode .telemetry-strip,
+    body.visual-mode #lv-badge,
+    body.visual-mode #btn-subject-forge,
+    body.visual-mode #btn-export-dossier { display: none !important; }
     body.visual-mode #right-pane-card > .tablist,
     body.visual-mode #right-pane-card > [role="tabpanel"] { display: none !important; }
     body:not(.visual-mode) #visual-theater-panel { display: none; }
 
     /* Visual Story Mode — Animated Simulation Theater Panel */
-    .vt-wrap { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .vt-wrap { padding: 14px; display: flex; flex-direction: column; gap: 11px; }
     .vt-head {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .vt-title { margin: 0; font-size: 14px; font-weight: 800; color: #f8fafc; letter-spacing: 0.03em; }
-    .vt-sub { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; }
+    .vt-title { margin: 0; font-size: 15px; font-weight: 800; color: #f8fafc; letter-spacing: 0.02em; }
+    .vt-sub { font-size: 12px; color: #cbd5e1; margin: 2px 0 0; }
     .vt-scene-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .vt-scene-btn {
-      flex: 1 1 108px; padding: 7px 9px; border-radius: 9px;
+      flex: 1 1 108px; padding: 8px 9px; border-radius: 10px;
       border: 1px solid var(--border-subtle); background: rgba(12, 18, 30, 0.92);
-      color: #cbd5e1; font-size: 11px; font-weight: 800; cursor: pointer;
+      color: #cbd5e1; font-size: 11.5px; font-weight: 800; cursor: pointer;
       transition: all 140ms; text-align: center;
     }
-    .vt-scene-btn:hover { border-color: rgba(125, 211, 252, 0.5); color: #fff; }
+    .vt-scene-btn:hover { border-color: rgba(125, 211, 252, 0.55); color: #fff; }
     .vt-scene-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.42), rgba(16, 185, 129, 0.26));
-      border-color: #38bdf8; color: #f8fafc; box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.52), rgba(16, 185, 129, 0.32));
+      border-color: #38bdf8; color: #fff; box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
     }
     .vt-stage-box {
-      border-radius: 11px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.34);
-      background: #060a13; box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.08);
+      border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(56, 189, 248, 0.38);
+      background: #060a13; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
     }
     #mt-canvas { width: 100%; height: auto; display: block; aspect-ratio: 640 / 270; }
     .vt-controls {
@@ -1417,8 +1422,8 @@
     }
     .vt-controls input[type="range"] { flex: 1 1 140px; accent-color: #38bdf8; cursor: pointer; }
     .vt-caption {
-      padding: 9px 11px; border-radius: 9px; background: rgba(11, 18, 31, 0.94);
-      border-left: 3px solid #38bdf8; font-size: 12px; line-height: 1.5; color: #e2e8f0;
+      padding: 10px 12px; border-radius: 10px; background: rgba(11, 18, 31, 0.94);
+      border-left: 4px solid #38bdf8; font-size: 12.5px; line-height: 1.5; color: #f1f5f9;
     }
     .vt-card {
       padding: 11px 12px; border-radius: 10px; background: rgba(11, 17, 29, 0.92);
@@ -1426,29 +1431,36 @@
     }
     .vt-card-head {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--amber);
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber);
     }
     .vt-gene-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     @media (max-width: 640px) { .vt-gene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .vt-gene-btn {
-      padding: 8px 7px; border-radius: 8px; border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 38, 0.92); color: #e2e8f0; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 11px; font-weight: 800; transition: all 140ms;
+      padding: 9px 7px; border-radius: 9px; border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 38, 0.94); color: #f1f5f9; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11.5px; font-weight: 800; transition: all 140ms;
     }
-    .vt-gene-btn span.vt-gsub { font-size: 9px; font-weight: 600; color: var(--muted); }
-    .vt-gene-btn:hover { border-color: rgba(125, 211, 252, 0.55); transform: translateY(-1px); }
+    .vt-gene-btn span.vt-gsub { font-size: 9.5px; font-weight: 600; color: #94a3b8; }
+    .vt-gene-btn:hover { border-color: rgba(125, 211, 252, 0.6); transform: translateY(-1px); }
     .vt-gene-btn[aria-pressed="true"] {
-      border-color: #38bdf8; background: rgba(14, 116, 144, 0.34); color: #fff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8; background: rgba(14, 116, 144, 0.38); color: #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
     }
-    .vt-bio-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .vt-bio-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 560px) { .vt-bio-row { grid-template-columns: 1fr; } }
     .vt-bio-pill {
-      padding: 7px 9px; border-radius: 8px; background: rgba(7, 12, 22, 0.92);
-      border: 1px solid var(--border-subtle); text-align: center;
+      padding: 8px 10px; border-radius: 9px; background: rgba(7, 12, 22, 0.94);
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 4px;
     }
-    .vt-bio-k { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    .vt-bio-v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; margin-top: 2px; }
+    .vt-bio-k { font-size: 10px; font-weight: 800; color: #94a3b8; display: flex; justify-content: space-between; }
+    .vt-bio-v { font-size: 12px; font-weight: 800; color: #f8fafc; }
+    .vt-bar-track {
+      height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+    }
+    .vt-bar-fill {
+      height: 100%; border-radius: 999px; transition: width 260ms ease, background 260ms ease;
+    }
     .vt-scale-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     @media (max-width: 560px) { .vt-scale-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .vt-lab-banner {
@@ -1475,8 +1487,8 @@
       </div>
       <div class="nav-group">
         <div class="mode-switch" role="group" aria-label="Interface Complexity Mode">
-          <button type="button" id="btn-mode-visual" aria-pressed="true" title="Clean animated visual simulator for quick interactive exploration">✨ Visual Mode</button>
-          <button type="button" id="btn-mode-lab" aria-pressed="false" title="Unlock all 13 deep scientific modules, 21-locus sliders, 1000-yr Chronos &amp; Autonomous Loop">🔬 Full Lab (13)</button>
+          <button type="button" id="btn-mode-visual" aria-pressed="true" title="Easy animated visual simulator with zero science jargon">✨ Easy Visual</button>
+          <button type="button" id="btn-mode-lab" aria-pressed="false" title="Unlock all 13 deep scientific modules, 21-locus sliders, 1000-yr Chronos &amp; Autonomous Loop">🔬 Science Lab (13)</button>
         </div>
         <span id="lv-badge" class="lv-badge">Lv 1 · Ch 2 (Spoiler-Free)</span>
         <button type="button" id="btn-subject-forge" class="btn" style="border-color:rgba(103,232,249,0.55);color:#67e8f9;" title="Switch between Sarah Brennan (Canon) or create your own custom human profile to evolve your own path!">👤 Simulate Yourself</button>
@@ -2142,68 +2154,71 @@
       <div class="vt-wrap" id="visual-theater-panel">
         <div class="vt-head">
           <div>
-            <h2 class="vt-title" id="mt-scene-title">🩸 Slag Palm Laceration — Scarless Skin Rebuild</h2>
-            <p class="vt-sub">Watch Sarah’s cells and organs respond live. Pick any scenario or mutate her genes below.</p>
+            <h2 class="vt-title" id="mt-scene-title">🩹 Healing a Deep Cut — Smooth Skin vs. Scar</h2>
+            <p class="vt-sub">Pick a real-life test, then click any DNA Power below to watch Sarah’s body, cells &amp; animation change live.</p>
           </div>
-          <span class="lgp-pill" id="mt-status-pill" style="color:#34d399;border-color:rgba(52,211,153,0.45);">LIVE 60 FPS</span>
+          <span class="lgp-pill" id="mt-status-pill" style="color:#34d399;border-color:rgba(52,211,153,0.45);">LIVE ANIMATION</span>
         </div>
 
-        <!-- 5 Animated Biological Scenarios -->
-        <div class="vt-scene-bar" role="group" aria-label="Choose Animated Biological Simulation">
-          <button type="button" class="vt-scene-btn" data-mtscene="laceration" aria-pressed="true">🩸 Scarless Cut</button>
-          <button type="button" class="vt-scene-btn" data-mtscene="cold_rain" aria-pressed="false">🥶 4°C Rain</button>
-          <button type="button" class="vt-scene-btn" data-mtscene="potash_toxin" aria-pressed="false">☠️ Potash Detox</button>
-          <button type="button" class="vt-scene-btn" data-mtscene="ambush_combat" aria-pressed="false">⚡ Alley Ambush</button>
-          <button type="button" class="vt-scene-btn" data-mtscene="famine_48h" aria-pressed="false">🍽️ 48h Famine</button>
+        <!-- 5 Everyday Visual Scenarios -->
+        <div class="vt-scene-bar" role="group" aria-label="Choose Animated Visual Simulation">
+          <button type="button" class="vt-scene-btn" data-mtscene="laceration" aria-pressed="true">🩹 Healing a Cut</button>
+          <button type="button" class="vt-scene-btn" data-mtscene="cold_rain" aria-pressed="false">🥶 Freezing Storm</button>
+          <button type="button" class="vt-scene-btn" data-mtscene="potash_toxin" aria-pressed="false">☠️ Fighting Poison</button>
+          <button type="button" class="vt-scene-btn" data-mtscene="ambush_combat" aria-pressed="false">⚡ Dodging Attack</button>
+          <button type="button" class="vt-scene-btn" data-mtscene="famine_48h" aria-pressed="false">🍽️ No Food (48h)</button>
         </div>
 
         <!-- 60fps Live Animated Simulation Canvas + Playback Controls -->
         <div class="vt-stage-box">
-          <canvas id="mt-canvas" width="640" height="270" role="img" aria-label="Live animated biological simulation showing Sarah Brennan's skin, mitochondria, liver, myelin reflex, and glycogen vault reacting to her genetic code in real time."></canvas>
+          <canvas id="mt-canvas" width="640" height="270" role="img" aria-label="Live animated visual simulation showing how Sarah Brennan's skin, body heat, poison defense, reflexes, and food energy respond to DNA changes."></canvas>
           <div class="vt-controls">
             <button type="button" class="btn btn-teal" id="btn-mt-play" aria-pressed="true" style="padding:4px 10px;font-size:11px;">⏸ Pause</button>
             <button type="button" class="btn" id="btn-mt-replay" style="padding:4px 9px;font-size:11px;">↺ Replay</button>
             <button type="button" class="btn" id="btn-mt-speed" style="padding:4px 8px;font-size:11px;">1×</button>
-            <input type="range" id="mt-scrubber" min="0" max="100" step="1" value="0" aria-label="Simulation Timeline Scrubber" />
-            <span id="mt-time-lbl" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:#7dd3fc;min-width:52px;text-align:right;">0.0h / 36h</span>
+            <input type="range" id="mt-scrubber" min="0" max="100" step="1" value="0" aria-label="Animation Timeline Slider" />
+            <span id="mt-time-lbl" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:#7dd3fc;min-width:58px;text-align:right;">0h / 36h</span>
           </div>
         </div>
 
-        <!-- Plain-English Live Story & Physics Caption -->
+        <!-- Plain-English Story & Visual Outcome Caption -->
         <div class="vt-caption" id="mt-caption">
-          Watch keratinocytes bridge from 0.55 mm sweat ducts while <strong>COL3A1</strong> weaves Collagen III→I, <strong>GJA1</strong> holds Vmem polarity, and <strong>TP53</strong> purges mutating cells.
+          Click any <strong>DNA Power</strong> below to watch the animation, living cell, and 3D body transform in real time!
         </div>
 
-        <!-- Interactive 1-Click Genetic Changes (Instantly Changes the Animation, Cell & Organs!) -->
+        <!-- 8 Zero-Jargon DNA Power Buttons + 3 Big Visual Status Bars -->
         <div class="vt-card">
           <div class="vt-card-head">
-            <span>🧬 Mutate Genes Live — Watch Animation, Cell &amp; Organs React</span>
-            <span id="mt-active-gene-badge" style="color:#7dd3fc;">Native Era</span>
+            <span>🧬 Click a DNA Change — Watch What Happens Live!</span>
+            <span id="mt-active-gene-badge" style="color:#7dd3fc;">Normal Sarah</span>
           </div>
-          <div class="vt-gene-grid" role="group" aria-label="One-Click Genetic Changes">
-            <button type="button" class="vt-gene-btn" data-vtgene="native" aria-pressed="true">↺ Native<span class="vt-gsub">Canon Balance</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="scarless_surge" aria-pressed="false" style="color:#6ee7b7;">🩹 Scarless<span class="vt-gsub">COL3A1 · GJA1</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="mito_overdrive" aria-pressed="false" style="color:#fcd34d;">🔥 Mito / UCP1<span class="vt-gsub">Heat Furnace</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="neuro_myelin" aria-pressed="false" style="color:#d8b4fe;">🧠 Myelin<span class="vt-gsub">Fast Reflex</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="toxic_shield" aria-pressed="false" style="color:#5eead4;">🛡️ Detox/TP53<span class="vt-gsub">Liver &amp; Guard</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="ampk_lockdown" aria-pressed="false" style="color:#93c5fd;">❄️ AMPK Lock<span class="vt-gsub">Famine Stasis</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="quantum_lattice" aria-pressed="false" style="color:#7dd3fc;">✨ Quantum<span class="vt-gsub">CRY1 · Piezo</span></button>
-            <button type="button" class="vt-gene-btn" data-vtgene="silence_tp53" aria-pressed="false" style="color:#fda4af;">⚠️ Cut TP53<span class="vt-gsub">Drift Hazard</span></button>
+          <div class="vt-gene-grid" role="group" aria-label="One-Click DNA Power Changes">
+            <button type="button" class="vt-gene-btn" data-vtgene="native" aria-pressed="true">👤 Normal Sarah<span class="vt-gsub">Balanced</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="scarless_surge" aria-pressed="false" style="color:#6ee7b7;">🩹 Super Healing<span class="vt-gsub">Smooth, no scar</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="mito_overdrive" aria-pressed="false" style="color:#fcd34d;">🔥 Inner Furnace<span class="vt-gsub">Makes own heat</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="neuro_myelin" aria-pressed="false" style="color:#d8b4fe;">⚡ Hyper Reflexes<span class="vt-gsub">2× faster dodge</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="toxic_shield" aria-pressed="false" style="color:#5eead4;">🛡️ Poison Shield<span class="vt-gsub">Cleans poison fast</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="ampk_lockdown" aria-pressed="false" style="color:#93c5fd;">❄️ Survival Freeze<span class="vt-gsub">Saves food fuel</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="quantum_lattice" aria-pressed="false" style="color:#7dd3fc;">✨ Magic Sense<span class="vt-gsub">Crystal lattice</span></button>
+            <button type="button" class="vt-gene-btn" data-vtgene="silence_tp53" aria-pressed="false" style="color:#fda4af;">⚠️ Cut DNA Guard<span class="vt-gsub">Broken cells grow!</span></button>
           </div>
 
-          <!-- 3 Plain-English Biophysical Trade-Off Readouts -->
+          <!-- 3 Big Animated Graphical Meters (Zero Jargon!) -->
           <div class="vt-bio-row">
             <div class="vt-bio-pill">
-              <div class="vt-bio-k">🍖 Daily Food Needed</div>
-              <div class="vt-bio-v" id="vt-bio-kcal" style="color:#fbbf24;">1,405 kcal/d</div>
+              <div class="vt-bio-k"><span>🍖 Food Needed</span><span id="vt-bio-kcal-pct">Normal</span></div>
+              <div class="vt-bar-track"><div class="vt-bar-fill" id="vt-bar-kcal" style="width:52%;background:#fbbf24;"></div></div>
+              <div class="vt-bio-v" id="vt-bio-kcal" style="color:#fbbf24;">Normal Meals</div>
             </div>
             <div class="vt-bio-pill">
-              <div class="vt-bio-k">🔥 Body Heat</div>
-              <div class="vt-bio-v" id="vt-bio-heat" style="color:#34d399;">94 W Normal</div>
+              <div class="vt-bio-k"><span>🌡️ Body Heat</span><span id="vt-bio-heat-pct">Warm</span></div>
+              <div class="vt-bar-track"><div class="vt-bar-fill" id="vt-bar-heat" style="width:45%;background:#34d399;"></div></div>
+              <div class="vt-bio-v" id="vt-bio-heat" style="color:#34d399;">Warm &amp; Normal</div>
             </div>
             <div class="vt-bio-pill">
-              <div class="vt-bio-k">🛡️ Genome Safety</div>
-              <div class="vt-bio-v" id="vt-bio-guard" style="color:#7dd3fc;">✓ TP53 Guarded</div>
+              <div class="vt-bio-k"><span>🛡️ Cell Safety</span><span id="vt-bio-guard-pct">Safe</span></div>
+              <div class="vt-bar-track"><div class="vt-bar-fill" id="vt-bar-guard" style="width:94%;background:#34d399;"></div></div>
+              <div class="vt-bio-v" id="vt-bio-guard" style="color:#34d399;">✓ Safe &amp; Clean</div>
             </div>
           </div>
         </div>
@@ -2211,24 +2226,23 @@
         <!-- Zoom Across Any Scale (Syncs Left Pane) -->
         <div class="vt-card" style="gap:7px;">
           <div class="vt-card-head">
-            <span>👀 Inspect Live Changes at Any Biological Scale</span>
-            <span style="color:var(--muted);font-size:10px;text-transform:none;letter-spacing:0;">Updates the left viewer immediately</span>
+            <span>👀 Zoom Inside Sarah’s Body (Changes the Left Picture)</span>
           </div>
           <div class="vt-scale-row" role="group" aria-label="Switch Left Viewer Scale">
-            <button type="button" class="btn" id="btn-vt-scale-genome" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);">🧬 3D DNA Helix</button>
-            <button type="button" class="btn" id="btn-vt-scale-cell" style="color:#fbbf24;border-color:rgba(251,191,36,0.35);">🔬 Living Cell</button>
-            <button type="button" class="btn" id="btn-vt-scale-organs" style="color:#34d399;border-color:rgba(52,211,153,0.35);">🫀 Organ Atlas</button>
-            <button type="button" class="btn" id="btn-vt-scale-3d" style="color:#c4a8ff;border-color:rgba(196,168,255,0.35);">👁️ 3D Body</button>
+            <button type="button" class="btn" id="btn-vt-scale-3d" style="color:#c4a8ff;border-color:rgba(196,168,255,0.4);">👁️ 3D Body</button>
+            <button type="button" class="btn" id="btn-vt-scale-organs" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🫀 Organs</button>
+            <button type="button" class="btn" id="btn-vt-scale-cell" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">🔬 Living Cell</button>
+            <button type="button" class="btn" id="btn-vt-scale-genome" style="color:#7dd3fc;border-color:rgba(56,189,248,0.45);">🧬 3D DNA</button>
           </div>
         </div>
 
-        <!-- Power-User Unlock Callout -->
+        <!-- Power-User Science Lab Unlock Callout -->
         <div class="vt-lab-banner">
           <div>
-            <strong style="color:#f8fafc;font-size:12px;">🔬 Want full scientific depth &amp; sliders?</strong>
-            <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Unlock all 13 modules: 21-locus karyotype, 1,000-yr Chronos, Eberron magic compiler, Real Mind Sim &amp; Autonomous Loop.</div>
+            <strong style="color:#f8fafc;font-size:12px;">🔬 Power User? Unlock the Full Science Lab</strong>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Switch anytime to all 13 deep modules: 21 real genes, 1,000-yr timeline, math/magic lab, mind sim &amp; autonomous life loop.</div>
           </div>
-          <button type="button" class="btn btn-amber" id="btn-vt-open-lab" style="font-weight:800;">🔬 Open Full Lab (13 Modules) →</button>
+          <button type="button" class="btn btn-amber" id="btn-vt-open-lab" style="font-weight:800;">🔬 Open Science Lab (13) →</button>
         </div>
       </div>
 
@@ -10127,20 +10141,73 @@
       const res = preRes || (geneticProfile ? geneticProfile.evaluateProfile(collectGeneticLiveInputs()) : null);
       if (!res || !res.cascade) return;
       latestMicroRes = res;
-      const bio = res.cascade.biophysics;
+      const c = res.cascade;
+      const bio = c.biophysics;
       const st = microTheater.getState();
       const sc = st.scene;
 
       if (el('mt-scene-title') && sc) {
         el('mt-scene-title').textContent = `${sc.icon} ${sc.title}`;
       }
+
+      // Plain-English Zero-Jargon Live Visual Story Caption!
       if (el('mt-caption') && sc) {
-        const verdict = geneticProfile.runOrganStressTest(sc.id, collectGeneticLiveInputs());
-        el('mt-caption').style.borderLeftColor = verdict.color;
-        el('mt-caption').innerHTML = `<strong style="color:${verdict.color};">${verdict.icon} ${verdict.verdict}:</strong> ${verdict.summary}`;
+        let capCol = '#38bdf8';
+        let capHtml = '';
+        if (sc.id === 'laceration') {
+          const hrs = Math.max(10, Math.round(48 - c.organs.skin.score * 0.34));
+          const scarless = c.organs.skin.score >= 66 && c.cellFunctions.vmem_gap.score >= 58;
+          if (c.ampkLocked) {
+            capCol = '#60a5fa';
+            capHtml = `<strong>❄️ Healing Paused:</strong> Survival Freeze stops new skin from growing so Sarah doesn’t waste stored food. Click <strong>🩹 Super Healing</strong> to watch it close fast!`;
+          } else if (bio.tp53DriftRisk) {
+            capCol = '#ef4444';
+            capHtml = `<strong>⚠️ Danger — Broken Cells!</strong> Turning off Sarah’s DNA Guard lets red broken cells grow inside the healing cut. Click <strong>🛡️ Poison Shield</strong> or <strong>👤 Normal Sarah</strong> to protect her!`;
+          } else if (scarless) {
+            capCol = '#34d399';
+            capHtml = `<strong>✨ Smooth Skin in ${hrs} Hours — Zero Scar!</strong> Golden repair fibers weave across the cut using real food from her blood so even her fingerprints grow back smooth.`;
+          } else {
+            capCol = '#fbbf24';
+            capHtml = `<strong>🩹 Normal Healing (${hrs} Hours · Leaves a Scar):</strong> Skin closes slowly with a raised scar bump. Click <strong>🩹 Super Healing</strong> below to watch it heal smooth and fast!`;
+          }
+        } else if (sc.id === 'cold_rain') {
+          const warm = c.cellFunctions.atp_mito.ucpHeatActive || c.organs.brownfat.score >= 65;
+          capCol = warm ? '#fbbf24' : '#60a5fa';
+          capHtml = warm
+            ? `<strong>🔥 Staying Warm in 4°C Rain!</strong> Her Inner Furnace turns real stored food fat directly into body heat — holding a steady <strong>36.9°C</strong> with zero shivering.`
+            : `<strong>🥶 Getting Too Cold!</strong> Without her Inner Furnace boosted, freezing rain drops her body temperature. Click <strong>🔥 Inner Furnace</strong> to light up her shoulders warm!`;
+        } else if (sc.id === 'potash_toxin') {
+          const hrs = Math.max(6, Math.round(38 - c.organs.liver.score * 0.28));
+          const fast = c.organs.liver.score >= 65;
+          capCol = fast ? '#2dd4bf' : '#fbbf24';
+          capHtml = fast
+            ? `<strong>🛡️ Fast Poison Clean-Up (${hrs} Hours)!</strong> Turquoise waves inside her liver break down green poison clouds into harmless golden waste flushed safely out.`
+            : `<strong>☠️ Poison Clearing Slowly (${hrs} Hours):</strong> Green poison lingers inside her liver. Click <strong>🛡️ Poison Shield</strong> to watch the clean-up waves surge!`;
+        } else if (sc.id === 'ambush_combat') {
+          const sarahS = (Math.max(118, Math.round(285 - c.organs.brain.score * 1.45)) / 1000).toFixed(2);
+          const fast = c.organs.brain.score >= 70;
+          capCol = fast ? '#c4a8ff' : '#fbbf24';
+          capHtml = fast
+            ? `<strong>⚡ Lightning Reflexes (${sarahS}s vs. 0.28s Normal)!</strong> Boosted nerve cables let Sarah dodge while a normal human is still reacting — and her heart stays completely calm!`
+            : `<strong>⚡ Faster Than Normal (${sarahS}s vs. 0.28s):</strong> Click <strong>⚡ Hyper Reflexes</strong> below to watch her nerve spark fly twice as fast!`;
+        } else {
+          const burn = bio.totalDailyKcal;
+          if (c.ampkLocked) {
+            capCol = '#34d399';
+            capHtml = `<strong>❄️ Survived All 48 Hours Without Food!</strong> Survival Freeze drops her energy burn by 65%, wrapping her cells in a safe sleep shield until she eats again.`;
+          } else if (burn > 1850) {
+            capCol = '#ef4444';
+            capHtml = `<strong>⚠️ Ran Out of Food Fuel!</strong> Superpowers burn extra food fast — with zero meals, her tank hits EMPTY! Click <strong>❄️ Survival Freeze</strong> to watch her survive 48 hours!`;
+          } else {
+            capCol = '#fbbf24';
+            capHtml = `<strong>🍽️ Stretching Stored Food:</strong> Her body burns through stored food steadily. Compare <strong>🔥 Inner Furnace</strong> (crashes fast!) vs. <strong>❄️ Survival Freeze</strong> (survives!).`;
+          }
+        }
+        el('mt-caption').style.borderLeftColor = capCol;
+        el('mt-caption').innerHTML = capHtml;
       }
 
-      // Sync active genetic experiment badge & pills
+      // Sync active genetic power card
       const isTp53Cut = Boolean(res.geneOverrides && res.geneOverrides.TP53 <= -30);
       const activeKey = isTp53Cut ? 'silence_tp53' : (res.activeScenarioId || 'native');
       document.querySelectorAll('.vt-gene-btn').forEach(b => {
@@ -10148,36 +10215,49 @@
       });
       if (el('mt-active-gene-badge')) {
         const labels = {
-          native: 'Native Balance', scarless_surge: '🩹 Scarless Surge', mito_overdrive: '🔥 Mito/UCP1 Furnace',
-          neuro_myelin: '🧠 Myelin Overclock', toxic_shield: '🛡️ Detox & TP53 Vault',
-          ampk_lockdown: '❄️ AMPK Famine Lock', quantum_lattice: '✨ Quantum Lattice', silence_tp53: '⚠️ TP53 Silenced!'
+          native: '👤 Normal Sarah', scarless_surge: '🩹 Super Healing ON', mito_overdrive: '🔥 Inner Furnace ON',
+          neuro_myelin: '⚡ Hyper Reflexes ON', toxic_shield: '🛡️ Poison Shield ON',
+          ampk_lockdown: '❄️ Survival Freeze ON', quantum_lattice: '✨ Magic Sense ON', silence_tp53: '⚠️ DNA Guard OFF!'
         };
-        el('mt-active-gene-badge').textContent = labels[activeKey] || `${res.cascade.activeOverridesCount} Custom Edits`;
+        el('mt-active-gene-badge').textContent = labels[activeKey] || `Custom DNA Active`;
       }
 
-      // 3 Plain-English Biophysical Trade-Off Readouts
-      if (el('vt-bio-kcal')) {
-        const dStr = bio.extraFoodKcalDay > 0 ? ` (+${bio.extraFoodKcalDay})` : (bio.extraFoodKcalDay < 0 ? ` (${bio.extraFoodKcalDay})` : '');
-        el('vt-bio-kcal').textContent = `${bio.totalDailyKcal.toLocaleString()} kcal/d${dStr}`;
-        el('vt-bio-kcal').style.color = bio.extraFoodKcalDay >= 450 ? '#fb923c' : (bio.extraFoodKcalDay < 0 ? '#60a5fa' : '#fbbf24');
+      // 3 Big Animated Visual Trade-Off Bars (Zero Jargon!)
+      const kcalPct = Math.max(15, Math.min(100, Math.round((bio.totalDailyKcal - 700) / 17)));
+      if (el('vt-bar-kcal') && el('vt-bio-kcal')) {
+        const col = bio.extraFoodKcalDay >= 450 ? '#fb923c' : (bio.extraFoodKcalDay < 0 ? '#60a5fa' : '#fbbf24');
+        el('vt-bar-kcal').style.width = `${kcalPct}%`;
+        el('vt-bar-kcal').style.background = col;
+        el('vt-bio-kcal').style.color = col;
+        el('vt-bio-kcal').textContent = bio.extraFoodKcalDay >= 450 ? 'Very Hungry! (2× Food)' : (bio.extraFoodKcalDay < 0 ? 'Low Hunger (Saving!)' : 'Normal Meals');
+        if (el('vt-bio-kcal-pct')) el('vt-bio-kcal-pct').textContent = bio.extraFoodKcalDay >= 450 ? 'HIGH' : (bio.extraFoodKcalDay < 0 ? 'LOW' : 'MED');
       }
-      if (el('vt-bio-heat')) {
-        el('vt-bio-heat').textContent = bio.bakeBrickWarn ? `${bio.skinHeatW} W BAKE-BRICK!` : `${bio.skinHeatW} W Normal`;
-        el('vt-bio-heat').style.color = bio.bakeBrickWarn ? '#fb923c' : (res.cascade.ampkLocked ? '#60a5fa' : '#34d399');
+      const heatPct = Math.max(15, Math.min(100, Math.round((bio.skinHeatW - 40) / 1.25)));
+      if (el('vt-bar-heat') && el('vt-bio-heat')) {
+        const col = bio.bakeBrickWarn ? '#fb923c' : (c.ampkLocked ? '#60a5fa' : '#34d399');
+        el('vt-bar-heat').style.width = `${heatPct}%`;
+        el('vt-bar-heat').style.background = col;
+        el('vt-bio-heat').style.color = col;
+        el('vt-bio-heat').textContent = bio.bakeBrickWarn ? '🔥 Hot to Touch!' : (c.ampkLocked ? '❄️ Cool & Saving' : 'Warm & Normal');
+        if (el('vt-bio-heat-pct')) el('vt-bio-heat-pct').textContent = bio.bakeBrickWarn ? 'HOT!' : (c.ampkLocked ? 'COOL' : 'NORMAL');
       }
-      if (el('vt-bio-guard')) {
+      if (el('vt-bar-guard') && el('vt-bio-guard')) {
         if (bio.tp53DriftRisk) {
-          el('vt-bio-guard').textContent = '⚠️ Mutant Drift!';
-          el('vt-bio-guard').style.color = '#ef4444';
+          el('vt-bar-guard').style.width = '24%'; el('vt-bar-guard').style.background = '#ef4444';
+          el('vt-bio-guard').style.color = '#ef4444'; el('vt-bio-guard').textContent = '⚠️ Broken Cells!';
+          if (el('vt-bio-guard-pct')) el('vt-bio-guard-pct').textContent = 'RISK';
         } else if (bio.stealthAlert) {
-          el('vt-bio-guard').textContent = '📡 Sensor Alert!';
-          el('vt-bio-guard').style.color = '#fb7185';
-        } else if (res.cascade.ampkLocked) {
-          el('vt-bio-guard').textContent = '❄️ Stasis Shield';
-          el('vt-bio-guard').style.color = '#60a5fa';
+          el('vt-bar-guard').style.width = '48%'; el('vt-bar-guard').style.background = '#fb7185';
+          el('vt-bio-guard').style.color = '#fb7185'; el('vt-bio-guard').textContent = '📡 Magic Detected!';
+          if (el('vt-bio-guard-pct')) el('vt-bio-guard-pct').textContent = 'ALERT';
+        } else if (c.ampkLocked) {
+          el('vt-bar-guard').style.width = '88%'; el('vt-bar-guard').style.background = '#60a5fa';
+          el('vt-bio-guard').style.color = '#60a5fa'; el('vt-bio-guard').textContent = '❄️ Safe Sleep';
+          if (el('vt-bio-guard-pct')) el('vt-bio-guard-pct').textContent = 'SAFE';
         } else {
-          el('vt-bio-guard').textContent = '✓ TP53 Guarded';
-          el('vt-bio-guard').style.color = '#34d399';
+          el('vt-bar-guard').style.width = '96%'; el('vt-bar-guard').style.background = '#34d399';
+          el('vt-bio-guard').style.color = '#34d399'; el('vt-bio-guard').textContent = '✓ Safe & Clean';
+          if (el('vt-bio-guard-pct')) el('vt-bio-guard-pct').textContent = 'SAFE';
         }
       }
     }
@@ -10227,7 +10307,17 @@
       });
     }
 
-    // 1-Click Genetic Changes in Visual Mode -> Live Updates Animation + DNA Helix + Cell + Organs + 3D!
+    // 1-Click DNA Power Changes -> Luminous Ripple + Plain-English Banner + Live Animation/Cell/Organ Sync!
+    const VT_BANNERS = {
+      native:          { txt: '👤 NORMAL SARAH — Balanced Energy & Healing', col: '#38bdf8' },
+      scarless_surge:  { txt: '🩹 SUPER HEALING ON — Smooth Skin, Zero Scar!', col: '#34d399' },
+      mito_overdrive:  { txt: '🔥 INNER FURNACE ON — Body Radiates Heat (Uses 2× Food!)', col: '#fbbf24' },
+      neuro_myelin:    { txt: '⚡ HYPER REFLEXES ON — 2× Faster Nerve Dodge!', col: '#c4a8ff' },
+      toxic_shield:    { txt: '🛡️ POISON SHIELD ON — Super-Fast Liver Clean-Up!', col: '#2dd4bf' },
+      ampk_lockdown:   { txt: '❄️ SURVIVAL FREEZE ON — Saving 65% Food Energy!', col: '#60a5fa' },
+      quantum_lattice: { txt: '✨ MAGIC SENSE ON — Crystal Lattice Active!', col: '#7dd3fc' },
+      silence_tp53:    { txt: '⚠️ DNA GUARD TURNED OFF — Watch Broken Red Cells Appear!', col: '#ef4444' }
+    };
     document.querySelectorAll('.vt-gene-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.vtgene;
@@ -10239,6 +10329,8 @@
         } else {
           geneticProfile.applyGeneticScenario(key);
         }
+        const bInfo = VT_BANNERS[key] || VT_BANNERS.native;
+        microTheater.triggerChangeBanner(bInfo.txt, bInfo.col);
         leftGenomeVfx.sweep = 0;
         renderGeneticProfileUI();
         renderSynthesisUI();

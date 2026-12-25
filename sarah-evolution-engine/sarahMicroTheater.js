@@ -1,59 +1,59 @@
 // ============================================================================
-// SARAH EVOLUTION ENGINE — ANIMATED TISSUE, CELL & ORGAN MICRO-THEATER (v25.0)
-// 5 Real-Time 60fps Animated Biological Simulations Driven Directly by Live
-// Genetic Edits (46,XX + mtDNA), Cell Functions, Organ Phenotypes & Trade-Offs
+// SARAH EVOLUTION ENGINE — ZERO-JARGON GRAPHICAL MICRO-THEATER (v26.0)
+// 5 Crystal-Clear 60fps Animated Visual Simulations Designed so Anyone with
+// Zero Science Background Can Immediately See DNA Changes Transform Cells & Organs
 // ============================================================================
 
 export const MICRO_SCENES = [
   {
     id: 'laceration',
-    icon: '🩸',
-    short: 'Scarless Cut',
-    title: 'Slag Palm Laceration — Scarless Skin Rebuild',
+    icon: '🩹',
+    short: 'Healing a Cut',
+    title: 'Healing a Deep Cut — Smooth Skin vs. Scar',
     durationLabel: '36h',
     durationSec: 8.5,
     focusView: 'cell',
-    summary: 'Watch keratinocytes bridge from 0.55 mm sweat ducts while COL3A1 weaves Collagen III→I, GJA1 holds Vmem polarity, and TP53 purges mutating cells.'
+    plainHint: 'Try clicking "🩹 Super Healing", "❄️ Survival Freeze", or "⚠️ Cut DNA Guard" below to watch the cut react live!'
   },
   {
     id: 'cold_rain',
     icon: '🥶',
-    short: '4°C Rain',
-    title: '4°C Sharn Freezing Rain — UCP1 Brown-Fat Furnace',
+    short: 'Freezing Storm',
+    title: 'Freezing Storm — Making Her Own Body Heat',
     durationLabel: '12h',
     durationSec: 8.0,
     focusView: 'body',
-    summary: 'Watch supraclavicular brown-fat mitochondria uncouple H⁺ protons into non-shivering warmth—burning real dietary fat to hold 36.9°C core temp.'
+    plainHint: 'Click "🔥 Inner Furnace" below to watch her body light up warm and melt away the freezing rain!'
   },
   {
     id: 'potash_toxin',
     icon: '☠️',
-    short: 'Potash Detox',
-    title: 'Potash & Heavy-Metal Load — Liver CYP450 Purge',
+    short: 'Fighting Poison',
+    title: 'Fighting Poison — Liver Clean-Up Wave',
     durationLabel: '24h',
     durationSec: 8.5,
     focusView: 'body',
-    summary: 'Watch hepatic CYP3A4/G6PD detox waves and splenic α7 vagal calm neutralize caustic toxins into harmless cleared bilirubin.'
+    plainHint: 'Click "🛡️ Poison Shield" below to watch turquoise clean-up waves shatter green poison clouds fast!'
   },
   {
     id: 'ambush_combat',
     icon: '⚡',
-    short: 'Alley Ambush',
-    title: 'Alley Ambush — Myelin Saltatory Reflex vs. Baseline Human',
-    durationLabel: '300ms',
+    short: 'Dodging Attack',
+    title: 'Sudden Ambush — Sarah vs. Normal Human Reflexes',
+    durationLabel: '0.30s',
     durationSec: 7.0,
     focusView: 'brain',
-    summary: 'Race Sarah’s MBP/BDNF myelinated action potential + vagal cardiac clamp directly against an un-evolved baseline human ghost signal.'
+    plainHint: 'Click "⚡ Hyper Reflexes" below to watch Sarah’s nerve signal finish dodging while a normal human is still frozen!'
   },
   {
     id: 'famine_48h',
     icon: '🍽️',
-    short: '48h Famine',
-    title: '48-Hour Zero-Food Famine — Glycogen Vault & AMPK Lock',
+    short: 'No Food (48h)',
+    title: '48 Hours Without Food — Fuel Tank & Survival Freeze',
     durationLabel: '48h',
     durationSec: 9.0,
     focusView: 'cell',
-    summary: 'Watch real thermodynamics in action: genetic overdrive crashes glycogen at hour 19, while PRKAA2 AMPK Lockdown survives 48h with zero necrosis.'
+    plainHint: 'Compare "🔥 Inner Furnace" (runs out of fuel!) vs. "❄️ Survival Freeze" (saves fuel and survives all 48 hours!).'
   }
 ];
 
@@ -67,15 +67,38 @@ function roundRectPath(ctx, x, y, w, h, r) {
   else ctx.rect(x, y, w, h);
 }
 
+function drawHeartIcon(ctx, cx, cy, size, color, shakeX = 0, shakeY = 0) {
+  ctx.save();
+  ctx.translate(cx + shakeX, cy + shakeY);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, size * 0.35);
+  ctx.bezierCurveTo(-size * 0.85, -size * 0.25, -size * 0.5, -size * 0.95, 0, -size * 0.35);
+  ctx.bezierCurveTo(size * 0.5, -size * 0.95, size * 0.85, -size * 0.25, 0, size * 0.35);
+  ctx.fill();
+  ctx.restore();
+}
+
 export function createMicroTheater() {
   let activeSceneId = 'laceration';
   let playing = true;
   let speed = 1;
-  let progress = 0; // 0..1 across scene timeline
+  let progress = 0;
   let lastMs = 0;
+  let bannerText = '';
+  let bannerColor = '#38bdf8';
+  let bannerAlpha = 0;
+  let rippleRadius = -1;
 
   function getScene() {
     return MICRO_SCENES.find(s => s.id === activeSceneId) || MICRO_SCENES[0];
+  }
+
+  function triggerChangeBanner(text, color = '#38bdf8') {
+    bannerText = text || '';
+    bannerColor = color;
+    bannerAlpha = 1.0;
+    rippleRadius = 0;
   }
 
   function setScene(id) {
@@ -112,16 +135,34 @@ export function createMicroTheater() {
     if (playing) {
       const sc = getScene();
       progress += (dt * speed) / sc.durationSec;
-      if (progress >= 1) {
-        // Brief hold then loop smoothly so the visual theater stays alive!
-        if (progress >= 1.18) progress = 0;
-      }
+      if (progress >= 1.22) progress = 0;
+    }
+    if (bannerAlpha > 0) bannerAlpha = Math.max(0, bannerAlpha - dt * 0.36);
+    if (rippleRadius >= 0) {
+      rippleRadius += dt * 760;
+      if (rippleRadius > 720) rippleRadius = -1;
     }
     return { tSec, p: clamp(progress, 0, 1) };
   }
 
+  function drawOverlayBadge(ctx, x, y, text, color, bg = 'rgba(6, 11, 20, 0.88)') {
+    ctx.save();
+    ctx.font = '800 10px ui-sans-serif, system-ui, -apple-system, sans-serif';
+    const tw = ctx.measureText(text).width + 16;
+    roundRectPath(ctx, x, y, tw, 22, 6);
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.3;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + 8, y + 11.5);
+    ctx.restore();
+  }
+
   // =========================================================================
-  // SCENE 1: SCARLESS WOUND SEAL CROSS-SECTION (0h -> 36h)
+  // SCENE 1: HEALING A DEEP CUT (ZERO-JARGON VISUAL CROSS-SECTION)
   // =========================================================================
   function drawLaceration(ctx, W, H, p, tSec, res) {
     const c = res.cascade;
@@ -132,75 +173,84 @@ export function createMicroTheater() {
     const drift = c.biophysics.tp53DriftRisk;
     const hrs = +(p * 36).toFixed(1);
 
-    // Seal fraction depends directly on live genetics!
     const sealHrs = Math.max(10, Math.round(48 - skinScore * 0.34));
     const healFrac = locked ? 0.04 : clamp(hrs / sealHrs, 0, 1);
     const scarless = skinScore >= 66 && vmemScore >= 58;
 
-    // Sky/Air band
-    ctx.fillStyle = '#070c16';
-    ctx.fillRect(0, 0, W, 62);
+    // Clean night-lab air backdrop
+    ctx.fillStyle = '#070d18';
+    ctx.fillRect(0, 0, W, 68);
 
-    // Epidermis & Dermis layers
-    const epiY = 62;
-    const dermY = 104;
+    const epiY = 68;
+    const dermY = 110;
     const capY = 206;
 
+    // Deep Skin (Dermis)
     const dermGrad = ctx.createLinearGradient(0, dermY, 0, H);
-    dermGrad.addColorStop(0, locked ? '#1e293b' : '#3a1d26');
-    dermGrad.addColorStop(1, locked ? '#0f172a' : '#241118');
+    dermGrad.addColorStop(0, locked ? '#1e293b' : '#4a2330');
+    dermGrad.addColorStop(1, locked ? '#0f172a' : '#2a131c');
     ctx.fillStyle = dermGrad;
     ctx.fillRect(0, dermY, W, H - dermY);
 
+    // Top Skin Surface (Epidermis)
     const epiGrad = ctx.createLinearGradient(0, epiY, 0, dermY);
-    epiGrad.addColorStop(0, locked ? '#475569' : '#c68b67');
-    epiGrad.addColorStop(1, locked ? '#334155' : '#9c6348');
+    epiGrad.addColorStop(0, locked ? '#64748b' : '#d69974');
+    epiGrad.addColorStop(1, locked ? '#475569' : '#ad6e50');
     ctx.fillStyle = epiGrad;
     ctx.fillRect(0, epiY, W, dermY - epiY);
 
-    // Capillary bed at bottom with flowing RBCs + golden Food ATP orbs!
-    ctx.fillStyle = 'rgba(185, 28, 28, 0.55)';
+    // Friendly side labels so anyone understands the layers!
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('TOP SKIN', 12, epiY + 24);
+    ctx.fillStyle = 'rgba(255,220,220,0.65)';
+    ctx.fillText('DEEP TISSUE', 12, dermY + 46);
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText('BLOOD + FOOD FUEL →', 12, capY + 15);
+
+    // Blood Vessel carrying Red Blood Cells + Golden Food Fuel bubbles
+    ctx.fillStyle = 'rgba(185, 28, 28, 0.58)';
     ctx.fillRect(0, capY, W, 24);
-    ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.6)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(0, capY); ctx.lineTo(W, capY);
     ctx.moveTo(0, capY + 24); ctx.lineTo(W, capY + 24);
     ctx.stroke();
 
     for (let i = 0; i < 16; i++) {
-      const rx = ((tSec * (locked ? 18 : 64) + i * 44) % (W + 20)) - 10;
+      const rx = ((tSec * (locked ? 16 : 68) + i * 44) % (W + 20)) - 10;
       const ry = capY + 7 + (i % 3) * 5;
       ctx.fillStyle = i % 3 === 0 ? '#fbbf24' : '#ef4444';
       ctx.beginPath();
-      ctx.ellipse(rx, ry, i % 3 === 0 ? 3.2 : 6, i % 3 === 0 ? 3.2 : 3.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(rx, ry, i % 3 === 0 ? 3.5 : 6.2, i % 3 === 0 ? 3.5 : 3.5, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Two 0.55 mm Eccrine Sweat Duct Stem-Cell Islands flanking the cut
-    const cx = W * 0.5;
-    [cx - 128, cx + 128].forEach(dx => {
+    // Two Stem-Cell Repair Wells flanking the cut
+    const cx = W * 0.52;
+    [cx - 122, cx + 122].forEach(dx => {
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(dx, epiY + 4);
-      ctx.bezierCurveTo(dx - 8, 130, dx + 10, 165, dx, 198);
+      ctx.bezierCurveTo(dx - 8, 132, dx + 10, 166, dx, 198);
       ctx.stroke();
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = '700 8.5px ui-monospace, monospace';
+      ctx.fillStyle = '#bae6fd';
+      ctx.font = '700 9px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('0.55mm Duct', dx, 202);
+      ctx.fillText('Repair Cells', dx, 200);
     });
 
-    // V-shaped Slag Wound Cavity (progressively narrows & fills from bottom up as healFrac -> 1!)
+    // V-shaped Deep Cut Opening
     const maxHalfW = 92;
-    const maxDepth = 104;
-    const openHalfW = maxHalfW * (1 - healFrac * 0.92);
-    const floorY = epiY + maxDepth * (1 - healFrac * 0.88);
+    const maxDepth = 102;
+    const openHalfW = maxHalfW * (1 - healFrac * 0.94);
+    const floorY = epiY + maxDepth * (1 - healFrac * 0.90);
 
-    // Unhealed cavity cutout
     if (healFrac < 0.98) {
-      ctx.fillStyle = '#090d16';
+      ctx.fillStyle = '#070b13';
       ctx.beginPath();
       ctx.moveTo(cx - maxHalfW, epiY);
       ctx.lineTo(cx, epiY + maxDepth);
@@ -209,7 +259,7 @@ export function createMicroTheater() {
       ctx.fill();
     }
 
-    // Regenerating Dermal Blastema + Woven Golden Collagen III->I Fibers!
+    // Rising New Tissue + Woven Golden Healing Fibers!
     if (healFrac > 0.03) {
       ctx.save();
       ctx.beginPath();
@@ -219,38 +269,35 @@ export function createMicroTheater() {
       ctx.closePath();
       ctx.clip();
 
-      // New regenerated tissue rising from floorY down to cavity bottom
-      ctx.fillStyle = scarless ? 'rgba(52, 211, 153, 0.28)' : 'rgba(251, 146, 60, 0.34)';
-      ctx.fillRect(cx - maxHalfW, floorY, maxHalfW * 2, epiY + maxDepth - floorY + 6);
+      ctx.fillStyle = scarless ? 'rgba(52, 211, 153, 0.34)' : 'rgba(251, 146, 60, 0.38)';
+      ctx.fillRect(cx - maxHalfW, floorY, maxHalfW * 2, epiY + maxDepth - floorY + 8);
 
-      // Woven Collagen III -> I golden cross-hatch strands
       const strandCount = Math.round(6 + (colScore / 100) * 14);
       ctx.strokeStyle = scarless ? '#fbbf24' : '#fb923c';
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.9;
+      ctx.globalAlpha = 0.80;
       for (let s = 0; s < strandCount; s++) {
         const sy = floorY + 6 + (s / strandCount) * (epiY + maxDepth - floorY);
         ctx.beginPath();
-        ctx.moveTo(cx - maxHalfW + 8, sy);
-        ctx.quadraticCurveTo(cx, sy + Math.sin(tSec * 3 + s) * 6, cx + maxHalfW - 8, sy + (s % 2 ? 5 : -5));
+        ctx.moveTo(cx - maxHalfW + 6, sy);
+        ctx.quadraticCurveTo(cx, sy + Math.sin(tSec * 3.2 + s) * 6, cx + maxHalfW - 6, sy + (s % 2 ? 5 : -5));
         ctx.stroke();
       }
 
-      // Rising Food ATP golden particles feeding the blastema from capillaries
       if (!locked) {
         for (let a = 0; a < 10; a++) {
-          const life = (tSec * 0.6 + a * 0.1) % 1;
-          const ax = cx + Math.sin(a * 2.3) * 58;
+          const life = (tSec * 0.65 + a * 0.1) % 1;
+          const ax = cx + Math.sin(a * 2.3) * 56;
           const ay = capY - life * (capY - floorY);
-          ctx.fillStyle = '#fbbf24';
+          ctx.fillStyle = '#fde047';
           ctx.globalAlpha = Math.sin(life * Math.PI);
-          ctx.beginPath(); ctx.arc(ax, ay, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(ax, ay, 3.2, 0, Math.PI * 2); ctx.fill();
         }
       }
       ctx.restore();
     }
 
-    // Migrating Keratinocyte Monolayer Bridging Top of Cut
+    // New Skin Cells Bridging Smoothly Across Top (or Raised Bump for Scar!)
     const bridgeSpan = maxHalfW - openHalfW;
     ctx.fillStyle = scarless ? '#6ee7b7' : '#fdba74';
     const cellsPerSide = Math.max(1, Math.round((bridgeSpan / maxHalfW) * 8));
@@ -258,75 +305,78 @@ export function createMicroTheater() {
       const frac = k / 8;
       const lx = cx - maxHalfW + frac * maxHalfW + 6;
       const rx = cx + maxHalfW - frac * maxHalfW - 6;
-      const ridgeBump = (!scarless && healFrac > 0.75) ? -Math.sin(frac * Math.PI) * 11 : 0;
-      ctx.beginPath(); ctx.ellipse(lx, epiY + 8 + ridgeBump, 7, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(rx, epiY + 8 + ridgeBump, 7, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      const ridgeBump = (!scarless && healFrac > 0.72) ? -Math.sin(frac * Math.PI) * 13 : 0;
+      ctx.beginPath(); ctx.ellipse(lx, epiY + 8 + ridgeBump, 7.5, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(rx, epiY + 8 + ridgeBump, 7.5, 4.8, 0, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Cyan Vmem Bioelectric Morphogenetic Arcs Guiding Smooth Ridges!
+    // Glowing Bio-Guide Arc (Shows smooth skin blueprint!)
     if (!locked && vmemScore >= 45) {
       ctx.save();
-      ctx.strokeStyle = '#22d3ee';
-      ctx.lineWidth = 1.5;
-      ctx.globalAlpha = 0.45 + 0.35 * Math.sin(tSec * 4.5);
-      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.45 + 0.4 * Math.sin(tSec * 4.5);
+      ctx.setLineDash([5, 4]);
       ctx.beginPath();
-      ctx.arc(cx, epiY + 4, Math.max(22, openHalfW + 18), Math.PI * 1.08, Math.PI * 1.92);
+      ctx.arc(cx, epiY + 4, Math.max(24, openHalfW + 18), Math.PI * 1.08, Math.PI * 1.92);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
     }
 
-    // TP53 Proofreading vs Crimson Mutated Rogue Cells (8-oxoG Drift!)
-    if (drift && healFrac > 0.15) {
+    // DNA Guard OFF -> Flashing Red Broken Cells!
+    if (drift && healFrac > 0.14) {
       const blink = 0.5 + 0.5 * Math.abs(Math.sin(tSec * 10));
       for (let r = 0; r < 4; r++) {
         const rx = cx - 34 + r * 22;
         const ry = floorY + 18 + (r % 2) * 14;
         ctx.save();
-        ctx.fillStyle = `rgba(239, 68, 68, ${(0.55 + 0.45 * blink).toFixed(2)})`;
+        ctx.fillStyle = `rgba(239, 68, 68, ${(0.6 + 0.4 * blink).toFixed(2)})`;
         ctx.strokeStyle = '#fecaca';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(rx, ry, 7 + blink * 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(rx, ry, 7.5 + blink * 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = '900 9px ui-sans-serif, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('!', rx, ry + 0.5);
         ctx.restore();
       }
       ctx.fillStyle = '#fca5a5';
-      ctx.font = '800 10px ui-monospace, monospace';
+      ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('⚠️ TP53 SILENCED — MUTANT CELLS ERUPTING!', cx, epiY - 10);
+      ctx.fillText('⚠️ DNA GUARD OFF — BROKEN CELLS GROWING IN WOUND!', cx, epiY - 12);
     } else if (!locked && healFrac > 0.1 && healFrac < 0.99) {
-      // Emerald TP53 scanning ring sweeping across blastema
       const sx = cx + Math.sin(tSec * 2.8) * 52;
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.8)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(sx, floorY + 14, 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, floorY + 14, 13, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // AMPK Ice-Blue Stasis Overlay when Locked
+    // Survival Freeze Frost Crystals!
     if (locked) {
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.20)';
       ctx.fillRect(0, epiY, W, H - epiY);
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = '800 11px ui-monospace, monospace';
+      ctx.fillStyle = '#bae6fd';
+      ctx.font = '800 11.5px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('❄️ PRKAA2 AMPK LOCKED · 0% MITOSIS (MASS CONSERVED)', cx, 42);
+      ctx.fillText('❄️ SURVIVAL FREEZE ON — HEALING PAUSED TO SAVE FOOD!', cx, 46);
     } else {
-      ctx.fillStyle = healFrac >= 0.99 ? (scarless ? '#34d399' : '#fbbf24') : '#7dd3fc';
-      ctx.font = '800 10.5px ui-monospace, monospace';
+      ctx.fillStyle = healFrac >= 0.99 ? (scarless ? '#34d399' : '#fbbf24') : '#e0f2fe';
+      ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'center';
       const status = healFrac >= 0.99
-        ? (scarless ? `✓ SCARLESS FINGERPRINT SEAL COMPLETE (${sealHrs}h)` : `✓ FIBROTIC SCAR SEALED (${sealHrs}h · Boost COL3A1/GJA1)`)
-        : `HOUR ${hrs.toFixed(1)} / ${sealHrs}h · SEALING ${Math.round(healFrac * 100)}% · Vmem ${c.cellFunctions.vmem_gap.vmemMv} mV`;
-      ctx.fillText(status, cx, 40);
+        ? (scarless ? `✓ SMOOTH SKIN HEALED IN ${sealHrs} HOURS — ZERO SCAR!` : `✓ CLOSED IN ${sealHrs} HOURS WITH A SCAR (Try 🩹 Super Healing!)`)
+        : `HOUR ${hrs.toFixed(0)} of ${sealHrs}h  ·  ${Math.round(healFrac * 100)}% HEALED`;
+      ctx.fillText(status, cx, 46);
     }
 
-    // Top-left & Top-right crisp pills
-    drawOverlayBadge(ctx, 10, 10, `COL3A1 ${colScore}% · GJA1 ${vmemScore}%`, '#fbbf24');
-    drawOverlayBadge(ctx, W - 154, 10, `Food Bill: +360 kcal`, '#34d399');
+    // Visual Progress Pill Badges
+    drawOverlayBadge(ctx, 10, 10, locked ? '❄️ HEALING PAUSED' : (scarless ? '✨ NO-SCAR MODE' : '🩹 NORMAL HEALING'), locked ? '#60a5fa' : (scarless ? '#34d399' : '#fbbf24'));
+    drawOverlayBadge(ctx, W - 166, 10, `Needs Real Food (+1 Meal)`, '#fbbf24');
   }
 
   // =========================================================================
-  // SCENE 2: 4°C FREEZING RAIN & UCP1 BROWN-FAT FURNACE (0h -> 12h)
+  // SCENE 2: FREEZING STORM & INNER FURNACE (BIG VISUAL THERMOMETER!)
   // =========================================================================
   function drawColdRain(ctx, W, H, p, tSec, res) {
     const c = res.cascade;
@@ -335,296 +385,311 @@ export function createMicroTheater() {
     const locked = c.ampkLocked;
     const hrs = +(p * 12).toFixed(1);
 
-    // Stormy Sharn background
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#07101f');
-    bg.addColorStop(1, '#0c1c30');
+    bg.addColorStop(0, '#071122');
+    bg.addColorStop(1, '#0d2038');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Animated freezing diagonal rain streaks across full viewport
+    // Slashing icy rain streaks
     ctx.save();
-    ctx.strokeStyle = 'rgba(147, 197, 253, 0.34)';
-    ctx.lineWidth = 1.2;
-    for (let i = 0; i < 42; i++) {
-      const rx = ((i * 37 + tSec * 140) % (W + 80)) - 40;
+    ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < 44; i++) {
+      const rx = ((i * 37 + tSec * 145) % (W + 80)) - 40;
       const ry = ((i * 53 + tSec * 360) % (H + 40)) - 20;
-      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 12, ry + 24); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 13, ry + 25); ctx.stroke();
     }
     ctx.restore();
 
-    // Left: Torso Silhouette with Bilateral Supraclavicular Brown-Fat Depots
-    const tx = 165, ty = 152;
+    // Left: Human Silhouette (Shivering Blue vs. Blazing Warm Amber Core!)
+    const shiver = ucpOn ? 0 : Math.sin(tSec * 36) * 2.2;
+    const tx = 175 + shiver, ty = 152;
     ctx.save();
-    ctx.fillStyle = ucpOn ? 'rgba(251, 146, 60, 0.18)' : 'rgba(96, 165, 250, 0.14)';
+    ctx.fillStyle = ucpOn ? 'rgba(251, 146, 60, 0.24)' : 'rgba(96, 165, 250, 0.18)';
     ctx.strokeStyle = ucpOn ? '#fbbf24' : '#60a5fa';
-    ctx.lineWidth = 2;
-    // Head + Neck + Shoulders silhouette
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(tx, ty - 72, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath();
-    ctx.arc(tx, ty - 74, 24, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(tx - 12, ty - 50); ctx.lineTo(tx - 64, ty - 28); ctx.lineTo(tx - 54, ty + 78);
-    ctx.lineTo(tx + 54, ty + 78); ctx.lineTo(tx + 64, ty - 28); ctx.lineTo(tx + 12, ty - 50);
+    ctx.moveTo(tx - 12, ty - 48); ctx.lineTo(tx - 66, ty - 26); ctx.lineTo(tx - 56, ty + 78);
+    ctx.lineTo(tx + 56, ty + 78); ctx.lineTo(tx + 66, ty - 26); ctx.lineTo(tx + 12, ty - 48);
     ctx.closePath();
     ctx.fill(); ctx.stroke();
 
-    // Glowing Supraclavicular UCP1 Brown Fat Depots!
-    const heatPulse = 0.65 + 0.35 * Math.sin(tSec * (ucpOn ? 7 : 2.2));
+    // Glowing Inner Heat Furnaces at Collarbone/Shoulders!
+    const pulse = 0.65 + 0.35 * Math.sin(tSec * (ucpOn ? 7 : 2));
     [tx - 28, tx + 28].forEach(bx => {
-      const rad = ucpOn ? 24 + heatPulse * 10 : 12;
-      const g = ctx.createRadialGradient(bx, ty - 26, 2, bx, ty - 26, rad);
+      const rad = ucpOn ? 28 + pulse * 12 : 11;
+      const g = ctx.createRadialGradient(bx, ty - 22, 2, bx, ty - 22, rad);
       g.addColorStop(0, ucpOn ? '#fef08a' : '#93c5fd');
-      g.addColorStop(0.45, ucpOn ? 'rgba(251, 146, 60, 0.72)' : 'rgba(96, 165, 250, 0.32)');
+      g.addColorStop(0.45, ucpOn ? 'rgba(251, 146, 60, 0.78)' : 'rgba(96, 165, 250, 0.32)');
       g.addColorStop(1, 'rgba(251, 146, 60, 0)');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(bx, ty - 26, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx, ty - 22, rad, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Rising thermal shimmer waves when UCP1 active
     if (ucpOn) {
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      ctx.lineWidth = 2;
       for (let w = 0; w < 3; w++) {
-        const wy = ty - 42 - ((tSec * 36 + w * 24) % 68);
-        ctx.globalAlpha = 1 - ((ty - 42 - wy) / 68);
-        ctx.beginPath();
-        ctx.arc(tx, wy, 36 + w * 8, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
+        const wy = ty - 38 - ((tSec * 40 + w * 24) % 72);
+        ctx.globalAlpha = 1 - ((ty - 38 - wy) / 72);
+        ctx.beginPath(); ctx.arc(tx, wy, 38 + w * 9, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
       }
     }
     ctx.restore();
 
-    // Right: Magnified Living UCP1 Mitochondrion (H+ Proton Uncoupling -> HEAT!)
-    const mx = 455, my = 128;
-    roundRectPath(ctx, 308, 46, 314, 168, 10);
-    ctx.fillStyle = 'rgba(8, 14, 26, 0.88)';
-    ctx.strokeStyle = ucpOn ? 'rgba(251, 191, 36, 0.55)' : 'rgba(148, 163, 184, 0.3)';
-    ctx.lineWidth = 1.5;
+    ctx.fillStyle = ucpOn ? '#fde68a' : '#93c5fd';
+    ctx.font = '800 10.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(ucpOn ? '🔥 INNER FURNACE WARMING BODY' : '🥶 SHIVERING IN 4°C RAIN', 175, H - 16);
+
+    // Center-Right: BIG VISUAL BODY THERMOMETER + HEAT BATTERY
+    const coreTempNum = ucpOn ? (36.9 + 0.15 * Math.sin(tSec * 2)) : (36.8 - p * (locked ? 1.4 : 1.2));
+    const tempFrac = clamp((coreTempNum - 34.5) / 3.0, 0.12, 0.96);
+
+    roundRectPath(ctx, 324, 48, 294, 188, 12);
+    ctx.fillStyle = 'rgba(8, 15, 28, 0.90)';
+    ctx.strokeStyle = ucpOn ? 'rgba(251, 191, 36, 0.55)' : 'rgba(96, 165, 250, 0.45)';
+    ctx.lineWidth = 1.6;
     ctx.fill(); ctx.stroke();
 
-    ctx.fillStyle = ucpOn ? '#fde68a' : '#93c5fd';
-    ctx.font = '800 10px ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(ucpOn ? 'UCP1 PROTON UNCOUPLING → NON-SHIVERING HEAT' : 'QUIESCENT MITOCHONDRION (LOW UCP1)', mx, 64);
+    // Vertical Mercury Thermometer graphic
+    const thX = 368, thY = 72, thH = 114;
+    roundRectPath(ctx, thX - 10, thY, 20, thH, 10);
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+    ctx.fill(); ctx.stroke();
+    const fillH = thH * tempFrac;
+    const thCol = ucpOn ? '#fb923c' : '#60a5fa';
+    roundRectPath(ctx, thX - 6, thY + thH - fillH, 12, fillH, 6);
+    ctx.fillStyle = thCol; ctx.fill();
+    ctx.beginPath(); ctx.arc(thX, thY + thH + 8, 16, 0, Math.PI * 2);
+    ctx.fillStyle = thCol; ctx.fill(); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.stroke();
 
-    // Mitochondrion outer & cristae membrane
-    ctx.save();
-    ctx.fillStyle = ucpOn ? 'rgba(251, 146, 60, 0.24)' : 'rgba(100, 116, 139, 0.2)';
-    ctx.strokeStyle = ucpOn ? '#fbbf24' : '#64748b';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.ellipse(mx, my, 110, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(mx - 88, my);
-    for (let k = -3; k <= 3; k++) {
-      ctx.quadraticCurveTo(mx + k * 24, my + (k % 2 === 0 ? -24 : 24), mx + (k + 0.5) * 24, my);
-    }
-    ctx.stroke();
+    // Plain-English Big Readouts next to Thermometer
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '800 10px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('BODY TEMPERATURE', 406, 82);
+    ctx.fillStyle = ucpOn ? '#fde047' : '#93c5fd';
+    ctx.font = '900 26px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(`${coreTempNum.toFixed(1)}°C`, 406, 114);
+    ctx.fillStyle = ucpOn ? '#6ee7b7' : '#fda4af';
+    ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(ucpOn ? '✓ SAFE & WARM (No Shivering)' : '⚠️ GETTING TOO COLD!', 406, 136);
 
-    // Streaming H+ protons through UCP1 pores releasing heat bursts!
-    const protonCount = ucpOn ? 14 : 4;
-    for (let i = 0; i < protonCount; i++) {
-      const life = (tSec * (ucpOn ? 0.9 : 0.3) + i / protonCount) % 1;
-      const px = mx - 78 + (i % 7) * 26;
-      const py = my - 38 + life * 76;
-      ctx.fillStyle = life > 0.65 && ucpOn ? '#fb923c' : '#38bdf8';
-      ctx.beginPath(); ctx.arc(px, py, ucpOn ? 3.4 : 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
+    // Visual Heat Power Meter Bar
+    const heatPct = clamp(batScore, 10, 100);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 10px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(`HEAT FURNACE POWER: ${heatPct}%`, 406, 166);
+    roundRectPath(ctx, 406, 174, 192, 12, 6);
+    ctx.fillStyle = '#1e293b'; ctx.fill();
+    roundRectPath(ctx, 406, 174, 192 * (heatPct / 100), 12, 6);
+    ctx.fillStyle = ucpOn ? '#fbbf24' : '#60a5fa'; ctx.fill();
 
-    // Live Core Temperature & Fat Burn Strip at Bottom
-    const coreTemp = ucpOn ? (36.8 + 0.2 * Math.sin(tSec * 2)).toFixed(1) : (36.8 - p * (locked ? 1.4 : 1.1)).toFixed(1);
-    const heatW = Math.round(batScore * 0.48);
-    const fatKcal = Math.round(hrs * (ucpOn ? 46 : 18));
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '800 10px ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`HR ${hrs} / 12h · CORE TEMP: ${coreTemp}°C · BAT OUTPUT: +${heatW}W · FAT BURNED: ${fatKcal} kcal`, mx, 198);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(`Hour ${hrs.toFixed(0)} of 12h · Uses real food fat as fuel`, 406, 206);
 
-    drawOverlayBadge(ctx, 10, 10, `4°C SHARN RAIN · UCP1 ${batScore}%`, ucpOn ? '#fbbf24' : '#60a5fa');
-    drawOverlayBadge(ctx, W - 188, 10, ucpOn ? '✓ 36.9°C ZERO SHIVER' : '⚠️ COLD STRAIN (Boost UCP1)', ucpOn ? '#34d399' : '#fb7185');
+    drawOverlayBadge(ctx, 10, 10, `FREEZING RAIN STORM (4°C)`, '#93c5fd');
+    drawOverlayBadge(ctx, W - 200, 10, ucpOn ? '🔥 INNER FURNACE ACTIVE' : '🥶 TRY "🔥 INNER FURNACE"', ucpOn ? '#fbbf24' : '#fda4af');
   }
 
   // =========================================================================
-  // SCENE 3: POTASH TOXIN & LIVER CYP450 PURGE (0h -> 24h)
+  // SCENE 3: FIGHTING POISON — BIG VISUAL CLEAN-UP WAVE & CLEANLINESS METER
   // =========================================================================
   function drawPotashToxin(ctx, W, H, p, tSec, res) {
     const c = res.cascade;
     const liverScore = c.organs.liver.score;
-    const spleenScore = c.organs.spleen.score;
     const hrs = +(p * 24).toFixed(1);
     const clearHrs = Math.max(6, Math.round(38 - liverScore * 0.28));
-    const clearedFrac = clamp((hrs - 1.5) / clearHrs, 0, 1);
+    const clearedFrac = clamp((hrs - 1.2) / clearHrs, 0, 1);
 
-    ctx.fillStyle = '#070d17';
+    ctx.fillStyle = '#070e19';
     ctx.fillRect(0, 0, W, H);
 
-    // Stylized Liver Lobule (Left-Center) & Spleen α7 Node (Bottom-Right)
-    const lx = 240, ly = 138;
+    // Stylized Glowing Liver Filter Organ
+    const lx = 235, ly = 138;
     ctx.save();
-    ctx.fillStyle = clearedFrac > 0.7 ? 'rgba(45, 212, 191, 0.20)' : 'rgba(134, 25, 143, 0.22)';
-    ctx.strokeStyle = clearedFrac > 0.7 ? '#2dd4bf' : '#c084fc';
-    ctx.lineWidth = 2.2;
+    ctx.fillStyle = clearedFrac > 0.65 ? 'rgba(45, 212, 191, 0.24)' : 'rgba(134, 25, 143, 0.24)';
+    ctx.strokeStyle = clearedFrac > 0.65 ? '#2dd4bf' : '#c084fc';
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
-    ctx.moveTo(lx - 130, ly + 46);
-    ctx.bezierCurveTo(lx - 140, ly - 58, lx + 40, ly - 88, lx + 126, ly - 24);
-    ctx.bezierCurveTo(lx + 110, ly + 48, lx - 30, ly + 72, lx - 130, ly + 46);
+    ctx.moveTo(lx - 135, ly + 48);
+    ctx.bezierCurveTo(lx - 145, ly - 58, lx + 42, ly - 92, lx + 130, ly - 24);
+    ctx.bezierCurveTo(lx + 114, ly + 50, lx - 30, ly + 74, lx - 135, ly + 48);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '800 10px ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`LIVER CYP3A4 / G6PD VAULT (${liverScore}%)`, lx - 8, ly + 4);
 
-    // Expanding Emerald CYP450 Detox Waves pulsing inside Liver!
-    const waveSpeed = 0.6 + (liverScore / 100) * 1.4;
+    // Expanding Turquoise Clean-Up Waves!
+    const waveSpeed = 0.65 + (liverScore / 100) * 1.5;
     for (let w = 0; w < 3; w++) {
       const rFrac = (tSec * waveSpeed * 0.45 + w / 3) % 1;
       ctx.strokeStyle = '#2dd4bf';
-      ctx.globalAlpha = (1 - rFrac) * 0.65;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(lx - 10, ly, 16 + rFrac * 92, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = (1 - rFrac) * 0.72;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(lx - 10, ly, 16 + rFrac * 96, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.restore();
 
-    // Spleen α7 Vagal Anti-Inflammatory Hub
-    const sx = 505, sy = 152;
-    ctx.save();
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(sx, sy, 66, 36, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#bae6fd';
-    ctx.font = '800 9.5px ui-monospace, monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`SPLEEN α7`, sx, sy - 4);
-    ctx.fillText(`-${Math.round(spleenScore * 0.65)}% TNF-α`, sx, sy + 10);
-    ctx.restore();
+    ctx.fillText('LIVER CLEAN-UP FILTER', lx - 6, ly + 4);
 
-    // Animated Toxic Potash/Metal Particles Entering -> Shattered into Amber Cleared Bilirubin!
-    const totalParticles = 28;
-    const remainingToxic = Math.round(totalParticles * (1 - clearedFrac));
-    for (let i = 0; i < totalParticles; i++) {
-      const isCleared = i >= remainingToxic;
-      const angle = i * 1.9 + tSec * (isCleared ? 1.8 : 0.9);
-      const px = isCleared
-        ? 340 + ((tSec * 90 + i * 29) % 270)
-        : lx - 10 + Math.cos(angle) * (24 + (i % 5) * 16);
-      const py = isCleared
-        ? 228 + Math.sin(tSec * 4 + i) * 10
-        : ly + Math.sin(angle * 1.2) * (18 + (i % 4) * 11);
-      ctx.fillStyle = isCleared ? '#fbbf24' : (i % 2 === 0 ? '#a3e635' : '#e879f9');
-      ctx.beginPath(); ctx.arc(px, py, isCleared ? 3.2 : 5.2, 0, Math.PI * 2); ctx.fill();
+    // Animated Green Poison Bubbles turning into Safe Golden Bubbles flushed away!
+    const total = 30;
+    const remPoison = Math.round(total * (1 - clearedFrac));
+    for (let i = 0; i < total; i++) {
+      const isClean = i >= remPoison;
+      const ang = i * 1.9 + tSec * (isClean ? 2.0 : 0.9);
+      const px = isClean
+        ? 355 + ((tSec * 96 + i * 28) % 255)
+        : lx - 10 + Math.cos(ang) * (24 + (i % 5) * 17);
+      const py = isClean
+        ? 226 + Math.sin(tSec * 4 + i) * 9
+        : ly + Math.sin(ang * 1.2) * (18 + (i % 4) * 12);
+      ctx.fillStyle = isClean ? '#fbbf24' : (i % 2 === 0 ? '#a3e635' : '#e879f9');
+      ctx.beginPath(); ctx.arc(px, py, isClean ? 3.5 : 5.8, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Clearance Progress Bar
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '700 9.5px ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(`HOUR ${hrs} / 24h · TOXIN CLEARED: ${Math.round(clearedFrac * 100)}% (Amber Bilirubin Outflow →)`, 16, H - 14);
+    // Right: Giant Visual Body Cleanliness Gauge!
+    const cleanPct = Math.round(clearedFrac * 100);
+    roundRectPath(ctx, 412, 54, 206, 150, 12);
+    ctx.fillStyle = 'rgba(8, 15, 28, 0.90)';
+    ctx.strokeStyle = cleanPct >= 95 ? '#34d399' : '#2dd4bf';
+    ctx.lineWidth = 1.6;
+    ctx.fill(); ctx.stroke();
 
-    drawOverlayBadge(ctx, 10, 10, `POTASH + METAL LOAD · CLEAR ${clearHrs}h`, '#2dd4bf');
-    drawOverlayBadge(ctx, W - 182, 10, clearedFrac >= 0.95 ? '✓ DETOX COMPLETE' : (liverScore >= 65 ? '⚡ RAPID CYP450 PURGE' : '⚠️ SLOW DETOX'), clearedFrac >= 0.95 ? '#34d399' : (liverScore >= 65 ? '#2dd4bf' : '#fb7185'));
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '800 10px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('POISON CLEANED OUT', 515, 78);
+    ctx.fillStyle = cleanPct >= 95 ? '#34d399' : '#5eead4';
+    ctx.font = '900 32px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(`${cleanPct}%`, 515, 118);
+
+    roundRectPath(ctx, 434, 136, 162, 14, 7);
+    ctx.fillStyle = '#1e293b'; ctx.fill();
+    roundRectPath(ctx, 434, 136, 162 * (cleanPct / 100), 14, 7);
+    ctx.fillStyle = cleanPct >= 95 ? '#34d399' : '#2dd4bf'; ctx.fill();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 10px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(cleanPct >= 95 ? '✓ BODY 100% CLEAN!' : `Hour ${hrs.toFixed(0)} of ${clearHrs}h to clear`, 515, 174);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '700 10px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('🟢 Green = Poison   →   🟡 Gold = Safely Flushed Out', 16, H - 14);
+
+    drawOverlayBadge(ctx, 10, 10, `POISON ENTERING BODY`, '#a3e635');
+    drawOverlayBadge(ctx, W - 204, 10, liverScore >= 68 ? '🛡️ SUPER POISON SHIELD ON' : '⚠️ TRY "🛡️ POISON SHIELD"', liverScore >= 68 ? '#2dd4bf' : '#fbbf24');
   }
 
   // =========================================================================
-  // SCENE 4: ALLEY AMBUSH & MYELIN SALTATORY CONDUCTION RACE (0ms -> 300ms)
+  // SCENE 4: DODGING AN ATTACK — SARAH VS. NORMAL HUMAN RACE (ZERO JARGON!)
   // =========================================================================
   function drawAmbushCombat(ctx, W, H, p, tSec, res) {
     const c = res.cascade;
     const brainScore = c.organs.brain.score;
     const heartScore = c.organs.heart.score;
-    const hasPiezo = c.cellFunctions.quantum_piezo.crystals > 0;
     const ms = Math.round(p * 300);
 
-    const sarahLatency = Math.max(118, Math.round(285 - brainScore * 1.45));
-    const baseLatency = 278;
-    const sarahMyelin = Math.round(38 + brainScore * 0.68);
+    const sarahMs = Math.max(118, Math.round(285 - brainScore * 1.45));
+    const baseMs = 278;
     const sarahBpm = Math.max(40, Math.round(72 - heartScore * 0.28));
 
     ctx.fillStyle = '#070b15';
     ctx.fillRect(0, 0, W, H);
 
-    const startX = 72, endX = W - 108, trackLen = endX - startX;
+    const startX = 82, endX = W - 116, trackLen = endX - startX;
 
-    // Threat Cue Flash on Left (t = 0ms)
-    const threatPulse = Math.max(0, 1 - p * 4);
+    // Danger Flash on Left
+    const flash = Math.max(0, 1 - p * 4);
     ctx.save();
-    ctx.fillStyle = `rgba(239, 68, 68, ${(0.25 + threatPulse * 0.65).toFixed(2)})`;
+    ctx.fillStyle = `rgba(239, 68, 68, ${(0.28 + flash * 0.65).toFixed(2)})`;
     ctx.strokeStyle = '#f87171';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(36, 136, 22 + threatPulse * 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fecaca';
-    ctx.font = '800 9px ui-monospace, monospace';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(40, 136, 24 + flash * 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 9.5px ui-sans-serif, system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('AMBUSH', 36, 134);
-    ctx.fillText('0 ms', 36, 146);
+    ctx.fillText('DANGER!', 40, 134);
+    ctx.fillText('GO!', 40, 147);
     ctx.restore();
 
-    // Helper to draw a myelinated axon track + jumping saltatory action potential!
-    const drawAxonTrack = (y, label, latencyMs, color, bpmTxt, isSarah) => {
+    const drawRaceTrack = (y, title, latencyMs, color, heartText, isSarah) => {
       const frac = clamp(ms / latencyMs, 0, 1);
       const px = startX + frac * trackLen;
 
-      // Axon core wire
+      // Nerve Path
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(endX, y); ctx.stroke();
 
-      // Myelin Sheath Segments (thicker & brighter on Sarah!)
+      // Speed Booster Pads along nerve
       const segs = 7;
       const segW = (trackLen / segs) - 10;
       for (let s = 0; s < segs; s++) {
         const sx = startX + s * (trackLen / segs) + 4;
         const lit = px >= sx;
-        roundRectPath(ctx, sx, y - (isSarah ? 10 : 6), segW, isSarah ? 20 : 12, 6);
-        ctx.fillStyle = lit ? (isSarah ? 'rgba(196, 168, 255, 0.34)' : 'rgba(148, 163, 184, 0.22)') : 'rgba(30, 41, 59, 0.6)';
+        roundRectPath(ctx, sx, y - (isSarah ? 11 : 6), segW, isSarah ? 22 : 12, 7);
+        ctx.fillStyle = lit ? (isSarah ? 'rgba(196, 168, 255, 0.38)' : 'rgba(148, 163, 184, 0.22)') : 'rgba(30, 41, 59, 0.65)';
         ctx.strokeStyle = lit ? color : 'rgba(100, 116, 139, 0.4)';
-        ctx.lineWidth = isSarah ? 1.8 : 1.1;
+        ctx.lineWidth = isSarah ? 2 : 1.1;
         ctx.fill(); ctx.stroke();
       }
 
-      // Saltatory Jump Arcs + Glowing Action Potential Bolt
+      // Leaping Signal Spark!
       if (frac > 0 && frac < 1) {
-        const jumpY = y - Math.abs(Math.sin(frac * segs * Math.PI)) * (isSarah ? 22 : 10);
+        const jumpY = y - Math.abs(Math.sin(frac * segs * Math.PI)) * (isSarah ? 24 : 9);
         ctx.save();
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = color;
-        ctx.shadowBlur = 16;
-        ctx.beginPath(); ctx.arc(px, jumpY, isSarah ? 6.5 : 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.arc(px, jumpY, isSarah ? 7.2 : 4.8, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // Dodge Target Circle on Right
+      // Finish Dodge Shield on Right
       const dodged = frac >= 1;
       ctx.save();
-      ctx.fillStyle = dodged ? color : 'rgba(15, 23, 42, 0.9)';
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(endX + 46, y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = dodged ? '#04070d' : '#cbd5e1';
-      ctx.font = '800 9px ui-monospace, monospace';
+      ctx.fillStyle = dodged ? (isSarah ? '#34d399' : '#94a3b8') : 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = dodged ? '#6ee7b7' : color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(endX + 52, y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = dodged ? '#04070d' : '#e2e8f0';
+      ctx.font = '900 10px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(dodged ? 'DODGE!' : 'WAIT', endX + 46, y - 2);
-      ctx.fillText(`${latencyMs}ms`, endX + 46, y + 10);
+      ctx.fillText(dodged ? 'DODGED!' : 'REACTING', endX + 52, y - 2);
+      ctx.fillText(`${(latencyMs / 1000).toFixed(2)}s`, endX + 52, y + 11);
       ctx.restore();
 
-      // Label above track
+      // Label + Calm vs Shaking Panic Heart Icon!
       ctx.fillStyle = color;
-      ctx.font = '800 10px ui-monospace, monospace';
+      ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`${label}  ·  ${bpmTxt}`, startX, y - 22);
+      ctx.fillText(title, startX, y - 24);
+
+      const hx = startX + 245;
+      const shake = isSarah ? 0 : Math.sin(tSec * 42) * 2.5;
+      const pulse = 1 + 0.14 * Math.sin(tSec * (isSarah ? 5 : 18));
+      drawHeartIcon(ctx, hx, y - 27, 9 * pulse, isSarah ? '#34d399' : '#ef4444', shake, 0);
+      ctx.fillStyle = isSarah ? '#6ee7b7' : '#fca5a5';
+      ctx.font = '800 10px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText(heartText, hx + 14, y - 24);
     };
 
-    drawAxonTrack(96, `SARAH (${sarahMyelin} m/s MBP/BDNF${hasPiezo ? ' + CRY1' : ''})`, sarahLatency, '#c4a8ff', `${sarahBpm} BPM CLAMPED`, true);
-    drawAxonTrack(190, `BASELINE HUMAN (38 m/s Un-Evolved)`, baseLatency, '#94a3b8', `138 BPM TREMOR`, false);
+    drawRaceTrack(98, 'EVOLVED SARAH (Boosted Nerves)', sarahMs, '#c4a8ff', `CALM HEART (${sarahBpm} BPM)`, true);
+    drawRaceTrack(196, 'NORMAL HUMAN (Un-Evolved)', baseMs, '#94a3b8', 'PANIC HEART (138 BPM!)', false);
 
-    // Live Stopwatch Pill
-    drawOverlayBadge(ctx, 10, 10, `REFLEX CLOCK: ${ms} ms / 300 ms`, '#c4a8ff');
-    drawOverlayBadge(ctx, W - 208, 10, `ADVANTAGE: -${baseLatency - sarahLatency} ms FASTER`, '#34d399');
+    drawOverlayBadge(ctx, 10, 10, `TIME: ${(ms / 1000).toFixed(2)} sec`, '#c4a8ff');
+    drawOverlayBadge(ctx, W - 216, 10, `⚡ SARAH IS ${(baseMs / sarahMs).toFixed(1)}× FASTER!`, '#34d399');
   }
 
   // =========================================================================
-  // SCENE 5: 48-HOUR ZERO-FOOD FAMINE & AMPK SURVIVAL (0h -> 48h)
+  // SCENE 5: 48 HOURS WITHOUT FOOD — GIANT FUEL TANK + LIVING CELL!
   // =========================================================================
   function drawFamine48h(ctx, W, H, p, tSec, res) {
     const c = res.cascade;
@@ -632,46 +697,44 @@ export function createMicroTheater() {
     const dailyKcal = c.biophysics.totalDailyKcal;
     const hrs = +(p * 48).toFixed(1);
 
-    // Starting glycogen vault = 1,600 kcal; drains hourly at dailyKcal / 24!
     const startKcal = 1600;
     const remKcal = Math.max(0, Math.round(startKcal - (hrs / 24) * dailyKcal));
     const tankFrac = remKcal / startKcal;
     const crashed = !locked && remKcal <= 0;
 
-    // Animated Day/Night Sky Header (48 hours = 2 full day-night cycles)
+    // 48-Hour Animated Day/Night Sky
     const skyLight = 0.5 + 0.5 * Math.cos(p * Math.PI * 4);
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, skyLight > 0.5 ? '#0f2038' : '#060a14');
-    bg.addColorStop(1, '#080e1a');
+    bg.addColorStop(0, skyLight > 0.5 ? '#122644' : '#060a14');
+    bg.addColorStop(1, '#080f1d');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Sun/Moon arc icon
-    const orbX = 40 + p * (W - 80);
+    // Moving Sun / Moon
+    const orbX = 48 + p * (W - 96);
     const orbY = 38 - Math.sin(p * Math.PI * 4) * 14;
-    ctx.fillStyle = skyLight > 0.5 ? '#fde047' : '#cbd5e1';
-    ctx.beginPath(); ctx.arc(orbX, orbY, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = skyLight > 0.5 ? '#fde047' : '#e2e8f0';
+    ctx.beginPath(); ctx.arc(orbX, orbY, 9, 0, Math.PI * 2); ctx.fill();
 
-    // Left: Translucent Liver Glycogen Vault Tank
-    const tx = 58, ty = 64, tw = 196, th = 166;
-    roundRectPath(ctx, tx, ty, tw, th, 10);
-    ctx.fillStyle = 'rgba(10, 17, 30, 0.9)';
+    // Left: GIANT BODY FUEL TANK
+    const tx = 54, ty = 62, tw = 212, th = 172;
+    roundRectPath(ctx, tx, ty, tw, th, 12);
+    ctx.fillStyle = 'rgba(10, 17, 30, 0.92)';
     ctx.strokeStyle = crashed ? '#ef4444' : (locked ? '#60a5fa' : '#fbbf24');
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.4;
     ctx.fill(); ctx.stroke();
 
-    // Liquid level with gentle animated surface wave
     if (tankFrac > 0.01) {
       ctx.save();
-      roundRectPath(ctx, tx + 3, ty + 3, tw - 6, th - 6, 8);
+      roundRectPath(ctx, tx + 3, ty + 3, tw - 6, th - 6, 9);
       ctx.clip();
       const liqH = (th - 6) * tankFrac;
       const topY = ty + th - 3 - liqH;
-      ctx.fillStyle = locked ? 'rgba(56, 189, 248, 0.45)' : (tankFrac < 0.25 ? 'rgba(239, 68, 68, 0.55)' : 'rgba(251, 191, 36, 0.52)');
+      ctx.fillStyle = locked ? 'rgba(56, 189, 248, 0.52)' : (tankFrac < 0.25 ? 'rgba(239, 68, 68, 0.62)' : 'rgba(251, 191, 36, 0.58)');
       ctx.beginPath();
       ctx.moveTo(tx, ty + th);
       for (let x = tx; x <= tx + tw; x += 12) {
-        ctx.lineTo(x, topY + Math.sin(tSec * 4 + x * 0.05) * 3);
+        ctx.lineTo(x, topY + Math.sin(tSec * 4 + x * 0.05) * 3.5);
       }
       ctx.lineTo(tx + tw, ty + th);
       ctx.closePath();
@@ -679,73 +742,58 @@ export function createMicroTheater() {
       ctx.restore();
     }
 
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '800 11px ui-monospace, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('LIVER GLYCOGEN VAULT', tx + tw * 0.5, ty + 24);
-    ctx.font = '800 18px ui-monospace, monospace';
-    ctx.fillStyle = crashed ? '#fca5a5' : (locked ? '#93c5fd' : '#fde68a');
-    ctx.fillText(`${remKcal} kcal`, tx + tw * 0.5, ty + 96);
-    ctx.font = '700 9.5px ui-monospace, monospace';
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(`Burn: ${dailyKcal.toLocaleString()} kcal/d`, tx + tw * 0.5, ty + 122);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('BODY FOOD FUEL TANK', tx + tw * 0.5, ty + 24);
+    ctx.font = '900 26px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillStyle = crashed ? '#fca5a5' : (locked ? '#bae6fd' : '#fef08a');
+    ctx.fillText(crashed ? 'EMPTY!' : `${Math.round(tankFrac * 100)}%`, tx + tw * 0.5, ty + 98);
+    ctx.font = '700 10.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(locked ? 'Saving 65% Energy!' : (dailyKcal >= 1950 ? 'Burning Fuel VERY Fast!' : 'Normal Fuel Burn'), tx + tw * 0.5, ty + 128);
 
-    // Right: Living Somatic Cell Responding to Energy Deficit!
-    const cx = 448, cy = 148;
+    // Right: Living Cell Bubble Reacting to Fuel Level
+    const cx = 456, cy = 148;
     ctx.save();
     const cellCol = crashed ? '#ef4444' : (locked ? '#60a5fa' : '#34d399');
-    ctx.fillStyle = crashed ? 'rgba(153, 27, 27, 0.28)' : (locked ? 'rgba(30, 58, 138, 0.30)' : 'rgba(16, 185, 129, 0.16)');
+    ctx.fillStyle = crashed ? 'rgba(153, 27, 27, 0.34)' : (locked ? 'rgba(30, 58, 138, 0.34)' : 'rgba(16, 185, 129, 0.18)');
     ctx.strokeStyle = cellCol;
-    ctx.lineWidth = 2.6;
-    ctx.setLineDash(locked ? [8, 5] : []);
-    ctx.beginPath(); ctx.ellipse(cx, cy, 114, 72, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.setLineDash(locked ? [9, 5] : []);
+    ctx.beginPath(); ctx.ellipse(cx, cy, 122, 76, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Nucleus + 1.50W Astral Anti-Necrosis Floor Core
-    ctx.fillStyle = 'rgba(196, 168, 255, 0.24)';
+    ctx.fillStyle = 'rgba(196, 168, 255, 0.28)';
     ctx.strokeStyle = '#c4a8ff';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.arc(cx, cy, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '800 10px ui-monospace, monospace';
+    ctx.font = '800 12px ui-sans-serif, system-ui, sans-serif';
     ctx.textAlign = 'center';
     if (crashed) {
       ctx.fillStyle = '#fca5a5';
-      ctx.fillText('⚠️ HYPOGLYCEMIC CRASH!', cx, cy - 42);
-      ctx.fillText('Toggle ❄️ AMPK Lock!', cx, cy + 48);
+      ctx.fillText('⚠️ OUT OF FOOD ENERGY!', cx, cy - 42);
+      ctx.font = '700 10.5px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText('Click "❄️ Survival Freeze" below!', cx, cy + 50);
     } else if (locked) {
-      ctx.fillStyle = '#93c5fd';
-      ctx.fillText('❄️ AMPK STASIS SHIELD', cx, cy - 42);
-      ctx.fillText('1.50W Astral · 0% Necrosis', cx, cy + 48);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillText('❄️ SAFE SLEEP SHIELD', cx, cy - 42);
+      ctx.font = '700 10.5px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText('✓ Survives all 48 hours safely!', cx, cy + 50);
     } else {
       ctx.fillStyle = '#6ee7b7';
-      ctx.fillText('CELL ACTIVE (BURNING)', cx, cy - 42);
-      ctx.fillText(tankFrac < 0.3 ? '⚠️ Low Glycogen!' : 'ATP Normal', cx, cy + 48);
+      ctx.fillText('LIVING CELL ACTIVE', cx, cy - 42);
+      ctx.font = '700 10.5px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText(tankFrac < 0.3 ? '⚠️ Running Low on Food!' : 'Burning Stored Food', cx, cy + 50);
     }
-    ctx.fillStyle = '#e0e7ff';
-    ctx.font = '800 9px ui-monospace, monospace';
-    ctx.fillText(`Vmem ${c.cellFunctions.vmem_gap.vmemMv}mV`, cx, cy + 3);
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('DNA CORE', cx, cy + 3);
     ctx.restore();
 
-    drawOverlayBadge(ctx, 10, 10, `HOUR ${hrs} / 48h · 0 FOOD INTAKE`, locked ? '#60a5fa' : '#fbbf24');
-    drawOverlayBadge(ctx, W - 196, 10, crashed ? '⚠️ CRASHED (TRY AMPK)' : (locked ? '✓ SURVIVES ALL 48h' : `RESERVE: ${Math.round(tankFrac * 100)}%`), crashed ? '#ef4444' : '#34d399');
-  }
-
-  function drawOverlayBadge(ctx, x, y, text, color) {
-    ctx.save();
-    ctx.font = '800 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-    const tw = ctx.measureText(text).width + 14;
-    roundRectPath(ctx, x, y, tw, 20, 5);
-    ctx.fillStyle = 'rgba(6, 11, 20, 0.86)';
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, x + 7, y + 10.5);
-    ctx.restore();
+    drawOverlayBadge(ctx, 10, 10, `HOUR ${hrs.toFixed(0)} of 48h · NO FOOD`, locked ? '#60a5fa' : '#fbbf24');
+    drawOverlayBadge(ctx, W - 216, 10, crashed ? '⚠️ CRASHED — TRY ❄️ FREEZE!' : (locked ? '✓ SURVIVED ALL 48 HOURS' : `FUEL LEFT: ${Math.round(tankFrac * 100)}%`), crashed ? '#ef4444' : '#34d399');
   }
 
   function renderFrame(canvas, res, nowMs) {
@@ -763,11 +811,39 @@ export function createMicroTheater() {
     else if (activeSceneId === 'famine_48h') drawFamine48h(ctx, W, H, p, tSec, res);
     else drawLaceration(ctx, W, H, p, tSec, res);
 
-    // Subtle bottom timeline bar right inside canvas
-    ctx.fillStyle = 'rgba(255,255,255,0.09)';
-    ctx.fillRect(0, H - 4, W, 4);
+    // Expanding Change Ripple + Floating Plain-English Callout whenever user mutates a power!
+    if (rippleRadius >= 0) {
+      ctx.save();
+      ctx.strokeStyle = bannerColor;
+      ctx.globalAlpha = Math.max(0, 1 - rippleRadius / 720) * 0.7;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, rippleRadius, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    if (bannerAlpha > 0.02 && bannerText) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, bannerAlpha * 1.4);
+      ctx.font = '800 12px ui-sans-serif, system-ui, sans-serif';
+      const tw = ctx.measureText(bannerText).width + 26;
+      const bx = (W - tw) * 0.5;
+      const by = H - 46;
+      roundRectPath(ctx, bx, by, tw, 28, 999);
+      ctx.fillStyle = 'rgba(6, 11, 22, 0.94)';
+      ctx.strokeStyle = bannerColor;
+      ctx.lineWidth = 2;
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(bannerText, W * 0.5, by + 14.5);
+      ctx.restore();
+    }
+
+    // Smooth bottom timeline bar
+    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    ctx.fillRect(0, H - 5, W, 5);
     ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(0, H - 4, W * p, 4);
+    ctx.fillRect(0, H - 5, W * p, 5);
 
     return { p, scene: getScene(), playing, speed };
   }
@@ -778,6 +854,7 @@ export function createMicroTheater() {
     togglePlay,
     setSpeed,
     setProgress,
+    triggerChangeBanner,
     renderFrame,
     getState: () => ({ activeSceneId, playing, speed, progress: clamp(progress, 0, 1), scene: getScene() })
   };
