@@ -1,10 +1,21 @@
 // ============================================================================
-// SARAH EVOLUTION ENGINE — ZERO-JARGON GRAPHICAL MICRO-THEATER (v26.0)
-// 5 Crystal-Clear 60fps Animated Visual Simulations Designed so Anyone with
-// Zero Science Background Can Immediately See DNA Changes Transform Cells & Organs
+// SARAH EVOLUTION ENGINE — ZERO-JARGON GRAPHICAL MICRO-THEATER (v27.0)
+// 6 Crystal-Clear 60fps Animated Visual Simulations Designed so Anyone with
+// Zero Science Background Can Immediately See the One Evolutionary Pivot
+// & Watch DNA Changes Transform Cells and Organs Live
 // ============================================================================
 
 export const MICRO_SCENES = [
+  {
+    id: 'one_pivot',
+    icon: '⚖️',
+    short: 'The One Pivot',
+    title: 'The One Pivot: Propagate Species vs. Propagate Self Through Time',
+    durationLabel: 'Age 20→80',
+    durationSec: 10.0,
+    focusView: 'genome',
+    plainHint: 'Drag the One-Pivot slider below from 👤 Normal Human (0%) to ✨ Sarah (100%) — ONE flipped survival goal forces every other biological change!'
+  },
   {
     id: 'laceration',
     icon: '🩹',
@@ -80,7 +91,7 @@ function drawHeartIcon(ctx, cx, cy, size, color, shakeX = 0, shakeY = 0) {
 }
 
 export function createMicroTheater() {
-  let activeSceneId = 'laceration';
+  let activeSceneId = 'one_pivot';
   let playing = true;
   let speed = 1;
   let progress = 0;
@@ -796,6 +807,321 @@ export function createMicroTheater() {
     drawOverlayBadge(ctx, W - 216, 10, crashed ? '⚠️ CRASHED — TRY ❄️ FREEZE!' : (locked ? '✓ SURVIVED ALL 48 HOURS' : `FUEL LEFT: ${Math.round(tankFrac * 100)}%`), crashed ? '#ef4444' : '#34d399');
   }
 
+  // =========================================================================
+  // SCENE 0: THE ONE PIVOT — PROPAGATE SPECIES VS. PROPAGATE SELF THROUGH TIME
+  // =========================================================================
+  function drawOnePivotComparison(ctx, W, H, p, tSec, res) {
+    const c = res.cascade;
+    const piv = res.pivotAnalysis || { pivotPct: 100, isNormalHuman: false };
+    const pivotFrac = clamp((piv.pivotPct || 0) / 100, 0, 1);
+    const sarahActive = pivotFrac >= 0.5;
+    const locked = c.ampkLocked;
+    const drift = c.biophysics.tp53DriftRisk;
+    const age = Math.round(20 + p * 60);
+    const mid = W * 0.5;
+
+    // Split Backdrop: Left (Warm Muted Human) vs Right (Cosmic Bio-Energy Sarah)
+    const leftGrad = ctx.createLinearGradient(0, 0, 0, H);
+    leftGrad.addColorStop(0, sarahActive ? '#0c1018' : '#1b1410');
+    leftGrad.addColorStop(1, sarahActive ? '#080b11' : '#120d0a');
+    ctx.fillStyle = leftGrad;
+    ctx.fillRect(0, 0, mid, H);
+
+    const rightGrad = ctx.createLinearGradient(0, 0, 0, H);
+    rightGrad.addColorStop(0, sarahActive ? '#071b24' : '#0a121a');
+    rightGrad.addColorStop(1, sarahActive ? '#051018' : '#070b11');
+    ctx.fillStyle = rightGrad;
+    ctx.fillRect(mid, 0, mid, H);
+
+    // Active-Side Highlight Frame so dragging the Pivot Slider lights up the chosen side!
+    ctx.save();
+    ctx.strokeStyle = sarahActive ? 'rgba(52, 211, 153, 0.55)' : 'rgba(251, 146, 60, 0.65)';
+    ctx.lineWidth = 2.5;
+    roundRectPath(ctx, sarahActive ? mid + 3 : 3, 3, mid - 6, H - 10, 10);
+    ctx.stroke();
+    ctx.restore();
+
+    // Vertical Center Divider
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(mid, 46);
+    ctx.lineTo(mid, H - 18);
+    ctx.stroke();
+
+    // Top Headers (Left = Normal Human, Right = Sarah)
+    ctx.textAlign = 'left';
+    ctx.fillStyle = sarahActive ? '#cbd5e1' : '#fdba74';
+    ctx.font = '900 11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('👤 NORMAL HUMAN', 12, 21);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 8.8px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('GOAL: Propagate the Species (Disposable)', 12, 35);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = sarahActive ? '#6ee7b7' : '#94a3b8';
+    ctx.font = '900 11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('✨ SARAH BRENNAN', W - 12, 21);
+    ctx.fillStyle = sarahActive ? '#a7f3d0' : '#94a3b8';
+    ctx.font = '700 8.8px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('GOAL: Propagate Self Through Time', W - 12, 35);
+
+    // Center Age Counter Pill (Age 20 -> 80)
+    ctx.save();
+    roundRectPath(ctx, mid - 33, 8, 66, 26, 13);
+    ctx.fillStyle = '#09111f';
+    ctx.strokeStyle = sarahActive ? '#34d399' : '#fb923c';
+    ctx.lineWidth = 1.6;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '900 10.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`AGE ${age}`, mid, 21.5);
+    ctx.restore();
+
+    const leftX = 12, rightX = mid + 10, boxW = mid - 22, rowH = 56;
+
+    // -----------------------------------------------------------------------
+    // ROW 1: WOUNDS & SCARS (y = 50..106)
+    // -----------------------------------------------------------------------
+    const r1y = 50;
+    // Left Box: Cheap Fast Scar Patch (scars pile up over decades)
+    roundRectPath(ctx, leftX, r1y, boxW, rowH, 8);
+    ctx.fillStyle = 'rgba(30, 22, 18, 0.78)';
+    ctx.strokeStyle = 'rgba(251, 146, 60, 0.30)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    // Skin strip on left
+    const stripY1 = r1y + 24;
+    roundRectPath(ctx, leftX + 10, stripY1, boxW - 20, 22, 5);
+    ctx.fillStyle = '#8b5a42';
+    ctx.fill();
+    // Accumulating jagged scars as Age advances
+    const numScars = Math.min(4, Math.floor(p * 4.5) + 1);
+    for (let s = 0; s < numScars; s++) {
+      const sx = leftX + 34 + s * 66;
+      ctx.save();
+      ctx.fillStyle = '#c2410c';
+      ctx.strokeStyle = '#fdba74';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sx - 18, stripY1 + 11);
+      ctx.lineTo(sx - 8, stripY1 + 4);
+      ctx.lineTo(sx, stripY1 + 16);
+      ctx.lineTo(sx + 10, stripY1 + 5);
+      ctx.lineTo(sx + 20, stripY1 + 12);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(251, 146, 60, 0.45)';
+      ctx.fillRect(sx - 14, stripY1 + 6, 28, 10);
+      ctx.restore();
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fdba74';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('1. WOUNDS: Cheap Scar Patch (Saves Energy)', leftX + 10, r1y + 14);
+
+    // Right Box: Sarah Zero-Scar Rebuild (Paid by Food)
+    roundRectPath(ctx, rightX, r1y, boxW, rowH, 8);
+    ctx.fillStyle = 'rgba(8, 28, 34, 0.80)';
+    ctx.strokeStyle = locked ? 'rgba(96, 165, 250, 0.45)' : 'rgba(52, 211, 153, 0.40)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    roundRectPath(ctx, rightX + 10, stripY1, boxW - 20, 22, 5);
+    ctx.fillStyle = locked ? '#475569' : '#c08463';
+    ctx.fill();
+
+    if (!locked) {
+      // Smooth emerald-gold repair wave sealing cuts seamlessly
+      const waveX = rightX + 16 + ((tSec * 92) % (boxW - 36));
+      const gWave = ctx.createLinearGradient(waveX - 28, 0, waveX + 28, 0);
+      gWave.addColorStop(0, 'rgba(52, 211, 153, 0)');
+      gWave.addColorStop(0.5, 'rgba(52, 211, 153, 0.72)');
+      gWave.addColorStop(1, 'rgba(52, 211, 153, 0)');
+      ctx.fillStyle = gWave;
+      ctx.fillRect(rightX + 10, stripY1, boxW - 20, 22);
+      // Golden food-fuel droplets feeding the rebuild
+      for (let f = 0; f < 5; f++) {
+        const fx = rightX + 28 + ((tSec * 46 + f * 52) % (boxW - 56));
+        const fy = stripY1 + 11 + Math.sin(tSec * 5 + f) * 5;
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(fx, fy, 2.7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = locked ? '#93c5fd' : '#6ee7b7';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(locked ? '1. WOUNDS: ❄️ Paused (Survival Freeze)' : '1. WOUNDS: Zero-Scar Rebuild (Paid by Food)', rightX + 10, r1y + 14);
+
+    // -----------------------------------------------------------------------
+    // ROW 2: CELL ERRORS & AGING (y = 113..169)
+    // -----------------------------------------------------------------------
+    const r2y = 113;
+    // Left Box: Errors Kept -> Aging
+    roundRectPath(ctx, leftX, r2y, boxW, rowH, 8);
+    ctx.fillStyle = 'rgba(30, 18, 22, 0.78)';
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.30)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    const errCount = Math.min(8, Math.floor(p * 8.5));
+    for (let i = 0; i < 10; i++) {
+      const cx = leftX + 24 + i * 27;
+      const cy = r2y + 36;
+      const broken = i < errCount;
+      ctx.fillStyle = broken ? 'rgba(239, 68, 68, 0.75)' : 'rgba(148, 163, 184, 0.38)';
+      ctx.strokeStyle = broken ? '#fca5a5' : '#94a3b8';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, broken ? 7.5 + Math.sin(tSec * 6 + i) * 1.1 : 6.8, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      if (broken) {
+        ctx.fillStyle = '#fff';
+        ctx.font = '900 8px ui-sans-serif, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('×', cx, cy + 2.8);
+      }
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(`2. ERRORS: Kept → Aging (${errCount}/10 Damaged)`, leftX + 10, r2y + 14);
+
+    // Right Box: Sarah Ruthless Error Pruning!
+    roundRectPath(ctx, rightX, r2y, boxW, rowH, 8);
+    ctx.fillStyle = 'rgba(8, 28, 34, 0.80)';
+    ctx.strokeStyle = drift ? 'rgba(239, 68, 68, 0.65)' : 'rgba(52, 211, 153, 0.42)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    const scanIdx = Math.floor((tSec * 3.4) % 10);
+    const scanX = rightX + 24 + scanIdx * 27;
+    for (let i = 0; i < 10; i++) {
+      const cx = rightX + 24 + i * 27;
+      const cy = r2y + 36;
+      const isBad = drift ? (i % 3 === 0) : (i === (scanIdx + 1) % 10);
+      const isZapped = !drift && i === scanIdx;
+      ctx.fillStyle = isBad ? 'rgba(239, 68, 68, 0.85)' : 'rgba(52, 211, 153, 0.40)';
+      ctx.strokeStyle = isBad ? '#fecaca' : '#6ee7b7';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      if (isZapped) {
+        // Emerald Pruning Laser Reticle vaporizing error instantly!
+        ctx.save();
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(cx, cy, 11.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#ecfdf5';
+        ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+    if (!drift) {
+      // Sweeping scanner beam line
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(scanX, r2y + 20); ctx.lineTo(scanX, r2y + 50); ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = drift ? '#fca5a5' : '#6ee7b7';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(drift ? '2. ERRORS: ⚠️ DNA Guard OFF — Spreading!' : '2. ERRORS: Ruthless Pruning (Zaps Bad Cells)', rightX + 10, r2y + 14);
+
+    // -----------------------------------------------------------------------
+    // ROW 3: BRAIN & ADULT IDENTITY CORE (y = 176..234)
+    // -----------------------------------------------------------------------
+    const r3y = 176;
+    // Left Box: Brain locks rigid in adulthood
+    roundRectPath(ctx, leftX, r3y, boxW, rowH + 2, 8);
+    ctx.fillStyle = 'rgba(24, 24, 34, 0.80)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    const lbx = leftX + 66, lby = r3y + 37;
+    // Brain oval
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(lbx, lby, 34, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Rigid gray lock bars closing in after Age 25
+    const lockAlpha = clamp(0.25 + p * 0.75, 0.25, 1);
+    ctx.strokeStyle = `rgba(203, 213, 225, ${lockAlpha.toFixed(2)})`;
+    ctx.lineWidth = 2.2;
+    for (let b = -22; b <= 22; b += 11) {
+      ctx.beginPath(); ctx.moveTo(lbx + b, lby - 16); ctx.lineTo(lbx + b, lby + 16); ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('Locked into 1 environment', leftX + 114, r3y + 34);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 8.8px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('Rigid after youth to save energy', leftX + 114, r3y + 47);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('3. BRAIN: Locks Rigid in Adulthood', leftX + 10, r3y + 14);
+
+    // Right Box: Adapting Brain + Guarded Gold Adult Core Shield!
+    roundRectPath(ctx, rightX, r3y, boxW, rowH + 2, 8);
+    ctx.fillStyle = 'rgba(16, 18, 42, 0.85)';
+    ctx.strokeStyle = 'rgba(196, 168, 255, 0.45)';
+    ctx.lineWidth = 1.1;
+    ctx.fill(); ctx.stroke();
+
+    const rbx = rightX + 68, rby = r3y + 37;
+    // Outer pulsing violet adaptive learning branches
+    ctx.save();
+    for (let a = 0; a < 8; a++) {
+      const ang = (a / 8) * Math.PI * 2 + tSec * 0.55;
+      const len = 18 + Math.sin(tSec * 3.5 + a) * 5;
+      ctx.strokeStyle = '#c4a8ff';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(rbx + Math.cos(ang) * 11, rby + Math.sin(ang) * 8);
+      ctx.lineTo(rbx + Math.cos(ang) * (11 + len), rby + Math.sin(ang) * (8 + len * 0.52));
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(rbx + Math.cos(ang) * (11 + len), rby + Math.sin(ang) * (8 + len * 0.52), 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Inner Golden Adult Identity Core Shield (Guards against external sway!)
+    const shieldPulse = 1 + 0.08 * Math.sin(tSec * 4.5);
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(rbx, rby, 11 * shieldPulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '900 7.5px ui-sans-serif, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SELF', rbx, rby + 2.5);
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e9d5ff';
+    ctx.font = '700 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('Adapts forever across centuries', rightX + 114, r3y + 34);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '700 8.8px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('🛡️ Gold Adult Core blocks sway', rightX + 114, r3y + 47);
+    ctx.fillStyle = '#c4a8ff';
+    ctx.font = '800 9.5px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('3. BRAIN: Adapts + Guards Adult Identity Core', rightX + 10, r3y + 14);
+
+    // Bottom Strip: Live Current Pivot Status
+    ctx.textAlign = 'center';
+    ctx.fillStyle = sarahActive ? '#6ee7b7' : '#fdba74';
+    ctx.font = '800 10px ui-sans-serif, system-ui, sans-serif';
+    const modeNote = piv.isNormalHuman
+      ? 'ACTIVE SETTING: 👤 0% NORMAL HUMAN — Body saves energy for species reproduction'
+      : `ACTIVE SETTING: ✨ ${piv.pivotPct}% SARAH — One flipped goal forces Pruning + Zero-Scar + Guarded Plasticity!`;
+    ctx.fillText(modeNote, mid, H - 12);
+  }
+
   function renderFrame(canvas, res, nowMs) {
     if (!canvas || !res || !res.cascade) return { p: 0 };
     const ctx = canvas.getContext('2d');
@@ -805,7 +1131,8 @@ export function createMicroTheater() {
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    if (activeSceneId === 'cold_rain') drawColdRain(ctx, W, H, p, tSec, res);
+    if (activeSceneId === 'one_pivot') drawOnePivotComparison(ctx, W, H, p, tSec, res);
+    else if (activeSceneId === 'cold_rain') drawColdRain(ctx, W, H, p, tSec, res);
     else if (activeSceneId === 'potash_toxin') drawPotashToxin(ctx, W, H, p, tSec, res);
     else if (activeSceneId === 'ambush_combat') drawAmbushCombat(ctx, W, H, p, tSec, res);
     else if (activeSceneId === 'famine_48h') drawFamine48h(ctx, W, H, p, tSec, res);

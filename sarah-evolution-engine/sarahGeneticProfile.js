@@ -574,6 +574,48 @@ export function createGeneticProfileEngine() {
     rebuildTrajectoryAndChronicle();
   }
 
+  // =========================================================================
+  // THE ONE PIVOT: SPECIES PROPAGATION (0%) -> SELF-THROUGH-TIME (100%)
+  // One flipped evolutionary objective logically forces every change downstream
+  // =========================================================================
+  function setPersistencePivot(pct) {
+    const p = clamp(Number(pct) || 0, 0, 100) / 100;
+    geneOverrides = {};
+    if (p <= 0.02) {
+      // Pure Biological Human (Disposable Soma: propagate species, discard aging vessel)
+      activePresetId = 'earth_baseline';
+      activeScenarioId = 'native';
+      state.pilotW = 0.00;
+      state.coherence = 0;
+      state.resolution = 0;
+      state.elapsedYears = 0.0;
+      state.exposureGate = false;
+      state.morgraveCompiler = false;
+      state.kappa = 0.00;
+    } else {
+      // Progressive Pivot toward Sovereign Self-Through-Time Persistence
+      activePresetId = p >= 0.85 ? 'morgrave_bench' : 'dura_awakening';
+      activeScenarioId = p >= 0.90 ? 'scarless_surge' : 'native';
+      state.pilotW = +(1.55 * p).toFixed(2);
+      state.coherence = Math.round(16 + 56 * p);
+      state.resolution = Math.round(14 + 52 * p);
+      if (state.elapsedYears <= 0) state.elapsedYears = +(0.04 + 0.46 * p).toFixed(2);
+      if (p >= 0.75) {
+        // The single pivot logically forces error pruning, scarless rebuild & guarded brain plasticity!
+        const boost = Math.round((p - 0.5) * 90);
+        geneOverrides = {
+          TP53: boost,
+          TERT: Math.round(boost * 0.8),
+          COL3A1: boost,
+          GJA1: boost,
+          BDNF: Math.round(boost * 0.85),
+          ACAN: Math.round(boost * 0.85)
+        };
+      }
+    }
+    rebuildTrajectoryAndChronicle();
+  }
+
   function computeStageFromYears(yr, pilotW) {
     if (pilotW <= 0.05 || yr <= 0) {
       return {
@@ -1343,6 +1385,50 @@ export function createGeneticProfileEngine() {
     const chrLoci = loci.filter(l => l.chr === selectedChr);
     const gamma = pilotW === 0 ? 0.38 : +clamp(0.86 + 0.139 * (genomicStabilityPct / 100) * (coherence / 100), 0.86, 0.999).toFixed(3);
 
+    // One-Pivot Evolutionary Objective Analysis (Species Propagation vs. Self-Through-Time)
+    const pivotPct = pilotW <= 0.02
+      ? 0
+      : Math.round(clamp((pilotW / 1.50) * 65 + (coherence / 100) * 35, 5, 100));
+    const pivotAnalysis = {
+      pivotPct,
+      isNormalHuman: pivotPct <= 5,
+      modeLabel: pivotPct <= 5
+        ? 'Normal Human · Propagate Species'
+        : (pivotPct < 65 ? 'Transitional Bio-Energy Pivot' : 'Sarah · Propagate Self Through Time'),
+      objectiveHuman: 'Propagate the Species (reproduce & conserve energy; body is disposable after breeding)',
+      objectiveSarah: 'Propagate THIS Self Through Time (keep one exact body & adult mind intact across centuries)',
+      forcedConsequences: [
+        {
+          id: 'errors', icon: '🧹', title: 'Cell Errors & Aging',
+          human: 'Tolerates errors & aging after reproduction (cheaper than eternal repair)',
+          sarah: 'Ruthless Error Pruning: detects & destroys every broken/mutating cell immediately',
+          activePct: cellFunctions.proofreading.score,
+          isSarahActive: pivotPct > 15 && !cascade.biophysics.tp53DriftRisk
+        },
+        {
+          id: 'scars', icon: '🩹', title: 'Wounds & Scars',
+          human: 'Cheap fast Scar Patch (stops bleeding today, leaves permanent organ debt)',
+          sarah: 'Complete Zero-Scar Rebuild (pays real food to restore exact original blueprint)',
+          activePct: organs.skin.score,
+          isSarahActive: pivotPct > 15 && !ampkLockBias && organs.skin.score >= 45
+        },
+        {
+          id: 'brain', icon: '🧠', title: 'Brain & Core Identity',
+          human: 'Plastic in childhood, then locks rigid in adulthood to save energy',
+          sarah: 'Controlled Adaptation + Adult Identity Shield (adapts forever without being swayed or overwritten)',
+          activePct: organs.brain.score,
+          isSarahActive: pivotPct > 15 && organs.brain.score >= 55
+        },
+        {
+          id: 'energy', icon: '⚡', title: 'Energy & Food Law',
+          human: 'Minimum adult upkeep; saves calories for raising offspring',
+          sarah: '98–99% Real Food pays for rebuilding + 1–2% Bio-Energy steers the blueprint & error pruning',
+          activePct: Math.round(clamp((pilotW / 1.55) * 100, 0, 100)),
+          isSarahActive: pilotW > 0.05
+        }
+      ]
+    };
+
     // Unified Genome & Bioenergy Domain Score (0–100) exported to Tab 12 Grand Synthesis!
     const safeMagicBonus = burnoutDanger ? -28 : (wildMagicRiskPct > 25 ? -14 : (netMagicW > 2 ? +12 : 0));
     const genomeDomainScore = Math.round(clamp(
@@ -1368,6 +1454,7 @@ export function createGeneticProfileEngine() {
       stage,
       road,
       plane,
+      pivotAnalysis,
       activeW,
       bmrKcal,
       maxPilotW,
@@ -2887,6 +2974,7 @@ export function createGeneticProfileEngine() {
     setLocusPerturbation,
     applyGeneticScenario,
     resetPerturbations,
+    setPersistencePivot,
     restoreFromShareState,
     evaluateProfile,
     getSimulationModifiers,
