@@ -50,18 +50,22 @@ export function exportSarahDossierPNG(data) {
   ctx.stroke();
 
   // 2. Top Dossier Header Banner
+  const subName = String(data.subjectName || 'Sarah Brennan').toUpperCase();
+  const subAge = data.age || 21;
+  const subFrame = data.frameShort || 'F';
+  const subHt = data.heightCm || 173;
   ctx.fillStyle = '#e2b15b';
   ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIO-ENERGETIC & EVOLUTIONARY FIELD DOSSIER (v14.0)', 52, 62);
+  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIO-ENERGETIC & EVOLUTIONARY FIELD DOSSIER (v16.0)', 52, 62);
 
   ctx.fillStyle = '#f4f1ea';
-  ctx.font = '800 34px system-ui, -apple-system, Segoe UI, sans-serif';
-  ctx.fillText('SARAH BRENNAN — EVOLUTION ENGINE', 52, 102);
+  ctx.font = '800 32px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(`${subName} — EVOLUTION ENGINE`, 52, 102);
 
   ctx.fillStyle = '#9aa8ba';
   ctx.font = '600 15px system-ui, -apple-system, Segoe UI, sans-serif';
   const epLabel = data.genesisEpoch ? ` · ${data.genesisEpoch}` : '';
-  ctx.fillText(`21F · 173 cm · ${data.massKg.toFixed(1)} kg · Day ${data.day} · ${data.milestoneLabel}${epLabel}`, 52, 128);
+  ctx.fillText(`${subAge}${subFrame} · ${subHt} cm · ${data.massKg.toFixed(1)} kg · Day ${data.day} · ${data.milestoneLabel}${epLabel}`, 52, 128);
 
   // Right Tier Stamp Pill
   roundRect(ctx, W - 340, 46, 288, 66, 12);
@@ -148,8 +152,8 @@ export function exportSarahDossierPNG(data) {
   ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   ctx.fillText('CONSTITUTIONAL IRON CORE', 66, 552);
   ctx.fillStyle = '#d7e0ec';
-  ctx.font = '600 11.5px system-ui, sans-serif';
-  ctx.fillText('PNN-Locked Identity · 100% Immutable', 66, 571);
+  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.fillText(String(data.ironCorePledge || 'PNN-Locked Identity · 100% Immutable').slice(0, 38), 66, 571);
 
   // 4. Center-Right 6 Biophysical, Neural & Bio-Energetic KPI Cards
   const kpis = [

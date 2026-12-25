@@ -968,6 +968,35 @@
     }
     .codon-box.evolved .aa-badge { background: rgba(232,121,249,0.24); color: #f5d0fe; }
     #svg-hydro { width: 100%; height: 112px; display: block; background: #060a12; border-radius: 8px; border: 1px solid rgba(148,163,184,0.2); }
+    /* v16.0 SUBJECT FORGE MODAL (GENERIC HUMAN PROFILE ENGINE) */
+    #subject-forge-dialog {
+      max-width: 640px; width: calc(100vw - 24px); padding: 0; border-radius: 14px;
+      border: 1px solid rgba(103, 232, 249, 0.48); background: #0b111c; color: var(--text);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.72);
+    }
+    #subject-forge-dialog::backdrop { background: rgba(4, 7, 13, 0.78); backdrop-filter: blur(5px); }
+    .sf-wrap { padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .sf-preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; }
+    .sf-preset-btn {
+      font-size: 10.5px; font-weight: 800; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(148,163,184,0.3); background: rgba(12, 18, 30, 0.9); color: #cbd5e1;
+      text-align: left; transition: all 0.16s;
+    }
+    .sf-preset-btn:hover { border-color: #22d3ee; color: #fff; }
+    .sf-preset-btn.active { border-color: #fbbf24; background: rgba(251,191,36,0.16); color: #fef3c7; }
+    .sf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
+    .sf-field { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .sf-field input, .sf-field select {
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.34);
+      border-radius: 7px; padding: 6px 8px; font-size: 12px; font-weight: 700;
+    }
+    .sf-preview {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px;
+      background: rgba(8, 18, 30, 0.88); border: 1px solid rgba(34,211,238,0.32); border-radius: 9px; padding: 9px;
+    }
+    .sf-p-item { display: flex; flex-direction: column; gap: 1px; }
+    .sf-p-k { font-size: 9px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .sf-p-v { font-family: ui-monospace, monospace; font-size: 12.5px; font-weight: 800; color: #67e8f9; }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -981,11 +1010,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-kicker">Subject: Sarah Brennan (21F · 59 kg · 173 cm)</span>
-        <span class="brand-title">SARAH EVOLUTION ENGINE</span>
+        <span class="brand-kicker" id="brand-kicker">Subject: Sarah Brennan (21F · 59.0 kg · 173 cm)</span>
+        <span class="brand-title" id="brand-title">SARAH EVOLUTION ENGINE</span>
       </div>
       <div class="nav-group">
         <span id="lv-badge" class="lv-badge">Lv 1 · Ch 2 (Spoiler-Free)</span>
+        <button type="button" id="btn-subject-forge" class="btn" style="border-color:rgba(103,232,249,0.55);color:#67e8f9;" title="Switch between Sarah Brennan (Canon) or create your own custom human profile to evolve your own path!">👤 Simulate Yourself</button>
         <button type="button" id="btn-audio-toggle" class="btn btn-audio" aria-pressed="false" title="Toggle procedural Web Audio heartbeat, breath, SWR & synaptic soundscape">🔇 Bio-Audio</button>
         <button type="button" id="btn-export-dossier" class="btn" title="Download shareable 1200×675 Field Dossier Card PNG for Royal Road or Discord">📸 Dossier PNG</button>
         <a href="../index.html" class="btn">Webtoon ↗</a>
@@ -2536,7 +2566,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v15.0 Real Molecular DNA &amp; Protein Evolution · Live 64-Codon Translation, Kyte-Doolittle Hydropathy, 12× 3D Helix Sync, Autonomous Organism Loop, Genesis OEE &amp; Clade Gauntlet) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v16.0 Subject Forge · Simulate Sarah Brennan Canon OR Create Your Own Human Profile with Real Mifflin-St Jeor Physiology, Parametric 3D Morphing, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2558,6 +2588,80 @@
     </div>
   </dialog>
 
+  <!-- v16.0 SUBJECT FORGE MODAL (Create Yourself or Any Custom Human Profile Alongside Sarah!) -->
+  <dialog id="subject-forge-dialog" aria-labelledby="sf-title">
+    <div class="sf-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#67e8f9;">v16.0 Generic Human Evolution Engine</div>
+          <h2 id="sf-title" style="margin:2px 0 0;font-size:18px;color:#f8fafc;">👤 Subject Forge — Simulate Yourself or Sarah (Canon)</h2>
+        </div>
+        <button type="button" class="btn" id="btn-sf-close">✕ Close</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">
+        Run the entire simulator as <strong>Sarah Brennan (Canon)</strong>, pick a starter profile, or enter <strong>your own measurements, background &amp; personal Iron Core</strong> to morph the 3D body, compute real Mifflin-St Jeor BMR &amp; wattage, and evolve your own custom path!
+      </div>
+
+      <div class="sf-preset-row" id="sf-presets">
+        <button type="button" class="sf-preset-btn active" data-sub="sarah_canon">👩 Sarah (Canon)<div style="font-size:9px;font-weight:500;opacity:0.8;">21F · 173cm · 59kg</div></button>
+        <button type="button" class="sf-preset-btn" data-sub="preset_david">🧑 David (Scholar)<div style="font-size:9px;font-weight:500;opacity:0.8;">32M · 182cm · 81kg</div></button>
+        <button type="button" class="sf-preset-btn" data-sub="preset_maya">🧗 Maya (Athlete)<div style="font-size:9px;font-weight:500;opacity:0.8;">26F · 166cm · 57kg</div></button>
+        <button type="button" class="sf-preset-btn" data-sub="preset_kai">⚡ Kai (Creative)<div style="font-size:9px;font-weight:500;opacity:0.8;">28X · 176cm · 68kg</div></button>
+      </div>
+
+      <div class="sf-grid">
+        <label class="sf-field">Subject Name
+          <input id="sf-name" type="text" maxlength="26" value="Sarah Brennan" placeholder="Your Name" />
+        </label>
+        <label class="sf-field">3D Anatomical Frame
+          <select id="sf-frame">
+            <option value="female">Female Silhouette</option>
+            <option value="male">Male Silhouette</option>
+            <option value="androgynous">Androgynous Silhouette</option>
+          </select>
+        </label>
+        <label class="sf-field">Age (16–80 yrs)
+          <input id="sf-age" type="number" min="16" max="80" value="21" />
+        </label>
+        <label class="sf-field">Height (145–210 cm)
+          <input id="sf-height" type="number" min="145" max="210" value="173" />
+        </label>
+        <label class="sf-field">Body Mass (42–135 kg)
+          <input id="sf-mass" type="number" min="42" max="135" step="0.5" value="59" />
+        </label>
+        <label class="sf-field">Astral Core Cap (1.0–2.0%)
+          <input id="sf-pilot" type="number" min="1.0" max="2.0" step="0.05" value="1.43" />
+        </label>
+        <label class="sf-field">Starting Background
+          <select id="sf-arch"></select>
+        </label>
+        <label class="sf-field">Starting Environment
+          <select id="sf-origin"></select>
+        </label>
+      </div>
+
+      <label class="sf-field">Personal Constitutional Iron Core Pledge (100% PNN-Locked Identity on Dossier PNG)
+        <input id="sf-pledge" type="text" maxlength="78" value="Protect the vulnerable · Never trade empathy for power · Stay Sarah Brennan" />
+      </label>
+
+      <!-- Live Real-Time Mifflin-St Jeor Biophysical Baseline Preview -->
+      <div class="sf-preview" id="sf-preview">
+        <div class="sf-p-item"><span class="sf-p-k">Mifflin-St Jeor BMR</span><span class="sf-p-v" id="sfp-bmr">1,394 kcal/d</span></div>
+        <div class="sf-p-item"><span class="sf-p-k">Basal / Active Power</span><span class="sf-p-v" id="sfp-watts">67.5 / 95.9 W</span></div>
+        <div class="sf-p-item"><span class="sf-p-k">1–2% Core (0% Mass)</span><span class="sf-p-v" id="sfp-pilot">1.37 W · 1.32 ng/d</span></div>
+        <div class="sf-p-item"><span class="sf-p-k">Baseline Vitals</span><span class="sf-p-v" id="sfp-vitals">56 BPM · VO₂ 41</span></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;">
+        <button type="button" class="btn" id="btn-sf-canon">👩 Restore Sarah (Canon)</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn" id="btn-sf-cancel">Cancel</button>
+          <button type="button" class="btn btn-amber" id="btn-sf-apply">🚀 Launch Evolution as This Subject</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module">
     import { createSarah3D } from './sarah3d.js';
     import { createSarahBrain3D } from './sarahBrain3D.js';
@@ -2567,6 +2671,7 @@
     import { createGenesisEngine, GENESIS_CRUCIBLES, DE_NOVO_ORGANS, FUSION_LOCI, ENERGY_MOTIFS } from './sarahGenesis.js';
     import { createAutonomousLifeLoop, evaluateCladeGauntlet, GAUNTLET_AXES } from './sarahAutonomous.js';
     import { createMolecularDNAEngine, DNA_GENES, COMPLEMENT } from './sarahDNA.js';
+    import { CANON_SARAH_PROFILE, PRESET_SUBJECTS, SUBJECT_ARCHETYPES, ORIGIN_ENVIRONMENTS, computeSubjectPhysiology, saveCustomSubject, loadCustomSubject } from './sarahSubjects.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2584,6 +2689,7 @@
     let genesis = null;
     let autoLoop = null;
     let dnaEngine = null;
+    let activeSubject = computeSubjectPhysiology(CANON_SARAH_PROFILE);
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -2694,6 +2800,7 @@
           bioField,
           genesis: genesisMorph,
           dnaHelix,
+          subjectMorph: activeSubject ? activeSubject.morph3D : null,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
         });
@@ -5363,8 +5470,13 @@
       ] : [];
 
       exportSarahDossierPNG({
+        subjectName: activeSubject ? activeSubject.profile.name : 'Sarah Brennan',
+        age: activeSubject ? activeSubject.profile.age : 21,
+        frameShort: activeSubject ? activeSubject.frameShort : 'F',
+        heightCm: activeSubject ? activeSubject.profile.heightCm : 173,
+        ironCorePledge: activeSubject ? activeSubject.profile.ironCorePledge : 'PNN-Locked Identity · 100% Immutable',
         day: evo.day,
-        massKg: st.massKg || 59.0,
+        massKg: activeSubject ? activeSubject.profile.massKg : (st.massKg || 59.0),
         tier: el('ev-tier') ? el('ev-tier').textContent : 'Tier 0 · Unconscious',
         genesisEpoch: gNodeDoss ? gNodeDoss.epoch.name : null,
         bioField: realEvo ? realEvo.getBioField() : null,
@@ -6774,6 +6886,136 @@
       renderDNALabUI(false);
       el('dna-log').style.borderLeftColor = '#e879f9';
       el('dna-log').innerHTML = `<strong>✂ REAL DNA CHIMERA SPLICED (${res.chimera.name}):</strong> Translated 20-AA fusion protein <code>${res.chimera.prot}</code> (GRAVY ${res.chimera.gravy}, Charge ${res.chimera.netCharge}) with 0 premature STOP codons!`;
+      bioAudio.playNeurogenesisChime();
+    });
+
+    // =========================================================================
+    // v16.0 SUBJECT FORGE — SIMULATE YOURSELF OR SARAH BRENNAN (CANON)
+    // =========================================================================
+    const sfDialog = el('subject-forge-dialog');
+    el('sf-arch').innerHTML = Object.values(SUBJECT_ARCHETYPES).map(a => `<option value="${a.id}">${a.label}</option>`).join('');
+    el('sf-origin').innerHTML = Object.values(ORIGIN_ENVIRONMENTS).map(o => `<option value="${o.id}">${o.label}</option>`).join('');
+
+    function readSubjectForgeDraft() {
+      return {
+        id: 'custom_user',
+        isCanon: false,
+        name: (el('sf-name').value || 'Custom Subject').trim().slice(0, 26),
+        frame: el('sf-frame').value || 'female',
+        age: Number(el('sf-age').value) || 25,
+        heightCm: Number(el('sf-height').value) || 173,
+        massKg: Number(el('sf-mass').value) || 65,
+        pilotPct: Number(el('sf-pilot').value) || 1.50,
+        archetype: el('sf-arch').value || 'scholar',
+        origin: el('sf-origin').value || 'sharn_dura',
+        ironCorePledge: (el('sf-pledge').value || 'Stay curious · Protect loved ones').trim().slice(0, 78)
+      };
+    }
+
+    function fillSubjectForgeForm(p) {
+      el('sf-name').value = p.name || 'Sarah Brennan';
+      el('sf-frame').value = p.frame || 'female';
+      el('sf-age').value = String(p.age || 21);
+      el('sf-height').value = String(p.heightCm || 173);
+      el('sf-mass').value = String(p.massKg || 59);
+      el('sf-pilot').value = String(p.pilotPct || 1.43);
+      el('sf-arch').value = p.archetype || 'canon_sarah';
+      el('sf-origin').value = p.origin || 'sharn_dura';
+      el('sf-pledge').value = p.ironCorePledge || CANON_SARAH_PROFILE.ironCorePledge;
+      updateSubjectForgePreview();
+    }
+
+    function updateSubjectForgePreview() {
+      const calc = computeSubjectPhysiology(readSubjectForgeDraft());
+      el('sfp-bmr').textContent = `${calc.bmrKcal.toLocaleString()} kcal/d`;
+      el('sfp-watts').textContent = `${calc.basalW} / ${calc.activeW} W`;
+      el('sfp-pilot').textContent = `${calc.pilotW} W · ${calc.wasteNgDay} ng/d`;
+      el('sfp-vitals').textContent = `${calc.baseBpm} BPM · VO₂ ${calc.baseVo2}`;
+    }
+
+    function applySubjectProfile(rawProfile, isCanonFlag = false) {
+      const prof = { ...rawProfile, isCanon: Boolean(isCanonFlag) };
+      activeSubject = computeSubjectPhysiology(prof);
+      const { profile: p, arch, orig } = activeSubject;
+
+      // Update Header Identity & Switcher Button
+      el('brand-kicker').textContent = activeSubject.headerSubtitle;
+      el('brand-title').textContent = p.isCanon ? 'SARAH EVOLUTION ENGINE' : `${p.name.toUpperCase()} · EVOLUTION ENGINE`;
+      el('btn-subject-forge').textContent = p.isCanon ? '👤 Simulate Yourself' : `👤 ${p.name} (Switch)`;
+      el('btn-subject-forge').style.borderColor = p.isCanon ? 'rgba(103,232,249,0.55)' : 'rgba(251,191,36,0.75)';
+      el('btn-subject-forge').style.color = p.isCanon ? '#67e8f9' : '#fbbf24';
+
+      // Recalibrate live physiology, realEvo, Mind & Genesis Root for this subject!
+      currentBpm = activeSubject.baseBpm;
+      mindSim.myelinMs = arch.myelinStart;
+      evo.kcalBank = arch.kcalStart;
+      if (el('ev-bmr')) el('ev-bmr').textContent = `${activeSubject.bmrKcal.toLocaleString()} kcal/d`;
+      if (el('ev-mass')) el('ev-mass').textContent = `${p.massKg.toFixed(1)} kg`;
+
+      realEvo.reset();
+      realEvo.env.tempC = orig.tempC;
+      realEvo.env.combat = orig.combat;
+      realEvo.env.toxin = orig.toxin;
+      realEvo.env.trauma = orig.toxin;
+      realEvo.env.manifestFlux = orig.flux;
+      realEvo.env.plane = orig.plane;
+      realEvo.choices.foodLevel = orig.food;
+      realEvo.choices.opsecStrict = orig.opsec;
+      realEvo.choices.focus = arch.focus;
+      realEvo.setPilotPower(activeSubject.pilotW);
+      if (el('m-pilot')) el('m-pilot').value = String(Math.max(0.8, Math.min(2.1, activeSubject.pilotW)));
+
+      const gRoot = genesis.getNodes()[0];
+      if (gRoot) gRoot.label = p.isCanon ? 'Day-1 Root (Sarah)' : `Day-1 Root (${p.name})`;
+
+      if (!p.isCanon) saveCustomSubject(p);
+
+      syncRealEvoInputsFromModel();
+      renderRealGenomeUI();
+      renderGenesisUI(false);
+      syncGauntletSelectors();
+      renderEvolutionUI();
+      push3DState();
+
+      el('ge-log').style.borderLeftColor = p.isCanon ? 'var(--teal)' : '#fbbf24';
+      el('ge-log').innerHTML = `<strong>👤 ACTIVE SUBJECT — ${p.name.toUpperCase()} (${p.age}${activeSubject.frameShort} · ${p.heightCm} cm · ${p.massKg.toFixed(1)} kg):</strong> Real Mifflin-St Jeor BMR <strong>${activeSubject.bmrKcal.toLocaleString()} kcal/d</strong> · Strict <strong>${activeSubject.pilotPct}%</strong> Astral Core (${activeSubject.pilotW} W · ${activeSubject.wasteNgDay} ng/d · 0% free mass) · Archetype: <em>${arch.label}</em> · Origin: <em>${orig.label}</em>. 3D Body morphed live!`;
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+    }
+
+    el('btn-subject-forge').addEventListener('click', () => {
+      const savedCustom = loadCustomSubject();
+      fillSubjectForgeForm(activeSubject.profile.isCanon && savedCustom ? activeSubject.profile : activeSubject.profile);
+      sfDialog.showModal();
+    });
+    el('btn-sf-close').addEventListener('click', () => sfDialog.close());
+    el('btn-sf-cancel').addEventListener('click', () => sfDialog.close());
+
+    ['sf-name', 'sf-frame', 'sf-age', 'sf-height', 'sf-mass', 'sf-pilot', 'sf-arch', 'sf-origin', 'sf-pledge'].forEach(id => {
+      el(id).addEventListener('input', updateSubjectForgePreview);
+      el(id).addEventListener('change', updateSubjectForgePreview);
+    });
+
+    document.querySelectorAll('.sf-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = PRESET_SUBJECTS.find(s => s.id === btn.dataset.sub);
+        if (!preset) return;
+        document.querySelectorAll('.sf-preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+        fillSubjectForgeForm(preset);
+      });
+    });
+
+    el('btn-sf-canon').addEventListener('click', () => {
+      fillSubjectForgeForm(CANON_SARAH_PROFILE);
+      applySubjectProfile(CANON_SARAH_PROFILE, true);
+      sfDialog.close();
+      bioAudio.playVagalCalm();
+    });
+
+    el('btn-sf-apply').addEventListener('click', () => {
+      const draft = readSubjectForgeDraft();
+      const isCanon = draft.name.toLowerCase() === 'sarah brennan' && draft.age === 21 && draft.heightCm === 173 && Math.abs(draft.massKg - 59) < 0.2;
+      applySubjectProfile(draft, isCanon);
+      sfDialog.close();
       bioAudio.playNeurogenesisChime();
     });
 

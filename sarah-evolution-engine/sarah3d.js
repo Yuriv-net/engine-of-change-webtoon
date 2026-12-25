@@ -1218,11 +1218,16 @@ export function createSarah3D(container, callbacks = {}) {
       tp53ScannerMat.color.setHex(dh.purgedFlash ? 0xf87171 : 0x5ce1c6);
     }
 
-    // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
+    // Bone reinforcement & v16.0 Parametric 3D Subject Morphing (Height, Mass, Frame + Lean Athletic Tone!)
     boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
     boneMat.emissive.setHex(phys.evolved.has('trabecular') ? 0x6b5628 : 0x201c16);
-    const leanFactor = (phys.evolved.has('myofibril_t2') ? 0.025 : 0) + (phys.evolved.has('tendon_col') ? 0.015 : 0) + Math.min(0.03, Math.max(0, ((phys.leanKg || 59) - 59) * 0.005));
-    gSkin.scale.set(1 + leanFactor, 1 + leanFactor * 0.12, 1 + leanFactor * 0.7);
+    const sm = phys.subjectMorph || { heightScale: 1.0, widthScale: 1.0, depthScale: 1.0 };
+    const wS = sm.widthScale || 1.0;
+    const hS = sm.heightScale || 1.0;
+    const dS = sm.depthScale || 1.0;
+    const leanFactor = (phys.evolved.has('myofibril_t2') ? 0.025 : 0) + (phys.evolved.has('tendon_col') ? 0.015 : 0);
+    gSkin.scale.set(wS * (1 + leanFactor), hS * (1 + leanFactor * 0.12), dS * (1 + leanFactor * 0.7));
+    [gSkeletal, gOrgans, gVascular, gNervous, gThermal, gEvoFX].forEach(grp => grp.scale.set(wS, hS, dS));
 
     // Evolved organ visuals
     heartRingMat.opacity = phys.evolved.has('cardiac_sv') ? 0.72 : 0.0;
