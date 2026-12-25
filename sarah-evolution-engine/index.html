@@ -897,6 +897,37 @@
       background: #0d1322; color: #f1f5f9; border: 1px solid rgba(148,163,184,0.32);
       border-radius: 6px; padding: 5px 6px; font-size: 11px; font-weight: 700; width: 100%;
     }
+    /* v14.0 AUTONOMOUS LIVING ORGANISM HUD & PHYLOGENETIC CLADE GAUNTLET */
+    .auto-hud {
+      margin: 0 12px 12px; padding: 10px 11px; border-radius: 10px;
+      background: linear-gradient(155deg, rgba(8, 18, 28, 0.96), rgba(14, 14, 28, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.38); display: flex; flex-direction: column; gap: 7px;
+    }
+    .auto-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .auto-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .auto-spd-btn {
+      font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; padding: 4px 7px;
+      border-radius: 6px; border: 1px solid rgba(148,163,184,0.3); background: rgba(12,18,30,0.85);
+      color: #cbd5e1; cursor: pointer;
+    }
+    .auto-spd-btn.active { border-color: #34d399; background: rgba(52,211,153,0.18); color: #ecfdf5; }
+    #auto-scope {
+      width: 100%; height: 58px; display: block; border-radius: 7px;
+      background: #060a12; border: 1px solid rgba(148,163,184,0.18);
+    }
+    .auto-feed {
+      font-size: 10.5px; color: #dbe5f1; line-height: 1.35; padding: 5px 7px; border-radius: 6px;
+      background: rgba(6, 10, 18, 0.72); border-left: 3px solid #34d399;
+    }
+    .gauntlet-card {
+      background: rgba(8, 13, 24, 0.92); border: 1px solid rgba(34, 211, 238, 0.36);
+      border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .gauntlet-grid { display: grid; grid-template-columns: 230px 1fr; gap: 10px; align-items: center; }
+    @media (max-width: 680px) { .gauntlet-grid { grid-template-columns: 1fr; } }
+    #svg-clade-radar { width: 100%; max-width: 230px; height: 205px; margin: 0 auto; display: block; }
+    .g-row { display: grid; grid-template-columns: 95px 1fr 48px 48px; gap: 6px; align-items: center; font-size: 10.5px; }
+    .g-bar-wrap { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.08); position: relative; overflow: hidden; }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -1396,6 +1427,38 @@
           <div class="t-label"><span id="pilot-label">Energy Rule</span></div>
           <div class="t-val" id="pilot-val" style="color:var(--amber);">98–99% FOOD</div>
           <div class="t-sub" id="pilot-sub">100% mass from larder</div>
+        </div>
+      </div>
+
+      <!-- v14.0 LIVE AUTONOMOUS LIVING ORGANISM HUD (Self-Restores, Self-Adapts & Self-Evolves Continuously!) -->
+      <div class="auto-hud" id="auto-hud">
+        <div class="auto-head">
+          <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:#34d399;">
+            ⚡ Autonomous Living Organism (Live Loop)
+          </span>
+          <span id="auto-stat-pill" style="font-family:ui-monospace,monospace;font-size:10px;font-weight:800;color:#fbbf24;">
+            Day 2 · Int 96% · Gly 82% · Audits 0/0
+          </span>
+        </div>
+        <div class="auto-controls">
+          <button type="button" class="mop-btn mop-teal" id="btn-auto-toggle" style="padding:4px 9px;font-size:10.5px;">▶ Run Live</button>
+          <button type="button" class="auto-spd-btn active" data-spd="1">1×</button>
+          <button type="button" class="auto-spd-btn" data-spd="4">4×</button>
+          <button type="button" class="auto-spd-btn" data-spd="16">16×</button>
+          <button type="button" class="auto-spd-btn" id="btn-auto-step">+1 Day</button>
+          <label style="font-size:10px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;margin-left:auto;cursor:pointer;">
+            <input type="checkbox" id="chk-auto-homeo" checked /> Auto-Homeostasis
+          </label>
+        </div>
+        <canvas id="auto-scope" width="420" height="58" aria-label="Real-time 4-channel bio-energetic oscilloscope showing tissue integrity, food glycogen, field coherence, and environmental stress"></canvas>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);font-family:ui-monospace,monospace;">
+          <span style="color:#34d399;">━ Integrity</span>
+          <span style="color:#fbbf24;">━ Food Glycogen</span>
+          <span style="color:#22d3ee;">━ Field C_E</span>
+          <span style="color:#f87171;">━ Hazard Stress</span>
+        </div>
+        <div class="auto-feed" id="auto-feed">
+          <strong>Standby (Level 1):</strong> Press <strong>▶ Run Live</strong> to watch Sarah live autonomously through dynamic Sharn weather, famines, burns, ambushes &amp; Jorasco audits — self-restoring, self-adapting &amp; sprouting De Novo Organs live!
         </div>
       </div>
     </section>
@@ -2312,6 +2375,28 @@
                 </div>
               </div>
             </div>
+
+            <!-- v14.0 HEAD-TO-HEAD PHYLOGENETIC CLADE GAUNTLET & DUAL-CLADE RADAR -->
+            <div class="gauntlet-card" id="clade-gauntlet">
+              <div class="dc-head">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#22d3ee;">
+                  ⚔ 4. Head-to-Head Phylogenetic Clade Gauntlet (Compare Any 2 Branches)
+                </span>
+                <span id="cmp-verdict-pill" style="font-family:ui-monospace,monospace;font-size:10px;font-weight:800;color:#fbbf24;">Select 2 Clades</span>
+              </div>
+              <div class="fusion-bar" style="border-color:rgba(34,211,238,0.35);">
+                <select id="cmp-clade-a" aria-label="Clade A from Phylogenetic Tree"></select>
+                <select id="cmp-clade-b" aria-label="Clade B from Phylogenetic Tree"></select>
+                <button type="button" class="mop-btn mop-teal" id="btn-cmp-run">⚔ Run 5-Trial Gauntlet</button>
+              </div>
+              <div class="gauntlet-grid">
+                <svg id="svg-clade-radar" viewBox="0 0 240 215" role="img" aria-label="Dual-Clade 5-Axis Eberron Gauntlet Radar comparing Stealth, Combat, Detox, Thermal, and Vacuum scores"></svg>
+                <div style="display:flex;flex-direction:column;gap:6px;" id="cmp-scores-list"></div>
+              </div>
+              <div class="mind-feedback" id="cmp-log" style="border-left-color:#22d3ee;">
+                Branch two clades on your Phylogenetic Tree (e.g., <strong>Sharn Stealth</strong> vs <strong>Astral Sea Void</strong> or <strong>Fernia Crucible</strong>) and run the 5-Trial Gauntlet to benchmark real trade-offs!
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2319,7 +2404,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v13.0 Genesis Open-Ended Bio-Energetic Evolution Engine · 24-Lineage Population Genetics, Ohno Exon-Shuffling De Novo Organogenesis, Phylogenetic Time-Forking &amp; 3D Morphing) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v14.0 Autonomous Living Bio-Energetic Organism · Continuous Eberron Homeostasis Loop, 24-Lineage Genesis OEE, Ohno Exon Shuffling, Clade Gauntlet &amp; 3D Morphing) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2348,6 +2433,7 @@
     import { exportSarahDossierPNG } from './sarahDossier.js';
     import { createRealEvolutionEngine, ENV_PRESETS, BIO_MODE_SPECS } from './sarahEvoEngine.js';
     import { createGenesisEngine, GENESIS_CRUCIBLES, DE_NOVO_ORGANS, FUSION_LOCI, ENERGY_MOTIFS } from './sarahGenesis.js';
+    import { createAutonomousLifeLoop, evaluateCladeGauntlet, GAUNTLET_AXES } from './sarahAutonomous.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2363,6 +2449,7 @@
     let brainUse2D = false;
     let realEvo = null;
     let genesis = null;
+    let autoLoop = null;
 
     // =========================================================================
     // SPOILER MODE CONTROLLER (Driven by Chapter Milestone Bar)
@@ -5129,10 +5216,22 @@
       ];
       const code = typeof encodeBuildCode === 'function' ? encodeBuildCode() : 'SEE4-SARAH';
 
+      const gNodeDoss = genesis ? genesis.getActiveNode() : null;
+      const deNovoNames = gNodeDoss ? [
+        ...gNodeDoss.organs.map(oid => {
+          const sp = DE_NOVO_ORGANS.find(o => o.id === oid);
+          return sp ? sp.name : oid;
+        }),
+        ...gNodeDoss.customFusions.map(f => f.name)
+      ] : [];
+
       exportSarahDossierPNG({
         day: evo.day,
         massKg: st.massKg || 59.0,
         tier: el('ev-tier') ? el('ev-tier').textContent : 'Tier 0 · Unconscious',
+        genesisEpoch: gNodeDoss ? gNodeDoss.epoch.name : null,
+        bioField: realEvo ? realEvo.getBioField() : null,
+        deNovoNames,
         milestoneLabel: el('lv-badge') ? el('lv-badge').textContent : 'Lv 1 · Ch 2',
         myelinMs: effMyelin,
         reflexMs,
@@ -6183,6 +6282,191 @@
       bioAudio.playNeurogenesisChime();
     });
 
+    // =========================================================================
+    // v14.0 AUTONOMOUS LIVING ORGANISM LOOP & PHYLOGENETIC CLADE GAUNTLET
+    // =========================================================================
+    autoLoop = createAutonomousLifeLoop();
+    let autoTimer = null;
+
+    function drawAutoScope() {
+      const cvs = el('auto-scope');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const W = cvs.width, H = cvs.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#060a12';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle reference gridlines (24% AMPK stall threshold + 50% + 80%)
+      [24, 50, 80].forEach(pct => {
+        const y = H - (pct / 100) * (H - 8) - 4;
+        ctx.strokeStyle = pct === 24 ? 'rgba(56, 189, 248, 0.30)' : 'rgba(148, 163, 184, 0.12)';
+        ctx.setLineDash(pct === 24 ? [4, 3] : []);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      const tr = autoLoop.getState().trace;
+      if (tr.length < 2) return;
+      const drawLine = (key, color, lw = 1.8) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        tr.forEach((pt, i) => {
+          const x = (i / (tr.length - 1)) * (W - 6) + 3;
+          const y = H - (Math.max(0, Math.min(100, pt[key])) / 100) * (H - 8) - 4;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      drawLine('stress', 'rgba(248, 113, 113, 0.72)', 1.3);
+      drawLine('gly', '#fbbf24', 1.7);
+      drawLine('ce', '#22d3ee', 1.8);
+      drawLine('int', '#34d399', 2.1);
+    }
+
+    function runOneAutonomousTick() {
+      const res = autoLoop.stepDay({ realEvo, genesis });
+      const st = autoLoop.getState();
+      el('auto-stat-pill').textContent = `Day ${st.simDay} · Int ${Math.round(st.integrity)}% · Gly ${Math.round(st.glycogen)}% · Audits ${st.auditsPassed}/${st.auditsTotal}`;
+
+      // Reflect live autonomous state into 3D Body, Bio-Energetic Deck & Phylogenetic Tree!
+      evo.day = Math.max(evo.day, st.simDay);
+      cellState = res.isStasis ? 'stall' : 'anabolic';
+      if (res.evoRes) renderRealGenomeUI(res.evoRes);
+      else renderBioEnergeticDeck();
+      if (res.genesisRes) {
+        renderGenesisUI(true);
+        syncGauntletSelectors();
+      } else {
+        push3DState();
+      }
+
+      const modeCol = st.lastMode === 'stasis' ? '#38bdf8' : (st.lastMode === 'restore' ? '#34d399' : (st.lastMode === 'adapt' ? '#60a5fa' : '#c084fc'));
+      const bornStr = res.entry.genesisBorn.length ? ` · <strong>✨ NEW ORGAN: ${res.entry.genesisBorn.join(', ')}!</strong>` : '';
+      el('auto-feed').style.borderLeftColor = modeCol;
+      el('auto-feed').innerHTML = `<strong>Day ${res.entry.day} · ${res.entry.title}:</strong> ${res.entry.note}${bornStr}`;
+      if (sarah3d && (st.simDay % 2 === 0 || res.triggeredGenesis)) sarah3d.triggerReflexPulse(res.pulseType);
+      drawAutoScope();
+    }
+
+    function restartAutoTimer() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      const st = autoLoop.getState();
+      if (!st.running) return;
+      const ms = st.speed === 16 ? 120 : (st.speed === 4 ? 380 : 1050);
+      autoTimer = setInterval(runOneAutonomousTick, ms);
+    }
+
+    el('btn-auto-toggle').addEventListener('click', () => {
+      const next = !autoLoop.getState().running;
+      autoLoop.setRunning(next);
+      el('btn-auto-toggle').textContent = next ? '⏸ Pause Live' : '▶ Run Live';
+      el('btn-auto-toggle').classList.toggle('mop-amber', next);
+      el('btn-auto-toggle').classList.toggle('mop-teal', !next);
+      if (next) runOneAutonomousTick();
+      restartAutoTimer();
+    });
+
+    document.querySelectorAll('.auto-spd-btn[data-spd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = Number(btn.dataset.spd);
+        autoLoop.setSpeed(s);
+        document.querySelectorAll('.auto-spd-btn[data-spd]').forEach(b => b.classList.toggle('active', b === btn));
+        restartAutoTimer();
+      });
+    });
+
+    el('btn-auto-step').addEventListener('click', () => runOneAutonomousTick());
+    el('chk-auto-homeo').addEventListener('change', () => {
+      autoLoop.setAutoHomeostasis(el('chk-auto-homeo').checked);
+    });
+
+    // --- HEAD-TO-HEAD PHYLOGENETIC CLADE GAUNTLET & DUAL-CLADE RADAR SVG ---
+    function syncGauntletSelectors() {
+      const nodes = genesis.getNodes();
+      const selA = el('cmp-clade-a');
+      const selB = el('cmp-clade-b');
+      if (!selA || !selB) return;
+      const prevA = selA.value;
+      const prevB = selB.value;
+      const opts = nodes.map(n => `<option value="${n.id}">${n.label} (E${n.epoch.num} · ${n.organs.length + n.customFusions.length} org)</option>`).join('');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = nodes.some(n => n.id === prevA) ? prevA : nodes[0].id;
+      selB.value = nodes.some(n => n.id === prevB) ? prevB : nodes[nodes.length - 1].id;
+      runCladeGauntletUI();
+    }
+
+    function runCladeGauntletUI() {
+      const nodes = genesis.getNodes();
+      const nA = nodes.find(n => n.id === el('cmp-clade-a').value) || nodes[0];
+      const nB = nodes.find(n => n.id === el('cmp-clade-b').value) || nodes[nodes.length - 1];
+      const g = evaluateCladeGauntlet(nA, nB);
+
+      // Render crisp 5-axis Dual-Clade Overlay Radar SVG
+      const cx = 120, cy = 110, R = 74;
+      const svgParts = [];
+      [0.33, 0.66, 1.0].forEach(frac => {
+        const pts = GAUNTLET_AXES.map((_, i) => {
+          const ang = -Math.PI / 2 + (i / 5) * Math.PI * 2;
+          return `${(cx + Math.cos(ang) * R * frac).toFixed(1)},${(cy + Math.sin(ang) * R * frac).toFixed(1)}`;
+        }).join(' ');
+        svgParts.push(`<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.20)" stroke-width="1"/>`);
+      });
+      GAUNTLET_AXES.forEach((ax, i) => {
+        const ang = -Math.PI / 2 + (i / 5) * Math.PI * 2;
+        const x2 = cx + Math.cos(ang) * R;
+        const y2 = cy + Math.sin(ang) * R;
+        const lx = cx + Math.cos(ang) * (R + 18);
+        const ly = cy + Math.sin(ang) * (R + 15) + 3;
+        svgParts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`);
+        svgParts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">${ax.short}</text>`);
+      });
+      const polyFor = (scores, fill, stroke) => {
+        const pts = GAUNTLET_AXES.map((ax, i) => {
+          const ang = -Math.PI / 2 + (i / 5) * Math.PI * 2;
+          const rad = (scores[ax.key] / 100) * R;
+          return `${(cx + Math.cos(ang) * rad).toFixed(1)},${(cy + Math.sin(ang) * rad).toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      };
+      svgParts.push(polyFor(g.resA.scores, 'rgba(34,211,238,0.22)', '#22d3ee'));
+      svgParts.push(polyFor(g.resB.scores, 'rgba(232,121,249,0.22)', '#e879f9'));
+      el('svg-clade-radar').innerHTML = svgParts.join('');
+
+      // Render 5-row comparison scoreboard
+      el('cmp-scores-list').innerHTML = GAUNTLET_AXES.map(ax => {
+        const a = g.resA.scores[ax.key], b = g.resB.scores[ax.key];
+        return `
+          <div class="g-row">
+            <span style="color:#cbd5e1;font-weight:700;">${ax.label}</span>
+            <div class="g-bar-wrap">
+              <div style="position:absolute;top:0;left:0;height:3.5px;width:${a}%;background:#22d3ee;"></div>
+              <div style="position:absolute;bottom:0;left:0;height:3.5px;width:${b}%;background:#e879f9;"></div>
+            </div>
+            <span style="font-family:ui-monospace,monospace;font-weight:800;color:#22d3ee;text-align:right;">A:${a}</span>
+            <span style="font-family:ui-monospace,monospace;font-weight:800;color:#e879f9;text-align:right;">B:${b}</span>
+          </div>`;
+      }).join('');
+
+      const winTxt = g.winner === 'TIE'
+        ? `TIE (${g.resA.total} vs ${g.resB.total})`
+        : (g.winner === 'A' ? `🏆 A WINS (${g.resA.total} vs ${g.resB.total})` : `🏆 B WINS (${g.resB.total} vs ${g.resA.total})`);
+      el('cmp-verdict-pill').textContent = winTxt;
+      el('cmp-verdict-pill').style.color = g.winner === 'A' ? '#22d3ee' : (g.winner === 'B' ? '#e879f9' : '#fbbf24');
+      el('cmp-log').innerHTML = `<strong>⚔ 5-TRIAL CLADE GAUNTLET:</strong> <span style="color:#22d3ee;font-weight:800;">Clade A (${nA.label})</span> scored <strong>${g.resA.total}/100</strong>${g.winsA.length ? ` (leads: ${g.winsA.join(', ')})` : ''} vs. <span style="color:#e879f9;font-weight:800;">Clade B (${nB.label})</span> at <strong>${g.resB.total}/100</strong>${g.winsB.length ? ` (leads: ${g.winsB.join(', ')})` : ''}.`;
+    }
+
+    el('btn-cmp-run').addEventListener('click', runCladeGauntletUI);
+    el('cmp-clade-a').addEventListener('change', runCladeGauntletUI);
+    el('cmp-clade-b').addEventListener('change', runCladeGauntletUI);
+
+    // Keep Gauntlet selectors synced whenever Genesis tree changes!
+    ['btn-gen-e15', 'btn-gen-e50', 'btn-gen-fork', 'btn-gen-reset', 'btn-gen-fuse'].forEach(id => {
+      el(id).addEventListener('click', () => syncGauntletSelectors());
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
@@ -6193,6 +6477,8 @@
     renderRealGenomeUI();
     syncGenesisSliders();
     renderGenesisUI(false);
+    syncGauntletSelectors();
+    drawAutoScope();
     updateMathMagicLab();
     let restored = false;
     try {

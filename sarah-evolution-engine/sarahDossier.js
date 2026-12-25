@@ -52,7 +52,7 @@ export function exportSarahDossierPNG(data) {
   // 2. Top Dossier Header Banner
   ctx.fillStyle = '#e2b15b';
   ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIOLOGICAL & NEURAL FIELD DOSSIER', 52, 62);
+  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIO-ENERGETIC & EVOLUTIONARY FIELD DOSSIER (v14.0)', 52, 62);
 
   ctx.fillStyle = '#f4f1ea';
   ctx.font = '800 34px system-ui, -apple-system, Segoe UI, sans-serif';
@@ -60,7 +60,8 @@ export function exportSarahDossierPNG(data) {
 
   ctx.fillStyle = '#9aa8ba';
   ctx.font = '600 15px system-ui, -apple-system, Segoe UI, sans-serif';
-  ctx.fillText(`21F · 173 cm · ${data.massKg.toFixed(1)} kg · Day ${data.day} · ${data.milestoneLabel}`, 52, 128);
+  const epLabel = data.genesisEpoch ? ` · ${data.genesisEpoch}` : '';
+  ctx.fillText(`21F · 173 cm · ${data.massKg.toFixed(1)} kg · Day ${data.day} · ${data.milestoneLabel}${epLabel}`, 52, 128);
 
   // Right Tier Stamp Pill
   roundRect(ctx, W - 340, 46, 288, 66, 12);
@@ -71,10 +72,10 @@ export function exportSarahDossierPNG(data) {
   ctx.stroke();
   ctx.fillStyle = '#e2b15b';
   ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('EVOLUTION TIER', W - 322, 70);
+  ctx.fillText(data.genesisEpoch ? 'GENESIS EPOCH / TIER' : 'EVOLUTION TIER', W - 322, 70);
   ctx.fillStyle = '#f4f1ea';
-  ctx.font = '800 20px system-ui, -apple-system, Segoe UI, sans-serif';
-  ctx.fillText(String(data.tier || 'Tier 0 · Unconscious').slice(0, 24), W - 322, 97);
+  ctx.font = '800 19px system-ui, -apple-system, Segoe UI, sans-serif';
+  ctx.fillText(String(data.genesisEpoch || data.tier || 'Tier 0 · Unconscious').slice(0, 26), W - 322, 97);
 
   // Divider
   ctx.strokeStyle = 'rgba(255,255,255,0.1)';
@@ -123,18 +124,20 @@ export function exportSarahDossierPNG(data) {
   ctx.fillStyle = '#e2b15b';
   ctx.beginPath(); ctx.arc(cx, cy - 34, 4.5, 0, Math.PI * 2); ctx.fill();
 
-  // Arcane & Mass Rule Badges below Emblem
+  // Arcane & Bio-Energetic Core Rule Badges below Emblem
+  const bf = data.bioField || null;
+  const isInert = !bf || bf.confinement >= 95;
   roundRect(ctx, 52, 464, 266, 54, 10);
   ctx.fillStyle = 'rgba(12, 18, 28, 0.85)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(116, 240, 255, 0.35)';
+  ctx.strokeStyle = isInert ? 'rgba(116, 240, 255, 0.35)' : 'rgba(232, 121, 249, 0.55)';
   ctx.stroke();
-  ctx.fillStyle = '#74f0ff';
-  ctx.font = '800 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('ARCANE CRYSTAL: 0.000 INERT', 68, 487);
+  ctx.fillStyle = isInert ? '#74f0ff' : '#e879f9';
+  ctx.font = '800 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  ctx.fillText(isInert ? 'ARCANE CRYSTAL: 0.000 INERT' : `PLANAR COUPLING: Q ${Math.round(bf.confinement)}%`, 66, 487);
   ctx.fillStyle = '#9aa8ba';
-  ctx.font = '600 11.5px system-ui, sans-serif';
-  ctx.fillText('1–2% Pilot · 98–99% Food · 0% Free Mass', 68, 506);
+  ctx.font = '600 11px system-ui, sans-serif';
+  ctx.fillText(bf ? `Core ${bf.pctCap}% (${bf.powerW.toFixed(2)}W) · 98.5% Food · 0% Mass` : '1–2% Pilot · 98–99% Food · 0% Free Mass', 66, 506);
 
   roundRect(ctx, 52, 530, 266, 52, 10);
   ctx.fillStyle = 'rgba(12, 18, 28, 0.85)';
@@ -143,19 +146,19 @@ export function exportSarahDossierPNG(data) {
   ctx.stroke();
   ctx.fillStyle = '#e2b15b';
   ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('CONSTITUTIONAL IRON CORE', 68, 552);
+  ctx.fillText('CONSTITUTIONAL IRON CORE', 66, 552);
   ctx.fillStyle = '#d7e0ec';
   ctx.font = '600 11.5px system-ui, sans-serif';
-  ctx.fillText('PNN-Locked Identity · 100% Immutable', 68, 571);
+  ctx.fillText('PNN-Locked Identity · 100% Immutable', 66, 571);
 
-  // 4. Center-Right 6 Biophysical & Neural KPI Cards
+  // 4. Center-Right 6 Biophysical, Neural & Bio-Energetic KPI Cards
   const kpis = [
     { k: 'MYELIN VELOCITY', v: `${data.myelinMs} m/s`, s: `Reflex: ~${data.reflexMs} ms`, col: '#5ce1c6' },
-    { k: 'MEMORY SNR', v: `${data.snrPct}%`, s: `Pruned: ${data.prunedCount} trash`, col: '#e2b15b' },
+    { k: 'BIO-ENERGETIC CORE', v: bf ? `C_E ${Math.round(bf.coherence)}% · R_E ${Math.round(bf.resolution)}%` : `${data.snrPct}% SNR`, s: bf ? `η_cat ${bf.etaCat.toFixed(2)}×/mW · ${bf.opsPerCellSec.toLocaleString()} ops/c/s` : `Pruned: ${data.prunedCount} trash`, col: '#22d3ee' },
     { k: 'RESTING PULSE', v: `${data.bpm} BPM`, s: `VO₂ Max: ${data.vo2} mL/kg`, col: '#ff8a80' },
-    { k: 'DG NEUROGENESIS', v: `+${data.newbornNeurons.toLocaleString()}`, s: `Senescent: ${data.senescentPct}%`, col: '#74f0ff' },
+    { k: 'DG NEUROGENESIS', v: `+${data.newbornNeurons.toLocaleString()}`, s: `Memory SNR: ${data.snrPct}%`, col: '#74f0ff' },
     { k: 'FOOD LARDER BANK', v: `${Math.round(data.kcalBank)} kcal`, s: `Protein ${Math.round(data.proteinG)}g · DHA ${data.dhaG}g`, col: '#e2b15b' },
-    { k: 'EVOLVED PATHWAYS', v: `${data.evolvedNames.length} / 16`, s: `OpSec Heat: ${data.opsecLabel}`, col: '#c4a8ff' }
+    { k: 'DE NOVO ORGANS', v: `${(data.deNovoNames || []).length} / 8+`, s: `Somatic Pathways: ${data.evolvedNames.length}/16`, col: '#e879f9' }
   ];
 
   kpis.forEach((m, idx) => {
@@ -175,16 +178,15 @@ export function exportSarahDossierPNG(data) {
     ctx.fillText(m.k, x + 14, y + 23);
 
     ctx.fillStyle = m.col;
-    ctx.font = '800 24px system-ui, -apple-system, Segoe UI, sans-serif';
-    ctx.fillText(m.v, x + 14, y + 52);
+    ctx.font = '800 20px system-ui, -apple-system, Segoe UI, sans-serif';
+    ctx.fillText(String(m.v).slice(0, 20), x + 14, y + 51);
 
     ctx.fillStyle = '#b7c3d3';
-    ctx.font = '600 11.5px system-ui, sans-serif';
-    ctx.fillText(m.s, x + 14, y + 71);
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.fillText(String(m.s).slice(0, 34), x + 14, y + 71);
   });
 
-  // 5. Evolved Traits Box + Top Perfect & Synthesized Engrams Box
-  // Left sub-box: Evolved Traits
+  // 5. Left sub-box: De Novo Organs & Evolved Adaptations
   roundRect(ctx, 348, 376, 394, 206, 12);
   ctx.fillStyle = 'rgba(14, 20, 30, 0.88)';
   ctx.fill();
@@ -193,9 +195,10 @@ export function exportSarahDossierPNG(data) {
 
   ctx.fillStyle = '#5ce1c6';
   ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('ACTIVE EVOLVED ADAPTATIONS', 366, 402);
+  ctx.fillText('DE NOVO ORGANS & EVOLVED PATHWAYS', 366, 402);
 
-  const traits = data.evolvedNames.length ? data.evolvedNames.slice(0, 7) : ['Tier 0 Baseline — Scarless Palm Repair Active', 'Autonomic LC Panic Damping (56 BPM)'];
+  const combinedTraits = [...(data.deNovoNames || []).map(n => `⚡ ${n}`), ...(data.evolvedNames || [])];
+  const traits = combinedTraits.length ? combinedTraits.slice(0, 7) : ['Tier 0 Baseline — Scarless Palm Repair Active', 'Autonomic LC Panic Damping (56 BPM)'];
   ctx.fillStyle = '#e8e3d9';
   ctx.font = '600 13px system-ui, sans-serif';
   traits.forEach((tr, i) => {
