@@ -780,6 +780,39 @@
     }
     .engram-row.st-insight { border-left: 3px solid var(--violet); background: rgba(196, 168, 255, 0.08); }
 
+    /* v11.0 REAL BOTTOM-UP SOMATIC GENETIC & EPIGENETIC EVOLUTION ENGINE */
+    .gene-engine-card {
+      background: linear-gradient(155deg, rgba(11, 22, 32, 0.96), rgba(18, 13, 30, 0.96));
+      border: 1px solid rgba(92, 225, 198, 0.42); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .gene-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 7px;
+    }
+    .gene-cell {
+      background: rgba(8, 12, 20, 0.85); border: 1px solid var(--border-subtle); border-radius: 8px;
+      padding: 7px 8px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .gene-cell.fixed { border-color: rgba(226, 177, 91, 0.65); background: rgba(24, 20, 14, 0.82); }
+    .gene-cell.arcane-fixed { border-color: rgba(196, 168, 255, 0.72); background: rgba(22, 14, 34, 0.85); }
+    .gene-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    .gene-sym { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 800; color: var(--cyan); }
+    .gene-pct { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 800; color: var(--amber); }
+    .gene-role { font-size: 9.8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gene-var { font-size: 9.5px; color: #e2dcd0; line-height: 1.25; min-height: 24px; }
+    .gene-bar-epig { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .gene-bar-epig > div { height: 100%; background: var(--violet); transition: width 0.25s; }
+    .gene-bar-fix { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .gene-bar-fix > div { height: 100%; background: linear-gradient(90deg, var(--teal), var(--amber)); transition: width 0.25s; }
+    .emergent-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .emergent-chip {
+      font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      border: 1px solid rgba(76, 196, 171, 0.55); background: rgba(76, 196, 171, 0.14); color: var(--teal);
+    }
+    .emergent-chip.arc {
+      border-color: rgba(196, 168, 255, 0.65); background: rgba(196, 168, 255, 0.16); color: #e3d4ff;
+    }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -1311,6 +1344,67 @@
               <button type="button" class="btn" id="btn-trigger-event" title="Trigger a live Sharn environmental crisis">⚡ Sharn Event</button>
               <button type="button" class="btn" id="btn-evo-reset" title="Reset to Day 2 baseline">↺</button>
             </div>
+          </div>
+
+          <!-- v11.0 REAL BOTTOM-UP GENETIC & EPIGENETIC EVOLUTION ENGINE (Responds to Environment + Choices!) -->
+          <div class="gene-engine-card" id="real-genome-engine">
+            <div class="dc-head">
+              <div>
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.11em;color:var(--teal);">
+                  Real Somatic Evolution Engine — Environment + Choices → Genetic &amp; Epigenetic Divergence
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  Not pre-scripted perks: set Sarah’s real Sharn environment &amp; diet below, then evolve to watch her 12 gene loci remodel chromatin, screen somatic variants via Multi-TP53, and organically emerge new traits!
+                </div>
+              </div>
+              <span id="ge-week-badge" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--amber);">Wk 0 · 0 Screened · 0 TP53 Purged</span>
+            </div>
+
+            <!-- 3 Contrasting Sharn Life Presets (Watch Same Genome Diverge into 3 Different Organisms!) -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn" id="btn-ge-lifeA">❄ Life A: Starving Cold Alley</button>
+              <button type="button" class="mop-btn mop-teal" id="btn-ge-lifeB">⚗ Life B: Fed Alchemist &amp; Fighter</button>
+              <button type="button" class="mop-btn mop-violet" id="btn-ge-lifeC">✨ Life C: Syrania Manifest Pioneer</button>
+            </div>
+
+            <!-- Live Environmental & Choice Selection Pressures -->
+            <div class="sliders-grid">
+              <div class="ctrl"><label for="ge-temp"><span>Sharn Ambient Temp</span><strong id="gev-temp">16°C</strong></label><input id="ge-temp" type="range" min="-4" max="42" step="1" value="16" /></div>
+              <div class="ctrl"><label for="ge-food"><span>Food Protein &amp; DHA Larder</span><strong id="gev-food">72%</strong></label><input id="ge-food" type="range" min="20" max="100" step="2" value="72" /></div>
+              <div class="ctrl"><label for="ge-combat"><span>Combat &amp; Kinetic Load</span><strong id="gev-combat">40%</strong></label><input id="ge-combat" type="range" min="0" max="100" step="5" value="40" /></div>
+              <div class="ctrl"><label for="ge-toxin"><span>Potash Toxins &amp; Trauma</span><strong id="gev-toxin">45%</strong></label><input id="ge-toxin" type="range" min="0" max="100" step="5" value="45" /></div>
+              <div class="ctrl"><label for="ge-flux"><span>Eberron Manifest Flux (Φ)</span><strong id="gev-flux">10%</strong></label><input id="ge-flux" type="range" min="0" max="100" step="5" value="10" /></div>
+              <div class="ctrl"><label for="ge-opsec"><span>OpSec Stealth Restraint</span><strong id="gev-opsec">88% (Inert)</strong></label><input id="ge-opsec" type="range" min="0" max="100" step="5" value="88" /></div>
+            </div>
+
+            <!-- Conscious Focus + Evolution Step Controls -->
+            <div class="custom-trainer" style="border-color:rgba(92,225,198,0.32);">
+              <label style="font-size:11px;color:var(--muted);font-weight:700;">Conscious Mind-Eye Focus:</label>
+              <select id="ge-focus" aria-label="Sarah Conscious Interoceptive Focus">
+                <option value="auto">Auto (Pure Environmental Selection)</option>
+                <option value="survival">Cold / Starvation Conservation (AMPK)</option>
+                <option value="repair">Scarless Tissue &amp; TP53 Fidelity</option>
+                <option value="reflex">Hyper-Myelin &amp; Combat Reflexes</option>
+                <option value="detox">Hepatic CYP3A4 / Toxin Clearance</option>
+                <option value="arcane">Cryptochrome &amp; Piezo-Shard Coupling</option>
+              </select>
+              <button type="button" class="mop-btn mop-teal" id="btn-ge-step4">🧬 Evolve +4 Weeks</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-ge-step16">⏩ Evolve +16 Weeks</button>
+              <button type="button" class="mop-btn" id="btn-ge-reset">↺ Reset Genome</button>
+            </div>
+
+            <!-- Live Darwinian Clonal Selection & Multi-TP53 Purge Telemetry -->
+            <div class="mind-feedback" id="ge-log" style="border-left-color:var(--teal);">
+              <strong>How Real Somatic Evolution Works:</strong> Purple bar = <em>Epigenetic Chromatin Openness</em> (fast TF response). Gold/Teal bar = <em>Somatic Clonal Fixation</em> (Replicator-Mutator selection against real food &amp; Multi-TP53 purging). Pick a Sharn Life Preset above and click <strong>⏩ Evolve +16 Weeks</strong> to watch Sarah’s genome diverge organically!
+            </div>
+
+            <!-- Organically Emerged Phenotypes & Bio-Arcane Organelles -->
+            <div class="emergent-strip" id="ge-emergent">
+              <span class="emergent-chip">🔒 Baseline Genome Active — Run Evolution Cycles to Emerge New Traits</span>
+            </div>
+
+            <!-- Live 12-Locus Somatic Genome Matrix -->
+            <div class="gene-grid" id="ge-loci-grid"></div>
           </div>
 
           <!-- UNIFIED LIVING SHARN DAY-NIGHT CYCLE (Links Body + Brain + Larder + Sleep + OpSec!) -->
@@ -1987,7 +2081,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v10.0 Ascension Edition · 3D Bio-Arcane Piezo Lattice, Planar Motes, Organelle Forge, Eberron Field Trials &amp; Verified COBRApy/Brian2/LQR Math) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v11.0 Real Genetic &amp; Epigenetic Evolution Engine · 12-Locus Replicator-Mutator Selection, Multi-TP53 Purging, 3D Bio-Arcane Body &amp; Brain) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2014,6 +2108,7 @@
     import { createSarahBrain3D } from './sarahBrain3D.js';
     import { createSarahAudio } from './sarahAudio.js';
     import { exportSarahDossierPNG } from './sarahDossier.js';
+    import { createRealEvolutionEngine, ENV_PRESETS } from './sarahEvoEngine.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -5403,12 +5498,149 @@
       }
     });
 
+    // =========================================================================
+    // v11.0 REAL BOTTOM-UP SOMATIC GENETIC & EPIGENETIC EVOLUTION ENGINE
+    // Environment + Choices -> Chromatin Remodeling -> Multi-TP53 Purge ->
+    // Clonal Sweep -> Emergent Phenotypes -> Live 3D Body, DNA & Brain Mutation!
+    // =========================================================================
+    const realEvo = createRealEvolutionEngine();
+
+    function syncRealEvoInputsFromModel() {
+      el('ge-temp').value = String(realEvo.env.tempC);
+      el('gev-temp').textContent = `${realEvo.env.tempC}°C`;
+      el('ge-food').value = String(realEvo.choices.foodLevel);
+      el('gev-food').textContent = `${realEvo.choices.foodLevel}%`;
+      el('ge-combat').value = String(realEvo.env.combat);
+      el('gev-combat').textContent = `${realEvo.env.combat}%`;
+      el('ge-toxin').value = String(Math.round((realEvo.env.toxin + realEvo.env.trauma) / 2));
+      el('gev-toxin').textContent = `${el('ge-toxin').value}%`;
+      el('ge-flux').value = String(realEvo.env.manifestFlux);
+      el('gev-flux').textContent = `${realEvo.env.manifestFlux}%`;
+      el('ge-opsec').value = String(realEvo.choices.opsecStrict);
+      el('gev-opsec').textContent = realEvo.choices.opsecStrict >= 75 ? `${realEvo.choices.opsecStrict}% (Inert)` : (realEvo.choices.opsecStrict <= 30 ? `${realEvo.choices.opsecStrict}% (Open)` : `${realEvo.choices.opsecStrict}%`);
+      el('ge-focus').value = realEvo.choices.focus;
+    }
+
+    function renderRealGenomeUI(cycleRes = null) {
+      const loci = realEvo.getLoci();
+      const totals = realEvo.getTotals();
+      const emergent = realEvo.getEmergentPhenotypes();
+
+      el('ge-week-badge').textContent = `Wk ${totals.totalWeeks} · ${totals.totalScreened.toLocaleString()} Screened · ${totals.totalPurgedTP53.toLocaleString()} TP53 Purged`;
+
+      el('ge-loci-grid').innerHTML = loci.map(l => {
+        const isFixed = l.fixation >= 65;
+        const isArc = l.id === 'RUNX2_SPP1' || l.id === 'CRY1_CRY2';
+        const cls = isFixed ? (isArc ? 'gene-cell arcane-fixed' : 'gene-cell fixed') : 'gene-cell';
+        const vTxt = realEvo.getVariantLabel(l);
+        return `
+          <div class="${cls}" title="${l.name} (${l.tf}) — Epigenetic Chromatin: ${l.epig}% · Clonal Fixation: ${l.fixation}% · CNV: ${l.cnv}×">
+            <div class="gene-top">
+              <span class="gene-sym">${l.name}</span>
+              <span class="gene-pct">${Math.round(l.fixation)}% · ${l.cnv}×</span>
+            </div>
+            <div class="gene-role">${l.role} (${l.tf})</div>
+            <div class="gene-bar-epig"><div style="width:${l.epig}%;"></div></div>
+            <div class="gene-bar-fix"><div style="width:${l.fixation}%;"></div></div>
+            <div class="gene-var">${vTxt}</div>
+          </div>`;
+      }).join('');
+
+      el('ge-emergent').innerHTML = emergent.length
+        ? emergent.map(em => `<span class="emergent-chip ${em.kind !== 'pure' ? 'arc' : ''}" title="${em.desc}">${em.kind === 'active_arc' ? '⚡ ' : (em.kind === 'stealth_arc' ? '👁 ' : '🧬 ')}${em.name}</span>`).join('')
+        : `<span class="emergent-chip" style="opacity:0.75;">🔒 Baseline Genome Active — Run Evolution Cycles to Emerge New Traits</span>`;
+
+      if (cycleRes) {
+        const { summary, derived } = cycleRes;
+        // Apply organically evolved genetic phenotype directly to Sarah's live 3D Body, 3D Brain & Organelles!
+        evo.day += (summary.week > 0 ? 28 : 0);
+        mindSim.myelinMs = Math.max(38, derived.myelinMs);
+        currentBpm = derived.restBpm;
+        cellState = derived.torporActive ? 'stall' : 'anabolic';
+        if (derived.scarlessActive) evo.evolved.add('scarless_c3');
+        if (derived.trabecularActive) evo.evolved.add('trabecular');
+        if (derived.detoxActive) evo.evolved.add('cyp450_detox');
+        if (derived.ucp1Active) evo.evolved.add('ucp1_bat');
+        if (derived.tp53Active) evo.evolved.add('tp53_vault');
+
+        // Organically install/decouple emergent bio-arcane organelles!
+        if (derived.cryptoVision) installedOrganelles.add('crypto_vision'); else installedOrganelles.delete('crypto_vision');
+        if (derived.piezoActive) {
+          installedOrganelles.add('piezo_lattice');
+          el('mm-plane').value = derived.plane;
+          el('mm-kappa').value = String(Math.max(0.24, derived.arcaneKappa));
+        } else {
+          installedOrganelles.delete('piezo_lattice');
+          el('mm-kappa').value = '0';
+        }
+
+        const swTxt = summary.sweeps.length ? `<strong>Clonal Sweeps:</strong> ${summary.sweeps.join(', ')}. ` : '';
+        const stTxt = summary.starvedNames.length ? `<span style="color:var(--cyan);"><strong>Starved Out by AMPK:</strong> ${summary.starvedNames.join(', ')} (food too low!).</span> ` : '';
+        el('ge-log').style.borderLeftColor = derived.torporActive ? 'var(--cyan)' : (derived.piezoActive ? 'var(--violet)' : 'var(--teal)');
+        el('ge-log').innerHTML = `<strong>🧬 WEEK ${summary.week} SOMATIC EVOLUTION CYCLE:</strong> Screened <strong>${summary.cycleScreened}</strong> stem-cell variants → Multi-TP53 purged <strong>${summary.cyclePurged}</strong> deleterious/oncogenic errors by apoptosis. ${swTxt}${stTxt}<strong>${emergent.length} Emergent Phenotype(s)</strong> active on 3D Sarah!`;
+
+        renderOrganelleBay();
+        updateMathMagicLab();
+        syncBrain3DNow();
+        renderEvolutionUI();
+        if (sarah3d) sarah3d.triggerReflexPulse(derived.torporActive ? 'vagal_damp' : 'heal_dispatch');
+        bioAudio.playNeurogenesisChime();
+      }
+    }
+
+    ['ge-temp', 'ge-food', 'ge-combat', 'ge-toxin', 'ge-flux', 'ge-opsec', 'ge-focus'].forEach(id => {
+      el(id).addEventListener('input', () => {
+        realEvo.env.tempC = +el('ge-temp').value;
+        realEvo.choices.foodLevel = +el('ge-food').value;
+        realEvo.env.combat = +el('ge-combat').value;
+        const tox = +el('ge-toxin').value;
+        realEvo.env.toxin = tox;
+        realEvo.env.trauma = tox;
+        realEvo.env.manifestFlux = +el('ge-flux').value;
+        realEvo.choices.opsecStrict = +el('ge-opsec').value;
+        realEvo.choices.focus = el('ge-focus').value;
+        syncRealEvoInputsFromModel();
+      });
+    });
+
+    function runLifePreset(key) {
+      const p = realEvo.applyPreset(key);
+      if (!p) return;
+      realEvo.reset();
+      realEvo.applyPreset(key);
+      syncRealEvoInputsFromModel();
+      const res = realEvo.stepCycle(16);
+      renderRealGenomeUI(res);
+      el('ge-log').innerHTML = `<strong>${p.label} (16-Week Organic Divergence):</strong> ${p.desc} <br/><em>Multi-TP53 purged ${res.summary.cyclePurged} lethal edits; ${res.emergent.length} emergent phenotype(s) swept to fixation automatically!</em>`;
+    }
+
+    el('btn-ge-lifeA').addEventListener('click', () => runLifePreset('starving_alley'));
+    el('btn-ge-lifeB').addEventListener('click', () => runLifePreset('alchemist_fighter'));
+    el('btn-ge-lifeC').addEventListener('click', () => runLifePreset('syrania_pioneer'));
+    el('btn-ge-step4').addEventListener('click', () => renderRealGenomeUI(realEvo.stepCycle(4)));
+    el('btn-ge-step16').addEventListener('click', () => renderRealGenomeUI(realEvo.stepCycle(16)));
+    el('btn-ge-reset').addEventListener('click', () => {
+      realEvo.reset();
+      installedOrganelles.delete('crypto_vision');
+      installedOrganelles.delete('piezo_lattice');
+      el('mm-kappa').value = '0';
+      cellState = 'anabolic';
+      syncRealEvoInputsFromModel();
+      renderRealGenomeUI();
+      renderOrganelleBay();
+      updateMathMagicLab();
+      push3DState();
+      el('ge-log').innerHTML = '<strong>Genome Reset to Day 2 Baseline:</strong> Adjust Environment &amp; Choices above (or click Life A / B / C) and run evolution cycles to watch Sarah diverge organically!';
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
     renderMindLab();
     renderDayCycle();
     renderOrganelleBay();
+    syncRealEvoInputsFromModel();
+    renderRealGenomeUI();
     updateMathMagicLab();
     let restored = false;
     try {
