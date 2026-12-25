@@ -1074,6 +1074,32 @@
       width: 100%; height: 184px; display: block; border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.25); background: #070c18;
     }
+    /* v21.0 GRAND UNIFIED 4-PILLAR SYNTHESIS & 5-CRUCIBLE CAMPAIGN */
+    .syn-card {
+      background: linear-gradient(155deg, rgba(6, 13, 25, 0.98), rgba(11, 18, 28, 0.98));
+      border: 1px solid rgba(52, 211, 153, 0.44); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .syn-gear-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; }
+    .syn-gear-btn {
+      padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.24);
+      background: rgba(12,18,32,0.85); color: var(--text); font-size: 10px; font-weight: 800;
+      cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .syn-gear-btn.active { background: rgba(52, 211, 153, 0.16); border-color: #34d399; color: #fff; box-shadow: 0 0 12px rgba(52,211,153,0.22); }
+    .syn-split { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 9px; align-items: start; }
+    @media (max-width: 720px) { .syn-split { grid-template-columns: 1fr; } }
+    #syn-radar { width: 100%; height: 224px; display: block; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: #070c18; }
+    .syn-trial-list { display: flex; flex-direction: column; gap: 5px; }
+    .syn-trial-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 8px; border-radius: 7px; background: rgba(11, 17, 30, 0.9);
+      border: 1px solid rgba(148,163,184,0.20); font-size: 10px;
+    }
+    .syn-trial-row.pass { border-color: rgba(52,211,153,0.55); background: rgba(16, 185, 129, 0.10); }
+    .syn-badge { font-family: ui-monospace, monospace; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+    .syn-badge.pass { background: rgba(52,211,153,0.2); color: #34d399; }
+    .syn-badge.fail { background: rgba(244,63,94,0.18); color: #fb7185; }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -1108,7 +1134,7 @@
     <div class="milestone-card">
       <div class="milestone-head">
         <span class="milestone-kicker">Story Milestone — Click the Chapter You’ve Read</span>
-        <span class="milestone-hint">Starts safely at Level 1 (Ch 2) · Later milestones unlock Mind &amp; Tier 2–4 systems</span>
+        <span class="milestone-hint">Starts safely at Level 1 (Ch 2) · Later milestones unlock Mind, 400× Lab &amp; Tier 2–5 systems</span>
       </div>
       <div class="milestone-bar" id="milestone-bar" role="group" aria-label="Chapter Milestones">
         <button type="button" class="ms-btn" data-ms="ch2" aria-pressed="true">
@@ -1132,8 +1158,12 @@
           <span class="ms-name">Pin 01 &amp; Mind Sim</span>
         </button>
         <button type="button" class="ms-btn ms-novel" data-ms="ch37" aria-pressed="false">
-          <span class="ms-lv">Level 6 · Ch 36–37+ 🔓</span>
+          <span class="ms-lv">Level 6 · Ch 36–37 🔓</span>
           <span class="ms-name">Full Evolution Engine</span>
+        </button>
+        <button type="button" class="ms-btn ms-novel" data-ms="ch45" aria-pressed="false">
+          <span class="ms-lv">Level 7 · Ch 41–45 🔓</span>
+          <span class="ms-name">Korth Pit &amp; 400× Lab</span>
         </button>
       </div>
       <div class="ms-summary" id="ms-summary">
@@ -1625,6 +1655,7 @@
         <button type="button" role="tab" id="tab-ecology" aria-selected="false" class="tab-btn" style="color:#fb7185;">9. 🦠 Ecology &amp; Red Queen</button>
         <button type="button" role="tab" id="tab-chronos" aria-selected="false" class="tab-btn" style="color:#fde047;">10. ⏳ Deep Time 1000y</button>
         <button type="button" role="tab" id="tab-arcane" aria-selected="false" class="tab-btn" style="color:#38bdf8;">11. ✨ Bio-Arcane Magic</button>
+        <button type="button" role="tab" id="tab-synthesis" aria-selected="false" class="tab-btn" style="color:#34d399;">12. 🌐 Unified Crucible</button>
       </div>
 
       <!-- TAB 1: REAL EVOLUTION ENGINE (LIVE BIOLOGICAL & NEURAL EVOLUTION SANDBOX) -->
@@ -2910,11 +2941,77 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 12: v21.0 GRAND UNIFIED 4-PILLAR SYNTHESIS, 4 CORTICAL GEARS & 5 CRUCIBLE TRIALS -->
+      <div role="tabpanel" id="panel-synthesis" aria-labelledby="tab-synthesis" hidden="until-found">
+        <div class="panel-wrap">
+          <div class="syn-card">
+            <div class="dc-head">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.11em;color:#34d399;">
+                  🌐 Grand Unified 4-Pillar Synthesis &amp; 5-Crucible Campaign (v21.0 · Canon Ch 1–45 → Yr 1,000)
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  Couples ALL 11 modules live (Body/DNA · Mind/PNN · Energy/Holobiont · Bio-Arcane Magic · Red Queen Ecology · Deep Time 1000y) alongside Sarah’s 4 Cortical-Biological Gears from <em>DOSSIER_Sarah</em> &amp; Ch 41–45!
+                </div>
+              </div>
+              <span id="syn-viab-badge" style="font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#34d399;">Viability 52% · 1/5 Trials</span>
+            </div>
+
+            <!-- 4 Living Cortical-Biological Gears (Direct Canon from DOSSIER_Sarah + Ch 41–45!) -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#cbd5e1;">
+                  1. Four Living Cortical-Biological Gears (Wet Switching Latency &amp; Efficiency-Drift Defense)
+                </span>
+                <button type="button" class="mop-btn mop-teal" id="btn-syn-decomp" style="padding:3px 9px;font-size:9.5px;">🍲 Warm Food &amp; Decompress</button>
+              </div>
+              <div class="syn-gear-row" id="syn-gear-bar">
+                <button type="button" class="syn-gear-btn" data-gear="kinetic">⚔️ 1. Kinetic Survival<div style="font-size:8.5px;font-weight:500;opacity:0.8;">Korth Pit · Flat Pulse</div></button>
+                <button type="button" class="syn-gear-btn" data-gear="social">🎭 2. Social Warfare<div style="font-size:8.5px;font-weight:500;opacity:0.8;">Morgrave · Kundarak</div></button>
+                <button type="button" class="syn-gear-btn" data-gear="humanity">🔥 3. Humanity Core<div style="font-size:8.5px;font-weight:500;opacity:0.8;">Pack Defense · Hearth</div></button>
+                <button type="button" class="syn-gear-btn active" data-gear="research">🔬 4. Deep Research<div style="font-size:8.5px;font-weight:500;opacity:0.8;">400× Scope · Faraday</div></button>
+              </div>
+            </div>
+
+            <!-- Live Unified Synthesis KPI Strip -->
+            <div class="pareto-grid">
+              <div class="bio-metric"><div class="bio-metric-k"><span>Unified Viability</span></div><div class="bio-metric-v" id="syn-viab" style="color:#34d399;">52%</div><div class="bio-metric-s" id="syn-passed">1 / 5 Trials Passed</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Wet Switch Lag</span></div><div class="bio-metric-v" id="syn-lag" style="color:#67e8f9;">0 min</div><div class="bio-metric-s" id="syn-gear-lbl">Deep Research Gear</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Humanity Anchor</span></div><div class="bio-metric-v" id="syn-hum" style="color:#fde047;">94%</div><div class="bio-metric-s" id="syn-drift">Efficiency Drift 8%</div></div>
+              <div class="bio-metric"><div class="bio-metric-k"><span>Net Food Balance</span></div><div class="bio-metric-v" id="syn-kcal" style="color:#c084fc;">+48 kcal/d</div><div class="bio-metric-s">After Holobiont offset</div></div>
+            </div>
+
+            <!-- Action Bar: Live Re-Audit OR 1-Click Guided 4-Pillar Co-Evolution -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn mop-teal" id="btn-syn-auto">⚡ Run Guided 4-Pillar Co-Evolution (Beat All 5 Crucibles!)</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-syn-refresh">🔄 Re-Audit All 11 Systems</button>
+            </div>
+
+            <!-- Split View: 6-Domain Unified Synthesis Radar + 5 Escalating Crucible Trials -->
+            <div class="syn-split">
+              <div>
+                <div style="font-size:9.5px;font-weight:800;color:#67e8f9;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2. 6-Domain Unified Organism Radar</div>
+                <canvas id="syn-radar" width="290" height="224" aria-label="6-Domain Unified Organism Synthesis Radar"></canvas>
+              </div>
+              <div>
+                <div style="font-size:9.5px;font-weight:800;color:#fde047;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">3. 5 Multi-Domain Crucible Trials (Pass ≥ 75%)</div>
+                <div class="syn-trial-list" id="syn-trial-list"></div>
+              </div>
+            </div>
+
+            <!-- Live Cross-Pillar Synergies & #1 Bottleneck Diagnostic Banner -->
+            <div class="mind-feedback" id="syn-log" style="border-left-color:#34d399;">
+              <strong>Unified Synthesis Ready:</strong> Evolve any subsystem across Tabs 1–11 or click <strong>⚡ Run Guided 4-Pillar Co-Evolution</strong> to watch Body, DNA, Mind/PNN, Holobiont, Bio-Arcane Transducers &amp; Deep-Time Longevity synchronize together to beat all 5 Eberron &amp; Millennium Crucibles!
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v20.0 Unified Bio-Arcane Transduction &amp; Magic-Biology Synthesis, Deep-Time 1000y Longevity, Red Queen &amp; Holobiont, Wrightian Fitness Landscape, Shareable URLs, Subject Forge, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v21.0 Grand Unified 4-Pillar Synthesis, Ch 41–45 Canon &amp; 4 Cortical Gears, Bio-Arcane Magic, Deep-Time 1000y Longevity, Red Queen &amp; Holobiont, Wrightian Fitness Landscape, Shareable URLs, Subject Forge, Genesis OEE &amp; Molecular DNA) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2927,7 +3024,7 @@
     <div class="dlg-body">
       <h1 id="dlg-title">Unlock Full Novel Mode (Post-Chapter 37)?</h1>
       <p>
-        This reveals behind-the-curtain mechanics Sarah does not yet know in Season 1 of the webtoon: the Day-1 Timeless-Astral 1–2% bio-energetic pilot light, the Sagittal Brain weight-training &amp; Perineuronal Net simulator, and later-chapter injuries (Ch 26–36).
+        This reveals behind-the-curtain mechanics Sarah does not yet know in Season 1 of the webtoon: the Day-1 Timeless-Astral 1–2% bio-energetic pilot light, the Sagittal Brain weight-training &amp; Perineuronal Net simulator, and later-chapter injuries (Ch 26–45).
       </p>
       <form method="dialog" class="dlg-actions">
         <button value="cancel" class="btn" autofocus>Stay Spoiler-Free</button>
@@ -3024,6 +3121,7 @@
     import { RED_QUEEN_ADVERSARIES, createEcologyEngine } from './sarahEcology.js';
     import { LONGEVITY_PROTOCOLS, createChronosEngine } from './sarahChronos.js';
     import { PLANAR_ZONES, BIO_ARCANE_ORGANELLES, createBioArcaneEngine } from './sarahArcane.js';
+    import { CORTICAL_GEARS, CRUCIBLE_TRIALS, createSynthesisEngine } from './sarahSynthesis.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -3045,6 +3143,7 @@
     let ecology = null;
     let chronos = null;
     let bioArcane = null;
+    let synthesis = null;
     let activeSubject = computeSubjectPhysiology(CANON_SARAH_PROFILE);
 
     // =========================================================================
@@ -3105,6 +3204,7 @@
       else if (tab.id === 'tab-dna') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); }
       else if (tab.id === 'tab-ecology') { setLeftView('3d'); if (sarah3d) sarah3d.setCameraPreset('gut'); }
       else if (tab.id === 'tab-chronos' || tab.id === 'tab-arcane') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
+      else if (tab.id === 'tab-synthesis') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); if (typeof renderSynthesisUI === 'function') renderSynthesisUI(); }
       else if (tab.id === 'tab-game' || tab.id === 'tab-genesis') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
       else if (tab.id === 'tab-repair') setLeftView('body');
     }
@@ -5021,7 +5121,16 @@
         day: 135, diet: 'feast', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref', 'cardiac_sv', 'rem_iron_core'],
         pheno: { dermal: 84, cardio: 88, bone: 64, detox: 82, myelin: 92, sovereign: 80 },
-        summary: '<strong>Level 6 · Chapters 36–37+ (Full 3D Evolution Engine Unlocked):</strong> Explore all 16 pathways live in 3D: eccentric 44 BPM heart ring, glowing CYP450 liver filter, UCP1 warmth, Pin 01 wrist telemetry, gold Insula Iron Core, and continuous zoom down to a living 3D somatic cell (12×)!'
+        summary: '<strong>Level 6 · Chapters 36–37 (Full 3D Evolution Engine Unlocked):</strong> Explore all 16 pathways live in 3D: eccentric 44 BPM heart ring, glowing CYP450 liver filter, UCP1 warmth, Pin 01 wrist telemetry, gold Insula Iron Core, and continuous zoom down to a living 3D somatic cell (12×)!'
+      },
+      ch45: {
+        badge: 'Lv 7 · Ch 41–45 (Korth Pit & 400× Lab)',
+        novel: true, view: '3d', cam: 'full', tab: 'tab-synthesis', preset: 'ch36_knees', organ: 'brain', auto: 'tier2_calm',
+        mindMo: 15, brainState: 'research', brainReg: 'pfc',
+        day: 162, diet: 'feast', sleep: 7.5,
+        traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref', 'cardiac_sv', 'rem_iron_core', 'piezo_bone'],
+        pheno: { dermal: 88, cardio: 90, bone: 74, detox: 88, myelin: 95, sovereign: 88 },
+        summary: '<strong>Level 7 · Chapters 41–45 (Latest Canon — Korth Pit, 400× Microscope &amp; Morgrave Exams):</strong> Surviving the Korth war-circle necromancer cistern ambush (Ch 41–42), Sarah secures the Kundarak Bonded Works lease, builds her 400× microscope &amp; Faraday cage bench (Ch 44 — asking her own nervous system a polite question!), and drills with Brakk Stonejaw &amp; Caelen ahead of the 16 Vult Morgrave qualifying exams (Ch 45) while balancing all 4 Cortical-Biological Gears!'
       }
     };
 
@@ -7883,6 +7992,153 @@
       if (bioArcane && pArc && !pArc.hidden) bioArcane.renderWaveCanvas(el('arc-wave'));
     }, 80);
 
+    // =========================================================================
+    // v21.0 GRAND UNIFIED 4-PILLAR SYNTHESIS, 4 CORTICAL GEARS & 5 CRUCIBLES
+    // =========================================================================
+    synthesis = createSynthesisEngine();
+
+    function collectUnifiedSnapshot() {
+      const bmr = activeSubject ? activeSubject.bmrKcal : 1405;
+      const dnaSt = dnaEngine ? dnaEngine.getGeneState() : null;
+      const ecoSt = ecology ? ecology.getState() : null;
+      const chrSt = chronos ? chronos.getState(bmr) : null;
+      const arcSt = bioArcane ? bioArcane.getState() : null;
+      const landSt = landscape ? landscape.getState() : null;
+      const landPareto = landSt ? computeParetoTradeoffs(landSt.pos.x, landSt.pos.y, landSt.envId, bmr) : { fit: 22 };
+
+      const orgCount = arcSt ? Object.values(arcSt.organelles).filter(Boolean).length : 2;
+      return {
+        evolvedCount: evo ? evo.evolved.size : 3,
+        dnaGainPct: dnaSt ? Math.max(0, dnaSt.gainPct) : 0,
+        ironIdPct: chrSt ? chrSt.ironIdPct : 100,
+        synSatPct: chrSt ? chrSt.synPct : 24,
+        holoYieldPct: ecoSt ? ecoSt.holobiont.extractionPct : 88,
+        landscapeFitPct: landPareto.fit,
+        chronosKcal: chrSt ? chrSt.cost.kcalPerDay : 148,
+        arcaneKcal: arcSt ? arcSt.upkeepKcal : 48,
+        immuneKcal: ecoSt ? ecoSt.iggKcalBill : 46,
+        arcaneEtaPct: arcSt ? arcSt.etaPct : 34,
+        arcaneTempC: arcSt ? arcSt.coreTempC : 36.8,
+        arcanePowW: arcSt ? arcSt.pUseful : 0,
+        arcaneOrgCount: orgCount,
+        rodMTh: arcSt ? arcSt.rodMTh : 0,
+        cloakOn: arcSt ? arcSt.organelles.cloak : true,
+        rqMatchPct: ecoSt ? ecoSt.matchPct : 78,
+        selfTolPct: ecoSt ? ecoSt.selfTolerance : 100,
+        bioAge: chrSt ? chrSt.bioAge : 21.0,
+        cancPct: chrSt ? chrSt.cancPct : 0.01
+      };
+    }
+
+    function renderSynthesisUI() {
+      if (!synthesis) return;
+      const res = synthesis.evaluateUnifiedState(collectUnifiedSnapshot());
+
+      document.querySelectorAll('.syn-gear-btn').forEach(b => b.classList.toggle('active', b.dataset.gear === res.gear.id));
+      el('syn-viab-badge').textContent = `Viability ${res.viability}% · ${res.passedCount}/5 Trials`;
+      el('syn-viab-badge').style.color = res.passedCount === 5 ? '#34d399' : (res.viability >= 65 ? '#fde047' : '#fb923c');
+
+      el('syn-viab').textContent = `${res.viability}%`;
+      el('syn-viab').style.color = res.viability >= 80 ? '#34d399' : (res.viability >= 60 ? '#fde047' : '#fb7185');
+      el('syn-passed').textContent = `${res.passedCount} / 5 Trials Passed`;
+
+      el('syn-lag').textContent = `${res.switchingLatencyMin} min`;
+      el('syn-lag').style.color = res.switchingLatencyMin > 15 ? '#fb923c' : '#67e8f9';
+      el('syn-gear-lbl').textContent = res.gear.name;
+
+      el('syn-hum').textContent = `${res.humanityAnchor}%`;
+      el('syn-drift').textContent = `Efficiency Drift ${res.efficiencyDriftRisk}%`;
+
+      el('syn-kcal').textContent = `${res.netFoodCostKcal >= 0 ? '+' : ''}${res.netFoodCostKcal} kcal/d`;
+      el('syn-kcal').style.color = res.netFoodCostKcal <= 125 ? '#34d399' : '#c084fc';
+
+      el('syn-trial-list').innerHTML = res.trials.map(t => `
+        <div class="syn-trial-row ${t.passed ? 'pass' : ''}">
+          <div>
+            <div style="font-weight:800;color:${t.passed ? '#f8fafc' : '#cbd5e1'};">Trial ${t.roman} · ${t.title}</div>
+            <div style="font-size:9px;color:var(--muted);">${t.subtitle}</div>
+          </div>
+          <span class="syn-badge ${t.passed ? 'pass' : 'fail'}">${t.passed ? '✓ PASS' : '✕ FAIL'} ${t.score}%</span>
+        </div>`).join('');
+
+      synthesis.renderSynthesisRadar(el('syn-radar'), res);
+
+      const synHtml = res.synergies.length
+        ? res.synergies.slice(0, 2).join(' · ')
+        : `Active Bottleneck: <strong>${res.bottleneck[0]} (${res.bottleneck[1]}%)</strong> — evolve that subsystem or click <strong>⚡ Run Guided 4-Pillar Co-Evolution</strong>!`;
+      el('syn-log').style.borderLeftColor = res.passedCount === 5 ? '#34d399' : res.gear.color;
+      el('syn-log').innerHTML = `<strong>${res.gear.icon} ${res.gear.name.toUpperCase()} · ${res.passedCount}/5 CRUCIBLES PASSED (${res.viability}% VIABILITY):</strong> ${synHtml} <br/><em>Gear Note: ${res.gear.bleedRisk}</em>`;
+    }
+
+    document.querySelectorAll('.syn-gear-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const g = synthesis.setGear(btn.dataset.gear);
+        if (!g) return;
+        currentBpm = Math.max(42, (activeSubject ? activeSubject.baseBpm : 56) + g.bpmDelta);
+        renderSynthesisUI();
+      });
+    });
+
+    el('btn-syn-decomp').addEventListener('click', () => {
+      synthesis.decompressGear();
+      synthesis.setGear('humanity');
+      renderSynthesisUI();
+      bioAudio.playVagalCalm();
+    });
+
+    el('btn-syn-refresh').addEventListener('click', () => {
+      renderSynthesisUI();
+    });
+
+    el('btn-syn-auto').addEventListener('click', () => {
+      // True Cross-Pillar Co-Evolution across ALL 11 live simulator modules simultaneously!
+      // 1. Body & DNA (Tabs 1 & 8)
+      TRAITS.forEach(t => evo.evolved.add(t.id));
+      if (dnaEngine) {
+        dnaEngine.runDirectedEvolution(200);
+        renderDNALabUI(true);
+      }
+      // 2. Ecology Red Queen & Holobiont Microbiome (Tab 9)
+      if (ecology) {
+        ecology.setGuidedGate(true);
+        ecology.consciousAffinityLock(0.92);
+        ecology.cultivateHolobiont();
+        ecology.cultivateHolobiont();
+        ecology.cultivateHolobiont();
+        renderEcologyUI();
+      }
+      // 3. Wrightian Fitness Landscape Valley Crossing (Tab 7)
+      if (landscape) {
+        landscape.setEnvironment('fernia_foundry');
+        landscape.setBeacon(0.80, 0.64);
+        landscape.migrateTowardBeacon(45);
+        renderLandscapeUI();
+      }
+      // 4. Bio-Arcane Transducers + Stealth Phase-Cloak Resonance (Tab 11)
+      if (bioArcane) {
+        bioArcane.setZone('fernia_fire');
+        bioArcane.evolveAllOrganelles();
+        bioArcane.autoTuneFrequency();
+        bioArcane.setKappa(0.56); // 101 W clean power UNDER 5.0 mTh Jorasco stealth threshold!
+        renderBioArcaneUI();
+      }
+      // 5. Deep-Time 1,000-Year Millennium Longevity & PNN Identity (Tab 10)
+      if (chronos) {
+        chronos.setPreset('sarah');
+        const rem = Math.max(1, 1000 - chronos.getState().elapsedYears);
+        chronos.advanceYears(rem, 0.94);
+        renderChronosUI();
+      }
+      // 6. Anchor Humanity Pack-Survival Gear & Decompress!
+      synthesis.setGear('humanity');
+      synthesis.decompressGear();
+      renderEvolutionUI();
+      renderSynthesisUI();
+      push3DState();
+      bioAudio.playNeurogenesisChime();
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+    });
+
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore shared #s= URL / saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
@@ -7898,6 +8154,7 @@
     renderEcologyUI();
     renderChronosUI();
     renderBioArcaneUI();
+    renderSynthesisUI();
     drawAutoScope();
     renderDNALabUI(false);
     updateMathMagicLab();
@@ -7921,6 +8178,7 @@
           renderGenesisUI(false);
         }
       }
+      renderSynthesisUI();
       push3DState();
       restored = true;
     }
