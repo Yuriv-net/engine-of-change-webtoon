@@ -919,14 +919,15 @@ export function createSarah3D(container, callbacks = {}) {
   const dnaStrandMatB = new THREE.MeshStandardMaterial({ color: 0xd9c2ff, emissive: 0x6f42c1, emissiveIntensity: 0.9 });
   dnaGroup.add(makeTube(strandPtsA, 0.015, dnaStrandMatA, 32, 6).mesh);
   dnaGroup.add(makeTube(strandPtsB, 0.015, dnaStrandMatB, 32, 6).mesh);
-  // 12 Color-coded Base-Pair Rungs (A-T gold / G-C teal)
-  const rungMatAT = new THREE.MeshBasicMaterial({ color: 0xe2b15b });
-  const rungMatGC = new THREE.MeshBasicMaterial({ color: 0x4cc4ab });
+  // 12 Color-coded Base-Pair Rungs (A-T gold / G-C teal / Evolved violet-magenta live from sarahDNA.js!)
+  const dnaRungMats = [];
   for (let i = 1; i <= 12; i++) {
     const f = i / 13;
     const ang = f * Math.PI * 3.6;
     const y = (f - 0.5) * HELIX_H;
-    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, HELIX_R * 2, 5), i % 2 === 0 ? rungMatAT : rungMatGC);
+    const rMat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xe2b15b : 0x4cc4ab });
+    dnaRungMats.push(rMat);
+    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, HELIX_R * 2, 6), rMat);
     rung.position.set(0, y, 0);
     rung.rotation.z = Math.PI / 2;
     rung.rotation.y = -ang;
@@ -1207,6 +1208,15 @@ export function createSarah3D(container, callbacks = {}) {
     const epNum = (gen && gen.epochNum) || 1;
     epochShellMat.opacity = epNum >= 5 ? 0.16 : (epNum >= 4 ? 0.09 : 0.0);
     epochShellMat.color.setHex(epNum >= 5 ? 0xe879f9 : 0x22d3ee);
+
+    // v15.0 Live 12x 3D DNA Double-Helix Base-Pair Synchronization & Multi-TP53 Purge Flash!
+    const dh = phys.dnaHelix;
+    if (dh && Array.isArray(dh.colors)) {
+      for (let i = 0; i < dnaRungMats.length && i < dh.colors.length; i++) {
+        dnaRungMats[i].color.setHex(dh.colors[i]);
+      }
+      tp53ScannerMat.color.setHex(dh.purgedFlash ? 0xf87171 : 0x5ce1c6);
+    }
 
     // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
     boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
