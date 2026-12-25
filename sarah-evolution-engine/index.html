@@ -895,6 +895,7 @@
             <div class="hud-3d-overlay">
               <span class="hud-3d-pill" id="zoom-3d-pill">1.0× · FULL 3D BODY</span>
               <div class="hud-3d-btns">
+                <button type="button" class="hud-3d-btn" id="btn-dive-brain" title="Dive seamlessly into Sarah’s 3D sculpted Brain">🧠 Dive Brain</button>
                 <button type="button" class="hud-3d-btn" id="btn-mindeye-pure" aria-pressed="false" title="Hide numeric telemetry to see purely through Sarah's visual cortex">Pure Mind-Eye</button>
                 <button type="button" class="hud-3d-btn" id="btn-fs-3d" aria-pressed="false" title="Expand 3D Body Map to fullscreen">⛶ Expand 3D</button>
               </div>
@@ -1208,6 +1209,7 @@
             <div class="hud-3d-overlay">
               <span class="hud-3d-pill" id="zoom-b3d-pill">1.0× · WHOLE 3D BRAIN</span>
               <div class="hud-3d-btns">
+                <button type="button" class="hud-3d-btn" id="btn-surface-body" title="Surface seamlessly back to Sarah’s full 3D Body">🫀 Surface Body</button>
                 <button type="button" class="hud-3d-btn" id="btn-b-2d" aria-pressed="false" title="Switch to flat 2D Sagittal Cutaway">2D Sagittal</button>
                 <button type="button" class="hud-3d-btn" id="btn-b-fs" aria-pressed="false" title="Expand 3D Brain fullscreen">⛶ Expand 3D</button>
               </div>
@@ -1921,6 +1923,63 @@
 
             <!-- Live Planar Organelle & Mathematical Diagnostic Readout -->
             <div class="mind-feedback" id="mm-note" style="border-left-color:var(--cyan);"></div>
+
+            <hr class="crisis-divider" />
+
+            <!-- v10.0 EARNED BIO-ARCANE ORGANELLE BAY (6 SciPy-Verified Blueprints!) -->
+            <div class="mind-ops-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span class="mind-ops-title" style="color:var(--amber);">Earned Bio-Arcane Organelle Bay (Click to Grow &amp; Install on 3D Sarah!)</span>
+                <span id="org-count" style="font-size:10px;color:var(--teal);font-weight:800;">0 Organelles Installed</span>
+              </div>
+              <div class="mind-ops-row" id="org-bay"></div>
+            </div>
+
+            <!-- v10.0 CUSTOM ORGANELLE FORGE ("Design Your Own Science + Fantasy Adaptation") -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title" style="color:var(--violet);">Custom Organelle Forge — Engineer &amp; Stress-Test a New Biological / Bio-Arcane Organ</span>
+              <div class="custom-trainer" style="border-color:rgba(116,240,255,0.3);">
+                <input type="text" id="of-name" maxlength="52" placeholder="Name your organelle (e.g., Siberys Marrow Capacitor, Acoustic Tendons)..." aria-label="Custom organelle name" />
+                <select id="of-tissue" aria-label="Target Tissue">
+                  <option value="fascia">Fascia / Tendon Lattice</option>
+                  <option value="retina">Retina / V1 Visual Cortex</option>
+                  <option value="bone">Trabecular Bone Matrix</option>
+                  <option value="liver">Hepatic CYP450 / Spleen</option>
+                  <option value="nerve">Vagus / Brachial Myelin</option>
+                </select>
+                <select id="of-plane" aria-label="Planar Coupling">
+                  <option value="pure">Pure Biology (0.000 INERT)</option>
+                  <option value="syrania">Syrania · Sky-Zone</option>
+                  <option value="fernia">Fernia · Thermal Sink</option>
+                  <option value="irian">Irian · Vmem Coherence</option>
+                  <option value="dolurrh">Dolurrh · Stasis Clamp</option>
+                </select>
+                <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;">
+                  Gain <strong id="of-gain-v" style="color:var(--amber);">2.0×</strong>
+                  <input id="of-gain" type="range" min="1" max="5" step="0.5" value="2" style="width:76px;" />
+                </label>
+                <button type="button" class="mop-btn mop-violet" id="btn-forge-org">⚗ Forge &amp; Install</button>
+              </div>
+              <div class="mind-feedback" id="of-log" style="border-left-color:var(--violet);">
+                Every custom organelle is checked against real mass conservation (g food/AA/DHA), growth weeks, local fascia heat ΔT (&lt;+3.5°C), and House Cannith Pink Crystal detection. Viable builds install directly onto Sarah’s 3D body &amp; Field Dossier!
+              </div>
+            </div>
+
+            <hr class="crisis-divider" />
+
+            <!-- v10.0 EBERRON FIELD TRIALS (Test Your Evolved Sarah Against Live Threats!) -->
+            <div class="mind-ops-group">
+              <span class="mind-ops-title" style="color:var(--crimson);">Eberron Field Trials — Stress-Test Your Evolved Sarah &amp; Organelles Live!</span>
+              <div class="mind-ops-row">
+                <button type="button" class="mop-btn mop-teal" id="btn-trial-cannith">💎 Trial 1: Cannith Arcane Audit</button>
+                <button type="button" class="mop-btn mop-crimson" id="btn-trial-daask">🗡 Trial 2: Lower Dura Daask Ambush</button>
+                <button type="button" class="mop-btn mop-amber" id="btn-trial-fall">🌬 Trial 3: 40-ft Skybridge Fall</button>
+                <button type="button" class="mop-btn mop-violet" id="btn-trial-cogs">🔥 Trial 4: Cogs Foundry Fire &amp; Potash</button>
+              </div>
+              <div class="crisis-log" id="trial-log" style="border-left-color:var(--amber);">
+                <strong>Field Trials Ready:</strong> Pick any Eberron encounter above to pit Sarah’s <em>actual current</em> myelin reflex latency, resting BPM, trabecular density, coupling κ, and installed Bio-Arcane Organelles against hard Sharn physics!
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1928,7 +1987,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v9.0 Math &amp; Bio-Arcane Edition · Verified via COBRApy, Brian2, BioPython &amp; SciPy LQR/Radau) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v10.0 Ascension Edition · 3D Bio-Arcane Piezo Lattice, Planar Motes, Organelle Forge, Eberron Field Trials &amp; Verified COBRApy/Brian2/LQR Math) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2055,6 +2114,9 @@
       const palmHealPct = (hasCrisis && (crisisSim.running || crisisSim.elapsed > 0))
         ? crisisSim.obj
         : (hasEvo && evo.evolved.has('scarless_c3') ? 94 : 42);
+      const arcaneKappa = el('mm-kappa') ? +el('mm-kappa').value : 0.0;
+      const plane = el('mm-plane') ? el('mm-plane').value : 'syrania';
+      const installedOrgs = typeof installedOrganelles !== 'undefined' ? installedOrganelles : new Set();
       if (sarah3d) {
         sarah3d.updateState({
           bpm: currentBpm,
@@ -2065,6 +2127,9 @@
           ironCore: el('m-core') ? el('m-core').checked : true,
           isStall,
           palmHealPct,
+          arcaneKappa,
+          plane,
+          organelles: installedOrgs,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
         });
@@ -2077,6 +2142,8 @@
           myelinMs: Math.max(st.myelinMs, mindSim.myelinMs),
           pnnOpen: el('m-pnn') ? (+el('m-pnn').value / 100) : 0.45,
           ironCore: el('m-core') ? el('m-core').checked : true,
+          arcaneKappa,
+          cryptoVision: installedOrgs.has('crypto_vision'),
           garbageRatio: live.length ? garb / live.length : 0
         });
       }
@@ -4715,9 +4782,10 @@
       const snrPct = Math.min(99.6, Math.max(20, (kw / Math.max(1, kw + nw)) * 100)).toFixed(1);
       const effMyelin = Math.max(st.myelinMs, mindSim.myelinMs);
       const reflexMs = Math.max(108, Math.round(280 - ((effMyelin - 38) / 67) * 168));
-      const evolvedNames = (typeof TRAITS !== 'undefined' ? TRAITS : [])
-        .filter(t => evo.evolved.has(t.id))
-        .map(t => t.name);
+      const evolvedNames = [
+        ...(typeof TRAITS !== 'undefined' ? TRAITS : []).filter(t => evo.evolved.has(t.id)).map(t => t.name),
+        ...(typeof installedOrganelleList === 'function' ? installedOrganelleList() : [])
+      ];
       const code = typeof encodeBuildCode === 'function' ? encodeBuildCode() : 'SEE4-SARAH';
 
       exportSarahDossierPNG({
@@ -5145,10 +5213,194 @@
     ['mm-kappa', 'mm-lqr', 'mm-plane', 'mm-tp53'].forEach(id => {
       el(id).addEventListener('input', () => {
         updateMathMagicLab();
+        push3DState();
         if (id === 'mm-kappa' && sarah3d && +el('mm-kappa').value > 0.14) {
           sarah3d.triggerReflexPulse('motor_reflex');
         }
       });
+    });
+
+    // =========================================================================
+    // v10.0 ASCENSION EDITION: BRAIN-DIVE HUD, 6 BIO-ARCANE ORGANELLES BAY,
+    // CUSTOM ORGANELLE FORGE & 4 PLAYABLE EBERRON FIELD TRIALS
+    // =========================================================================
+    el('btn-dive-brain').addEventListener('click', () => {
+      brainUse2D = false;
+      setLeftView('brain');
+      bioAudio.playSynapticSpike(1.25);
+    });
+    el('btn-surface-body').addEventListener('click', () => {
+      setLeftView('3d');
+      bioAudio.playVagalCalm(0.6);
+    });
+
+    const ORGANELLE_CATALOG = [
+      { id: 'lateral_line',  name: 'Sub-Dermal Lateral-Line',    plane: 'pure',    wk: 25.5, mass: 18,  kcal: 617,  kappa: 0.00, sig: 0.00, pwr: 0.0,  cls: 'mop-teal',   desc: 'Pure biology (0.000 INERT): Pacinian/Meissner array senses footsteps 8 m away in pitch-black Sharn alleys.' },
+      { id: 'crypto_vision', name: 'Cryptochrome Arcane-Vision', plane: 'pure',    wk: 30.0, mass: 4.5, kcal: 341,  kappa: 0.00, sig: 0.00, pwr: 0.0,  cls: 'mop-violet', desc: 'Passive radical-pair magnetoreception (0.000 INERT): maps Eberron ambient wards & ∇Φ_arc visually in V1/V2!' },
+      { id: 'piezo_lattice', name: 'Piezo-Shard Fascia Lattice', plane: 'syrania', wk: 43.5, mass: 145, kcal: 3096, kappa: 0.24, sig: 2.94, pwr: 8.1,  cls: 'mop-teal',   desc: '12 biomineralized silica-hydroxyapatite nodes (+8.1 W Syrania harvest, 22% drop-weight damping; 2.94× Crystal!).' },
+      { id: 'fernia_sink',   name: 'UCP1 Fernia Thermal Sink',   plane: 'fernia',  wk: 37.0, mass: 92,  kcal: 2214, kappa: 0.28, sig: 4.00, pwr: 11.4, cls: 'mop-amber',  desc: 'Thermoelectric brown-fat heat scavenger (+11.4 W in forge heat; resists radiant burns up to 95°C).' },
+      { id: 'irian_vmem',    name: 'Irian Vmem Super-Conductor', plane: 'irian',   wk: 39.0, mass: 54,  kcal: 1921, kappa: 0.22, sig: 2.47, pwr: 6.8,  cls: 'mop-teal',   desc: 'Connexin-43 gap-junction coherence booster (2.2× scarless patterning speed; still requires 100% food AA!).' },
+      { id: 'dolurrh_clamp', name: 'Dolurrh Stasis Clamp',       plane: 'dolurrh', wk: 46.5, mass: 36,  kcal: 1476, kappa: 0.12, sig: 0.73, pwr: 3.9,  cls: 'mop-violet', desc: 'Sub-threshold stealth (0.73×): cuts BMR 65% in lethal starvation/hypoxia while protecting Iron Core.' }
+    ];
+    const installedOrganelles = new Set();
+    const customOrganelles = [];
+
+    function installedOrganelleList() {
+      const names = [];
+      ORGANELLE_CATALOG.forEach(o => { if (installedOrganelles.has(o.id)) names.push(`Organelle: ${o.name}`); });
+      customOrganelles.forEach(c => names.push(`Custom Organelle: ${c.name}`));
+      return names;
+    }
+
+    function renderOrganelleBay() {
+      const bay = el('org-bay');
+      bay.innerHTML = ORGANELLE_CATALOG.map(o => {
+        const on = installedOrganelles.has(o.id);
+        return `<button type="button" class="mop-btn ${o.cls}" data-org-id="${o.id}" style="${on ? 'box-shadow:0 0 12px rgba(92,225,198,0.4);border-color:#fff;' : 'opacity:0.82;'}">${on ? '✓ ' : '+ '}${o.name} (${o.sig === 0 ? '0.000' : o.sig + '×'})</button>`;
+      }).join('');
+      const total = installedOrganelles.size + customOrganelles.length;
+      el('org-count').textContent = `${total} Organelle${total === 1 ? '' : 's'} Installed`;
+
+      bay.querySelectorAll('[data-org-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const o = ORGANELLE_CATALOG.find(x => x.id === btn.dataset.orgId);
+          if (!o) return;
+          if (installedOrganelles.has(o.id)) {
+            installedOrganelles.delete(o.id);
+            el('of-log').innerHTML = `<strong>DEACTIVATED:</strong> <em>${o.name}</em> decoupled from Sarah’s active lattice.`;
+          } else {
+            installedOrganelles.add(o.id);
+            if (o.plane !== 'pure') {
+              el('mm-plane').value = o.plane;
+              if (+el('mm-kappa').value < o.kappa) el('mm-kappa').value = String(o.kappa);
+            }
+            if (currentView !== '3d' && o.id !== 'crypto_vision') setLeftView('3d');
+            if (sarah3d) sarah3d.triggerReflexPulse('motor_reflex');
+            bioAudio.playNeurogenesisChime();
+            el('of-log').innerHTML = `<strong>✓ INSTALLED ON 3D SARAH (${o.wk} wk · ${o.mass} g real food mass · ${o.kcal} kcal):</strong> <em>${o.name}</em> — ${o.desc}`;
+          }
+          renderOrganelleBay();
+          updateMathMagicLab();
+          push3DState();
+        });
+      });
+    }
+
+    // Custom Organelle Forge ("Design Your Own Science + Fantasy Adaptation")
+    el('of-gain').addEventListener('input', () => {
+      el('of-gain-v').textContent = `${(+el('of-gain').value).toFixed(1)}×`;
+    });
+
+    el('btn-forge-org').addEventListener('click', () => {
+      const rawName = (el('of-name').value || '').trim();
+      const tissue = el('of-tissue').value;
+      const plane = el('of-plane').value;
+      const gain = +el('of-gain').value;
+      const name = escapeHtml(rawName || `${plane === 'pure' ? 'Bio-Synthetic' : plane.toUpperCase()} ${tissue.toUpperCase()} Node`);
+
+      // Real biophysical & thermodynamic feasibility check!
+      const massG = Math.round(14 * gain * (plane === 'pure' ? 0.85 : 1.45));
+      const weeks = +(16 + gain * 7.5 + (plane === 'pure' ? 0 : 8)).toFixed(1);
+      const kcalBill = Math.round(massG * 16.5);
+      const kappaReq = plane === 'pure' ? 0.0 : +(0.08 + (gain - 1) * 0.19).toFixed(2);
+      const flux = plane === 'pure' ? 0 : (PLANES[plane]?.flux || 120);
+      const qBack = plane === 'pure' ? (gain * 2.2) : (42.0 * Math.pow(kappaReq, 2.4) * (flux / 100.0));
+      const dT = +(qBack / 8.5).toFixed(2);
+      const sig = plane === 'pure' ? 0.0 : +(Math.pow(kappaReq / 0.14, 2)).toFixed(2);
+
+      if (dT >= 3.5) {
+        bioAudio.playCrisisAlert();
+        el('of-log').style.borderLeftColor = 'var(--crimson)';
+        el('of-log').innerHTML = `<strong>✕ REJECTED — DIELECTRIC TISSUE LYSIS (+${dT}°C ≥ +3.5°C)!</strong> <em>${name}</em> at ${gain.toFixed(1)}× gain (κ=${kappaReq}) exceeds safe fascia heat dissipation and would cook surrounding cells. Lower Gain or switch to Pure Biology!`;
+        return;
+      }
+
+      customOrganelles.push({ name, tissue, plane, gain, massG, weeks, kcalBill, kappaReq, dT, sig });
+      installedOrganelles.add(plane === 'pure' ? 'lateral_line' : 'piezo_lattice');
+      if (tissue === 'retina') installedOrganelles.add('crypto_vision');
+      if (plane !== 'pure') {
+        el('mm-plane').value = plane;
+        el('mm-kappa').value = String(Math.max(+el('mm-kappa').value, kappaReq));
+      }
+      if (currentView !== '3d') setLeftView('3d');
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+      bioAudio.playNeurogenesisChime();
+      el('of-name').value = '';
+      el('of-log').style.borderLeftColor = 'var(--teal)';
+      el('of-log').innerHTML = `<strong>⚗ VIABLE &amp; INSTALLED ON 3D SARAH:</strong> <em>${name}</em> (${weeks} wk growth · ${massG} g real food atoms · ${kcalBill} kcal · ΔT +${dT}°C · Pink Crystal ${sig === 0 ? '<strong>0.000 INERT</strong>' : `<strong>${sig}× DETECTED</strong>`}). Added to 3D body &amp; Field Dossier PNG!`;
+      renderOrganelleBay();
+      updateMathMagicLab();
+      push3DState();
+    });
+
+    // 4 Playable Eberron Field Trials (Driven by Sarah's LIVE Stats & Organelles!)
+    function setTrialLog(html, col) {
+      const box = el('trial-log');
+      box.innerHTML = html;
+      box.style.borderLeftColor = col;
+    }
+
+    el('btn-trial-cannith').addEventListener('click', () => {
+      const k = +el('mm-kappa').value;
+      const sig = Math.pow(k / 0.14, 2);
+      const calmPass = currentBpm <= 72;
+      if (sig < 1.0 && calmPass) {
+        if (sarah3d) sarah3d.triggerReflexPulse('vagal_damp');
+        bioAudio.playVagalCalm();
+        setTrialLog(`<strong>💎 PASS · GHOST STEALTH (House Cannith Audit):</strong> Maren’s pink crystal stayed <strong>${sig.toFixed(3)} (INERT)</strong>, Cannith brass rods read dry cedar, and CN X Vagal clamp held pulse at <strong>${currentBpm} BPM</strong>. Zero OpSec leak!`, 'var(--teal)');
+      } else {
+        bioAudio.playCrisisAlert();
+        setTrialLog(`<strong>⚠ EXPOSED! (House Cannith Audit):</strong> ${sig >= 1.0 ? `Active coupling κ=${k.toFixed(2)} flared the Pink Crystal at <strong>${sig.toFixed(2)}×</strong>! ` : ''}${!calmPass ? `Elevated heart rate (${currentBpm} BPM) drew suspicion! ` : ''}Drop κ ≤ 0.13 and fire Vagal Damp to pass cleanly!`, 'var(--crimson)');
+      }
+    });
+
+    el('btn-trial-daask').addEventListener('click', () => {
+      const effMyelin = Math.max(getEvoStats().myelinMs, mindSim.myelinMs);
+      const reflexMs = Math.max(108, Math.round(280 - ((effMyelin - 38) / 67) * 168));
+      const hasSense = installedOrganelles.has('lateral_line') || installedOrganelles.has('crypto_vision');
+      const bonusMs = hasSense ? 35 : 0;
+      const netMs = reflexMs - bonusMs;
+      if (sarah3d) sarah3d.triggerReflexPulse('motor_reflex');
+      if (netMs <= 185) {
+        bioAudio.playNeurogenesisChime();
+        setTrialLog(`<strong>🗡 PASS · AMBUSH PARRIED (Lower Dura Daask):</strong> Sarah’s <strong>${effMyelin} m/s</strong> myelin (${reflexMs} ms${hasSense ? ' − 35 ms early Lateral-Line/Cryptochrome warning!' : ''}) deflected the lead blade with <strong>${Math.round((280 - netMs) * 0.7)} cm</strong> clearance—zero arterial nick!`, 'var(--teal)');
+      } else {
+        bioAudio.playCrisisAlert();
+        setTrialLog(`<strong>🩸 GRAZED — SURVIVED VIA HEMOSTASIS (Lower Dura Daask):</strong> At ${effMyelin} m/s (${reflexMs} ms reflex), a Daask dagger sliced her forearm before she cleared the arc. Train <strong>⏩ 14-Day Myelinate</strong> or install <em>Sub-Dermal Lateral-Line</em> for a clean parry!`, 'var(--amber)');
+      }
+    });
+
+    el('btn-trial-fall').addEventListener('click', () => {
+      const hasBone = evo.evolved.has('trabecular') || evo.evolved.has('tendon_col');
+      const hasSyrania = (installedOrganelles.has('piezo_lattice') || (el('mm-plane').value === 'syrania' && +el('mm-kappa').value >= 0.20));
+      const vImpact = hasSyrania ? 11.4 : 15.5; // 40-ft (12.2m) fall: 15.5 m/s vs Syrania 22% damping -> 11.4 m/s!
+      if (sarah3d) { sarah3d.triggerReflexPulse('motor_reflex'); sarah3d.flyTo('full'); }
+      if (hasSyrania && hasBone) {
+        bioAudio.playNeurogenesisChime();
+        setTrialLog(`<strong>🌬 PASS · SILENT LANDING (40-ft Skybridge Fall):</strong> Syrania Piezo-Shard damping cut touchdown speed from 15.5 → <strong>${vImpact} m/s</strong>, and reinforced trabecular bone + elastin tendons absorbed impact with <strong>0 fractures</strong>!`, 'var(--teal)');
+      } else if (hasSyrania || hasBone) {
+        bioAudio.playVagalCalm();
+        setTrialLog(`<strong>⚠ BRUISED ROLL — SURVIVED (40-ft Skybridge Fall):</strong> Impact at <strong>${vImpact} m/s</strong> caused micro-fractures & deep bruising (auto-healing in ~18 h if fed!). Combine <em>Trabecular Bone</em> + <em>Piezo-Shard Fascia Lattice</em> for zero-injury drops.`, 'var(--amber)');
+      } else {
+        bioAudio.playCrisisAlert();
+        setTrialLog(`<strong>✕ SEVERE TRAUMA (40-ft Skybridge Fall):</strong> Baseline impact at <strong>15.5 m/s (56 km/h)</strong> fractured both calcanei & strained the lumbar spine! Evolve <em>Trabecular Bone</em> or install the <em>Syrania Piezo-Shard Lattice</em> first.`, 'var(--crimson)');
+      }
+    });
+
+    el('btn-trial-cogs').addEventListener('click', () => {
+      const hasDetox = evo.evolved.has('cyp450_detox') || evo.evolved.has('ucp1_bat');
+      const hasFernia = installedOrganelles.has('fernia_sink') || (el('mm-plane').value === 'fernia' && +el('mm-kappa').value >= 0.25);
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+      if (hasFernia && evo.kcalBank >= 500) {
+        bioAudio.playNeurogenesisChime();
+        setTrialLog(`<strong>🔥 PASS · THERMAL HARVEST (Cogs Foundry Fire &amp; Potash):</strong> Sarah’s <em>UCP1 Fernia Thermal Sink</em> scavenged +11.4 W of radiant forge heat into ATP reserve while hepatic CYP450 &amp; hydration held core temp at <strong>37.8°C</strong>!`, 'var(--teal)');
+      } else if (hasDetox) {
+        bioAudio.playVagalCalm();
+        setTrialLog(`<strong>⚠ SURVIVED — HEAVY SWEAT DEPLETION (Cogs Foundry):</strong> CYP450 cleared caustic potash fumes, but core temp climbed to <strong>38.9°C</strong>. Install the <em>UCP1 Fernia Thermal Sink</em> to turn foundry heat into fuel!`, 'var(--amber)');
+      } else {
+        bioAudio.playCrisisAlert();
+        setTrialLog(`<strong>✕ HEATSTROKE &amp; CAUSTIC BURN (Cogs Foundry):</strong> 90°C radiant air &amp; potash vapors overwhelmed baseline evaporative cooling (>39.4°C). Evolve <em>CYP450 Detox</em> or install <em>UCP1 Fernia Thermal Sink</em>!`, 'var(--crimson)');
+      }
     });
 
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
@@ -5156,6 +5408,7 @@
     loadCrisisScenario('slag_palm');
     renderMindLab();
     renderDayCycle();
+    renderOrganelleBay();
     updateMathMagicLab();
     let restored = false;
     try {

@@ -752,6 +752,63 @@ export function createSarah3D(container, callbacks = {}) {
   pin01Ring.rotation.x = Math.PI / 2;
   gEvoFX.add(pin01Ring);
 
+  // v10.0 3D BIO-ARCANE PIEZO-SHARD FASCIA LATTICE + CRYPTOCHROME HALO + PLANAR MOTES
+  const gArcane = new THREE.Group();
+  gEvoFX.add(gArcane);
+  const PIEZO_COORDS = [
+    [-0.105, 1.40,  0.036], [ 0.105, 1.40,  0.036], // Bilateral Clavicles
+    [ 0.000, 1.30,  0.068], [ 0.000, 1.08, -0.056], // Sternum & Thoracic Spine
+    [-0.255, 1.02,  0.028], [ 0.255, 1.02,  0.028], // Bilateral Forearms
+    [-0.288, 0.87,  0.048], [ 0.288, 0.87,  0.048], // Bilateral Wrists (Pin 01 Locus)
+    [-0.105, 0.94,  0.042], [ 0.105, 0.94,  0.042], // Bilateral Iliac Crests
+    [-0.084, 0.48,  0.046], [ 0.084, 0.48,  0.046]  // Bilateral Patella / Shins
+  ];
+  const piezoNodeMat = new THREE.MeshStandardMaterial({
+    color: 0x74f0ff, emissive: 0x5ce1c6, emissiveIntensity: 1.1, roughness: 0.18, metalness: 0.35, transparent: true, opacity: 0.0
+  });
+  const piezoNodes = PIEZO_COORDS.map(([x, y, z]) => {
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.014, 0), piezoNodeMat);
+    m.position.set(x, y, z);
+    gArcane.add(m);
+    return m;
+  });
+  const piezoLineMat = new THREE.MeshBasicMaterial({ color: 0x74f0ff, transparent: true, opacity: 0.0 });
+  const piezoLinks = [
+    [[0, 1.30, 0.068], [-0.105, 1.40, 0.036], [-0.255, 1.02, 0.028], [-0.288, 0.87, 0.048]],
+    [[0, 1.30, 0.068], [ 0.105, 1.40, 0.036], [ 0.255, 1.02, 0.028], [ 0.288, 0.87, 0.048]],
+    [[0, 1.30, 0.068], [-0.105, 0.94, 0.042], [-0.084, 0.48, 0.046]],
+    [[0, 1.30, 0.068], [ 0.105, 0.94, 0.042], [ 0.084, 0.48, 0.046]]
+  ];
+  piezoLinks.forEach(pts => gArcane.add(makeTube(pts, 0.0024, piezoLineMat, 18, 5).mesh));
+
+  // Cryptochrome Radical-Pair Arcane-Vision Optic Halo around V1/Eyes
+  const cryptoHaloMat = new THREE.MeshBasicMaterial({ color: 0xc4a8ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+  const cryptoHalo = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.0032, 10, 42), cryptoHaloMat);
+  cryptoHalo.position.set(0, 1.635, 0.008);
+  cryptoHalo.rotation.x = Math.PI / 2.4;
+  gArcane.add(cryptoHalo);
+
+  // 60 Live 3D Planar Ambient Field Motes (Syrania / Fernia / Irian / Dolurrh!)
+  const PLANE_COUNT = 60;
+  const planePos = new Float32Array(PLANE_COUNT * 3);
+  const planeSeed = [];
+  for (let i = 0; i < PLANE_COUNT; i++) {
+    const ang = (i / PLANE_COUNT) * Math.PI * 2 + Math.random() * 0.4;
+    const rad = 0.26 + Math.random() * 0.28;
+    const y0 = 0.12 + Math.random() * 1.65;
+    planeSeed.push({ ang, rad, y0, spd: 0.45 + Math.random() * 0.8 });
+    planePos[i * 3] = Math.cos(ang) * rad;
+    planePos[i * 3 + 1] = y0;
+    planePos[i * 3 + 2] = Math.sin(ang) * rad;
+  }
+  const planeGeo = new THREE.BufferGeometry();
+  planeGeo.setAttribute('position', new THREE.BufferAttribute(planePos, 3));
+  const planeMat = new THREE.PointsMaterial({
+    color: 0x74f0ff, size: 0.022, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const planeMotes = new THREE.Points(planeGeo, planeMat);
+  gArcane.add(planeMotes);
+
   // ===========================================================================
   // 7. TRUE 3D MICROSCOPIC LIVING CELL (Cross-fades in at Deep Zoom > 8x!)
   // ===========================================================================
@@ -1006,20 +1063,46 @@ export function createSarah3D(container, callbacks = {}) {
     isStall: false,
     activeWound: 'palm',
     palmHealPct: 45,
+    arcaneKappa: 0.0,
+    plane: 'syrania',
+    organelles: new Set(),
     evolved: new Set(),
     mindEyePure: true
   };
 
+  const PLANE_HEX = { syrania: 0x74f0ff, fernia: 0xff9a3c, irian: 0x4cc4ab, dolurrh: 0x8d82ff };
+
   function updateState(next) {
     Object.assign(phys, next);
-    // Skin rim hue reflects real physiological state (Visual Mind-Eye Perception!)
-    if (phys.isStall) {
+    const k = phys.arcaneKappa || 0;
+    const isBurnout = k >= 0.81;
+    const pCol = isBurnout ? 0xe05a52 : (PLANE_HEX[phys.plane] || 0x74f0ff);
+
+    // Skin rim hue reflects real physiological state + Bio-Arcane coupling!
+    if (isBurnout) {
+      skinUniforms.uRimColor.value.setHex(0xe05a52); // Dielectric tissue burnout crimson!
+    } else if (phys.isStall) {
       skinUniforms.uRimColor.value.setHex(0x74b3f0); // Cold AMPK ice-blue stasis
+    } else if (k >= 0.14) {
+      skinUniforms.uRimColor.value.setHex(pCol);     // Active Planar Bio-Arcane Resonance
     } else if (phys.evolved.has('scarless_c3')) {
       skinUniforms.uRimColor.value.setHex(0x6bd6be); // Evolved scarless bio-teal dermal lattice
     } else {
-      skinUniforms.uRimColor.value.setHex(0xe2b15b); // Warm arcane-amber vitality
+      skinUniforms.uRimColor.value.setHex(0xe2b15b); // Warm amber vitality
     }
+
+    // v10.0 3D Piezo-Shard Fascia Lattice, Cryptochrome Vision Halo & Planar Motes
+    const hasPiezo = k >= 0.04 || (phys.organelles && (phys.organelles.has('piezo_lattice') || phys.organelles.has('fernia_sink') || phys.organelles.has('irian_vmem')));
+    const hasCrypto = k >= 0.02 || (phys.organelles && phys.organelles.has('crypto_vision'));
+    piezoNodeMat.color.setHex(pCol);
+    piezoNodeMat.emissive.setHex(pCol);
+    piezoNodeMat.opacity = hasPiezo ? Math.min(0.95, 0.35 + k * 0.7) : 0.0;
+    piezoLineMat.color.setHex(pCol);
+    piezoLineMat.opacity = hasPiezo ? Math.min(0.75, 0.18 + k * 0.65) : 0.0;
+    cryptoHaloMat.color.setHex(isBurnout ? 0xe05a52 : 0xc4a8ff);
+    cryptoHaloMat.opacity = hasCrypto ? Math.min(0.88, 0.45 + k * 0.45) : 0.0;
+    planeMat.color.setHex(pCol);
+    planeMat.opacity = (k >= 0.04 || (phys.organelles && phys.organelles.size > 0)) ? Math.min(0.92, 0.28 + k * 0.7) : 0.0;
 
     // Bone reinforcement & 3D Phenotype Morphing (subtle real lean athletic tone as Sarah evolves!)
     boneMat.opacity = phys.evolved.has('trabecular') ? 0.88 : 0.54;
@@ -1205,6 +1288,35 @@ export function createSarah3D(container, callbacks = {}) {
     if (cypAuraMat.opacity > 0.01) cypAura.rotation.y = t * 0.45;
     if (marrowShieldMat.opacity > 0.01) marrowShield.rotation.z = t * 0.35;
     ironCoreRing.rotation.z = t * 0.3;
+
+    // 6. v10.0 Live 3D Piezo-Shard Fascia Lattice, Cryptochrome Vision Halo & Planar Motes!
+    if (piezoNodeMat.opacity > 0.01) {
+      const pFreq = (phys.arcaneKappa || 0) >= 0.81 ? 14.0 : 3.2; // Rapid arcing flicker at Dielectric Burnout!
+      piezoNodes.forEach((n, idx) => {
+        n.rotation.y = t * 1.4 + idx * 0.5;
+        n.scale.setScalar(0.85 + 0.26 * Math.sin(t * pFreq + idx));
+      });
+    }
+    if (cryptoHaloMat.opacity > 0.01) {
+      cryptoHalo.rotation.z = t * 0.9;
+      cryptoHalo.scale.setScalar(0.96 + 0.08 * Math.sin(t * 2.8));
+    }
+    if (planeMat.opacity > 0.01) {
+      const p = phys.plane || 'syrania';
+      const dirY = p === 'dolurrh' ? -0.06 : (p === 'fernia' ? 0.32 : (p === 'syrania' ? 0.22 : 0.12));
+      const spin = p === 'irian' ? 0.95 : (p === 'dolurrh' ? 0.14 : 0.45);
+      for (let i = 0; i < PLANE_COUNT; i++) {
+        const sd = planeSeed[i];
+        const a = sd.ang + t * spin * sd.spd;
+        let y = (sd.y0 + t * dirY * sd.spd) % 1.75;
+        if (y < 0.06) y += 1.70;
+        const r = p === 'irian' ? (sd.rad * (0.72 + 0.22 * Math.sin(t * 1.6 + i))) : sd.rad;
+        planePos[i * 3]     = Math.cos(a) * r;
+        planePos[i * 3 + 1] = y;
+        planePos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      planeGeo.attributes.position.needsUpdate = true;
+    }
 
     renderer.render(scene, camera);
   }

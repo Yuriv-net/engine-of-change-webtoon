@@ -167,12 +167,17 @@ export function createSarahBrain3D(container, callbacks = {}) {
   pfcNode.position.set(0, 0.16, 0.54);
   gBrain.add(pfcNode);
 
-  // Occipital Visual V1/V2 Workspace (-Z posterior)
+  // Occipital Visual V1/V2 Workspace (-Z posterior) + v10.0 Cryptochrome Arcane-Vision Halo
   const v1Mat = new THREE.MeshStandardMaterial({ color: 0xc4a8ff, emissive: 0x5c3aa6, emissiveIntensity: 0.65, transparent: true, opacity: 0.52 });
   const v1Node = tagPick(new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 16), v1Mat), 'region', 'visual');
   v1Node.scale.set(1.4, 0.95, 0.8);
   v1Node.position.set(0, 0.06, -0.58);
   gBrain.add(v1Node);
+
+  const v1CryptoMat = new THREE.MeshBasicMaterial({ color: 0x74f0ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+  const v1CryptoHalo = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.012, 10, 44), v1CryptoMat);
+  v1CryptoHalo.position.set(0, 0.06, -0.60);
+  gBrain.add(v1CryptoHalo);
 
   // Bilateral C-Shaped Hippocampus + Dentate Gyrus (Adult Neurogenesis & SWR Replay Hub!)
   const hippoMat = new THREE.MeshStandardMaterial({ color: 0x4cc4ab, emissive: 0x1e8a74, emissiveIntensity: 0.95, roughness: 0.28 });
@@ -658,6 +663,9 @@ export function createSarahBrain3D(container, callbacks = {}) {
     Object.assign(state, next);
     pnnMat.opacity = Math.max(0.05, (1.0 - state.pnnOpen) * 0.42);
     ironMat.color.setHex(state.ironCore ? 0xe2b15b : 0x74b3f0);
+    const hasCrypto = Boolean(state.cryptoVision) || (state.arcaneKappa || 0) >= 0.02;
+    v1CryptoMat.opacity = hasCrypto ? Math.min(0.88, 0.42 + (state.arcaneKappa || 0) * 0.45) : 0.0;
+    v1CryptoMat.color.setHex((state.arcaneKappa || 0) >= 0.81 ? 0xe05a52 : 0x74f0ff);
     // Cortex hue reflects operating state (Visual Mind-Eye!)
     if (state.brainMode === 'sws') cortexUniforms.uRim.value.setHex(0x74b3f0);
     else if (state.brainMode === 'rem') cortexUniforms.uRim.value.setHex(0xc4a8ff);
@@ -745,8 +753,12 @@ export function createSarahBrain3D(container, callbacks = {}) {
       spineKeepMeshes.forEach((sp, idx) => sp.scale.setScalar(0.95 + 0.18 * Math.sin(t * 3 + idx)));
     } else {
       lastSpikeNode = -1;
-      // Animate Iron Core & Engram rings
+      // Animate Iron Core, Cryptochrome V1 Halo & Engram rings
       ironRing.rotation.z = t * 0.35;
+      if (v1CryptoMat.opacity > 0.01) {
+        v1CryptoHalo.rotation.z = -t * 0.85;
+        v1CryptoHalo.scale.setScalar(0.95 + 0.08 * Math.sin(t * 3.1));
+      }
       engramObjs.forEach((o, i) => {
         if (o.ring) o.ring.lookAt(camera.position);
         const pulse = o.status === 'garbage' ? 0.92 + 0.08 * Math.sin(t * 6 + i) : 0.96 + 0.1 * Math.sin(t * 2.2 + i);
