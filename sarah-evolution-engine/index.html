@@ -997,6 +997,17 @@
     .sf-p-item { display: flex; flex-direction: column; gap: 1px; }
     .sf-p-k { font-size: 9px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .sf-p-v { font-family: ui-monospace, monospace; font-size: 12.5px; font-weight: 800; color: #67e8f9; }
+    /* v17.0 INTERACTIVE WRIGHTIAN FITNESS LANDSCAPE & PARETO TRADE-OFFS */
+    .landscape-card {
+      background: linear-gradient(155deg, rgba(8, 14, 24, 0.96), rgba(14, 12, 28, 0.96));
+      border: 1px solid rgba(253, 224, 71, 0.36); border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    #fitness-landscape {
+      width: 100%; height: 220px; display: block; border-radius: 8px; cursor: crosshair;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: #070d16;
+    }
+    .pareto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 6px; }
 
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
@@ -1018,6 +1029,7 @@
         <button type="button" id="btn-subject-forge" class="btn" style="border-color:rgba(103,232,249,0.55);color:#67e8f9;" title="Switch between Sarah Brennan (Canon) or create your own custom human profile to evolve your own path!">👤 Simulate Yourself</button>
         <button type="button" id="btn-audio-toggle" class="btn btn-audio" aria-pressed="false" title="Toggle procedural Web Audio heartbeat, breath, SWR & synaptic soundscape">🔇 Bio-Audio</button>
         <button type="button" id="btn-export-dossier" class="btn" title="Download shareable 1200×675 Field Dossier Card PNG for Royal Road or Discord">📸 Dossier PNG</button>
+        <button type="button" id="btn-share-url" class="btn" style="border-color:rgba(253,224,71,0.48);color:#fde047;" title="Copy a clickable shareable URL of your active Subject & Evolution Build for Royal Road comments or friends!">🔗 Share Link</button>
         <a href="../index.html" class="btn">Webtoon ↗</a>
         <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener" class="btn btn-amber">Royal Road Novel ↗</a>
         <a href="https://github.com/Yuriv-net/engine-of-change-webtoon" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
@@ -2468,6 +2480,36 @@
                 Branch two clades on your Phylogenetic Tree (e.g., <strong>Sharn Stealth</strong> vs <strong>Astral Sea Void</strong> or <strong>Fernia Crucible</strong>) and run the 5-Trial Gauntlet to benchmark real trade-offs!
               </div>
             </div>
+
+            <!-- v17.0 INTERACTIVE WRIGHTIAN FITNESS LANDSCAPE & PARETO TRADE-OFFS -->
+            <div class="landscape-card" id="fitness-landscape-card">
+              <div class="dc-head">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fde047;">
+                  🧭 5. Dynamic Wrightian Fitness Landscape &amp; Pareto Trade-Offs (Click Anywhere to Set Compass Beacon!)
+                </span>
+                <span id="fl-peak-badge" style="font-family:ui-monospace,monospace;font-size:10px;font-weight:800;color:#34d399;">Fitness 22% · Sharn</span>
+              </div>
+              <canvas id="fitness-landscape" width="540" height="220" aria-label="Interactive topographic Wrightian Fitness Landscape showing adaptive peaks, local traps, blind drift vs conscious bio-energetic compass trail"></canvas>
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:9.5px;color:var(--muted);font-family:ui-monospace,monospace;">
+                <span style="color:#67e8f9;">━━ Bio-Energetic Compass Trail</span>
+                <span style="color:#f87171;">--- Blind Local Hill-Climb (Valley Trap)</span>
+                <span style="color:#fde047;">⌖ Click Map = Conscious Compass Beacon</span>
+              </div>
+              <div class="mind-ops-row">
+                <button type="button" class="mop-btn mop-amber" id="btn-fl-migrate">🧭 Migrate Toward Beacon (+20 Gens)</button>
+                <button type="button" class="mop-btn" id="btn-fl-reset">↺ Reset Trail</button>
+              </div>
+              <div class="pareto-grid">
+                <div class="bio-metric"><div class="bio-metric-k"><span>Peak Fitness</span></div><div class="bio-metric-v" id="fl-fit" style="color:#34d399;">22%</div><div class="bio-metric-s">Landscape W(x,y)</div></div>
+                <div class="bio-metric"><div class="bio-metric-k"><span>Daily BMR</span></div><div class="bio-metric-v" id="fl-bmr" style="color:#fbbf24;">1,574</div><div class="bio-metric-s" id="fl-caleff">Eff 88% (kcal/d)</div></div>
+                <div class="bio-metric"><div class="bio-metric-k"><span>Sleep Need</span></div><div class="bio-metric-v" id="fl-sleep" style="color:#c084fc;">6.9 h</div><div class="bio-metric-s">SWS+REM neural bill</div></div>
+                <div class="bio-metric"><div class="bio-metric-k"><span>Thermal</span></div><div class="bio-metric-v" id="fl-therm" style="color:#fb923c;">47%</div><div class="bio-metric-s">Heat/impact margin</div></div>
+                <div class="bio-metric"><div class="bio-metric-k"><span>Stealth</span></div><div class="bio-metric-v" id="fl-stealth" style="color:#22d3ee;">92%</div><div class="bio-metric-s">Ambient cover index</div></div>
+              </div>
+              <div class="mind-feedback" id="fl-log" style="border-left-color:#fde047;">
+                <strong>Living Adaptive Terrain:</strong> Switch Crucibles above to watch peaks and valleys reshape dynamically. Click any peak on the map to set your <strong>Bio-Energetic Compass</strong>, then click <strong>🧭 Migrate Toward Beacon</strong> to cross fitness valleys that trap blind local drift!
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2566,7 +2608,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v16.0 Subject Forge · Simulate Sarah Brennan Canon OR Create Your Own Human Profile with Real Mifflin-St Jeor Physiology, Parametric 3D Morphing, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v17.0 Wrightian Fitness Landscape, Pareto Trade-Offs, Shareable Subject URLs, Subject Forge, Autonomous Loop, Genesis OEE &amp; Molecular Workbench) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -2672,6 +2714,7 @@
     import { createAutonomousLifeLoop, evaluateCladeGauntlet, GAUNTLET_AXES } from './sarahAutonomous.js';
     import { createMolecularDNAEngine, DNA_GENES, COMPLEMENT } from './sarahDNA.js';
     import { CANON_SARAH_PROFILE, PRESET_SUBJECTS, SUBJECT_ARCHETYPES, ORIGIN_ENVIRONMENTS, computeSubjectPhysiology, saveCustomSubject, loadCustomSubject } from './sarahSubjects.js';
+    import { LANDSCAPE_ENVS, createFitnessLandscape, computeParetoTradeoffs, encodeShareableSubjectURL, decodeShareableSubjectHash } from './sarahLandscape.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -2689,6 +2732,7 @@
     let genesis = null;
     let autoLoop = null;
     let dnaEngine = null;
+    let landscape = null;
     let activeSubject = computeSubjectPhysiology(CANON_SARAH_PROFILE);
 
     // =========================================================================
@@ -6460,6 +6504,10 @@
         const c = genesis.setCrucible(btn.dataset.cruc);
         if (!c) return;
         syncGenesisSliders();
+        if (landscape) {
+          landscape.setEnvironment(btn.dataset.cruc);
+          renderLandscapeUI();
+        }
         el('gen-log').style.borderLeftColor = c.color;
         el('gen-log').innerHTML = `<strong>${c.icon} CRUCIBLE LOADED — ${c.name.toUpperCase()}:</strong> ${c.desc} Click <strong>🚀 Evolve +50 Gens</strong> to run Open-Ended Evolution from <em>${genesis.getActiveNode().label}</em>!`;
       });
@@ -6975,6 +7023,10 @@
       renderGenesisUI(false);
       syncGauntletSelectors();
       renderEvolutionUI();
+      if (landscape) {
+        if (LANDSCAPE_ENVS[p.origin]) landscape.setEnvironment(p.origin);
+        renderLandscapeUI();
+      }
       push3DState();
 
       el('ge-log').style.borderLeftColor = p.isCanon ? 'var(--teal)' : '#fbbf24';
@@ -7019,7 +7071,102 @@
       bioAudio.playNeurogenesisChime();
     });
 
-    // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore user's saved build if present
+    // =========================================================================
+    // v17.0 DYNAMIC WRIGHTIAN FITNESS LANDSCAPE, PARETO & SHAREABLE URL CODEC
+    // =========================================================================
+    landscape = createFitnessLandscape();
+
+    function renderLandscapeUI() {
+      if (!landscape) return;
+      const canvas = el('fitness-landscape');
+      landscape.renderCanvas(canvas);
+      const st = landscape.getState();
+      const env = LANDSCAPE_ENVS[st.envId] || LANDSCAPE_ENVS.sharn_dura;
+      const p = computeParetoTradeoffs(st.pos.x, st.pos.y, st.envId, activeSubject ? activeSubject.bmrKcal : 1405);
+      el('fl-peak-badge').textContent = `Fitness ${p.fit}% · ${env.label.split(' ')[0]}`;
+      el('fl-fit').textContent = `${p.fit}%`;
+      el('fl-bmr').textContent = p.bmrKcal.toLocaleString();
+      el('fl-caleff').textContent = `Eff ${p.caloricEff}% (kcal/d)`;
+      el('fl-sleep').textContent = `${p.sleepHrs} h`;
+      el('fl-therm').textContent = `${p.thermalMargin}%`;
+      el('fl-stealth').textContent = `${p.stealthCover}%`;
+    }
+
+    el('fitness-landscape').addEventListener('click', (e) => {
+      const canvas = el('fitness-landscape');
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = 1.0 - (e.clientY - rect.top) / rect.height;
+      landscape.setBeacon(x, y);
+      renderLandscapeUI();
+      const st = landscape.getState();
+      const p = computeParetoTradeoffs(st.beacon.x, st.beacon.y, st.envId, activeSubject ? activeSubject.bmrKcal : 1405);
+      el('fl-log').style.borderLeftColor = '#fde047';
+      el('fl-log').innerHTML = `<strong>⌖ CONSCIOUS BIO-ENERGETIC COMPASS SET (${Math.round(st.beacon.x * 100)}%, ${Math.round(st.beacon.y * 100)}%):</strong> Target coordinate offers <strong>${p.fit}%</strong> fitness in <em>${LANDSCAPE_ENVS[st.envId].label}</em> (Projected Pareto: <strong>${p.bmrKcal.toLocaleString()} kcal/d</strong> · Sleep <strong>${p.sleepHrs} h</strong> · Stealth <strong>${p.stealthCover}%</strong>). Click <strong>🧭 Migrate Toward Beacon</strong> to cross the valley!`;
+    });
+
+    el('btn-fl-migrate').addEventListener('click', () => {
+      const res = landscape.migrateTowardBeacon(20);
+      // Couple landscape coordinate upward into Sarah's live Bio-Energetic Core & 3D body!
+      if (realEvo && realEvo.energyCore) {
+        realEvo.energyCore.coherence = Math.max(realEvo.energyCore.coherence, Math.round(18 + res.pos.y * 78));
+        realEvo.energyCore.resolution = Math.max(realEvo.energyCore.resolution, Math.round(14 + res.pos.y * 80));
+        renderRealGenomeUI();
+      }
+      renderLandscapeUI();
+      push3DState();
+      const p = computeParetoTradeoffs(res.pos.x, res.pos.y, res.env.id, activeSubject ? activeSubject.bmrKcal : 1405);
+      const delta = res.fit - res.blindFit;
+      el('fl-log').style.borderLeftColor = '#34d399';
+      el('fl-log').innerHTML = `<strong>🧭 BIO-ENERGETIC MIGRATION (+20 GENS · ${res.env.label.toUpperCase()}):</strong> Compass-guided lineage reached <strong>${res.fit}%</strong> fitness vs Blind Local Drift trapped at <strong>${res.blindFit}%</strong> (<strong>${delta >= 0 ? '+' : ''}${delta}%</strong> valley-crossing advantage!) · Real Pareto bill: <strong>${p.bmrKcal.toLocaleString()} kcal/d</strong>, <strong>${p.sleepHrs} h</strong> SWS+REM, <strong>${p.stealthCover}%</strong> stealth.`;
+      bioAudio.playNeurogenesisChime();
+    });
+
+    el('btn-fl-reset').addEventListener('click', () => {
+      landscape.reset();
+      renderLandscapeUI();
+      el('fl-log').style.borderLeftColor = '#fde047';
+      el('fl-log').innerHTML = `<strong>Trail Reset:</strong> Subject returned to Day-1 baseline coordinate (16%, 20%). Click any peak or switch Crucibles above to test adaptive valley crossing!`;
+    });
+
+    el('btn-share-url').addEventListener('click', () => {
+      const p = activeSubject.profile;
+      const node = genesis ? genesis.getActiveNode() : null;
+      const url = encodeShareableSubjectURL({
+        name: p.name,
+        frame: p.frame,
+        age: p.age,
+        heightCm: p.heightCm,
+        massKg: p.massKg,
+        pilotPct: p.pilotPct,
+        archetype: p.archetype,
+        origin: p.origin,
+        ironCorePledge: p.ironCorePledge,
+        ce: realEvo ? realEvo.energyCore.coherence : 22,
+        re: realEvo ? realEvo.energyCore.resolution : 16,
+        evolved: [...evo.evolved],
+        deNovo: node ? node.deNovo : []
+      });
+      try { history.replaceState(null, '', url); } catch (_) {}
+      const btn = el('btn-share-url');
+      const origTxt = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = '✓ Link Copied!';
+          setTimeout(() => { btn.textContent = origTxt; }, 2200);
+        }).catch(() => {
+          btn.textContent = '✓ URL Updated!';
+          setTimeout(() => { btn.textContent = origTxt; }, 2200);
+        });
+      } else {
+        btn.textContent = '✓ URL Updated!';
+        setTimeout(() => { btn.textContent = origTxt; }, 2200);
+      }
+      if (el('save-status')) el('save-status').textContent = `Shareable Subject URL ready for ${p.name} (${url.length} chars) — paste anywhere!`;
+      bioAudio.playNeurogenesisChime();
+    });
+
+    // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore shared #s= URL / saved build if present
     resetGame();
     loadCrisisScenario('slag_palm');
     renderMindLab();
@@ -7030,14 +7177,39 @@
     syncGenesisSliders();
     renderGenesisUI(false);
     syncGauntletSelectors();
+    renderLandscapeUI();
     drawAutoScope();
     renderDNALabUI(false);
     updateMathMagicLab();
     let restored = false;
-    try {
-      const saved = localStorage.getItem('sarah_evo_v4');
-      if (saved && !new URLSearchParams(location.search).has('mode')) restored = loadBuildCode(saved);
-    } catch (_) {}
+    const sharedHash = decodeShareableSubjectHash(location.hash);
+    if (sharedHash) {
+      applySubjectProfile(sharedHash.profile, false);
+      if (realEvo && realEvo.energyCore) {
+        realEvo.energyCore.coherence = sharedHash.ce;
+        realEvo.energyCore.resolution = sharedHash.re;
+        renderRealGenomeUI();
+      }
+      if (sharedHash.evolved.length) {
+        sharedHash.evolved.forEach(id => { if (TRAITS.some(t => t.id === id)) evo.evolved.add(id); });
+        renderEvolutionUI();
+      }
+      if (sharedHash.deNovo.length && genesis) {
+        const gNode = genesis.getActiveNode();
+        if (gNode) {
+          sharedHash.deNovo.forEach(id => { if (!gNode.deNovo.includes(id)) gNode.deNovo.push(id); });
+          renderGenesisUI(false);
+        }
+      }
+      push3DState();
+      restored = true;
+    }
+    if (!restored) {
+      try {
+        const saved = localStorage.getItem('sarah_evo_v4');
+        if (saved && !new URLSearchParams(location.search).has('mode')) restored = loadBuildCode(saved);
+      } catch (_) {}
+    }
     if (!restored) selectMilestone(novelMode ? 'ch37' : 'ch2');
     requestAnimationFrame(tickWave);
   </script>
