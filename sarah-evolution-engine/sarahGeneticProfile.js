@@ -516,6 +516,18 @@ export function createGeneticProfileEngine() {
   let selectedChr = '17';
   let selectedLocusId = 'TP53';
   let filterChannel = 'all';
+  let geneOverrides = {}; // locusId -> deltaPct (-50 Knockdown, 0 Native, +35 Boost, +75 CNV Amplify)
+  let activeScenarioId = 'native';
+
+  const GENETIC_SCENARIOS = {
+    native:          { id: 'native',          label: 'Native Era',      overrides: {} },
+    scarless_surge:  { id: 'scarless_surge',  label: 'Scarless Dermal', overrides: { COL3A1: 75, GJA1: 75, TP53: 45, SPP1: 45, RUNX2: 35 } },
+    mito_overdrive:  { id: 'mito_overdrive',  label: 'Mito & UCP1',     overrides: { MT_CO1: 75, MT_ATP6: 75, UCP1: 75, PINK1: 55 } },
+    neuro_myelin:    { id: 'neuro_myelin',    label: 'Neuro-Myelin',    overrides: { MBP: 75, BDNF: 75, SOX2: 60, ACAN: 55, CHRNA7: 45 } },
+    toxic_shield:    { id: 'toxic_shield',    label: 'Detox & TP53',    overrides: { CYP3A4: 75, G6PD: 75, TP53: 75, TERT: 60 } },
+    ampk_lockdown:   { id: 'ampk_lockdown',   label: 'AMPK Lockdown',   overrides: { PRKAA2: 75, COL3A1: -50, UCP1: -45, MT_ATP6: -35, GJA1: -40 } },
+    quantum_lattice: { id: 'quantum_lattice', label: 'Quantum Lattice', overrides: { CRY1: 75, FTH1: 75, GJA1: 60, CHRNA7: 45 } }
+  };
 
   let state = {
     elapsedYears: GENETIC_PROFILE_PRESETS.morgrave_bench.elapsedYears,
@@ -533,6 +545,34 @@ export function createGeneticProfileEngine() {
 
   let history = [];
   let chronicle = [];
+
+  function setLocusPerturbation(locusId, deltaPct) {
+    if (!locusId) return;
+    const d = Math.round(clamp(Number(deltaPct) || 0, -60, 80));
+    if (d === 0) delete geneOverrides[locusId];
+    else geneOverrides[locusId] = d;
+    activeScenarioId = Object.keys(geneOverrides).length ? 'custom' : 'native';
+  }
+
+  function resetPerturbations() {
+    geneOverrides = {};
+    activeScenarioId = 'native';
+  }
+
+  function applyGeneticScenario(scenarioId) {
+    const sc = GENETIC_SCENARIOS[scenarioId] || GENETIC_SCENARIOS.native;
+    geneOverrides = { ...sc.overrides };
+    activeScenarioId = sc.id;
+    if (sc.id === 'quantum_lattice') {
+      state.exposureGate = true;
+      state.morgraveCompiler = true;
+      state.kappa = Math.max(state.kappa, 0.22);
+      state.pilotW = Math.max(state.pilotW, 1.75);
+    } else if (sc.id === 'mito_overdrive' || sc.id === 'scarless_surge' || sc.id === 'neuro_myelin' || sc.id === 'toxic_shield') {
+      if (state.pilotW <= 0) state.pilotW = 1.50;
+    }
+    rebuildTrajectoryAndChronicle();
+  }
 
   function computeStageFromYears(yr, pilotW) {
     if (pilotW <= 0.05 || yr <= 0) {
@@ -1057,15 +1097,31 @@ export function createGeneticProfileEngine() {
         activityPct = Math.min(activityPct, pilotW === 0 ? 12 : (loc.id === 'FTH1' && state.roadId === 'null_organism' && state.elapsedYears >= 2 ? 78 : 28));
       }
 
-      // Dynamic somatic CNV evolution over time!
+      const overrideDelta = geneOverrides[loc.id] || 0;
+      if (overrideDelta !== 0) {
+        activityPct = Math.round(clamp(activityPct + overrideDelta, 8, 100));
+      }
+
+      // Dynamic somatic CNV evolution over time + Gain-of-Function amplification!
       let cnv = loc.baseCnv;
-      if (pilotW > 0) {
+      if (pilotW > 0 || overrideDelta > 0) {
         if (loc.chr === 'mtDNA') {
           cnv = Math.round(loc.baseCnv + (loc.maxCnv - loc.baseCnv) * Math.pow(tNorm, 0.85));
-        } else if (stage.idx >= 2) {
-          const cnvSpan = loc.maxCnv - loc.baseCnv;
-          const evolvedCnv = loc.baseCnv + cnvSpan * clamp((tNorm - 0.25) / 0.75, 0, 1);
-          cnv = loc.id === 'TP53' ? Math.round(evolvedCnv) : +evolvedCnv.toFixed(1);
+          if (overrideDelta > 0) cnv = Math.round(Math.min(loc.maxCnv * 1.15, cnv + (loc.maxCnv - loc.baseCnv) * (overrideDelta / 90)));
+          else if (overrideDelta < 0) cnv = Math.round(Math.max(400, cnv * (1 + overrideDelta / 100)));
+        } else {
+          if (stage.idx >= 2) {
+            const cnvSpan = loc.maxCnv - loc.baseCnv;
+            const evolvedCnv = loc.baseCnv + cnvSpan * clamp((tNorm - 0.25) / 0.75, 0, 1);
+            cnv = loc.id === 'TP53' ? Math.round(evolvedCnv) : +evolvedCnv.toFixed(1);
+          }
+          if (overrideDelta >= 60) {
+            const ampCnv = loc.baseCnv + (loc.maxCnv - loc.baseCnv) * 0.85;
+            cnv = loc.id === 'TP53' ? Math.max(cnv, Math.round(ampCnv)) : Math.max(cnv, +ampCnv.toFixed(1));
+          } else if (overrideDelta >= 25) {
+            const ampCnv = loc.baseCnv + (loc.maxCnv - loc.baseCnv) * 0.42;
+            cnv = loc.id === 'TP53' ? Math.max(cnv, Math.round(ampCnv)) : Math.max(cnv, +ampCnv.toFixed(1));
+          }
         }
         if (evoLive && evoLive.cnv > cnv) cnv = +evoLive.cnv.toFixed(1);
       }
@@ -1075,7 +1131,13 @@ export function createGeneticProfileEngine() {
         : 0.000;
 
       let chromatinState = 'Standard Adult Chromatin';
-      if (pilotW > 0) {
+      if (overrideDelta <= -30) {
+        chromatinState = `CRISPR/Epigenetic Knockdown (${overrideDelta}% · Silenced)`;
+      } else if (overrideDelta >= 60) {
+        chromatinState = `Gain-of-Function CNV Amplify (${cnv}× · +${overrideDelta}%)`;
+      } else if (overrideDelta > 0) {
+        chromatinState = `H3K27ac Epigenetic Boost (+${overrideDelta}% · ${loc.chromatin})`;
+      } else if (pilotW > 0) {
         if (loc.chr === 'mtDNA') {
           chromatinState = `${cnv.toLocaleString()} copies/cell · 0.5 eV π-Coupled`;
         } else if (stage.idx === 1) {
@@ -1093,6 +1155,7 @@ export function createGeneticProfileEngine() {
         ...loc,
         astralMw,
         activityPct,
+        perturbation: overrideDelta,
         cnv,
         dnaGainPct: +dnaGain.toFixed(1),
         locusMTh,
@@ -1100,6 +1163,155 @@ export function createGeneticProfileEngine() {
         channelSpec: GENOMIC_ENERGY_CHANNELS[loc.channel]
       };
     });
+
+    // =========================================================================
+    // LIVE GENE -> CELL FUNCTION -> LIVING ORGAN PHENOTYPE CASCADE MODEL
+    // =========================================================================
+    const L = {};
+    loci.forEach(l => { L[l.id] = l; });
+    const gAct = (id) => (L[id] ? L[id].activityPct : 30);
+    const gPert = (id) => (L[id] ? L[id].perturbation : 0);
+
+    // 6 Core Cellular Functions driven directly by Sarah's 21 Loci
+    const tp53Score = Math.round(clamp(0.50 * gAct('TP53') + 0.30 * gAct('TERT') + 0.20 * gAct('PINK1'), 10, 100));
+    const tp53Rings = Math.max(1, Math.min(5, Math.round(1 + (tp53Score / 100) * 4)));
+
+    const mitoScore = Math.round(clamp(0.36 * gAct('MT_CO1') + 0.36 * gAct('MT_ATP6') + 0.16 * gAct('PINK1') + 0.12 * gAct('UCP1'), 10, 100));
+    const mitoCount = Math.max(2, Math.min(6, Math.round(2 + (mitoScore / 100) * 4)));
+    const ucpHeatActive = gAct('UCP1') >= 68 || gPert('UCP1') >= 35;
+
+    const ampkLockBias = (gAct('PRKAA2') >= 84 && gPert('PRKAA2') >= 40) || (live.kcalBank !== undefined && live.kcalBank < 400);
+    const ampkGateScore = ampkLockBias
+      ? Math.round(clamp(18 + (100 - gAct('PRKAA2')) * 0.4, 8, 34))
+      : Math.round(clamp(0.45 * gAct('MT_ATP6') + 0.35 * gAct('COL3A1') + 0.20 * (100 - Math.max(0, gAct('PRKAA2') - 55)), 20, 100));
+
+    const collagenScore = ampkLockBias
+      ? Math.round(clamp(0.35 * gAct('COL3A1'), 10, 38))
+      : Math.round(clamp(0.55 * gAct('COL3A1') + 0.25 * gAct('SPP1') + 0.20 * gAct('RUNX2'), 10, 100));
+
+    const vmemScore = Math.round(clamp(0.50 * gAct('GJA1') + 0.28 * gAct('SCN4A') + 0.22 * gAct('CHRNA7'), 10, 100));
+    const vmemMv = ampkLockBias ? -72 : Math.round(-70 + (vmemScore / 100) * 32); // -72 mV quiescent -> -38 mV regenerative
+    const vmemChannels = Math.max(4, Math.min(10, Math.round(4 + (vmemScore / 100) * 6)));
+
+    const quantumScore = Math.round(clamp(
+      0.42 * gAct('CRY1') + 0.42 * gAct('FTH1') + (state.exposureGate ? 18 : 0) + (pilotW > 0 ? 8 : 0),
+      8, 100
+    ));
+    const piezoCrystals = quantumScore >= 62 ? Math.min(6, Math.round((quantumScore - 50) / 8)) : 0;
+
+    const cellFunctions = {
+      proofreading: {
+        id: 'proofreading', cellPart: 'nucleus', label: 'DNA Guard & TP53', short: 'DNA Guard',
+        score: tp53Score, rings: tp53Rings, cnv: L.TP53 ? L.TP53.cnv : 2,
+        genes: ['TP53', 'TERT', 'PINK1'], color: '#c4a8ff',
+        metric: `${tp53Rings}× TP53 Rings · ${L.TP53 ? L.TP53.cnv : 2}n`,
+        status: tp53Score >= 78 ? 'HYPER-PROOFREAD' : (tp53Score <= 30 ? 'DRIFT RISK' : 'GUARDED')
+      },
+      atp_mito: {
+        id: 'atp_mito', cellPart: 'mito', label: 'Mito ATP & UCP1', short: 'Mito ATP',
+        score: mitoScore, mitoCount, ucpHeatActive,
+        genes: ['MT_CO1', 'MT_ATP6', 'UCP1', 'PINK1'], color: ucpHeatActive ? '#fbbf24' : '#f87171',
+        metric: `${mitoCount}× Mito · ${ucpHeatActive ? 'UCP1 HEAT' : `OxPhos ${mitoEfficiencyPct}%`}`,
+        status: ucpHeatActive ? 'UCP1 FURNACE' : (mitoScore >= 75 ? 'SURGE ATP' : 'BASELINE')
+      },
+      ampk_gate: {
+        id: 'ampk_gate', cellPart: 'ampk', label: 'AMPK ↔ mTOR Gate', short: 'AMPK Gate',
+        score: ampkGateScore, locked: ampkLockBias,
+        genes: ['PRKAA2', 'MT_ATP6'], color: ampkLockBias ? '#60a5fa' : '#34d399',
+        metric: ampkLockBias ? 'LOCKED · 0% Mitosis' : `OPEN · ${ampkGateScore}% Anabolic`,
+        status: ampkLockBias ? 'STASIS LOCK' : 'ANABOLIC OPEN'
+      },
+      collagen_er: {
+        id: 'collagen_er', cellPart: 'ribosome', label: 'ER Collagen III→I', short: 'ER Collagen',
+        score: collagenScore,
+        genes: ['COL3A1', 'SPP1', 'RUNX2'], color: '#e2b15b',
+        metric: `${(0.6 + collagenScore * 0.022).toFixed(1)}× Fiber Rate`,
+        status: ampkLockBias ? 'PAUSED (STALL)' : (collagenScore >= 75 ? 'SCARLESS SURGE' : 'REBUILDING')
+      },
+      vmem_gap: {
+        id: 'vmem_gap', cellPart: 'vmem', label: 'Vmem & Gap Jct', short: 'Vmem Ions',
+        score: vmemScore, vmemMv, channels: vmemChannels,
+        genes: ['GJA1', 'SCN4A', 'CHRNA7'], color: '#4cc4ab',
+        metric: `${vmemMv} mV · ${vmemChannels} Cx43 Ports`,
+        status: ampkLockBias ? 'HYPERPOLARIZED' : (vmemScore >= 75 ? 'MORPHOGEN LOCK' : 'POLARIZED')
+      },
+      quantum_piezo: {
+        id: 'quantum_piezo', cellPart: 'pilot', label: 'Piezo / Quantum', short: 'Quantum',
+        score: quantumScore, crystals: piezoCrystals,
+        genes: ['CRY1', 'FTH1'], color: '#38bdf8',
+        metric: piezoCrystals > 0 ? `${piezoCrystals} Magnetite Nodes` : `${pilotW.toFixed(2)}W Pilot`,
+        status: piezoCrystals > 0 ? 'PIEZO ACTIVE' : (pilotW > 0 ? 'STEALTH PILOT' : '0W INERT')
+      }
+    };
+
+    // 7 Living Organ Phenotypes emerging directly from Cell Functions + Loci
+    const brainScore = Math.round(clamp(0.32 * gAct('MBP') + 0.28 * gAct('BDNF') + 0.20 * gAct('SOX2') + 0.20 * gAct('ACAN'), 12, 100));
+    const heartScore = Math.round(clamp(0.32 * gAct('SCN4A') + 0.26 * gAct('CHRNA7') + 0.24 * gAct('MT_ATP6') + 0.18 * gAct('GJA1'), 12, 100));
+    const batScore   = Math.round(clamp(0.55 * gAct('UCP1') + 0.30 * gAct('MT_CO1') + 0.15 * gAct('PRKAA2'), 10, 100));
+    const liverScore = Math.round(clamp(0.44 * gAct('CYP3A4') + 0.36 * gAct('G6PD') + 0.20 * gAct('PRKAA2'), 12, 100));
+    const skinScore  = Math.round(clamp(0.42 * collagenScore + 0.30 * vmemScore + 0.16 * gAct('TP53') + 0.12 * gAct('FTH1'), 10, 100));
+    const marrowScore = Math.round(clamp(0.35 * gAct('RUNX2') + 0.25 * gAct('SPP1') + 0.25 * gAct('TP53') + 0.15 * gAct('TERT'), 12, 100));
+    const spleenScore = Math.round(clamp(0.45 * gAct('CHRNA7') + 0.30 * gAct('CRY1') + 0.25 * gAct('G6PD'), 12, 100));
+
+    const organs = {
+      brain: {
+        id: 'brain', organKey: 'brain', label: 'Brain & Myelin', short: 'Brain',
+        score: brainScore, color: '#c4a8ff',
+        cellDrivers: ['vmem_gap', 'proofreading'], genes: ['MBP', 'BDNF', 'SOX2', 'ACAN'],
+        metric: `${Math.round(38 + brainScore * 0.68)} m/s Myelin`,
+        effect: brainScore >= 78 ? 'Hyper-myelinated axons + accelerated SWR & PNN Iron Core' : 'Standard cortical myelination & baseline consolidation'
+      },
+      heart: {
+        id: 'heart', organKey: 'heart', label: 'Heart & Arterial', short: 'Heart',
+        score: heartScore, color: '#fb7185',
+        cellDrivers: ['atp_mito', 'vmem_gap'], genes: ['SCN4A', 'CHRNA7', 'MT_ATP6', 'GJA1'],
+        metric: `${Math.max(40, Math.round(72 - heartScore * 0.28))} BPM · SV +${Math.round(heartScore * 0.32)}%`,
+        effect: heartScore >= 75 ? 'Eccentric athletic chamber + zero-tremor vagal clamp' : 'Normal cardiac stroke volume & autonomic rate'
+      },
+      brownfat: {
+        id: 'brownfat', organKey: 'brownfat', label: 'Brown Fat (BAT)', short: 'Brown Fat',
+        score: batScore, color: '#fbbf24',
+        cellDrivers: ['atp_mito', 'ampk_gate'], genes: ['UCP1', 'MT_CO1', 'PRKAA2'],
+        metric: `+${(batScore * 0.48).toFixed(0)} W Heat`,
+        effect: ucpHeatActive ? 'Active UCP1 mitochondrial proton uncoupling (non-shivering warmth)' : 'Quiescent supraclavicular thermogenic depots'
+      },
+      liver: {
+        id: 'liver', organKey: 'liver', label: 'Liver & Detox', short: 'Liver',
+        score: liverScore, color: '#2dd4bf',
+        cellDrivers: ['ampk_gate', 'atp_mito'], genes: ['CYP3A4', 'G6PD', 'PRKAA2'],
+        metric: `${Math.round(180 + liverScore * 5.2)} mg/d Clear`,
+        effect: liverScore >= 75 ? 'Expanded CYP450 & G6PD redox shield clears toxins & hematomas 2.8× faster' : 'Baseline glycogen vault & hepatic bilirubin clearance'
+      },
+      skin: {
+        id: 'skin', organKey: 'palm', label: 'Skin & Fascia', short: 'Skin/Palm',
+        score: skinScore, color: '#34d399',
+        cellDrivers: ['collagen_er', 'vmem_gap', 'quantum_piezo'], genes: ['COL3A1', 'GJA1', 'FTH1', 'TP53'],
+        metric: ampkLockBias ? 'STALLED (0%)' : `${Math.max(8, Math.round(48 - skinScore * 0.34))}h Seal`,
+        effect: ampkLockBias ? 'AMPK cold/fast lock halts keratinocyte mitosis cleanly' : (skinScore >= 75 ? 'Scarless Collagen III→I blastema seal + piezo-collagen fascia lattice' : 'Standard dermal repair & fingerprint ridge regeneration')
+      },
+      marrow: {
+        id: 'marrow', organKey: 'marrow', label: 'Bone & Marrow', short: 'Marrow',
+        score: marrowScore, color: '#e2b15b',
+        cellDrivers: ['proofreading', 'collagen_er'], genes: ['RUNX2', 'SPP1', 'TP53', 'TERT'],
+        metric: `+${Math.round(marrowScore * 0.38)}% BMD · ${tp53Rings}× Guard`,
+        effect: marrowScore >= 75 ? 'Reinforced trabecular bone + Multi-TP53 cancer-immune stem vault' : 'Normal hematopoiesis & baseline skeletal remodeling'
+      },
+      spleen: {
+        id: 'spleen', organKey: 'spleen', label: 'Spleen & Vagus α7', short: 'Spleen/α7',
+        score: spleenScore, color: '#38bdf8',
+        cellDrivers: ['vmem_gap', 'quantum_piezo'], genes: ['CHRNA7', 'CRY1', 'G6PD'],
+        metric: `-${Math.round(spleenScore * 0.65)}% Cytokine`,
+        effect: spleenScore >= 75 ? 'Cholinergic α7-nAChR anti-inflammatory brake + CRY1 geomagnetic sense' : 'Standard splenic immune surveillance & vagal tone'
+      }
+    };
+
+    const cascade = {
+      cellFunctions,
+      organs,
+      activeOverridesCount: Object.keys(geneOverrides).length,
+      activeScenarioId,
+      ampkLocked: ampkLockBias
+    };
 
     const totalLocusFoodKcal = loci.reduce((s, l) => s + l.foodKcal, 0);
     const activeLocus = loci.find(l => l.id === selectedLocusId) || loci[0];
@@ -1178,6 +1390,9 @@ export function createGeneticProfileEngine() {
       loci,
       activeLocus,
       chrLoci,
+      geneOverrides: { ...geneOverrides },
+      activeScenarioId,
+      cascade,
       history,
       chronicle
     };
@@ -1849,27 +2064,27 @@ export function createGeneticProfileEngine() {
   // LIVE VISUAL GENETIC CODE & 3D-PROJECTED DNA DOUBLE HELIX VFX RENDERER
   // =========================================================================
   const LOCUS_DNA_MOTIFS = {
-    TP53:     { seq: 'ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAG', aa: 'Met-Glu-Glu-Pro-Gln-Ser-Asp-Pro' },
-    POLD1:    { seq: 'ATGGATGGCAAGCGGCGGCCAGGCCCAGGGCCCGGGGTCCCCCCAAAG', aa: 'Met-Asp-Gly-Lys-Arg-Arg-Pro-Gly' },
-    TERT:     { seq: 'ATGCCGCGCGCTCCCCGCTGCCGAGCCGTGCGCTCCCTGCTGCGCAGC', aa: 'Met-Pro-Arg-Ala-Pro-Arg-Cys-Arg' },
-    MT_CO1:   { seq: 'ATGTTCGCCGACCGTTGACTATTCTCTACAAACCACAAAGACATTGGA', aa: 'Met-Phe-Ala-Asp-Arg-Trp-Leu-Phe' },
-    MT_ATP6:  { seq: 'ATGAACGAAAATCTGTTCGCTTCATTCATTGCCCCCACAATCCTAGGC', aa: 'Met-Asn-Glu-Asn-Leu-Phe-Ala-Ser' },
-    UCP1:     { seq: 'ATGGGGGGCCTGACAGCCTCGGACGTACACCCGACCCTGGGGGTCCAG', aa: 'Met-Gly-Gly-Leu-Thr-Ala-Ser-Asp' },
-    PPARGC1A: { seq: 'ATGGCGTGGGACATGTGCAACCAGGACTCTGAGGTATGGCAAGGCCAG', aa: 'Met-Ala-Trp-Asp-Met-Cys-Asn-Gln' },
-    PRKAA2:   { seq: 'ATGGCTGAGAAGCAGAAGCACGACGGGCGGGTGAAGATCGGACACTAC', aa: 'Met-Ala-Glu-Lys-Gln-Lys-His-Asp' },
-    MTOR:     { seq: 'ATGCTTGGAACCGGACCTGCCGCCGCCACCACCGCTGCCACCACATCT', aa: 'Met-Leu-Gly-Thr-Gly-Pro-Ala-Ala' },
-    COL1A1:   { seq: 'ATGTTCAGCTTTGTGGACCTCCGGCTCCTGCTCCTCTTAGCGGCCACC', aa: 'Met-Phe-Ser-Phe-Val-Asp-Leu-Arg' },
-    SCN9A:    { seq: 'ATGGCAATGTTGCCTCCCCCAGGACCTCAGAGCTTTGTCCATTTCACA', aa: 'Met-Ala-Met-Leu-Pro-Pro-Pro-Gly' },
-    KCNJ2:    { seq: 'ATGGGCAGTGTGCGAACCAACCGCTACAGCATCGTCTCTTCAGAAGAA', aa: 'Met-Gly-Ser-Val-Arg-Thr-Asn-Arg' },
-    CHRNA7:   { seq: 'ATGCGCTGCTCGCCGGGAGGCGTCTGGCTGGCGCTGGCCGCGTCGCTC', aa: 'Met-Arg-Cys-Ser-Pro-Gly-Gly-Val' },
-    ADRA2A:   { seq: 'ATGGGCTCCCTGCAGCCGGACGCGGGCAACGCGAGCTGGAACGGGACC', aa: 'Met-Gly-Ser-Leu-Gln-Pro-Asp-Ala' },
-    BDNF:     { seq: 'ATGACCATCCTTTTCCTTACTATGGTTATTTCATACTTTGGTTGCATG', aa: 'Met-Thr-Ile-Leu-Phe-Leu-Thr-Met' },
-    MBP:      { seq: 'ATGGCGTCACAGAAGAGACCCTCCCAGAGGCACGGATCCAAGTACCTG', aa: 'Met-Ala-Ser-Gln-Lys-Arg-Pro-Ser' },
-    FOXP2:    { seq: 'ATGATGCAGGAATCTGCGACAGAGACAATAAGCAACAGTTCAATGAAT', aa: 'Met-Met-Gln-Glu-Ser-Ala-Thr-Glu' },
-    CYP3A4:   { seq: 'ATGGCTCTCATCCCAGACTTGGCCATGGAAACCTGGCTTCTCCTGGCT', aa: 'Met-Ala-Leu-Ile-Pro-Asp-Leu-Ala' },
-    CRY1:     { seq: 'ATGGGGGTGAACGCCGTGCACTGGTTCCGAAAGGGGCTCCGGCTCCAC', aa: 'Met-Gly-Val-Asn-Ala-Val-His-Trp' },
-    FTH1:     { seq: 'ATGACGACCGCGTCCACCTCGCAGGTGCGCCAGAACTACCACCAGGAC', aa: 'Met-Thr-Thr-Ala-Ser-Thr-Ser-Gln' },
-    GJA1:     { seq: 'ATGGGTGACTGGAGCGCCTTAGGCAAACTCCTTGACAAGGTTCAAGCG', aa: 'Met-Gly-Asp-Trp-Ser-Ala-Leu-Gly' }
+    PRKAA2:  { seq: 'ATGGCTGAGAAGCAGAAGCACGACGGGCGGGTGAAGATCGGACACTAC', aa: 'Met-Ala-Glu-Lys-Gln-Lys-His-Asp' },
+    PINK1:   { seq: 'ATGGCGGTGCGACAGGCGCTGGGCCGCGGCCTGCAGCTGGGCCGCGCG', aa: 'Met-Ala-Val-Arg-Gln-Ala-Leu-Gly' },
+    COL3A1:  { seq: 'ATGATGAGCTTTGTGCAAAAGGGGAGCTGGCTACTTCTCGCTCTGCTT', aa: 'Met-Met-Ser-Phe-Val-Gln-Lys-Gly' },
+    SCN4A:   { seq: 'ATGGCCAGACCATCTCTGTGCACCCTGGTGCCCCTGGGCCCTGAGATC', aa: 'Met-Ala-Arg-Pro-Ser-Leu-Cys-Thr' },
+    SOX2:    { seq: 'ATGTACAACATGATGGAGACGGAGCTGAAGCCGCCGGGCCCGCAGCAA', aa: 'Met-Tyr-Asn-Met-Met-Glu-Thr-Glu' },
+    UCP1:    { seq: 'ATGGGGGGCCTGACAGCCTCGGACGTACACCCGACCCTGGGGGTCCAG', aa: 'Met-Gly-Gly-Leu-Thr-Ala-Ser-Asp' },
+    SPP1:    { seq: 'ATGAGAATTGCAGTGATTTGCTTTTGCCTCCTAGGCATCACCTGTGCC', aa: 'Met-Arg-Ile-Ala-Val-Ile-Cys-Phe' },
+    TERT:    { seq: 'ATGCCGCGCGCTCCCCGCTGCCGAGCCGTGCGCTCCCTGCTGCGCAGC', aa: 'Met-Pro-Arg-Ala-Pro-Arg-Cys-Arg' },
+    GJA1:    { seq: 'ATGGGTGACTGGAGCGCCTTAGGCAAACTCCTTGACAAGGTTCAAGCG', aa: 'Met-Gly-Asp-Trp-Ser-Ala-Leu-Gly' },
+    RUNX2:   { seq: 'ATGGCATCAAACAGCCTCTTCAGCGCAGTGACACCGTGTCAGCAAAGC', aa: 'Met-Ala-Ser-Asn-Ser-Leu-Phe-Ser' },
+    CYP3A4:  { seq: 'ATGGCTCTCATCCCAGACTTGGCCATGGAAACCTGGCTTCTCCTGGCT', aa: 'Met-Ala-Leu-Ile-Pro-Asp-Leu-Ala' },
+    BDNF:    { seq: 'ATGACCATCCTTTTCCTTACTATGGTTATTTCATACTTTGGTTGCATG', aa: 'Met-Thr-Ile-Leu-Phe-Leu-Thr-Met' },
+    CRY1:    { seq: 'ATGGGGGTGAACGCCGTGCACTGGTTCCGAAAGGGGCTCCGGCTCCAC', aa: 'Met-Gly-Val-Asn-Ala-Val-His-Trp' },
+    CHRNA7:  { seq: 'ATGCGCTGCTCGCCGGGAGGCGTCTGGCTGGCGCTGGCCGCGTCGCTC', aa: 'Met-Arg-Cys-Ser-Pro-Gly-Gly-Val' },
+    ACAN:    { seq: 'ATGACTACTTTACTCTGGGTGTTCGTGACTCTGAGGGTCATCACTGCG', aa: 'Met-Thr-Thr-Leu-Leu-Trp-Val-Phe' },
+    TP53:    { seq: 'ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAG', aa: 'Met-Glu-Glu-Pro-Gln-Ser-Asp-Pro' },
+    MBP:     { seq: 'ATGGCGTCACAGAAGAGACCCTCCCAGAGGCACGGATCCAAGTACCTG', aa: 'Met-Ala-Ser-Gln-Lys-Arg-Pro-Ser' },
+    FTH1:    { seq: 'ATGACGACCGCGTCCACCTCGCAGGTGCGCCAGAACTACCACCAGGAC', aa: 'Met-Thr-Thr-Ala-Ser-Thr-Ser-Gln' },
+    G6PD:    { seq: 'ATGGCAGAGCAGGTGGCCCTGAGCCGGACCCAGGTGTGCGGGATCCTG', aa: 'Met-Ala-Glu-Gln-Val-Ala-Leu-Ser' },
+    MT_CO1:  { seq: 'ATGTTCGCCGACCGTTGACTATTCTCTACAAACCACAAAGACATTGGA', aa: 'Met-Phe-Ala-Asp-Arg-Trp-Leu-Phe' },
+    MT_ATP6: { seq: 'ATGAACGAAAATCTGTTCGCTTCATTCATTGCCCCCACAATCCTAGGC', aa: 'Met-Asn-Glu-Asn-Leu-Phe-Ala-Ser' }
   };
 
   const COMPLEMENT_BASE = { A: 'T', T: 'A', G: 'C', C: 'G' };
@@ -2265,9 +2480,205 @@ export function createGeneticProfileEngine() {
     });
     ctx.textAlign = 'right';
     ctx.fillStyle = '#94a3b8';
-    const cnvStr = !locus ? '2×' : (locus.chr === 'MT' ? `${locus.cnv.toLocaleString()} copies` : `${locus.cnv}×`);
-    ctx.fillText(`CNV ${cnvStr} · Expr ${locus ? locus.activityPct : 50}%`, W - 12, legY);
+    const cnvStr = !locus ? '2×' : (locus.chr === 'mtDNA' ? `${locus.cnv.toLocaleString()} copies` : `${locus.cnv}×`);
+    const pertTag = locus && locus.perturbation ? (locus.perturbation > 0 ? ` · +${locus.perturbation}%` : ` · ${locus.perturbation}%`) : '';
+    ctx.fillText(`CNV ${cnvStr} · Expr ${locus ? locus.activityPct : 50}%${pertTag}`, W - 12, legY);
     ctx.restore();
+  }
+
+  // =========================================================================
+  // LIVE ANIMATED GENE -> CELL FUNCTION -> LIVING ORGAN CASCADE VISUALIZER
+  // =========================================================================
+  let cascadeHitRegions = [];
+
+  function renderGeneCellOrganCascadeCanvas(canvas, res, tSec) {
+    if (!canvas || !res || !res.cascade) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const W = canvas.width;
+    const H = canvas.height;
+    cascadeHitRegions = [];
+
+    // Background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#060a13');
+    bg.addColorStop(0.5, '#091121');
+    bg.addColorStop(1, '#060a13');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Column headers
+    ctx.font = '800 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText('1. GENETIC LOCI (CLICK)', 10, 7);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('2. CELL FUNCTIONS (→ CELL)', W * 0.50, 7);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('3. ORGANS (→ ATLAS)', W - 10, 7);
+
+    const byId = {};
+    res.loci.forEach(l => { byId[l.id] = l; });
+
+    // 7 representative high-impact loci (always includes currently selected locus if not in base 7!)
+    const baseGeneIds = ['TP53', 'MT_ATP6', 'PRKAA2', 'COL3A1', 'GJA1', 'MBP', 'CYP3A4'];
+    const selId = res.activeLocus ? res.activeLocus.id : 'TP53';
+    if (selId && !baseGeneIds.includes(selId)) baseGeneIds[6] = selId;
+    const geneNodes = baseGeneIds.map((gid, i) => {
+      const loc = byId[gid] || res.loci[0];
+      return {
+        kind: 'gene', id: loc.id, label: loc.symbol, band: loc.band,
+        score: loc.activityPct, pert: loc.perturbation || 0,
+        color: loc.channelSpec.color,
+        x: 10, y: 24 + i * 27, w: 144, h: 22
+      };
+    });
+
+    const cellKeys = ['proofreading', 'atp_mito', 'ampk_gate', 'collagen_er', 'vmem_gap', 'quantum_piezo'];
+    const cellNodes = cellKeys.map((ck, i) => {
+      const cf = res.cascade.cellFunctions[ck];
+      return {
+        kind: 'cell', id: cf.id, cellPart: cf.cellPart, label: cf.short, metric: cf.metric,
+        score: cf.score, genes: cf.genes, color: cf.color, locked: Boolean(cf.locked),
+        x: 224, y: 26 + i * 31, w: 170, h: 25
+      };
+    });
+
+    const organKeys = ['brain', 'heart', 'brownfat', 'liver', 'skin', 'marrow', 'spleen'];
+    const organNodes = organKeys.map((ok, i) => {
+      const org = res.cascade.organs[ok];
+      return {
+        kind: 'organ', id: org.id, organKey: org.organKey, label: org.short, metric: org.metric,
+        score: org.score, cellDrivers: org.cellDrivers, genes: org.genes, color: org.color,
+        x: W - 166, y: 24 + i * 27, w: 156, h: 22
+      };
+    });
+
+    const drawFlowLink = (x1, y1, x2, y2, col, strength, activeGlow, idx) => {
+      const cx1 = x1 + (x2 - x1) * 0.45;
+      const cx2 = x2 - (x2 - x1) * 0.45;
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = activeGlow ? (0.45 + 0.45 * strength) : (0.14 + 0.30 * strength);
+      ctx.lineWidth = activeGlow ? (1.6 + strength * 1.6) : (0.9 + strength * 0.9);
+      if (activeGlow) {
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 7;
+      }
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.bezierCurveTo(cx1, y1, cx2, y2, x2, y2);
+      ctx.stroke();
+
+      // Animated traveling signal photon along the cubic Bezier
+      if (strength > 0.25) {
+        const u = (tSec * (0.35 + strength * 0.55) + idx * 0.19) % 1;
+        const inv = 1 - u;
+        const px = inv * inv * inv * x1 + 3 * inv * inv * u * cx1 + 3 * inv * u * u * cx2 + u * u * u * x2;
+        const py = inv * inv * inv * y1 + 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u * y2;
+        ctx.globalAlpha = activeGlow ? 0.96 : 0.65;
+        ctx.fillStyle = activeGlow ? '#ffffff' : col;
+        ctx.beginPath();
+        ctx.arc(px, py, activeGlow ? 2.5 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    // Draw Gene -> Cell Function causal links
+    let linkIdx = 0;
+    geneNodes.forEach(gn => {
+      const isSelGene = gn.id === selId || Math.abs(gn.pert) > 0;
+      cellNodes.forEach(cn => {
+        if (cn.genes.includes(gn.id) || (gn.id === 'MBP' && cn.id === 'vmem_gap') || (gn.id === 'CYP3A4' && cn.id === 'ampk_gate')) {
+          const str = clamp(gn.score / 100, 0.12, 1);
+          const col = gn.pert < 0 ? '#60a5fa' : (gn.pert > 0 ? '#fbbf24' : gn.color);
+          drawFlowLink(gn.x + gn.w, gn.y + gn.h * 0.5, cn.x, cn.y + cn.h * 0.5, col, str, isSelGene, linkIdx++);
+        }
+      });
+    });
+
+    // Draw Cell Function -> Organ causal links
+    cellNodes.forEach(cn => {
+      organNodes.forEach(on => {
+        if (on.cellDrivers.includes(cn.id)) {
+          const isBoosted = on.genes.some(gid => (res.geneOverrides && res.geneOverrides[gid])) || on.genes.includes(selId);
+          const str = clamp((cn.score + on.score) / 200, 0.15, 1);
+          drawFlowLink(cn.x + cn.w, cn.y + cn.h * 0.5, on.x, on.y + on.h * 0.5, on.color, str, isBoosted, linkIdx++);
+        }
+      });
+    });
+
+    // Helper to draw sleek glassmorphic node cards with live fill meter
+    const drawNodeCard = (n, rightText, highlight) => {
+      ctx.save();
+      ctx.fillStyle = highlight ? 'rgba(18, 30, 52, 0.96)' : 'rgba(10, 16, 28, 0.92)';
+      ctx.strokeStyle = highlight ? n.color : 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = highlight ? 1.6 : 1;
+      if (highlight) {
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = 8;
+      }
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(n.x, n.y, n.w, n.h, 5) : ctx.rect(n.x, n.y, n.w, n.h);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Internal live score progress bar at bottom of card
+      const barW = Math.max(3, (n.w - 6) * clamp(n.score / 100, 0.05, 1));
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(n.x + 3, n.y + n.h - 4, n.w - 6, 2.5);
+      ctx.fillStyle = n.color;
+      ctx.fillRect(n.x + 3, n.y + n.h - 4, barW, 2.5);
+
+      // Title + Right Live Stat
+      ctx.font = '800 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillText(n.label, n.x + 6, n.y + n.h * 0.44);
+
+      ctx.textAlign = 'right';
+      ctx.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillStyle = n.color;
+      ctx.fillText(rightText, n.x + n.w - 5, n.y + n.h * 0.44);
+      ctx.restore();
+
+      cascadeHitRegions.push(n);
+    };
+
+    geneNodes.forEach(gn => {
+      const pertTag = gn.pert > 0 ? `+${gn.pert}%` : (gn.pert < 0 ? `${gn.pert}%` : `${gn.score}%`);
+      const isHi = gn.id === selId || gn.pert !== 0;
+      drawNodeCard(gn, pertTag, isHi);
+    });
+
+    cellNodes.forEach(cn => {
+      const isHi = cn.genes.includes(selId) || cn.genes.some(gid => res.geneOverrides && res.geneOverrides[gid]);
+      drawNodeCard(cn, `${cn.score}% · ${cn.locked ? 'LOCK' : 'ON'}`, isHi);
+    });
+
+    organNodes.forEach(on => {
+      const isHi = on.genes.includes(selId) || on.genes.some(gid => res.geneOverrides && res.geneOverrides[gid]);
+      drawNodeCard(on, `${on.score}% · ${on.metric.split(' ')[0]}`, isHi);
+    });
+  }
+
+  function hitTestCascadeCanvas(canvas, clientX, clientY) {
+    if (!canvas || !cascadeHitRegions.length) return null;
+    const rect = canvas.getBoundingClientRect();
+    const x = (clientX - rect.left) * (canvas.width / rect.width);
+    const y = (clientY - rect.top) * (canvas.height / rect.height);
+    for (let i = cascadeHitRegions.length - 1; i >= 0; i--) {
+      const r = cascadeHitRegions[i];
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r;
+    }
+    return null;
   }
 
   rebuildTrajectoryAndChronicle();
@@ -2289,6 +2700,9 @@ export function createGeneticProfileEngine() {
     selectChromosome,
     selectLocus,
     setFilterChannel,
+    setLocusPerturbation,
+    applyGeneticScenario,
+    resetPerturbations,
     restoreFromShareState,
     evaluateProfile,
     getSimulationModifiers,
@@ -2296,11 +2710,13 @@ export function createGeneticProfileEngine() {
     get3DGenomePayload,
     getLocusGeneticMotif,
     renderLiveHelixVFX,
+    renderGeneCellOrganCascadeCanvas,
+    hitTestCascadeCanvas,
     renderKaryogramCanvas,
     renderEvolutionTimelineCanvas,
     hitTestKaryogram,
     exportGeneticProfilePNG,
     exportGeneticProfileJSON,
-    getState: () => ({ ...state, activePresetId, selectedChr, selectedLocusId, filterChannel })
+    getState: () => ({ ...state, activePresetId, selectedChr, selectedLocusId, filterChannel, activeScenarioId, geneOverrides: { ...geneOverrides } })
   };
 }

@@ -242,6 +242,39 @@
       display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
     }
     .lgp-action-row .layer-btn { flex: 1 1 auto; text-align: center; padding: 4px 7px; font-size: 10px; }
+    .lgp-perturb-card {
+      padding: 6px 8px; border-radius: 8px; background: rgba(11, 17, 29, 0.94);
+      border: 1px solid rgba(125, 211, 252, 0.22); display: flex; flex-direction: column; gap: 5px;
+    }
+    .lgp-perturb-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    }
+    .lgp-perturb-lbl {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px; font-weight: 800; color: #fbbf24; margin-right: auto;
+    }
+    .lgp-mini-btn {
+      font-size: 9.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--surface-2); color: var(--muted);
+      cursor: pointer; transition: all 140ms;
+    }
+    .lgp-mini-btn:hover { color: var(--text); border-color: rgba(125, 211, 252, 0.45); }
+    .lgp-mini-btn[aria-pressed="true"] {
+      color: #f0f9ff; border-color: #38bdf8; background: rgba(14, 116, 144, 0.45);
+    }
+    .lgp-mini-btn[data-pert="-50"][aria-pressed="true"] { border-color: #60a5fa; background: rgba(37, 99, 235, 0.35); color: #bfdbfe; }
+    .lgp-mini-btn[data-pert="75"][aria-pressed="true"] { border-color: #fbbf24; background: rgba(217, 119, 6, 0.35); color: #fef3c7; }
+    .lgp-cascade-wrap {
+      border-radius: 9px; overflow: hidden; border: 1px solid rgba(52, 211, 153, 0.28);
+      background: #060a13;
+    }
+    .lgp-cascade-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; background: rgba(10, 17, 30, 0.96);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; font-weight: 800;
+      color: #6ee7b7;
+    }
 
     /* Anatomical System Layer Toggles */
     .layer-bar {
@@ -1430,6 +1463,7 @@
         <button type="button" class="layer-btn" data-cstate="stall" aria-pressed="false">AMPK Cold Stall</button>
         <button type="button" class="layer-btn" data-cstate="proofread" aria-pressed="false">TP53 / Pol δ·ε Sweep</button>
         <button type="button" class="layer-btn" data-cstate="ucp1" aria-pressed="false">UCP1 Thermogenesis</button>
+        <button type="button" class="layer-btn" id="btn-cell-to-genome" style="color:#7dd3fc;">🧬 Mutate Genes →</button>
       </div>
 
       <!-- Bio-Energetic Genetic Simulation Quick Bar (Genetic Mode) -->
@@ -1828,7 +1862,39 @@
             </div>
           </div>
 
-          <!-- 2. Live Dual-Source Energy Split (98–99% Food ATP vs 1–2% Astral Core) -->
+          <!-- 2. Interactive Gene Mutation / Perturbation Lab (Edit Genes -> Watch Cells & Organs Respond!) -->
+          <div class="lgp-perturb-card" id="lgp-perturb-card">
+            <div class="lgp-perturb-row" role="group" aria-label="Edit Active Gene Expression">
+              <span class="lgp-perturb-lbl" id="lgp-edit-lbl">Edit TP53:</span>
+              <button type="button" class="lgp-mini-btn lgp-pert-btn" data-pert="-50" aria-pressed="false">−50% Silence</button>
+              <button type="button" class="lgp-mini-btn lgp-pert-btn" data-pert="0" aria-pressed="true">Native</button>
+              <button type="button" class="lgp-mini-btn lgp-pert-btn" data-pert="35" aria-pressed="false">+35% Boost</button>
+              <button type="button" class="lgp-mini-btn lgp-pert-btn" data-pert="75" aria-pressed="false">+75% Amplify</button>
+            </div>
+            <div class="lgp-perturb-row" role="group" aria-label="One-Click Genetic Change Scenarios">
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="native" aria-pressed="true">↺ Native</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="scarless_surge" aria-pressed="false" style="color:#6ee7b7;">🩹 Scarless</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="mito_overdrive" aria-pressed="false" style="color:#fcd34d;">🔥 Mito/UCP1</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="neuro_myelin" aria-pressed="false" style="color:#d8b4fe;">🧠 Myelin</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="toxic_shield" aria-pressed="false" style="color:#5eead4;">🛡️ Detox/TP53</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="ampk_lockdown" aria-pressed="false" style="color:#93c5fd;">❄️ AMPK Lock</button>
+              <button type="button" class="lgp-mini-btn lgp-scen-btn" data-gscen="quantum_lattice" aria-pressed="false" style="color:#7dd3fc;">✨ Quantum</button>
+            </div>
+          </div>
+
+          <!-- 3. Live Animated Gene -> Cell Function -> Organ Cascade (Click any Node to Jump!) -->
+          <div class="lgp-cascade-wrap">
+            <div class="lgp-cascade-head">
+              <span id="lgp-cascade-title">🧬 GENE → CELL FUNCTION → ORGAN CASCADE</span>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-cell" style="color:#fbbf24;padding:2px 6px;">🔬 In Cell →</button>
+                <button type="button" class="lgp-mini-btn" id="btn-lgp-goto-organs" style="color:#34d399;padding:2px 6px;">🫀 In Organs →</button>
+              </div>
+            </div>
+            <canvas id="left-gp-cascade" width="620" height="218" style="width:100%;height:auto;cursor:pointer;display:block;" role="img" aria-label="Live animated causal network linking Sarah Brennan's genetic loci to 6 cell functions and 7 living organs. Click any gene to inspect on helix, any cell function to open the Cell view, or any organ to open the 2D Organ Atlas."></canvas>
+          </div>
+
+          <!-- 4. Live Dual-Source Energy Split (98–99% Food ATP vs 1–2% Astral Core) -->
           <div class="lgp-energy-card">
             <div class="lgp-energy-labels">
               <span id="lgp-food-lbl" style="color:#fbbf24;">🍖 Food ATP: 98.4% (90W)</span>
@@ -1840,7 +1906,7 @@
             </div>
           </div>
 
-          <!-- 3. Live 4-Metric Bio-Energetic Genome Telemetry Chips -->
+          <!-- 5. Live 4-Metric Bio-Energetic Genome Telemetry Chips -->
           <div class="lgp-stats-grid">
             <div class="lgp-stat-chip">
               <div class="lgp-stat-k">Repair</div>
@@ -1848,22 +1914,22 @@
             </div>
             <div class="lgp-stat-chip">
               <div class="lgp-stat-k">mtDNA</div>
-              <div class="lgp-stat-v" id="lgp-stat-mt" style="color:#fbbf24;">1.35×</div>
+              <div class="lgp-stat-v" id="lgp-stat-mt" style="color:#fbbf24;">82%</div>
             </div>
             <div class="lgp-stat-chip">
               <div class="lgp-stat-k">Fidelity</div>
-              <div class="lgp-stat-v" id="lgp-stat-tp53" style="color:#c4a8ff;">1.50×</div>
+              <div class="lgp-stat-v" id="lgp-stat-tp53" style="color:#c4a8ff;">94%</div>
             </div>
             <div class="lgp-stat-chip">
               <div class="lgp-stat-k">Magic κ</div>
-              <div class="lgp-stat-v" id="lgp-stat-kappa" style="color:#38bdf8;">0.00</div>
+              <div class="lgp-stat-v" id="lgp-stat-kappa" style="color:#38bdf8;">INERT</div>
             </div>
           </div>
 
-          <!-- 4. Interactive 46,XX + 16.57 kb mtDNA Karyogram (Click any Chr to focus the Helix!) -->
+          <!-- 6. Interactive 46,XX + 16.57 kb mtDNA Karyogram (Click any Chr to focus the Helix!) -->
           <canvas id="left-gp-karyogram" width="620" height="248" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(56,189,248,0.28);background:#060a11;cursor:pointer;display:block;" role="img" aria-label="Interactive 46,XX karyotype and circular mitochondrial DNA map of Sarah Brennan. Click any chromosome or mtDNA to inspect its genetic code on the live helix."></canvas>
 
-          <!-- 5. Deep-Time 4-Channel DNA / Bio-Energy / Magic Trajectory -->
+          <!-- 7. Deep-Time 4-Channel DNA / Bio-Energy / Magic Trajectory -->
           <canvas id="left-gp-timeline" width="620" height="160" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(196,168,255,0.24);background:#060a11;display:block;" role="img" aria-label="Deep-time genomic evolution trajectory from Day 0 to Year 1000 across somatic repair, mitochondrial density, neural myelin, and magic coupling."></canvas>
 
           <!-- 6. Quick Interactive Magic Gate, Compiler & VFX Sweep Controls -->
@@ -4094,43 +4160,59 @@
       });
     });
 
+    function getLiveGeneticCascade() {
+      if (typeof geneticProfile === 'undefined' || !geneticProfile || typeof collectGeneticLiveInputs !== 'function') return null;
+      return geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+    }
+
     function inspectCellPart(part) {
       activeCellPart = part;
-      const isStall = cellState === 'stall' || (typeof evo !== 'undefined' && evo.kcalBank < 400);
-      const hasTp53 = typeof evo !== 'undefined' && evo.evolved.has('tp53_vault');
-      const hasUcp = typeof evo !== 'undefined' && evo.evolved.has('ucp1_bat');
+      const gp = getLiveGeneticCascade();
+      const cf = gp && gp.cascade ? gp.cascade.cellFunctions : null;
+      const byId = {};
+      if (gp) gp.loci.forEach(l => { byId[l.id] = l; });
+      const geneListStr = (ids) => ids.map(id => {
+        const l = byId[id];
+        if (!l) return id;
+        const p = l.perturbation ? (l.perturbation > 0 ? `+${l.perturbation}%` : `${l.perturbation}%`) : `${l.activityPct}%`;
+        return `${l.symbol}(${p})`;
+      }).join(', ');
+
+      const isStall = cellState === 'stall' || (cf && cf.ampk_gate.locked) || (typeof evo !== 'undefined' && evo.kcalBank < 400);
+      const hasTp53 = (cf && cf.proofreading.score >= 70) || (typeof evo !== 'undefined' && evo.evolved.has('tp53_vault'));
+      const hasUcp = (cf && cf.atp_mito.ucpHeatActive) || (typeof evo !== 'undefined' && evo.evolved.has('ucp1_bat'));
       const map = {
         nucleus:  {
           title: 'Nucleus — Multi-TP53 & Pol δ/ε Proofreading Triad',
-          stat: hasTp53 ? 'Error: 10⁻¹¹/bp · 0.0045% 100-yr Risk' : 'Proofreading Active · Epigenetic γ → 1',
-          text: 'Replicates somatic DNA at 3.5× baseline speed without cancer by pairing high-fidelity Polymerase δ/ε proofreading with redundant TP53 apoptosis checkpoints and telomerase length capping—preventing neoplastic drift across decades.'
+          stat: cf ? `${cf.proofreading.metric} · ${cf.proofreading.status} (${cf.proofreading.score}%)` : (hasTp53 ? 'Error: 10⁻¹¹/bp · 0.0045% 100-yr Risk' : 'Proofreading Active · Epigenetic γ → 1'),
+          text: `Replicates somatic DNA at 3.5× baseline speed without cancer via redundant TP53 apoptosis checkpoints and telomerase capping. 🧬 Live Genes: ${cf ? geneListStr(cf.proofreading.genes) : 'TP53, TERT, PINK1'}.`
         },
         mito:     {
           title: 'Mitochondria — Oxidative Phosphorylation & UCP1',
-          stat: (cellState === 'ucp1' || hasUcp) ? '98–99% Food ATP · UCP1 Uncoupling Active' : '98–99% Food ATP (~40% Thermal Eff.)',
-          text: 'Generates 98–99% of Sarah’s cellular ATP strictly from real dietary glucose, fats, and O₂. Because ~60% of oxidation releases heat, heavy tissue repair makes her skin radiate warmth ("bake brick"); UCP1 uncouples protons deliberately in freezing rain.'
+          stat: cf ? `${cf.atp_mito.metric} · ${cf.atp_mito.status} (${cf.atp_mito.score}%)` : ((cellState === 'ucp1' || hasUcp) ? '98–99% Food ATP · UCP1 Uncoupling Active' : '98–99% Food ATP (~40% Thermal Eff.)'),
+          text: `Generates 98–99% of cellular ATP strictly from real food glucose, fats, and O₂; UCP1 uncouples protons for non-shivering warmth. 🧬 Live Genes: ${cf ? geneListStr(cf.atp_mito.genes) : 'MT-CO1, MT-ATP6, UCP1, PINK1'}.`
         },
         ampk:     {
           title: 'AMPK ↔ mTORC1 Metabolic Master Gate',
-          stat: isStall ? 'AMPK LOCKED · 0% MITOSIS (STALL)' : 'mTORC1 OPEN · ANABOLIC REBUILD',
-          text: isStall
-            ? 'Low glycogen (<400 kcal) or cold vasoconstriction spikes intracellular AMP:ATP, flipping AMPK ON and slamming mTORC1 shut—physically halting cell division overnight until real food and warmth return.'
-            : 'Adequate liver glycogen and dietary amino acids suppress AMPK and activate mTORC1, opening ribosomal protein translation and blastema-like scarless wound proliferation.'
+          stat: cf ? `${cf.ampk_gate.metric} · ${cf.ampk_gate.status}` : (isStall ? 'AMPK LOCKED · 0% MITOSIS (STALL)' : 'mTORC1 OPEN · ANABOLIC REBUILD'),
+          text: (isStall
+            ? 'AMPK (PRKAA2) is locked ON—slamming mTORC1 shut and halting mitosis cleanly to conserve structural mass until food/warmth return.'
+            : 'Adequate glycogen & amino acids suppress AMPK and open mTORC1, driving ribosomal protein synthesis and scarless blastema repair.') + ` 🧬 Live Genes: ${cf ? geneListStr(cf.ampk_gate.genes) : 'PRKAA2, MT-ATP6'}.`
         },
         ribosome: {
           title: 'Rough ER & Ribosomes — Collagen III → I Assembly',
-          stat: isStall ? 'Paused (Amino / AMPK Clamp)' : 'Synthesizing Elastic Collagen III → I',
-          text: 'Assembles structural skin, tendon, and myelin proteins strictly atom-for-atom from ingested glycine, proline, essential amino acids, and Vitamin C (prolyl hydroxylase cofactor)—zero matter created from thin air.'
+          stat: cf ? `${cf.collagen_er.metric} · ${cf.collagen_er.status} (${cf.collagen_er.score}%)` : (isStall ? 'Paused (Amino / AMPK Clamp)' : 'Synthesizing Elastic Collagen III → I'),
+          text: `Assembles structural skin, tendon, bone matrix, and myelin proteins atom-for-atom from real ingested amino acids & Vitamin C. 🧬 Live Genes: ${cf ? geneListStr(cf.collagen_er.genes) : 'COL3A1, SPP1, RUNX2'}.`
         },
         vmem:     {
-          title: 'Plasma Membrane — Vmem Bioelectric Ion Channels',
-          stat: isStall ? 'Vmem: -72 mV (Quiescent)' : 'Vmem: -44 mV (Proliferative Pattern)',
-          text: 'Voltage-gated K⁺/Na⁺/H⁺ channels hold the exact morphogenetic bioelectric field that tells migrating keratinocytes and fibroblasts where to stop—rebuilding smooth fingerprints and seamless skin instead of raised scar plugs.'
+          title: 'Plasma Membrane — Vmem Bioelectric & Cx43 Gap Junctions',
+          stat: cf ? `${cf.vmem_gap.metric} · ${cf.vmem_gap.status} (${cf.vmem_gap.score}%)` : (isStall ? 'Vmem: -72 mV (Quiescent)' : 'Vmem: -44 mV (Proliferative Pattern)'),
+          text: `Connexin-43 (GJA1) gap junctions and Na⁺/K⁺ ion channels hold the morphogenetic bioelectric pattern that guides scarless dermal and neural rebuilding. 🧬 Live Genes: ${cf ? geneListStr(cf.vmem_gap.genes) : 'GJA1, SCN4A, CHRNA7'}.`
         },
         pilot:    {
-          title: '1–2% Bio-Energetic Pilot Light (Non-Arcane)',
-          stat: '1.5 W (1.4% BMR) · 0% Mass · 0.000 INERT',
-          text: 'Strictly capped at 1–2% of daily energy (~1.0–2.0 W, ~1.44 ng/d adiabatic waste E=mc², ZERO mass). Funds continuous DNA proofreading and Vmem coherence without producing any Eberron arcane crystal or brass-rod signature.'
+          title: '1–2% Bio-Energetic Pilot & Quantum Magnetite Lattice',
+          stat: cf ? `${cf.quantum_piezo.metric} · ${cf.quantum_piezo.status} (${gp ? gp.pilotPct : 1.5}%)` : '1.5 W (1.4% BMR) · 0% Mass · 0.000 INERT',
+          text: `Strictly capped at 1–2% of daily energy (0% mass) to power DNA proofreading & Vmem coherence; upregulating CRY1/FTH1 nucleates intracellular magnetite/piezo nodes. 🧬 Live Genes: ${cf ? geneListStr(cf.quantum_piezo.genes) : 'CRY1, FTH1'}.`
         }
       };
       const d = map[part] || map.nucleus;
@@ -4142,77 +4224,148 @@
     function renderCellSVG() {
       const svg = el('svg-cell');
       if (!svg) return;
-      const isStall = cellState === 'stall' || (typeof evo !== 'undefined' && evo.kcalBank < 400);
-      const isUcp = cellState === 'ucp1' || (typeof evo !== 'undefined' && evo.evolved.has('ucp1_bat'));
-      const isProof = cellState === 'proofread' || (typeof evo !== 'undefined' && evo.evolved.has('tp53_vault'));
-      const memCol = isStall ? '#74b3f0' : '#4cc4ab';
-      const mitoCol = isUcp ? '#e2b15b' : (isStall ? '#5b728e' : '#e05a52');
+      const gp = getLiveGeneticCascade();
+      const cf = gp && gp.cascade ? gp.cascade.cellFunctions : null;
+      const isStall = cellState === 'stall' || (cf && cf.ampk_gate.locked) || (typeof evo !== 'undefined' && evo.kcalBank < 400);
+      const isUcp = cellState === 'ucp1' || (cf && cf.atp_mito.ucpHeatActive) || (typeof evo !== 'undefined' && evo.evolved.has('ucp1_bat'));
+      const isProof = cellState === 'proofread' || (cf && cf.proofreading.score >= 70) || (typeof evo !== 'undefined' && evo.evolved.has('tp53_vault'));
+      const memCol = isStall ? '#74b3f0' : (cf && cf.vmem_gap.score >= 75 ? '#34d399' : '#4cc4ab');
+      const mitoCol = isUcp ? '#fbbf24' : (isStall ? '#5b728e' : '#e05a52');
       const gateCol = isStall ? '#74b3f0' : '#4cc4ab';
       const sel = (id, col) => activeCellPart === id ? '#ffffff' : col;
 
+      // Dynamic organelle counts directly driven by live genetic state!
+      const vmemMv = cf ? cf.vmem_gap.vmemMv : (isStall ? -72 : -44);
+      const channelCount = cf ? cf.vmem_gap.channels : 4;
+      const ringCount = cf ? cf.proofreading.rings : (isProof ? 3 : 1);
+      const tp53Cnv = cf ? cf.proofreading.cnv : 2;
+      const mitoCount = cf ? cf.atp_mito.mitoCount : 2;
+      const collagenScore = cf ? cf.collagen_er.score : 55;
+      const piezoCrystals = cf ? cf.quantum_piezo.crystals : 0;
+      const pilotW = gp ? gp.pilotW : 1.5;
+      const overridesCount = gp && gp.cascade ? gp.cascade.activeOverridesCount : 0;
+
+      // 1. Dynamic perimeter Vmem / Connexin-43 Gap Junction channels (4..10 ports)
+      let ionChannelsSvg = '';
+      for (let i = 0; i < channelCount; i++) {
+        const ang = (i / channelCount) * Math.PI * 2 - Math.PI / 2;
+        const ix = (210 + Math.cos(ang) * 184).toFixed(1);
+        const iy = (170 + Math.sin(ang) * 142).toFixed(1);
+        ionChannelsSvg += `<rect x="${(ix - 5.5).toFixed(1)}" y="${(iy - 5.5).toFixed(1)}" width="11" height="11" rx="3" fill="${memCol}" stroke="#060b14" stroke-width="1"/>`;
+      }
+
+      // 2. Dynamic concentric Multi-TP53 nuclear proofreading rings (1..5 rings)
+      let tp53RingsSvg = '';
+      for (let r = 0; r < ringCount; r++) {
+        const rad = 58 + r * 5.2;
+        const col = r % 2 === 0 ? '#4cc4ab' : '#c4a8ff';
+        const op = (0.35 + (r === ringCount - 1 ? 0.5 : 0.25)).toFixed(2);
+        tp53RingsSvg += `<circle cx="205" cy="164" r="${rad.toFixed(1)}" fill="none" stroke="${isProof || ringCount >= 3 ? col : 'rgba(196,168,255,0.45)'}" stroke-width="${r === 0 ? 2 : 1.3}" stroke-dasharray="${5 + r * 2},${4 + r}" opacity="${op}" class="tp53-ring"/>`;
+      }
+
+      // 3. Dynamic mitochondria population (2..6 organelles responding to MT-CO1 / MT-ATP6 / UCP1!)
+      const mitoSlots = [
+        { x: 104, y: 120, rot: -22, rx: 34, ry: 17 },
+        { x: 112, y: 236, rot: 18,  rx: 32, ry: 16 },
+        { x: 76,  y: 178, rot: -6,  rx: 27, ry: 13 },
+        { x: 158, y: 274, rot: 10,  rx: 26, ry: 13 },
+        { x: 146, y: 74,  rot: -14, rx: 26, ry: 13 },
+        { x: 224, y: 280, rot: 4,   rx: 24, ry: 12 }
+      ];
+      let mitoSvg = '';
+      for (let m = 0; m < mitoCount; m++) {
+        const s = mitoSlots[m];
+        const fill = isUcp ? 'rgba(251,191,36,0.28)' : 'rgba(224,90,82,0.22)';
+        mitoSvg += `
+          <g transform="rotate(${s.rot} ${s.x} ${s.y})">
+            ${isUcp ? `<ellipse cx="${s.x}" cy="${s.y}" rx="${s.rx + 5}" ry="${s.ry + 5}" fill="rgba(251,191,36,0.12)" class="evo-aura"/>` : ''}
+            <ellipse cx="${s.x}" cy="${s.y}" rx="${s.rx}" ry="${s.ry}" fill="${fill}" stroke="${sel('mito', mitoCol)}" stroke-width="${m < 2 ? 2 : 1.5}"/>
+            <path d="M${s.x - s.rx + 7},${s.y + 4} Q${s.x - 8},${s.y - 7} ${s.x},${s.y} Q${s.x + 8},${s.y + 7} ${s.x + s.rx - 7},${s.y - 4}" fill="none" stroke="${mitoCol}" stroke-width="1.4"/>
+          </g>`;
+      }
+
+      // 4. Dynamic Rough ER Ribosome & Collagen III->I Fiber Export density
+      const riboCount = Math.max(4, Math.min(9, Math.round(3 + (collagenScore / 100) * 6)));
+      let riboDots = '';
+      for (let r = 0; r < riboCount; r++) {
+        const rx = 282 + r * 8.2;
+        const ry = 175 + Math.sin(r * 1.1) * 5.5;
+        riboDots += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="${collagenScore >= 75 ? 3.2 : 2.5}" fill="#e2b15b"/>`;
+      }
+      const collagenStreamSvg = !isStall && collagenScore >= 62
+        ? `<path d="M352,182 Q368,176 382,170" stroke="#fbbf24" stroke-width="${collagenScore >= 80 ? 2.6 : 1.7}" stroke-dasharray="5,4" class="nerve-flow"/>`
+        : '';
+
+      // 5. Dynamic Intracellular Quantum Magnetite / Piezo-Collagen Nodes (CRY1 / FTH1!)
+      const crystalCoords = [
+        [264, 232], [336, 230], [260, 276], [342, 276], [242, 114], [174, 240]
+      ];
+      let crystalSvg = '';
+      for (let c = 0; c < piezoCrystals; c++) {
+        const [cx, cy] = crystalCoords[c];
+        crystalSvg += `<polygon points="${cx},${cy - 6} ${cx + 5},${cy - 2} ${cx + 5},${cy + 3} ${cx},${cy + 6} ${cx - 5},${cy + 3} ${cx - 5},${cy - 2}" fill="rgba(56,189,248,0.45)" stroke="#7dd3fc" stroke-width="1.2" class="evo-aura"/>`;
+      }
+
       svg.innerHTML = `
-        <!-- Outer Phospholipid Bilayer Membrane + Vmem Ion Channels -->
+        <!-- Live Genetic Feed Badge -->
+        <g pointer-events="none">
+          <rect x="8" y="6" width="142" height="16" rx="4" fill="rgba(8,14,24,0.86)" stroke="${overridesCount > 0 ? '#fbbf24' : 'rgba(56,189,248,0.35)'}" stroke-width="1"/>
+          <text x="14" y="17" fill="${overridesCount > 0 ? '#fbbf24' : '#7dd3fc'}" font-size="7.5" font-weight="800" font-family="ui-monospace,monospace">${overridesCount > 0 ? `🧬 ${overridesCount} GENES MODIFIED` : `🧬 46,XX + mtDNA LIVE`}</text>
+        </g>
+
+        <!-- Outer Phospholipid Bilayer Membrane + Dynamic Vmem / Cx43 Ion Channels -->
         <g class="cell-part" data-cpart="vmem" tabindex="0" role="button" aria-label="Plasma Membrane and Vmem Ion Channels">
           <ellipse cx="210" cy="170" rx="184" ry="142" fill="rgba(16,24,36,0.88)" stroke="${sel('vmem', memCol)}" stroke-width="3" stroke-dasharray="10,4"/>
           <ellipse cx="210" cy="170" rx="176" ry="134" fill="none" stroke="rgba(76,196,171,0.22)" stroke-width="1.2"/>
-          <!-- Ion Channels around perimeter -->
-          <rect x="204" y="23" width="12" height="12" rx="3" fill="${memCol}"/>
-          <rect x="204" y="305" width="12" height="12" rx="3" fill="${memCol}"/>
-          <rect x="22" y="164" width="12" height="12" rx="3" fill="${memCol}"/>
-          <rect x="386" y="164" width="12" height="12" rx="3" fill="${memCol}"/>
-          <text x="210" y="16" text-anchor="middle" fill="${memCol}" font-size="8.5" font-weight="800" font-family="ui-monospace,monospace">Vmem: ${isStall ? '-72 mV (QUIET)' : '-44 mV (SCARLESS MORPHOGENESIS)'}</text>
+          ${ionChannelsSvg}
+          <text x="210" y="330" text-anchor="middle" fill="${memCol}" font-size="8.2" font-weight="800" font-family="ui-monospace,monospace">Vmem: ${vmemMv} mV · ${channelCount} Cx43/Ion Channels (${isStall ? 'QUIET' : 'MORPHOGENETIC'})</text>
         </g>
 
-        <!-- Central Nucleus + Multi-TP53 Proofreading Ring -->
+        <!-- Central Nucleus + Dynamic Multi-TP53 Proofreading Rings -->
         <g class="cell-part" data-cpart="nucleus" tabindex="0" role="button" aria-label="Nucleus and Multi-TP53 Triad">
-          <circle cx="205" cy="164" r="56" fill="rgba(196,168,255,0.16)" stroke="${sel('nucleus', '#c4a8ff')}" stroke-width="2"/>
-          <circle cx="205" cy="164" r="64" fill="none" stroke="${isProof ? '#4cc4ab' : 'rgba(196,168,255,0.45)'}" stroke-width="${isProof ? 2.2 : 1.3}" stroke-dasharray="6,6" class="tp53-ring"/>
-          <!-- Stylized DNA double-helix chromatin inside nucleus -->
-          <path d="M174,154 Q190,136 205,154 T236,154 M174,174 Q190,192 205,174 T236,174" fill="none" stroke="#c4a8ff" stroke-width="2" opacity="0.34"/>
-          <text x="205" y="162" text-anchor="middle" fill="#f4f1ea" font-size="9" font-weight="800">NUCLEUS</text>
-          <text x="205" y="174" text-anchor="middle" fill="${isProof ? '#4cc4ab' : '#c4a8ff'}" font-size="7.5" font-weight="700">${isProof ? 'Multi-TP53 Triad' : 'Pol δ/ε Active'}</text>
+          <circle cx="205" cy="164" r="52" fill="rgba(196,168,255,0.16)" stroke="${sel('nucleus', '#c4a8ff')}" stroke-width="2"/>
+          ${tp53RingsSvg}
+          <path d="M174,154 Q190,136 205,154 T236,154 M174,174 Q190,192 205,174 T236,174" fill="none" stroke="#c4a8ff" stroke-width="2" opacity="0.38"/>
+          <text x="205" y="160" text-anchor="middle" fill="#f4f1ea" font-size="9" font-weight="800">NUCLEUS</text>
+          <text x="205" y="172" text-anchor="middle" fill="${ringCount >= 3 ? '#4cc4ab' : '#c4a8ff'}" font-size="7.4" font-weight="700">${ringCount}× TP53 (${tp53Cnv}n) · ${cf ? cf.proofreading.score : 80}%</text>
         </g>
 
-        <!-- Mitochondria (98-99% Real Food ATP + UCP1 Thermogenesis) -->
+        <!-- Dynamic Mitochondria Population (2-6x MT-CO1 / MT-ATP6 / UCP1) -->
         <g class="cell-part" data-cpart="mito" tabindex="0" role="button" aria-label="Mitochondria ATP and UCP1">
-          <ellipse cx="106" cy="122" rx="36" ry="19" transform="rotate(-22 106 122)" fill="rgba(224,90,82,0.22)" stroke="${sel('mito', mitoCol)}" stroke-width="2"/>
-          <path d="M78,130 Q96,112 106,122 Q116,132 132,112" fill="none" stroke="${mitoCol}" stroke-width="1.6"/>
-          <ellipse cx="114" cy="236" rx="34" ry="18" transform="rotate(18 114 236)" fill="rgba(224,90,82,0.18)" stroke="${sel('mito', mitoCol)}" stroke-width="1.8"/>
-          <path d="M88,228 Q106,242 116,234 Q126,226 138,242" fill="none" stroke="${mitoCol}" stroke-width="1.5"/>
-          <text x="116" y="96" text-anchor="middle" fill="${mitoCol}" font-size="7.8" font-weight="800">98–99% FOOD ATP</text>
-          <text x="114" y="264" text-anchor="middle" fill="${isUcp ? '#e2b15b' : '#98a5b5'}" font-size="7.5">${isUcp ? 'UCP1 HEAT ON' : 'OxPhos ~40%'}</text>
+          ${mitoSvg}
+          <text x="106" y="94" text-anchor="middle" fill="${mitoCol}" font-size="7.6" font-weight="800">${mitoCount}× MITO · 98–99% FOOD ATP</text>
+          <text x="112" y="264" text-anchor="middle" fill="${isUcp ? '#fbbf24' : '#98a5b5'}" font-size="7.5" font-weight="700">${isUcp ? 'UCP1 FURNACE ON' : `OxPhos ${gp ? gp.mitoEfficiencyPct : 40}%`}</text>
         </g>
 
-        <!-- AMPK <-> mTORC1 Master Switch -->
+        <!-- AMPK <-> mTORC1 Master Switch (Driven by PRKAA2 + Glycogen!) -->
         <g class="cell-part" data-cpart="ampk" tabindex="0" role="button" aria-label="AMPK and mTORC1 Metabolic Gate">
-          <rect x="276" y="88" width="96" height="44" rx="9" fill="${isStall ? 'rgba(116,179,240,0.2)' : 'rgba(76,196,171,0.2)'}" stroke="${sel('ampk', gateCol)}" stroke-width="2"/>
-          <text x="324" y="106" text-anchor="middle" fill="#f4f1ea" font-size="8.5" font-weight="800">AMPK ↔ mTORC1</text>
-          <text x="324" y="121" text-anchor="middle" fill="${gateCol}" font-size="8" font-weight="800">${isStall ? 'LOCKED (0%)' : 'OPEN (REBUILD)'}</text>
+          <rect x="276" y="88" width="98" height="44" rx="9" fill="${isStall ? 'rgba(116,179,240,0.22)' : 'rgba(76,196,171,0.20)'}" stroke="${sel('ampk', gateCol)}" stroke-width="2"/>
+          <text x="325" y="106" text-anchor="middle" fill="#f4f1ea" font-size="8.4" font-weight="800">AMPK ↔ mTORC1</text>
+          <text x="325" y="121" text-anchor="middle" fill="${gateCol}" font-size="7.8" font-weight="800">${isStall ? 'LOCKED (0%)' : `OPEN (${cf ? cf.ampk_gate.score : 80}%)`}</text>
         </g>
 
-        <!-- Ribosomes / Rough ER Collagen III -> I Assembly -->
+        <!-- Rough ER & Ribosomes — Dynamic COL3A1 / SPP1 Collagen Assembly -->
         <g class="cell-part" data-cpart="ribosome" tabindex="0" role="button" aria-label="Ribosomes and Collagen Synthesis">
-          <path d="M274,174 C298,162 332,164 352,182 C338,196 300,196 278,186 Z" fill="rgba(226,177,91,0.2)" stroke="${sel('ribosome', '#e2b15b')}" stroke-width="1.6"/>
-          <circle cx="290" cy="176" r="2.8" fill="#e2b15b"/><circle cx="308" cy="173" r="2.8" fill="#e2b15b"/><circle cx="326" cy="177" r="2.8" fill="#e2b15b"/><circle cx="340" cy="184" r="2.8" fill="#e2b15b"/>
-          <text x="308" y="209" text-anchor="middle" fill="#e2b15b" font-size="7.6" font-weight="800">RIBOSOMES (FOOD AA)</text>
+          <path d="M274,174 C298,162 336,164 358,182 C340,196 300,196 278,186 Z" fill="rgba(226,177,91,${(0.14 + collagenScore * 0.0025).toFixed(2)})" stroke="${sel('ribosome', '#e2b15b')}" stroke-width="${collagenScore >= 75 ? 2.2 : 1.5}"/>
+          ${riboDots}
+          <text x="314" y="209" text-anchor="middle" fill="#e2b15b" font-size="7.5" font-weight="800">ER COLLAGEN (${collagenScore}%)</text>
         </g>
 
-        <!-- Strict 1-2% Bio-Energetic Pilot Light (Feeds ONLY DNA Proofreading & Vmem!) -->
-        <g class="cell-part" data-cpart="pilot" tabindex="0" role="button" aria-label="1 to 2 Percent Bio-Energetic Pilot Light">
-          <circle cx="302" cy="258" r="26" fill="rgba(196,168,255,0.22)" stroke="${sel('pilot', '#c4a8ff')}" stroke-width="2" class="evo-aura"/>
-          <text x="302" y="255" text-anchor="middle" fill="#f4f1ea" font-size="8" font-weight="800">1–2% PILOT</text>
-          <text x="302" y="266" text-anchor="middle" fill="#c4a8ff" font-size="7.2">1.5W · 0% Mass</text>
+        <!-- 1-2% Bio-Energetic Pilot Light & Dynamic CRY1/FTH1 Quantum Magnetite Nodes -->
+        <g class="cell-part" data-cpart="pilot" tabindex="0" role="button" aria-label="1 to 2 Percent Bio-Energetic Pilot Light and Quantum Lattice">
+          ${crystalSvg}
+          <circle cx="302" cy="258" r="${pilotW > 0 ? 26 : 18}" fill="rgba(196,168,255,${pilotW > 0 ? 0.24 : 0.08})" stroke="${sel('pilot', piezoCrystals > 0 ? '#38bdf8' : '#c4a8ff')}" stroke-width="2" class="${pilotW > 0 ? 'evo-aura' : ''}"/>
+          <text x="302" y="255" text-anchor="middle" fill="#f4f1ea" font-size="7.8" font-weight="800">${piezoCrystals > 0 ? `PIEZO + PILOT` : `1–2% PILOT`}</text>
+          <text x="302" y="266" text-anchor="middle" fill="#7dd3fc" font-size="7.1">${pilotW.toFixed(2)}W · ${piezoCrystals > 0 ? `${piezoCrystals} Nodes` : '0% Mass'}</text>
         </g>
 
         <!-- Live Molecular Flux Pathways -->
         <g fill="none" stroke-linecap="round">
-          <!-- Food ATP -> mTORC1 & Ribosomes -->
-          <path d="M138,118 Q210,82 274,106" stroke="${mitoCol}" stroke-width="1.8" class="nerve-flow"/>
-          <!-- mTORC1 -> Ribosomes -->
-          <path d="M324,132 L320,164" stroke="${gateCol}" stroke-width="${isStall ? 1.2 : 2.2}" stroke-dasharray="${isStall ? '3,4' : '6,5'}" class="${isStall ? '' : 'nerve-flow'}"/>
-          <!-- 1-2% Pilot Light -> Nucleus Proofreading & Vmem Coherence ONLY -->
-          <path d="M280,242 Q252,216 238,200" stroke="#c4a8ff" stroke-width="1.6" class="nerve-flow"/>
-          <path d="M326,266 Q362,276 382,176" stroke="#c4a8ff" stroke-width="1.4" class="nerve-flow" opacity="0.7"/>
+          <path d="M138,118 Q210,82 274,106" stroke="${mitoCol}" stroke-width="${mitoCount >= 4 ? 2.4 : 1.7}" class="nerve-flow"/>
+          <path d="M325,132 L320,164" stroke="${gateCol}" stroke-width="${isStall ? 1.2 : 2.3}" stroke-dasharray="${isStall ? '3,4' : '6,5'}" class="${isStall ? '' : 'nerve-flow'}"/>
+          ${collagenStreamSvg}
+          <path d="M280,242 Q252,216 238,200" stroke="#c4a8ff" stroke-width="${pilotW > 0 ? 1.8 : 0.8}" class="${pilotW > 0 ? 'nerve-flow' : ''}"/>
+          <path d="M326,266 Q362,276 382,176" stroke="${piezoCrystals > 0 ? '#38bdf8' : '#c4a8ff'}" stroke-width="1.5" class="${pilotW > 0 ? 'nerve-flow' : ''}" opacity="0.75"/>
         </g>
       `;
 
@@ -4227,36 +4380,51 @@
     // LIVE ORGAN INSPECTOR (CLICK ANY ORGAN ON SARAH'S FEMALE BODY!)
     // =========================================================================
     function inspectOrgan(key) {
+      if (key === 'marrow') key = 'pelvic';
       activeOrgan = key;
       const glyc = +el('s-glyc').value;
       const aa = +el('s-aa').value;
       const temp = +el('s-temp').value;
       const sv = Math.round(4600 / currentBpm);
+      const gp = getLiveGeneticCascade();
+      const orgMap = gp && gp.cascade ? gp.cascade.organs : null;
+      const byId = {};
+      if (gp) gp.loci.forEach(l => { byId[l.id] = l; });
+      const organGeneNote = (orgId) => {
+        if (!orgMap || !orgMap[orgId]) return '';
+        const o = orgMap[orgId];
+        const gStr = o.genes.map(gid => {
+          const l = byId[gid];
+          return l ? `${l.symbol} ${l.activityPct}%` : gid;
+        }).join(', ');
+        return ` 🧬 Genetic Phenotype (${o.score}% · ${o.metric}): ${o.effect} [${gStr}].`;
+      };
+
       const data = {
         brain: {
           title: 'Brain & Cranial Vault (~1.35 kg)',
-          stat: novelMode ? `Power: ${el('mo-bw').textContent} · Myelin: ${el('mo-mye').textContent}` : 'BMR: 20 W (20% resting kcal)',
-          text: 'Consumes ~20% of resting calories despite 2% body mass. Switch to "Brain & Mind" above to inspect live Prefrontal, Hippocampal, Amygdala, Cerebellar, and Perineuronal Net dynamics.'
+          stat: orgMap ? `${orgMap.brain.metric} · Score ${orgMap.brain.score}%` : (novelMode ? `Power: ${el('mo-bw').textContent} · Myelin: ${el('mo-mye').textContent}` : 'BMR: 20 W (20% resting kcal)'),
+          text: `Consumes ~20% of resting calories despite 2% body mass. Switch to "Brain" to inspect live Prefrontal, Hippocampal, and PNN dynamics.${organGeneNote('brain')}`
         },
         brownfat: {
           title: 'Thyroid & UCP1 Brown Adipose Depots',
-          stat: temp < 12 ? `Cold Defense Active (${temp}°C)` : `Idle (${temp}°C)`,
-          text: 'Supraclavicular brown fat uncouples mitochondrial proton gradients (UCP1) to generate non-shivering warmth in freezing Sharn rain—requiring dietary iodine (coastal kelp) and real dietary fat.'
+          stat: orgMap ? `${orgMap.brownfat.metric} · Score ${orgMap.brownfat.score}%` : (temp < 12 ? `Cold Defense Active (${temp}°C)` : `Idle (${temp}°C)`),
+          text: `Supraclavicular brown fat uncouples mitochondrial proton gradients (UCP1) to generate non-shivering warmth in freezing Sharn rain.${organGeneNote('brownfat')}`
         },
         lungs: {
           title: 'Lungs & Respiratory Exchange (2L / 3R Lobes)',
           stat: currentBpm > 120 ? 'RR: 26/min (Hypervent)' : 'RR: 12/min · VO₂: 240 mL/min',
-          text: 'Supplies continuous O₂ for 40%-efficient oxidative phosphorylation during accelerated repair. Autonomic clamping prevents panic hyperventilation so blood CO₂ and pH stay razor-stable under fire.'
+          text: `Supplies continuous O₂ for oxidative phosphorylation during accelerated repair. Autonomic clamping prevents panic hyperventilation.${organGeneNote('heart')}`
         },
         heart: {
           title: 'Heart & Arterial Tree (CO ≈ 4.6 L/min)',
-          stat: `${currentBpm} BPM · SV: ${sv} mL · Pin 01 Active`,
-          text: `Vagally governed resting rate (${currentBpm} BPM) with zero sympathetic tremor. Radial artery at the right wrist serves as Sarah's Tier-1 "Pin 01" read-only interoceptive pulse calibration tap.`
+          stat: orgMap ? `${orgMap.heart.metric} · Score ${orgMap.heart.score}%` : `${currentBpm} BPM · SV: ${sv} mL · Pin 01 Active`,
+          text: `Vagally governed resting rate (${currentBpm} BPM) with zero sympathetic tremor. Radial artery at the right wrist serves as Sarah's Tier-1 "Pin 01" calibration tap.${organGeneNote('heart')}`
         },
         liver: {
           title: 'Liver — Glycogen Vault, Detox & Bilirubin Clearance',
-          stat: `Glycogen: ${glyc} kcal · Cap: 450 mg/d Bilirubin`,
-          text: `Primary AMPK fuel gauge (stalls mitosis below ~460 kcal). Clears 100–225 mg of unconjugated bilirubin overnight when dissolving deep rib/shoulder hematomas, and expands CYP450/metallothionein heavy-metal detox by Tier 3.`
+          stat: orgMap ? `${orgMap.liver.metric} · Glyc ${glyc} kcal (${orgMap.liver.score}%)` : `Glycogen: ${glyc} kcal · Cap: 450 mg/d Bilirubin`,
+          text: `Primary AMPK fuel gauge (stalls mitosis below ~460 kcal). Clears unconjugated bilirubin overnight and expands CYP450 heavy-metal detox.${organGeneNote('liver')}`
         },
         stomach: {
           title: 'Stomach & Acid Digestion',
@@ -4265,8 +4433,8 @@
         },
         spleen: {
           title: 'Spleen — Vagal α7-nAChR Anti-Inflammatory Hub',
-          stat: 'TNF-α Clamped · RBC Reserve Ready',
-          text: 'Innervated directly by Cranial Nerve X (Vagus). Cholinergic α7-nicotinic signaling halts destructive macrophage TNF-α cytokine storms so wounds shift straight into scarless Acomys-like Collagen III → I repair.'
+          stat: orgMap ? `${orgMap.spleen.metric} · Score ${orgMap.spleen.score}%` : 'TNF-α Clamped · RBC Reserve Ready',
+          text: `Innervated directly by Cranial Nerve X (Vagus). Cholinergic α7-nicotinic signaling halts destructive macrophage TNF-α cytokine storms.${organGeneNote('spleen')}`
         },
         kidneys: {
           title: 'Bilateral Kidneys — Fluid & Urobilinogen Filtration',
@@ -4280,28 +4448,28 @@
         },
         pelvic: {
           title: 'Female Pelvic Axis & Iliac Bone Marrow Vault',
-          stat: 'Priority: γ → 1 (Sovereign Persistence)',
-          text: 'Baseline evolution prioritizes short-horizon reproduction (Disposable Soma) and discards the aging vessel. Sarah’s flipped priority maintains balanced female endocrine health without sacrificing somatic longevity, while iliac marrow vaults unmodified baseline stem cells.'
+          stat: orgMap ? `${orgMap.marrow.metric} · Score ${orgMap.marrow.score}%` : 'Priority: γ → 1 (Sovereign Persistence)',
+          text: `Maintains balanced female endocrine health without sacrificing somatic longevity, while iliac marrow vaults cancer-resistant baseline stem cells.${organGeneNote('marrow')}`
         },
         palm: {
-          title: 'Right Palm Heel — Ep 3 Slag Tear (8 cm², 2 mm)',
-          stat: 'Eccrine Ducts: 0.55 mm · Seal: 22–28 h',
-          text: 'Dense palmar sweat ducts act as distributed epithelial stem-cell islands spaced 0.55 mm apart—bridging to a confluent monolayer in ~3 h and sealing smooth scarless pale-pink skin in 22–28 h (+360 kcal from food).'
+          title: 'Right Palm Heel — Dermal Regeneration & Collagen III→I',
+          stat: orgMap ? `${orgMap.skin.metric} · Score ${orgMap.skin.score}%` : 'Eccrine Ducts: 0.55 mm · Seal: 22–28 h',
+          text: `Dense palmar sweat ducts act as distributed epithelial stem-cell islands spaced 0.55 mm apart—bridging to a scarless monolayer.${organGeneNote('skin')}`
         },
         forearm: {
-          title: 'Left Forearm — Ep 8 Potash Lye Burn (38 cm²)',
-          stat: `AMPK Gate: ${el('o-gate').textContent} · Temp: ${temp}°C`,
-          text: 'Maren’s instant water/vinegar quench kept hair follicles intact. Cold stone (9°C) and an empty gut clamp mitosis to 0% overnight until Day 8 leek cakes (+720 kcal) and Vela’s kiln (24°C) drive a 26h pink / 34h ivory finish.'
+          title: 'Left Forearm — Potash Lye Burn & Germinal Fascia',
+          stat: orgMap ? `${orgMap.skin.metric} · Temp ${temp}°C (${orgMap.skin.score}%)` : `AMPK Gate: ${el('o-gate').textContent} · Temp: ${temp}°C`,
+          text: `Maren’s instant quench kept hair follicles intact. Cold/fasting clamps AMPK to 0% mitosis until real food & warmth drive scarless remodeling.${organGeneNote('skin')}`
         },
         ribs: {
           title: 'Left Lower Ribs — Deep Hematoma & Contusion',
           stat: '20 mL Blood = 100 mg Bilirubin (Cleared 28 h)',
-          text: 'Upregulated macrophage CD163 + Heme Oxygenase-1 clears extravasated hemoglobin 6–8× faster than baseline (reaching 10-day yellow-green fade overnight), staying safely below the liver’s 450 mg/day cap.'
+          text: `Upregulated macrophage CD163 + Heme Oxygenase-1 clears extravasated hemoglobin 6–8× faster than baseline.${organGeneNote('liver')}`
         },
         knees: {
           title: 'Bilateral Knees — Ch 36 Rooftop Scrapes & Contusion',
           stat: 'Peak Heat: ~137–162 W ("Bake Brick")',
-          text: 'Sits right at the biophysical speed ceiling: hyperemic local repair radiates unmistakable warmth off wool trousers while clearing ~3,000 kcal of salt-pork, rye, and salted oats across 16 hours.'
+          text: `Sits right at the biophysical speed ceiling: hyperemic local repair radiates warmth while clearing ~3,000 kcal of food.${organGeneNote('skin')}`
         }
       };
       const info = data[key] || data.palm;
@@ -4848,6 +5016,7 @@
         const gRes = latestLeftGenomeRes;
         if (gRes && typeof geneticProfile !== 'undefined' && geneticProfile) {
           geneticProfile.renderLiveHelixVFX(el('left-gp-helix'), gRes, leftGenomeVfx, tSec);
+          geneticProfile.renderGeneCellOrganCascadeCanvas(el('left-gp-cascade'), gRes, tSec);
           phase += 0.052;
           const isWild = gRes.exposureGate && !gRes.morgraveCompiler && !gRes.burnoutDanger;
           if (gRes.burnoutDanger) {
@@ -5070,41 +5239,58 @@
     function renderBodyEvolutionFX() {
       const fx = el('layer-evo-fx');
       if (!fx) return;
+      const gp = typeof getLiveGeneticCascade === 'function' ? getLiveGeneticCascade() : null;
+      const org = gp && gp.cascade ? gp.cascade.organs : null;
+      const cf = gp && gp.cascade ? gp.cascade.cellFunctions : null;
+      const ampkLocked = Boolean(gp && gp.cascade && gp.cascade.ampkLocked);
       let out = '';
-      // UCP1 Brown Fat warm amber thermogenic glow
-      if (evo.evolved.has('ucp1_bat')) {
-        out += `<ellipse cx="166" cy="107" rx="14" ry="7" fill="url(#g-amber)" class="evo-aura"/>
-                <ellipse cx="214" cy="107" rx="14" ry="7" fill="url(#g-amber)" class="evo-aura"/>`;
+
+      // 1. Brain & Myelin Genetic Overclock Aura (MBP / BDNF / SOX2 / ACAN)
+      if (org && org.brain.score >= 66) {
+        const op = (0.35 + (org.brain.score - 60) * 0.014).toFixed(2);
+        out += `<ellipse cx="190" cy="43" rx="28" ry="20" fill="none" stroke="#c4a8ff" stroke-width="2" stroke-dasharray="4,3" opacity="${op}" class="evo-aura"/>`;
       }
-      // Eccentric Cardiac Remodel stroke-volume ring around 4-chamber heart
-      if (evo.evolved.has('cardiac_sv')) {
-        out += `<circle cx="195" cy="158" r="22" fill="none" stroke="#ff8a80" stroke-width="1.5" stroke-dasharray="4,3" class="evo-aura"/>`;
+      // 2. UCP1 Brown Fat warm amber thermogenic glow (UCP1 / MT-CO1)
+      if (evo.evolved.has('ucp1_bat') || (cf && cf.atp_mito.ucpHeatActive) || (org && org.brownfat.score >= 66)) {
+        out += `<ellipse cx="166" cy="107" rx="15" ry="8" fill="url(#g-amber)" class="evo-aura"/>
+                <ellipse cx="214" cy="107" rx="15" ry="8" fill="url(#g-amber)" class="evo-aura"/>`;
       }
-      // CYP450 Liver detox shimmer
-      if (evo.evolved.has('cyp450_detox')) {
-        out += `<ellipse cx="172" cy="208" rx="22" ry="14" fill="url(#g-teal)" opacity="0.65" class="evo-aura"/>`;
+      // 3. Eccentric Cardiac Remodel stroke-volume ring around 4-chamber heart (SCN4A / MT-ATP6 / CHRNA7)
+      if (evo.evolved.has('cardiac_sv') || (org && org.heart.score >= 68)) {
+        out += `<circle cx="195" cy="158" r="23" fill="none" stroke="#ff8a80" stroke-width="1.8" stroke-dasharray="4,3" class="evo-aura"/>`;
       }
-      // Iliac Marrow Vault + Multi-TP53 Triad shield
-      if (evo.evolved.has('tp53_vault')) {
-        out += `<ellipse cx="190" cy="292" rx="38" ry="20" fill="none" stroke="#4cc4ab" stroke-width="1.8" stroke-dasharray="5,3" class="evo-aura"/>`;
+      // 4. CYP450 / G6PD Liver detox shimmer
+      if (evo.evolved.has('cyp450_detox') || (org && org.liver.score >= 68)) {
+        out += `<ellipse cx="172" cy="208" rx="23" ry="15" fill="url(#g-teal)" opacity="0.72" class="evo-aura"/>`;
       }
-      // Pin 01 / Sixth Finger radial wrist pulse telemetry ring
-      if (evo.evolved.has('pin01_tap') || evo.evolved.has('sixth_finger')) {
+      // 5. Spleen & Vagus α7-nAChR anti-inflammatory ring (CHRNA7 / CRY1)
+      if (org && org.spleen.score >= 68) {
+        out += `<circle cx="216" cy="212" r="14" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,3" class="evo-aura"/>`;
+      }
+      // 6. Iliac Marrow Vault + Multi-TP53 Triad shield (TP53 / TERT / RUNX2 / SPP1)
+      if (evo.evolved.has('tp53_vault') || (org && org.marrow.score >= 68)) {
+        out += `<ellipse cx="190" cy="292" rx="38" ry="20" fill="none" stroke="#4cc4ab" stroke-width="1.9" stroke-dasharray="5,3" class="evo-aura"/>`;
+      }
+      // 7. Pin 01 / Sixth Finger radial wrist pulse telemetry ring
+      if (evo.evolved.has('pin01_tap') || evo.evolved.has('sixth_finger') || (cf && cf.quantum_piezo.crystals > 0)) {
         out += `<circle cx="101" cy="282" r="10" fill="none" stroke="#5ce1c6" stroke-width="1.6" class="pulse-ring"/>`;
       }
-      // Scarless Collagen III -> I dermal resilience aura
-      if (evo.evolved.has('scarless_c3')) {
-        out += `<ellipse cx="190" cy="215" rx="52" ry="86" fill="none" stroke="rgba(76,196,171,0.22)" stroke-width="1.2" stroke-dasharray="3,4"/>`;
+      // 8. Scarless Collagen III -> I dermal resilience aura (or AMPK Stasis blue outline)
+      if (ampkLocked) {
+        out += `<ellipse cx="190" cy="215" rx="54" ry="88" fill="none" stroke="rgba(96,165,250,0.48)" stroke-width="1.8" stroke-dasharray="6,4"/>`;
+      } else if (evo.evolved.has('scarless_c3') || (org && org.skin.score >= 68)) {
+        out += `<ellipse cx="190" cy="215" rx="52" ry="86" fill="none" stroke="rgba(52,211,153,0.42)" stroke-width="1.6" stroke-dasharray="3,4" class="evo-aura"/>`;
       }
       fx.innerHTML = out;
 
       // Trabecular Bone reinforcement visibly strengthens skeletal layer
       const skel = el('layer-skeletal');
-      if (skel) skel.setAttribute('opacity', evo.evolved.has('trabecular') ? '0.78' : '0.46');
+      if (skel) skel.setAttribute('opacity', (evo.evolved.has('trabecular') || (org && org.marrow.score >= 74)) ? '0.82' : '0.46');
 
       // Myelination visibly accelerates nervous system pulse velocity!
       const st = getEvoStats();
-      document.documentElement.style.setProperty('--nerve-dur', `${(1.8 - (st.myelinMs - 38) / 110).toFixed(2)}s`);
+      const brainBonus = org ? Math.max(0, (org.brain.score - 50) * 0.008) : 0;
+      document.documentElement.style.setProperty('--nerve-dur', `${Math.max(0.55, 1.8 - (st.myelinMs - 38) / 110 - brainBonus).toFixed(2)}s`);
     }
 
     function stepEvolution(days = 1) {
@@ -9080,8 +9266,11 @@
       }
       if (typeof updateRepair === 'function') updateRepair();
       if (novelMode && typeof updateMind === 'function') updateMind();
+      if (typeof renderBodyEvolutionFX === 'function') renderBodyEvolutionFX();
       if (typeof push3DState === 'function') push3DState();
       if (currentView === 'genome') renderLeftGenomeStage(res, false);
+      else if (currentView === 'cell') { renderCellSVG(); inspectCellPart(activeCellPart); }
+      else if (currentView === 'body') { inspectOrgan(activeOrgan); }
     }
 
     function renderLeftGenomeStage(preRes, triggerSweep = false) {
@@ -9118,6 +9307,25 @@
         el('lgp-code-seq').textContent = `5′-${codons}-3′ (${motif.aa.split('-').slice(0, 4).join('-')}…)`;
       }
 
+      // 2b. Interactive Gene Perturbation & Scenario active state
+      if (loc && el('lgp-edit-lbl')) {
+        const pert = loc.perturbation || 0;
+        const pBadge = pert > 0 ? ` (+${pert}%)` : (pert < 0 ? ` (${pert}%)` : '');
+        el('lgp-edit-lbl').textContent = `Edit ${loc.symbol}${pBadge}:`;
+        document.querySelectorAll('.lgp-pert-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.pert) === pert));
+        });
+      }
+      document.querySelectorAll('.lgp-scen-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.gscen === res.activeScenarioId));
+      });
+      if (el('lgp-cascade-title') && res.cascade) {
+        const cnt = res.cascade.activeOverridesCount;
+        el('lgp-cascade-title').textContent = cnt > 0
+          ? `🧬 GENE → CELL → ORGAN CASCADE (${cnt} EDITED)`
+          : '🧬 GENE → CELL FUNCTION → ORGAN CASCADE';
+      }
+
       // 3. Dual-Source Energy Split Bar (98–99% Food ATP vs 1–2% Astral Core)
       if (el('lgp-food-lbl')) {
         el('lgp-food-lbl').textContent = `🍖 Food ATP: ${res.foodPct.toFixed(1)}% (${res.foodW}W · 100% Mass)`;
@@ -9147,17 +9355,27 @@
         el('btn-lgp-compiler').textContent = res.morgraveCompiler ? '📚 Compiler: ON' : '📚 Compiler';
       }
 
-      // 6. Render Interactive Karyogram, Deep-Time Timeline & Initial Helix Frame
-      geneticProfile.renderLiveHelixVFX(el('left-gp-helix'), res, leftGenomeVfx, performance.now() * 0.001);
+      // 6. Render Animated Helix, Gene->Cell->Organ Cascade, Interactive Karyogram & Deep-Time Timeline
+      const nowS = performance.now() * 0.001;
+      geneticProfile.renderLiveHelixVFX(el('left-gp-helix'), res, leftGenomeVfx, nowS);
+      geneticProfile.renderGeneCellOrganCascadeCanvas(el('left-gp-cascade'), res, nowS);
       geneticProfile.renderKaryogramCanvas(el('left-gp-karyogram'), res);
       geneticProfile.renderEvolutionTimelineCanvas(el('left-gp-timeline'), res);
 
-      // 7. Populate Left-Pane Inspector Box with Active Gene Locus Details
+      // 7. Populate Left-Pane Inspector Box with Active Gene -> Cell -> Organ Effect Summary
       if (loc) {
-        const cnvLbl = loc.chr === 'MT' ? `${loc.cnv.toLocaleString()} copies/cell` : `CNV ${loc.cnv}×`;
+        const cnvLbl = loc.chr === 'mtDNA' ? `${loc.cnv.toLocaleString()} copies/cell` : `CNV ${loc.cnv}×`;
         el('insp-title').textContent = `${loc.symbol} (${loc.band}) — ${loc.name}`;
         el('insp-stat').textContent = `${cnvLbl} · Expr ${loc.activityPct}% · +${loc.astralMw} mW Pilot`;
-        el('insp-text').textContent = `${loc.role} [${loc.chromatinState} · Food ATP: 98–99% · Astral Doping: ${res.pilotPct}% · ${res.magicRegime.short}]`;
+        let downstream = '';
+        if (res.cascade) {
+          const hitOrgans = Object.values(res.cascade.organs)
+            .filter(o => o.genes.includes(loc.id))
+            .map(o => `${o.short} (${o.score}% · ${o.metric})`)
+            .join(', ');
+          if (hitOrgans) downstream = ` → Downstream Organs: ${hitOrgans}.`;
+        }
+        el('insp-text').textContent = `${loc.energyRole || loc.category}${downstream} [${loc.chromatinState}]`;
       }
     }
 
@@ -9165,6 +9383,57 @@
       el('btn-ev-open-genome').addEventListener('click', () => {
         setLeftView('genome');
         selectTab(el('tab-genome'), true);
+      });
+    }
+    if (el('btn-cell-to-genome')) {
+      el('btn-cell-to-genome').addEventListener('click', () => setLeftView('genome'));
+    }
+    if (el('btn-lgp-goto-cell')) {
+      el('btn-lgp-goto-cell').addEventListener('click', () => setLeftView('cell'));
+    }
+    if (el('btn-lgp-goto-organs')) {
+      el('btn-lgp-goto-organs').addEventListener('click', () => setLeftView('body'));
+    }
+
+    // Active Gene Perturbation Buttons (-50% Silence / Native / +35% Boost / +75% Amplify)
+    document.querySelectorAll('.lgp-pert-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = geneticProfile.getState();
+        geneticProfile.setLocusPerturbation(st.selectedLocusId, Number(btn.dataset.pert));
+        leftGenomeVfx.sweep = 0;
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+      });
+    });
+
+    // One-Click Genetic Change Experiment Scenarios
+    document.querySelectorAll('.lgp-scen-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopGpPlayback();
+        geneticProfile.applyGeneticScenario(btn.dataset.gscen);
+        leftGenomeVfx.sweep = 0;
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+        if (typeof bioAudio !== 'undefined' && bioAudio.playNeurogenesisChime) bioAudio.playNeurogenesisChime();
+      });
+    });
+
+    // Clickable Gene -> Cell Function -> Organ Cascade Nodes!
+    if (el('left-gp-cascade')) {
+      el('left-gp-cascade').addEventListener('click', (e) => {
+        const hit = geneticProfile.hitTestCascadeCanvas(el('left-gp-cascade'), e.clientX, e.clientY);
+        if (!hit) return;
+        if (hit.kind === 'gene') {
+          geneticProfile.selectLocus(hit.id);
+          leftGenomeVfx.sweep = 0;
+          renderGeneticProfileUI();
+        } else if (hit.kind === 'cell') {
+          activeCellPart = hit.cellPart || 'nucleus';
+          setLeftView('cell');
+        } else if (hit.kind === 'organ') {
+          activeOrgan = hit.organKey || 'heart';
+          setLeftView('body');
+        }
       });
     }
 
