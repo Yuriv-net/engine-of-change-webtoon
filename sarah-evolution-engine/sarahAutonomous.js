@@ -64,7 +64,7 @@ export function createAutonomousLifeLoop() {
   }
 
   // Advance 1 autonomous living day using Sarah's REAL coupled Bio-Energetic + Genetic engines!
-  function stepDay({ realEvo, genesis }) {
+  function stepDay({ realEvo, genesis, geneticProfile = null }) {
     simDay += 1;
     const ev = pickEvent();
     lastEvent = ev;
@@ -72,13 +72,19 @@ export function createAutonomousLifeLoop() {
     const bf = realEvo.getBioField();
     const gNode = genesis.getActiveNode();
     const organCount = gNode.organs.length + gNode.customFusions.length;
+    const gMods = geneticProfile ? geneticProfile.getSimulationModifiers({
+      evoCoherence: bf.coherence,
+      evoResolution: bf.resolution
+    }) : null;
 
-    // 1. Apply stochastic Eberron hazard mitigated by Sarah's REAL evolved defenses!
+    // 1. Apply stochastic Eberron hazard mitigated by Sarah's REAL evolved genome & defenses!
     let actualDmg = ev.dmg;
     if (ev.kind === 'trauma') {
-      actualDmg *= Math.max(0.35, 1.0 - 0.38 * (bf.resolution / 100));
+      const detoxShield = gMods ? gMods.detoxMitigation * 0.55 : 0;
+      actualDmg *= Math.max(0.28, 1.0 - 0.38 * (bf.resolution / 100) - detoxShield);
     } else if (ev.kind === 'combat') {
-      const dodge = Math.min(0.75, 0.35 * (bf.resolution / 100) + organCount * 0.06);
+      const genomeDodge = gMods ? gMods.combatDodgeBoost : 0;
+      const dodge = Math.min(0.82, 0.35 * (bf.resolution / 100) + organCount * 0.06 + genomeDodge);
       actualDmg *= (1.0 - dodge);
     }
     integrity = Math.max(12.0, integrity - actualDmg);
@@ -99,9 +105,13 @@ export function createAutonomousLifeLoop() {
         realEvo.setBioMode('adapt');
         realEvo.choices.opsecStrict = 96;
         realEvo.energyCore.confinement = 99.9;
-        auditsPassed += 1;
+        if (geneticProfile) geneticProfile.absorbLiveEvent('audit', { days: 1, autoAdapt: true });
+        const stealthOk = gMods ? gMods.stealthPass : true;
+        if (stealthOk) auditsPassed += 1;
         pulseType = 'vagal_damp';
-        actionNote = `Auto-OpSec snapped Q_conf → 99.9% (0.000 INERT · Audit #${auditsPassed}/${auditsTotal} PASSED)`;
+        actionNote = stealthOk
+          ? `Auto-OpSec snapped Q_conf → 99.9% & Genome Phase-Cloak (<5.0 mTh · Audit #${auditsPassed}/${auditsTotal} PASSED)`
+          : `Jorasco rod tripped (${gMods.stealthMTh} mTh > 5.0 mTh)! Lower κ or engage Phase-Cloak!`;
       } else if (glycogen + ev.foodDelta - 16 < 24) {
         // Strict Conservation of Mass: enter zero-free-mass AMPK Stasis Lock!
         isStasis = true;
@@ -110,29 +120,30 @@ export function createAutonomousLifeLoop() {
         realEvo.setBioMode('restore');
         realEvo.choices.foodLevel = 28;
         pulseType = 'vagal_damp';
-        actionNote = `AMPK Stasis Lock engaged (-62% BMR · 0% free mass · 1.5 W core protects Vm & Iron Core)`;
+        actionNote = `PRKAA2 AMPK Stasis Lock engaged (-62% BMR · 0% free mass · MT-ATP6 pilot protects Vm & Iron Core)`;
       } else if (integrity < 86) {
         chosenMode = 'restore';
         realEvo.setBioMode('restore');
         realEvo.choices.foodLevel = Math.max(70, realEvo.choices.foodLevel);
         pulseType = 'heal_dispatch';
-        actionNote = `Auto Self-Restore locked Vm blueprint (scarless repair drawn strictly from food glycogen)`;
+        actionNote = `COL3A1/GJA1 Self-Restore (${gMods ? gMods.repairSpeedMult : 1.0}× genome speed · drawn strictly from food glycogen)`;
       } else if (ev.kind === 'combat' || ev.kind === 'cold') {
         chosenMode = 'adapt';
         realEvo.setBioMode('adapt');
         pulseType = 'motor_reflex';
-        actionNote = `Auto Self-Adapt routed Insula↔Vagal telemetry & sharpened myelinated reflexes`;
+        actionNote = `Auto Self-Adapt routed MBP/CHRNA7 autonomic telemetry & UCP1 cold-defense`;
       } else {
         chosenMode = 'evolve';
         realEvo.setBioMode('evolve');
         realEvo.choices.foodLevel = 88;
         pulseType = 'heal_dispatch';
-        actionNote = `Safe & fed → Auto Self-Evolve deepening C_E/R_E & screening somatic stem-cell clones`;
+        actionNote = `Safe & fed → Auto Self-Evolve deepening 46,XX chromatin R_E & TP53 clonal sweeps`;
       }
     } else {
       if (ev.kind === 'audit') {
         auditsTotal += 1;
-        if (bf.confinement >= 95.0) auditsPassed += 1;
+        const stealthOk = bf.confinement >= 95.0 && (!gMods || gMods.stealthPass);
+        if (stealthOk) auditsPassed += 1;
       }
       isStasis = glycogen < 24;
       actionNote = `Manual mode (${chosenMode}) active during ${ev.title}`;
@@ -142,17 +153,19 @@ export function createAutonomousLifeLoop() {
 
     // 3. Strict Food-Derived Glycogen & Tissue Repair Thermodynamics (Zero Free Mass!)
     const coldBurn = Math.max(0, (14 - ev.temp) * 0.45);
-    const bmrDrain = isStasis ? 6.5 : (17.5 + coldBurn);
+    const stasisRelief = gMods ? (1.0 - gMods.ampkStasisProtect * 0.25) : 1.0;
+    const bmrDrain = isStasis ? (6.5 * stasisRelief) : (17.5 + coldBurn);
     glycogen = Math.max(8.0, Math.min(100.0, glycogen + ev.foodDelta - bmrDrain));
 
     if (!isStasis && integrity < 100.0 && glycogen > 18.0) {
-      const healSpeed = chosenMode === 'restore' ? (11.0 + 6.5 * (bf.coherence / 100)) : 5.5;
+      const baseHeal = chosenMode === 'restore' ? (11.0 + 6.5 * (bf.coherence / 100)) : 5.5;
+      const healSpeed = baseHeal * (gMods ? gMods.repairSpeedMult : 1.0);
       const actualHeal = Math.min(100.0 - integrity, healSpeed);
       integrity += actualHeal;
       glycogen = Math.max(8.0, glycogen - actualHeal * 0.40);
     }
 
-    // 4. Advance real coupled genetic/bio-energetic evolution periodically!
+    // 4. Advance real coupled genetic/bio-energetic evolution & feed event back into Bio-Energetic Genome!
     realEvo.env.tempC = ev.temp;
     if (ev.kind === 'trauma') realEvo.env.trauma = 82;
     else if (ev.kind === 'combat') realEvo.env.combat = 85;
@@ -160,6 +173,9 @@ export function createAutonomousLifeLoop() {
     else realEvo.env.manifestFlux = 12;
 
     const evoRes = (simDay % 3 === 0) ? realEvo.stepCycle(1) : null;
+    const genomePulse = (geneticProfile && ev.kind !== 'audit')
+      ? geneticProfile.absorbLiveEvent(ev.kind, { days: 1, autoAdapt: autoHomeostasis })
+      : null;
 
     // Every 14 autonomous days in Evolve mode with sufficient food, sprout a live Genesis OEE milestone!
     let genesisRes = null;
@@ -182,6 +198,7 @@ export function createAutonomousLifeLoop() {
       title: ev.title,
       mode: lastMode,
       note: actionNote,
+      genomeNote: genomePulse ? genomePulse.note : '',
       integrity: +integrity.toFixed(1),
       glycogen: +glycogen.toFixed(1),
       coherence: bfNow.coherence,

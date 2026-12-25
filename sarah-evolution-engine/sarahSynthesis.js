@@ -171,13 +171,16 @@ export function createSynthesisEngine() {
       clamp(100 * Math.max(0, 1.0 - Math.max(0, bioAge - 21) / 85) * (1 - cancFrac) * ironId, 8, 100)
     );
 
+    const genomeScore = Math.round(clamp(snap.genomeDomainScore ?? 78, 15, 100));
+
     const domains = {
       body: bodyScore,
       mind: mindScore,
       energy: energyScore,
       arcane: arcaneScore,
       ecology: ecologyScore,
-      chronos: chronosScore
+      chronos: chronosScore,
+      genome: genomeScore
     };
 
     const vals = Object.values(domains);
@@ -199,6 +202,9 @@ export function createSynthesisEngine() {
 
     // Detect Emergent Cross-Pillar Synergies & #1 Biological Bottleneck
     const synergies = [];
+    if (genomeScore >= 88 && (snap.genomeGamma ?? 0.9) >= 0.94) {
+      synergies.push(`🧬⚡ 46,XX + mtDNA Bio-Energetic Profile (γ=${(snap.genomeGamma ?? 0.95).toFixed(3)} · ${snap.genomeStage || 'Sovereign'}) locks chromatin & magic stability!`);
+    }
     if (holoYield >= 0.94 && (snap.chronosKcal || 0) > 0) {
       synergies.push(`🌱 Holobiont (+${Math.round(holoBonusKcal)} kcal/d real yield) offsets ${Math.min(100, Math.round((holoBonusKcal / Math.max(1, upkeepKcal)) * 100))}% of longevity + magic + immune upkeep!`);
     }
@@ -219,7 +225,8 @@ export function createSynthesisEngine() {
       ['Energy & Wrightian Fitness (Tab 7 / Tab 9)', energyScore],
       ['Bio-Arcane Transducers (Tab 11)', arcaneScore],
       ['Red Queen Ecology & Holobiont (Tab 9)', ecologyScore],
-      ['Deep-Time 1000y Longevity (Tab 10)', chronosScore]
+      ['Deep-Time 1000y Longevity (Tab 10)', chronosScore],
+      ['Bio-Energetic DNA & Magic Profile (Tab 13)', genomeScore]
     ].sort((a, b) => a[1] - b[1]);
     const bottleneck = entries[0];
 
@@ -251,6 +258,7 @@ export function createSynthesisEngine() {
     const maxR = Math.min(W, H) * 0.285;
     const axes = [
       { key: 'body', label: 'Body/DNA', col: '#34d399' },
+      { key: 'genome', label: '46,XX+E', col: '#7dd3fc' },
       { key: 'mind', label: 'Mind/PNN', col: '#fde047' },
       { key: 'energy', label: 'Energy', col: '#fbbf24' },
       { key: 'arcane', label: 'Bio-Arcane', col: '#38bdf8' },

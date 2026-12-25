@@ -1,5 +1,5 @@
 // =============================================================================
-// SARAH EVOLUTION ENGINE v8.0 — SHAREABLE FIELD DOSSIER CARD (PNG EXPORTER)
+// SARAH EVOLUTION ENGINE v22.0 — SHAREABLE FIELD DOSSIER CARD (PNG EXPORTER)
 // Renders a crisp 1200x675 dark-brass Engine of Change character dossier card
 // right in the browser with zero external dependencies, ready for Royal Road
 // comments, Discord, or reader build sharing!
@@ -56,7 +56,7 @@ export function exportSarahDossierPNG(data) {
   const subHt = data.heightCm || 173;
   ctx.fillStyle = '#e2b15b';
   ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIO-ENERGETIC & EVOLUTIONARY FIELD DOSSIER (v16.0)', 52, 62);
+  ctx.fillText('ENGINE OF CHANGE [EBERRON] · BIO-ENERGETIC GENETIC & EVOLUTION DOSSIER (v22.0)', 52, 62);
 
   ctx.fillStyle = '#f4f1ea';
   ctx.font = '800 32px system-ui, -apple-system, Segoe UI, sans-serif';
@@ -155,14 +155,15 @@ export function exportSarahDossierPNG(data) {
   ctx.font = '600 11px system-ui, sans-serif';
   ctx.fillText(String(data.ironCorePledge || 'PNN-Locked Identity · 100% Immutable').slice(0, 38), 66, 571);
 
-  // 4. Center-Right 6 Biophysical, Neural & Bio-Energetic KPI Cards
+  // 4. Center-Right 6 Biophysical, Neural & Bio-Energetic Genetic KPI Cards
+  const gp = data.geneticProfile || null;
   const kpis = [
-    { k: 'MYELIN VELOCITY', v: `${data.myelinMs} m/s`, s: `Reflex: ~${data.reflexMs} ms`, col: '#5ce1c6' },
-    { k: 'BIO-ENERGETIC CORE', v: bf ? `C_E ${Math.round(bf.coherence)}% · R_E ${Math.round(bf.resolution)}%` : `${data.snrPct}% SNR`, s: bf ? `η_cat ${bf.etaCat.toFixed(2)}×/mW · ${bf.opsPerCellSec.toLocaleString()} ops/c/s` : `Pruned: ${data.prunedCount} trash`, col: '#22d3ee' },
-    { k: 'RESTING PULSE', v: `${data.bpm} BPM`, s: `VO₂ Max: ${data.vo2} mL/kg`, col: '#ff8a80' },
+    { k: 'GENETIC PROFILE', v: gp ? `${gp.sexChroms} + mtDNA` : `${data.myelinMs} m/s`, s: gp ? `γ ${gp.gamma.toFixed(3)} · Stability ${gp.genomicStabilityPct}% · 21 Loci` : `Reflex: ~${data.reflexMs} ms`, col: '#38bdf8' },
+    { k: 'BIO-ENERGETIC CORE', v: gp ? `${gp.pilotW.toFixed(2)}W (${gp.pilotPct}%)` : (bf ? `C_E ${Math.round(bf.coherence)}% · R_E ${Math.round(bf.resolution)}%` : `${data.snrPct}% SNR`), s: gp ? `${gp.wasteNgDay.toFixed(2)} ng/d E=mc² · ${gp.mitoEfficiencyPct}% eff` : (bf ? `η_cat ${bf.etaCat.toFixed(2)}×/mW · ${bf.opsPerCellSec.toLocaleString()} ops/c/s` : `Pruned: ${data.prunedCount} trash`), col: '#22d3ee' },
+    { k: 'MYELIN & PULSE', v: `${data.myelinMs} m/s · ${data.bpm} BPM`, s: `Reflex ~${data.reflexMs} ms · VO₂ ${data.vo2}`, col: '#ff8a80' },
     { k: 'DG NEUROGENESIS', v: `+${data.newbornNeurons.toLocaleString()}`, s: `Memory SNR: ${data.snrPct}%`, col: '#74f0ff' },
     { k: 'FOOD LARDER BANK', v: `${Math.round(data.kcalBank)} kcal`, s: `Protein ${Math.round(data.proteinG)}g · DHA ${data.dhaG}g`, col: '#e2b15b' },
-    { k: 'DE NOVO ORGANS', v: `${(data.deNovoNames || []).length} / 8+`, s: `Somatic Pathways: ${data.evolvedNames.length}/16`, col: '#e879f9' }
+    { k: 'DE NOVO & CRUCIBLES', v: data.crucibleSummary || `${(data.deNovoNames || []).length} / 8+`, s: `Somatic Pathways: ${data.evolvedNames.length}/16`, col: '#e879f9' }
   ];
 
   kpis.forEach((m, idx) => {

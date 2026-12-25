@@ -1101,6 +1101,153 @@
     .syn-badge.pass { background: rgba(52,211,153,0.2); color: #34d399; }
     .syn-badge.fail { background: rgba(244,63,94,0.18); color: #fb7185; }
 
+    /* v22.0 SARAH BIO-ENERGETIC GENETIC PROFILE (46,XX + mtDNA + ENERGY COUPLING) */
+    .gp-card {
+      background: linear-gradient(155deg, rgba(6, 12, 24, 0.98), rgba(11, 18, 32, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.44); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; gap: 9px;
+      container-type: inline-size;
+    }
+    .gp-preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 6px; }
+    .gp-preset-btn {
+      padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.24);
+      background: rgba(12,18,32,0.88); color: var(--text); font-size: 10px; font-weight: 800;
+      cursor: pointer; text-align: left; transition: border-color 0.15s ease, background 0.15s ease;
+      min-block-size: 36px;
+    }
+    .gp-preset-btn:hover { border-color: rgba(56,189,248,0.55); }
+    .gp-preset-btn:focus-visible, .gp-ch-filter:focus-visible, .gp-row-btn:focus-visible {
+      outline: 2px solid #38bdf8; outline-offset: 2px;
+    }
+    .gp-preset-btn.active {
+      background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #fff;
+      box-shadow: 0 0 12px rgba(56,189,248,0.22);
+    }
+    .gp-dual-bar {
+      display: flex; height: 12px; border-radius: 99px; overflow: hidden;
+      background: #0b1322; border: 1px solid rgba(148,163,184,0.28);
+    }
+    .gp-dual-food { background: linear-gradient(90deg, #d97706, #fbbf24); transition: width 0.25s ease; }
+    .gp-dual-astral { background: linear-gradient(90deg, #06b6d4, #c084fc); transition: width 0.25s ease; }
+    .gp-energy-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+    @container (width < 520px) { .gp-energy-grid { grid-template-columns: 1fr; } }
+    .gp-ch-ctrl {
+      background: rgba(11, 17, 30, 0.92); border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 8px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .gp-ch-ctrl label {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 800; color: #e2e8f0;
+    }
+    .gp-ch-ctrl input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    #gp-karyogram {
+      width: 100%; height: auto; aspect-ratio: 620 / 248; display: block; cursor: pointer;
+      border-radius: 8px; border: 1px solid rgba(56,189,248,0.32); background: #070b15;
+    }
+    .gp-inspector {
+      background: linear-gradient(145deg, rgba(13, 21, 38, 0.95), rgba(9, 15, 28, 0.95));
+      border: 1px solid rgba(56,189,248,0.36); border-radius: 9px; padding: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .gp-inspector header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+    }
+    .gp-inspector h3 { margin: 0; font-size: 13px; color: #f8fafc; }
+    .gp-inspector-meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px;
+      font-size: 10px;
+    }
+    .gp-meta-pill {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 6px; padding: 5px 7px;
+    }
+    .gp-filter-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .gp-ch-filter {
+      padding: 4px 9px; border-radius: 99px; border: 1px solid rgba(148,163,184,0.28);
+      background: rgba(12,18,32,0.85); color: #cbd5e1; font-size: 9.5px; font-weight: 700;
+      cursor: pointer; min-block-size: 26px;
+    }
+    .gp-ch-filter.active { background: rgba(56,189,248,0.2); border-color: #38bdf8; color: #fff; }
+    .gp-table-wrap {
+      overflow: auto; max-inline-size: 100%; max-block-size: 268px;
+      border: 1px solid rgba(148,163,184,0.24); border-radius: 8px; background: rgba(8, 13, 24, 0.95);
+      container-type: inline-size;
+    }
+    .gp-table {
+      width: 100%; border-collapse: separate; border-spacing: 0; font-size: 10px; text-align: left;
+    }
+    .gp-table caption {
+      text-align: left; padding: 6px 8px; font-size: 9.5px; font-weight: 800;
+      color: #67e8f9; text-transform: uppercase; letter-spacing: 0.06em;
+      background: rgba(12, 20, 36, 0.98); border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+    .gp-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+    .gp-table thead th {
+      background: #0d1628; color: #94a3b8; font-family: ui-monospace, monospace; font-size: 9px;
+      font-weight: 800; text-transform: uppercase; padding: 6px 7px;
+      border-bottom: 1px solid rgba(148,163,184,0.28); white-space: nowrap;
+    }
+    .gp-table tbody tr { transition: background 0.12s ease; }
+    .gp-table tbody tr:hover { background: rgba(56, 189, 248, 0.10); }
+    .gp-table tbody tr.selected { background: rgba(56, 189, 248, 0.18); }
+    .gp-table tbody th, .gp-table tbody td {
+      padding: 5px 7px; border-bottom: 1px solid rgba(148,163,184,0.12); vertical-align: middle;
+    }
+    .gp-table tbody th {
+      position: sticky; inset-inline-start: 0; z-index: 1; background: #0a1120;
+      font-family: ui-monospace, monospace; white-space: nowrap;
+    }
+    .gp-table tbody tr.selected th { background: #10243d; }
+    .gp-row-btn {
+      background: none; border: none; padding: 0; color: inherit; font: inherit; font-weight: 800;
+      cursor: pointer; text-align: left; text-decoration: underline dotted rgba(148,163,184,0.45);
+    }
+    @container (width < 460px) {
+      .gp-table, .gp-table thead, .gp-table tbody, .gp-table tr, .gp-table th, .gp-table td { display: block; }
+      .gp-table thead { display: none; }
+      .gp-table tbody tr { margin-block-end: 8px; border: 1px solid rgba(148,163,184,0.24); border-radius: 6px; padding: 4px; }
+      .gp-table tbody th { position: static; background: transparent; padding-block-end: 3px; }
+      .gp-table td::before { content: attr(data-label) ": "; font-weight: 700; color: #94a3b8; }
+    }
+    /* v23.0 DEEP-TIME DNA, BIOENERGY & MAGIC EVOLUTION LAB */
+    .gp-evo-box {
+      background: linear-gradient(155deg, rgba(10, 16, 32, 0.96), rgba(15, 22, 38, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.36); border-radius: 9px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .gp-road-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+    .gp-road-btn, .gp-plane-btn {
+      padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.24);
+      background: rgba(11,17,30,0.9); color: var(--text); font-size: 9.5px; font-weight: 800;
+      cursor: pointer; text-align: left; min-block-size: 32px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .gp-road-btn:focus-visible, .gp-plane-btn:focus-visible { outline: 2px solid #c084fc; outline-offset: 2px; }
+    .gp-road-btn.active { background: rgba(192, 132, 252, 0.18); border-color: #c084fc; color: #fff; }
+    .gp-plane-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .gp-plane-btn { padding: 4px 9px; min-block-size: 28px; }
+    .gp-plane-btn.active { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #fff; }
+    .gp-magic-box {
+      background: rgba(8, 13, 25, 0.92); border: 1px solid rgba(192,132,252,0.28);
+      border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .gp-magic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; font-size: 10px; }
+    #gp-timeline-canvas {
+      width: 100%; height: auto; aspect-ratio: 620 / 160; display: block;
+      border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: #070b15;
+    }
+    .gp-chronicle {
+      display: flex; flex-direction: column; gap: 4px; max-block-size: 132px; overflow: auto;
+      padding: 6px; border-radius: 7px; background: rgba(7, 11, 21, 0.92);
+      border: 1px solid rgba(148,163,184,0.20); font-size: 10px;
+    }
+    .gp-chron-item {
+      display: grid; grid-template-columns: 56px 1fr; gap: 6px; align-items: baseline;
+      padding: 3px 5px; border-left: 2px solid #38bdf8; background: rgba(15,23,42,0.55); border-radius: 4px;
+    }
+
     footer.site-foot {
       max-width: 1240px; margin: 0 auto; padding: 16px 16px 32px;
       border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap;
@@ -1162,8 +1309,8 @@
           <span class="ms-name">Full Evolution Engine</span>
         </button>
         <button type="button" class="ms-btn ms-novel" data-ms="ch45" aria-pressed="false">
-          <span class="ms-lv">Level 7 · Ch 41–45 🔓</span>
-          <span class="ms-name">Korth Pit &amp; 400× Lab</span>
+          <span class="ms-lv">Level 7 · Ch 41–46 🔓</span>
+          <span class="ms-name">Korth Pit &amp; Morgrave Roll</span>
         </button>
       </div>
       <div class="ms-summary" id="ms-summary">
@@ -1656,6 +1803,7 @@
         <button type="button" role="tab" id="tab-chronos" aria-selected="false" class="tab-btn" style="color:#fde047;">10. ⏳ Deep Time 1000y</button>
         <button type="button" role="tab" id="tab-arcane" aria-selected="false" class="tab-btn" style="color:#38bdf8;">11. ✨ Bio-Arcane Magic</button>
         <button type="button" role="tab" id="tab-synthesis" aria-selected="false" class="tab-btn" style="color:#34d399;">12. 🌐 Unified Crucible</button>
+        <button type="button" role="tab" id="tab-genome" aria-selected="false" class="tab-btn" style="color:#7dd3fc;">13. 🧬⚡ Genetic Profile</button>
       </div>
 
       <!-- TAB 1: REAL EVOLUTION ENGINE (LIVE BIOLOGICAL & NEURAL EVOLUTION SANDBOX) -->
@@ -1676,6 +1824,15 @@
               <button type="button" class="btn" id="btn-trigger-event" title="Trigger a live Sharn environmental crisis">⚡ Sharn Event</button>
               <button type="button" class="btn" id="btn-evo-reset" title="Reset to Day 2 baseline">↺</button>
             </div>
+          </div>
+
+          <!-- v24.0 Live Bio-Energetic Genome Kernel Strip (Continuously Coupled Across All Tabs!) -->
+          <div id="ev-genome-strip" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:linear-gradient(135deg,rgba(8,18,34,0.95),rgba(14,22,42,0.95));border:1px solid rgba(56,189,248,0.36);font-size:10px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <strong style="color:#7dd3fc;font-family:ui-monospace,monospace;">🧬⚡ GENOME KERNEL:</strong>
+              <span id="ev-gp-summary" style="color:#e2e8f0;font-family:ui-monospace,monospace;">46,XX+mtDNA · 1.50W (1.43%) · Repair 1.32× · Myelin +4.2m/s · Evo 1.24× · κ 0.000</span>
+            </div>
+            <button type="button" class="mop-btn mop-violet" id="btn-ev-open-genome" style="padding:3px 8px;font-size:9.5px;">🧬⚡ Genome Lab →</button>
           </div>
 
           <!-- v12.0 COUPLED BIO-ENERGETIC CO-EVOLUTION ENGINE (98-99% Biology + 1-2% Embedded Astral Core!) -->
@@ -2985,14 +3142,14 @@
             <!-- Action Bar: Live Re-Audit OR 1-Click Guided 4-Pillar Co-Evolution -->
             <div class="mind-ops-row">
               <button type="button" class="mop-btn mop-teal" id="btn-syn-auto">⚡ Run Guided 4-Pillar Co-Evolution (Beat All 5 Crucibles!)</button>
-              <button type="button" class="mop-btn mop-amber" id="btn-syn-refresh">🔄 Re-Audit All 11 Systems</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-syn-refresh">🔄 Re-Audit All 12 Systems</button>
             </div>
 
-            <!-- Split View: 6-Domain Unified Synthesis Radar + 5 Escalating Crucible Trials -->
+            <!-- Split View: 7-Domain Unified Synthesis Radar + 5 Escalating Crucible Trials -->
             <div class="syn-split">
               <div>
-                <div style="font-size:9.5px;font-weight:800;color:#67e8f9;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2. 6-Domain Unified Organism Radar</div>
-                <canvas id="syn-radar" width="290" height="224" aria-label="6-Domain Unified Organism Synthesis Radar"></canvas>
+                <div style="font-size:9.5px;font-weight:800;color:#67e8f9;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2. 7-Domain Unified Organism Radar (Incl. 46,XX + Energy)</div>
+                <canvas id="syn-radar" width="290" height="224" aria-label="7-Domain Unified Organism Synthesis Radar"></canvas>
               </div>
               <div>
                 <div style="font-size:9.5px;font-weight:800;color:#fde047;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">3. 5 Multi-Domain Crucible Trials (Pass ≥ 75%)</div>
@@ -3002,7 +3159,267 @@
 
             <!-- Live Cross-Pillar Synergies & #1 Bottleneck Diagnostic Banner -->
             <div class="mind-feedback" id="syn-log" style="border-left-color:#34d399;">
-              <strong>Unified Synthesis Ready:</strong> Evolve any subsystem across Tabs 1–11 or click <strong>⚡ Run Guided 4-Pillar Co-Evolution</strong> to watch Body, DNA, Mind/PNN, Holobiont, Bio-Arcane Transducers &amp; Deep-Time Longevity synchronize together to beat all 5 Eberron &amp; Millennium Crucibles!
+              <strong>Unified Synthesis Ready:</strong> Evolve any subsystem across Tabs 1–13 or click <strong>⚡ Run Guided 4-Pillar Co-Evolution</strong> to watch Body, 46,XX+mtDNA Genetic Profile, Mind/PNN, Holobiont, Bio-Arcane Transducers &amp; Deep-Time Longevity synchronize together to beat all 5 Eberron &amp; Millennium Crucibles!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 13: v23.0 SARAH DNA PROFILE, BIOENERGY & MAGIC DEEP-TIME EVOLUTION LAB -->
+      <div role="tabpanel" id="panel-genome" aria-labelledby="tab-genome" hidden="until-found">
+        <div class="panel-wrap">
+          <div class="gp-card">
+            <div class="dc-head">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.10em;color:#7dd3fc;">
+                  🧬⚡✨ Sarah DNA Profile, Bioenergy &amp; Magic Deep-Time Evolution (v23.0 · Day 0 → Year 1,000)
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">
+                  Full <strong>46,XX + 16.57 kb mtDNA</strong> genomic map coupled live to <strong>Dual-Source Bioenergy</strong> (98–99% food ATP + 1–2% Astral cellular doping · 0g free mass), <strong>3-Regime Eberron Magic Integration</strong> (Exposure Gate → Morgrave Compiler → Tier 5 Planar Impedance), and <strong>4-Stage Deep-Time Evolution</strong> across 3 selectable evolutionary roads!
+                </div>
+              </div>
+              <span id="gp-header-badge" style="font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#34d399;">46,XX + mtDNA · 0.000 INERT</span>
+            </div>
+
+            <!-- 1. Canon Bio-Energetic Genetic Profile Presets -->
+            <div>
+              <div style="font-size:9.5px;font-weight:800;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px;">
+                1. Canon Eras &amp; Deep-Time Anchors (Synced to Story Milestones)
+              </div>
+              <div class="gp-preset-row" id="gp-preset-bar">
+                <button type="button" class="gp-preset-btn" data-preset="earth_baseline">🌍 Day 0 Earth<div style="font-size:8.5px;font-weight:500;opacity:0.8;">0.00 W · κ 0.000</div></button>
+                <button type="button" class="gp-preset-btn" data-preset="dura_awakening">🌧 Ch 2–14 Dura<div style="font-size:8.5px;font-weight:500;opacity:0.8;">1.50 W · Stage 1</div></button>
+                <button type="button" class="gp-preset-btn active" data-preset="morgrave_bench">🔬 Ch 41–46 Morgrave<div style="font-size:8.5px;font-weight:500;opacity:0.8;">1.55 W · Stage 2</div></button>
+                <button type="button" class="gp-preset-btn" data-preset="directed_tier3">🧬 Yr 3 Exposure+Comp<div style="font-size:8.5px;font-weight:500;opacity:0.8;">1.85 W · κ 0.13</div></button>
+                <button type="button" class="gp-preset-btn" data-preset="apex_millennium">✨ Yr 1,000 Sovereign<div style="font-size:8.5px;font-weight:500;opacity:0.8;">2.0% Cap · Reg III</div></button>
+              </div>
+            </div>
+
+            <!-- 2. Deep-Time Evolution & Magic Integration Lab (v23.0) -->
+            <div class="gp-evo-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:10px;font-weight:800;color:#c084fc;text-transform:uppercase;letter-spacing:0.07em;">
+                    2. How Sarah’s DNA, Bioenergy &amp; Magic Evolve Through Time (Day 0 → Year 1,000)
+                  </div>
+                  <div id="gp-stage-desc" style="font-size:10.5px;color:var(--muted);">Stage 2 (Mo 6–36): Somatic CNV &amp; Splice Amplification.</div>
+                </div>
+                <span id="gp-time-badge" style="font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#fde047;">Mo 6.0 · Bio Age 21.0 yr · Myelin 62 m/s</span>
+              </div>
+
+              <!-- Evolutionary Road Selector (3 Long-Horizon Roads) -->
+              <div class="gp-road-row" id="gp-road-bar" role="group" aria-label="Select Sarah evolutionary road">
+                <button type="button" class="gp-road-btn" data-road="null_organism">🧪 Road A: Null-Organism<div style="font-size:8.5px;font-weight:500;opacity:0.8;">κ=0.000 Forever · Hard Sci-Fi</div></button>
+                <button type="button" class="gp-road-btn active" data-road="bio_arcane">✨ Road B: Bio-Arcane Resonator<div style="font-size:8.5px;font-weight:500;opacity:0.8;">Regime I→II→III · Planar Tuning</div></button>
+                <button type="button" class="gp-road-btn" data-road="astral_symbiont">⚡ Road C: Astral Symbiont<div style="font-size:8.5px;font-weight:500;opacity:0.8;">88% mtDNA · Stealth Edge κ≤0.13</div></button>
+              </div>
+
+              <!-- Time Scrubber + Stepper Controls -->
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:9.5px;font-family:ui-monospace,monospace;margin-bottom:3px;">
+                  <label for="gp-time-scrubber" style="color:#7dd3fc;font-weight:800;">DEEP-TIME EVOLUTION TIMELINE SCRUBBER</label>
+                  <span id="gp-scrubber-lbl" style="color:#fde047;font-weight:800;">Mo 6.0 / 1,000 yr</span>
+                </div>
+                <input id="gp-time-scrubber" type="range" min="0" max="100" step="1" value="18" style="width:100%;accent-color:#c084fc;cursor:pointer;" />
+              </div>
+              <div class="mind-ops-row">
+                <button type="button" class="mop-btn" id="btn-gp-step-3m">+3 Mo</button>
+                <button type="button" class="mop-btn" id="btn-gp-step-1y">+1 Yr</button>
+                <button type="button" class="mop-btn" id="btn-gp-step-10y">+10 Yr</button>
+                <button type="button" class="mop-btn mop-violet" id="btn-gp-step-100y">+100 Yr</button>
+                <button type="button" class="mop-btn mop-teal" id="btn-gp-play" aria-pressed="false">▶ Play Evolution</button>
+                <button type="button" class="mop-btn" id="btn-gp-reset-time">↺ Day 0</button>
+              </div>
+
+              <!-- Eberron Magic Integration & Planar Impedance Panel -->
+              <div class="gp-magic-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong id="gp-magic-regime-lbl" style="font-size:10px;color:#34d399;text-transform:uppercase;letter-spacing:0.05em;">Regime I · Zero-Signature Stealth (κ = 0.000)</strong>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="mop-btn" id="btn-gp-gate" aria-pressed="false" style="padding:3px 7px;font-size:9.5px;">💥 Exposure Gate: LOCKED</button>
+                    <button type="button" class="mop-btn" id="btn-gp-compiler" aria-pressed="false" style="padding:3px 7px;font-size:9.5px;">📚 Morgrave Compiler: NONE</button>
+                  </div>
+                </div>
+
+                <!-- 5 Canonical Eberron Planes -->
+                <div class="gp-plane-row" id="gp-plane-bar" role="group" aria-label="Select Eberron planar manifest zone">
+                  <button type="button" class="gp-plane-btn active" data-plane="syrania">☁️ Syrania (14.5W)</button>
+                  <button type="button" class="gp-plane-btn" data-plane="fernia">🔥 Fernia (22.0W)</button>
+                  <button type="button" class="gp-plane-btn" data-plane="irian">☀️ Irian (11.0W)</button>
+                  <button type="button" class="gp-plane-btn" data-plane="dolurrh">🌑 Dolurrh (6.5W)</button>
+                  <button type="button" class="gp-plane-btn" data-plane="mournland">🌫 Mournland (Φ=0)</button>
+                </div>
+
+                <!-- Live Bio-Synthetic Coupling κ Slider -->
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:9.5px;font-family:ui-monospace,monospace;">
+                    <label for="gp-kappa-slider" style="color:#c084fc;font-weight:800;">BIO-SYNTHETIC MAGIC COUPLING κ (0.000 INERT → 0.41 OPTIMUM → 0.81 BURNOUT CLIFF)</label>
+                    <span id="gp-kappa-val" style="color:#e2e8f0;font-weight:800;">κ = 0.000</span>
+                  </div>
+                  <input id="gp-kappa-slider" type="range" min="0" max="0.85" step="0.01" value="0" style="width:100%;accent-color:#c084fc;cursor:pointer;" />
+                </div>
+
+                <div class="gp-magic-grid">
+                  <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">NET MAGIC HARVEST</div><strong id="gp-m-pnet" style="color:#38bdf8;font-family:ui-monospace,monospace;">+0.00 W</strong></div>
+                  <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">BACKLASH HEAT ΔT</div><strong id="gp-m-heat" style="color:#fb923c;font-family:ui-monospace,monospace;">+0.00 °C</strong></div>
+                  <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">PINK CRYSTAL S(κ)</div><strong id="gp-m-crys" style="color:#34d399;font-family:ui-monospace,monospace;">0.000×</strong></div>
+                  <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">WILD MAGIC RISK</div><strong id="gp-m-wild" style="color:#fde047;font-family:ui-monospace,monospace;">0%</strong></div>
+                </div>
+              </div>
+
+              <!-- Live 4-Channel Deep-Time Evolution Trajectory Canvas -->
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:3px;flex-wrap:wrap;gap:6px;">
+                  <span><span style="color:#38bdf8;">━ Bioenergy C_E</span> · <span style="color:#34d399;">━ DNA/CNV Adapt</span> · <span style="color:#c084fc;">━ Magic Net</span> · <span style="color:#fde047;">━ Bio-Youth</span></span>
+                  <span id="gp-plane-org-hint" style="color:#94a3b8;">Organelle: Piezo-trabecular bone lattice</span>
+                </div>
+                <canvas id="gp-timeline-canvas" width="620" height="160" role="img" aria-label="Deep-time multi-channel trajectory chart showing Bioenergy Coherence, DNA adaptation, Magic coupling, and Biological Youth from Day 0 to Year 1,000"></canvas>
+              </div>
+
+              <!-- Timestamped Genomic & Magic Evolution Chronicle -->
+              <div class="gp-chronicle" id="gp-chronicle" aria-label="Genomic and Magic Evolution Chronicle"></div>
+            </div>
+
+            <!-- Dual-Source Energy Split Visual Bar -->
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;justify-content:space-between;font-size:10px;font-family:ui-monospace,monospace;flex-wrap:wrap;gap:4px;">
+                <span id="gp-food-split" style="color:#fbbf24;font-weight:800;">🍖 Food Biochemistry: 98.52% (103.5 W · 100% Mass)</span>
+                <span id="gp-astral-split" style="color:#67e8f9;font-weight:800;">⚡ Astral Core: 1.48% (1.55 W · 1.49 ng/d E=mc²)</span>
+              </div>
+              <div class="gp-dual-bar" aria-hidden="true">
+                <div class="gp-dual-food" id="gp-bar-food" style="width:98.52%;"></div>
+                <div class="gp-dual-astral" id="gp-bar-astral" style="width:1.48%;"></div>
+              </div>
+            </div>
+
+            <!-- Live Bio-Energetic Genomic KPI Strip -->
+            <div class="bio-metrics-grid" style="grid-template-columns:repeat(4,1fr);">
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Genomic Stability</span><span id="gp-gamma-tag">γ = 0.985</span></div>
+                <div class="bio-metric-v" id="gp-stab-val" style="color:#34d399;">97%</div>
+                <div class="bio-metric-s" id="gp-err-sub">0.28 × 10⁻¹⁰ / bp</div>
+              </div>
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>mtDNA Capture</span><span id="gp-heat-tag">-2.1W heat</span></div>
+                <div class="bio-metric-v" id="gp-mito-val" style="color:#fb923c;">84.2%</div>
+                <div class="bio-metric-s" id="gp-ng-sub">1.49 ng/d · 0.5 eV</div>
+              </div>
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Proofreading</span><span id="gp-vmem-tag">V_mem 88%</span></div>
+                <div class="bio-metric-v" id="gp-ops-val" style="color:#60a5fa;">14,200</div>
+                <div class="bio-metric-s" id="gp-landauer-sub">120× Landauer headroom</div>
+              </div>
+              <div class="bio-metric">
+                <div class="bio-metric-k"><span>Brass-Rod Read</span><span id="gp-cloak-tag">Cloak ON</span></div>
+                <div class="bio-metric-v" id="gp-rod-val" style="color:#67e8f9;">0.000</div>
+                <div class="bio-metric-s" id="gp-rod-sub">INERT Annealed Glass</div>
+              </div>
+            </div>
+
+            <!-- 3. Live Energy-in-Genome Routing Controls -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+                <label for="gp-pilot-slider" style="font-size:9.5px;font-weight:800;color:#fde047;text-transform:uppercase;letter-spacing:0.06em;">
+                  3. Incorporate Bioenergy Into Genome — Astral Pilot Ceiling (0.00 W – 2.10 W · Strict ≤2.0% TDEE, 0g Free Mass)
+                </label>
+                <span id="gp-pilot-readout" style="font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#67e8f9;">1.55 W (1.48% TDEE)</span>
+              </div>
+              <input id="gp-pilot-slider" type="range" min="0" max="2.1" step="0.05" value="1.55" style="width:100%;accent-color:#67e8f9;cursor:pointer;margin-bottom:6px;" />
+
+              <div class="gp-energy-grid">
+                <div class="gp-ch-ctrl">
+                  <label for="gp-ch-chromatin">
+                    <span style="color:#60a5fa;">🛡 Chromatin &amp; Hopfield Proofread</span>
+                    <span id="gp-ch-chromatin-val" style="font-family:ui-monospace,monospace;">36% · 558 mW</span>
+                  </label>
+                  <input id="gp-ch-chromatin" type="range" min="0" max="75" value="36" data-ch="chromatin_proofread" />
+                </div>
+                <div class="gp-ch-ctrl">
+                  <label for="gp-ch-mtdna">
+                    <span style="color:#fb923c;">⚡ mtDNA 0.5 eV Proton Floor</span>
+                    <span id="gp-ch-mtdna-val" style="font-family:ui-monospace,monospace;">30% · 465 mW</span>
+                  </label>
+                  <input id="gp-ch-mtdna" type="range" min="0" max="75" value="30" data-ch="mtdna_proton" />
+                </div>
+                <div class="gp-ch-ctrl">
+                  <label for="gp-ch-vmem">
+                    <span style="color:#34d399;">🧬 Levin V_mem Morphogenesis</span>
+                    <span id="gp-ch-vmem-val" style="font-family:ui-monospace,monospace;">30% · 465 mW</span>
+                  </label>
+                  <input id="gp-ch-vmem" type="range" min="0" max="75" value="30" data-ch="vmem_morpho" />
+                </div>
+                <div class="gp-ch-ctrl">
+                  <label for="gp-ch-quantum">
+                    <span style="color:#c084fc;">✨ π-Cloud &amp; Bio-Arcane Lattice</span>
+                    <span id="gp-ch-quantum-val" style="font-family:ui-monospace,monospace;">4% · 62 mW</span>
+                  </label>
+                  <input id="gp-ch-quantum" type="range" min="0" max="75" value="4" data-ch="quantum_arcane" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Action & Framework Sync Bar -->
+            <div class="mind-ops-row">
+              <button type="button" class="mop-btn mop-teal" id="btn-gp-apply">⚡ Sync Entire Framework (DNA + Magic + Chronos + 3D)</button>
+              <button type="button" class="mop-btn" id="btn-gp-cloak" aria-pressed="true">👁 Phase-Cloak: ON</button>
+              <button type="button" class="mop-btn mop-amber" id="btn-gp-png">📸 Export Genetic Card PNG</button>
+              <button type="button" class="mop-btn mop-violet" id="btn-gp-json">📄 Export Genome JSON</button>
+            </div>
+
+            <!-- 4. Interactive 46,XX Karyogram + Circular mtDNA + Astral/Magic Ring -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--muted);margin-bottom:4px;flex-wrap:wrap;gap:6px;">
+                <strong style="color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;">4. Interactive 46,XX Karyotype &amp; Circular 16.57 kb mtDNA Energy/Magic Map</strong>
+                <span><span style="color:#60a5fa;">● Proofread</span> · <span style="color:#fb923c;">● mtDNA</span> · <span style="color:#34d399;">● V_mem</span> · <span style="color:#c084fc;">● π-Cloud</span></span>
+              </div>
+              <canvas id="gp-karyogram" width="620" height="248" role="img" aria-label="Interactive 46,XX human karyotype and circular mtDNA energy-coupling map. Click a chromosome or the mtDNA ring to inspect its energy-coupled loci."></canvas>
+            </div>
+
+            <!-- Semantic Locus Inspector Card -->
+            <article class="gp-inspector" id="gp-inspector" aria-live="polite">
+              <header>
+                <div>
+                  <div id="gp-loc-band" style="font-family:ui-monospace,monospace;font-size:10px;font-weight:800;color:#60a5fa;">CHR 17 · 17p13.1 · CHROMATIN &amp; PROOFREAD</div>
+                  <h3 id="gp-loc-title">TP53 — Multi-Copy Tumor Suppressor Guard</h3>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="gp-loc-badge" class="syn-badge pass">CNV 3× · 94% Active</span>
+                  <button type="button" class="mop-btn mop-violet" id="btn-gp-jump-dna" style="padding:4px 8px;font-size:9.5px;">🔬 Edit 60-nt Exon in DNA Lab →</button>
+                </div>
+              </header>
+              <p id="gp-loc-desc" style="margin:0;font-size:11px;color:#cbd5e1;line-height:1.45;"></p>
+              <div class="gp-inspector-meta" id="gp-loc-meta"></div>
+            </article>
+
+            <!-- Filter + Accessible Responsive 21-Locus Genetic Profile Table -->
+            <div class="gp-filter-bar" role="group" aria-label="Filter genetic loci by energy channel">
+              <button type="button" class="gp-ch-filter active" data-filter="all">All 21 Loci</button>
+              <button type="button" class="gp-ch-filter" data-filter="chromatin_proofread">🛡 Chromatin &amp; Proofread</button>
+              <button type="button" class="gp-ch-filter" data-filter="mtdna_proton">⚡ mtDNA Proton Floor</button>
+              <button type="button" class="gp-ch-filter" data-filter="vmem_morpho">🧬 V_mem Morphogenesis</button>
+              <button type="button" class="gp-ch-filter" data-filter="quantum_arcane">✨ π-Cloud &amp; Arcane</button>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="gp-table-caption" class="gp-table-wrap">
+              <table class="gp-table">
+                <caption id="gp-table-caption">5. Sarah Bio-Energetic Genetic Profile — 21 Evolving Human Loci (Nuclear 46,XX + Circular mtDNA)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Gene</th>
+                    <th scope="col">Band</th>
+                    <th scope="col">Energy Channel</th>
+                    <th scope="col">Astral mW</th>
+                    <th scope="col">Food ATP</th>
+                    <th scope="col">CNV</th>
+                    <th scope="col">Activity</th>
+                  </tr>
+                </thead>
+                <tbody id="gp-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="mind-feedback" id="gp-log" style="border-left-color:#38bdf8;" aria-live="polite">
+              <strong>v23.0 Deep-Time DNA, Bioenergy &amp; Magic Engine Ready:</strong> Advance time from Day 0 → Year 1,000, choose one of the 3 Evolutionary Roads, trigger the Exposure Gate &amp; Morgrave Compiler, and click <strong>⚡ Sync Entire Framework</strong> to propagate Sarah’s genome across all 13 simulator modules &amp; 3D WebGL!
             </div>
           </div>
         </div>
@@ -3011,7 +3428,7 @@
   </main>
 
   <footer class="site-foot">
-    <span><strong>Sarah Evolution Engine</strong> (v21.0 Grand Unified 4-Pillar Synthesis, Ch 41–45 Canon &amp; 4 Cortical Gears, Bio-Arcane Magic, Deep-Time 1000y Longevity, Red Queen &amp; Holobiont, Wrightian Fitness Landscape, Shareable URLs, Subject Forge, Genesis OEE &amp; Molecular DNA) · Companion to <em>Engine of Change [Eberron]</em></span>
+    <span><strong>Sarah Evolution Engine</strong> (v23.0 Deep-Time DNA, Bioenergy &amp; Magic Integration · 46,XX + mtDNA · 3 Evolutionary Roads · 7-Domain Unified Synthesis · Ch 41–46 Canon · Bio-Arcane Magic · Deep-Time 1000y Longevity · Red Queen &amp; Holobiont · Subject Forge · Genesis OEE · Molecular DNA) · Companion to <em>Engine of Change [Eberron]</em></span>
     <span>
       <a href="../index.html">Webtoon (Season 1)</a> ·
       <a href="https://www.royalroad.com/fiction/211980/engine-of-change-eberron" target="_blank" rel="noopener">Full Web Novel on Royal Road ↗</a> ·
@@ -3122,6 +3539,7 @@
     import { LONGEVITY_PROTOCOLS, createChronosEngine } from './sarahChronos.js';
     import { PLANAR_ZONES, BIO_ARCANE_ORGANELLES, createBioArcaneEngine } from './sarahArcane.js';
     import { CORTICAL_GEARS, CRUCIBLE_TRIALS, createSynthesisEngine } from './sarahSynthesis.js';
+    import { GENOMIC_ENERGY_CHANNELS, GENETIC_PROFILE_PRESETS, EVOLUTIONARY_ROADS, PLANAR_IMPEDANCE_SPECS, SARAH_GENETIC_LOCI, createGeneticProfileEngine } from './sarahGeneticProfile.js';
 
     const el = (id) => document.getElementById(id);
     const bioAudio = createSarahAudio();
@@ -3144,6 +3562,7 @@
     let chronos = null;
     let bioArcane = null;
     let synthesis = null;
+    let geneticProfile = null;
     let activeSubject = computeSubjectPhysiology(CANON_SARAH_PROFILE);
 
     // =========================================================================
@@ -3202,6 +3621,7 @@
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (tab.id === 'tab-mind') setLeftView('brain');
       else if (tab.id === 'tab-dna') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); }
+      else if (tab.id === 'tab-genome') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI(); }
       else if (tab.id === 'tab-ecology') { setLeftView('3d'); if (sarah3d) sarah3d.setCameraPreset('gut'); }
       else if (tab.id === 'tab-chronos' || tab.id === 'tab-arcane') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
       else if (tab.id === 'tab-synthesis') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); if (typeof renderSynthesisUI === 'function') renderSynthesisUI(); }
@@ -3236,10 +3656,24 @@
       const palmHealPct = (hasCrisis && (crisisSim.running || crisisSim.elapsed > 0))
         ? crisisSim.obj
         : (hasEvo && evo.evolved.has('scarless_c3') ? 94 : 42);
-      const arcaneKappa = el('mm-kappa') ? +el('mm-kappa').value : 0.0;
-      const plane = el('mm-plane') ? el('mm-plane').value : 'syrania';
+      const gp3d = (geneticProfile && typeof collectGeneticLiveInputs === 'function')
+        ? geneticProfile.get3DGenomePayload(collectGeneticLiveInputs())
+        : null;
+      const mathKappa = el('mm-kappa') ? +el('mm-kappa').value : 0.0;
+      const arcaneKappa = gp3d ? Math.max(mathKappa, gp3d.kappa) : mathKappa;
+      const plane = (gp3d && gp3d.exposureGate && gp3d.planeId && gp3d.planeId !== 'mournland')
+        ? gp3d.planeId
+        : (el('mm-plane') ? el('mm-plane').value : 'syrania');
       const installedOrgs = typeof installedOrganelles !== 'undefined' ? installedOrganelles : new Set();
-      const bioField = realEvo ? realEvo.getBioField() : null;
+      const rawBioField = realEvo ? realEvo.getBioField() : null;
+      const bioField = rawBioField && gp3d
+        ? {
+            ...rawBioField,
+            powerW: Math.max(rawBioField.powerW, gp3d.pilotW),
+            coherence: Math.max(rawBioField.coherence, gp3d.coherence),
+            resolution: Math.max(rawBioField.resolution, gp3d.resolution)
+          }
+        : rawBioField;
       const genesisMorph = genesis ? genesis.get3DMorphPayload() : null;
       const dnaHelix = dnaEngine ? dnaEngine.get3DHelixColors() : null;
       if (sarah3d) {
@@ -3258,6 +3692,7 @@
           bioField,
           genesis: genesisMorph,
           dnaHelix,
+          genome: gp3d,
           subjectMorph: activeSubject ? activeSubject.morph3D : null,
           activeWound: ['palm', 'forearm', 'ribs', 'knees'].includes(activeOrgan) ? activeOrgan : 'palm',
           evolved: hasEvo ? evo.evolved : new Set()
@@ -3273,7 +3708,7 @@
           ironCore: el('m-core') ? el('m-core').checked : true,
           arcaneKappa,
           bioField,
-          cryptoVision: installedOrgs.has('crypto_vision'),
+          cryptoVision: installedOrgs.has('crypto_vision') || (gp3d && gp3d.stageIdx >= 3),
           garbageRatio: live.length ? garb / live.length : 0
         });
       }
@@ -3933,18 +4368,26 @@
       el('v-area').textContent = `${area} cm²`; el('v-depth').textContent = `${depth.toFixed(1)} mm`;
       el('v-glyc').textContent = `${glyc} kcal`; el('v-aa').textContent = `${aa} g`; el('v-temp').textContent = `${temp} °C`;
 
+      const gMods = (geneticProfile && typeof collectGeneticLiveInputs === 'function')
+        ? geneticProfile.getSimulationModifiers(collectGeneticLiveInputs())
+        : null;
+      const repairMult = gMods ? gMods.repairSpeedMult : 1.0;
+      const heatReliefW = gMods ? gMods.thermalHeatReliefW : 0.0;
+
       const gate = (1/(1+Math.exp(-(glyc-460)/55))) * (1/(1+Math.exp(-(aa-22)/3.5))) * (temp<12?0.25:1) * (vitc?1:0.35);
       const massG = area * (depth / 10.0) * 1.09;
       const migDist = full ? Math.sqrt((area * 100) / Math.PI) : (area <= 22 ? 0.275 : 0.65);
       const migH = (migDist * 1000) / 90.0;
       const basePink = full ? Math.max(migH + 10, 48 + massG * 1.2) : Math.max(migH + 2.0, (depth <= 0.45 && area <= 6) ? 8.5 : 18.0 + Math.max(0, depth - 0.8) * 3.5);
 
-      let hours = basePink / Math.max(0.06, gate);
+      // Bio-Energetic COL3A1/GJA1/MT-ATP6 scaling (strictly honors >= 16h palmar speed limit for deep wounds & AMPK stalls!)
+      const minCanonH = (!full && depth <= 0.45 && area <= 6) ? 6.5 : 16.0;
+      let hours = Math.max(minCanonH, (basePink / Math.max(0.06, gate)) / repairMult);
       const extraKcal = massG * 21.0 + (basePink / 24.0) * 380.0 + (full ? massG * 14.0 : 0);
-      let extraW = (extraKcal * 4184) / (hours * 3600);
+      let extraW = Math.max(0, (extraKcal * 4184) / (hours * 3600) - heatReliefW);
       const shiverW = Math.max(0, (16 - temp) * 5.5);
       let throttled = false;
-      if (extraW > 110) { throttled = true; hours = (extraKcal * 4184) / (110 * 3600); extraW = 110; }
+      if (extraW > 110) { throttled = true; hours = (extraKcal * 4184) / ((110 + heatReliefW) * 3600); extraW = 110; }
 
       const totalW = 68.1 + shiverW + extraW;
       const tCore = Math.min(38.6, Math.max(35.8, 36.8 + (extraW / 145) - (shiverW > 20 ? 0.7 : 0)));
@@ -3964,11 +4407,12 @@
 
       const badge = el('o-badge');
       let note = '', visualState = 'optimal';
+      const gpTag = gMods ? ` [Genome: COL3A1/GJA1 ${repairMult}× · MT-ATP6 -${heatReliefW}W heat]` : '';
       if (!vitc) { visualState = 'stall'; badge.textContent = 'VIT-C STALL'; badge.style.color = 'var(--crimson)'; note = 'Collagen prolyl-hydroxylase stalls without ascorbate: new pink tissue refuses to cross-link. Sharp craving for pickled cabbage, sauerkraut, or rose-hip tea.'; }
-      else if (gate < 0.25) { visualState = 'stall'; badge.textContent = 'AMPK METABOLIC STALL'; badge.style.color = 'var(--cyan)'; note = 'Cold stone and empty gut trip the liver/cellular AMPK stall gate: mitosis clamps near zero. The wound stays raw and throbbing until real dietary fat, protein, and warmth hit the stomach.'; }
-      else if (throttled || totalW > 150) { visualState = 'hot'; badge.textContent = 'THERMAL CEILING'; badge.style.color = 'var(--amber)'; note = 'Approaching the 155–190 W human heat-dissipation ceiling: skin throws stove-iron warmth off wool ("enough to bake brick"), core rises toward 37.7°C, and thirst spikes sharply.'; }
-      else if (activeOrgan === 'brain') { visualState = 'teal'; badge.textContent = 'SWR CONSOLIDATION'; badge.style.color = 'var(--violet)'; note = '1-hour consolidation nap: ~4,050 hippocampal sharp-wave ripple bursts lock 62 newly heard trade words while cutaneous vasodilation sheds heat and glymphatic flush leaves a dry, chalky palate.'; }
-      else { badge.textContent = 'SCARLESS REBUILD'; badge.style.color = 'var(--teal)'; note = novelMode ? 'Acomys-pathway Collagen III → I resurfacing via distributed sweat-duct islands (≥6.0 h S-phase floor). 98–99% of calories and 100% of structural mass drawn strictly from regular external human food.' : '"Pine resin doesn’t synthesize fresh palm skin in 28 hours, and Maren’s pink crystal read completely blank. Whatever is fixing me is burning real food and water—fast."'; }
+      else if (gate < 0.25) { visualState = 'stall'; badge.textContent = 'AMPK METABOLIC STALL'; badge.style.color = 'var(--cyan)'; note = `PRKAA2 AMPK stall gate triggered by cold/empty gut: mitosis clamps near zero while MT-ATP6 pilot prevents necrosis (0% free mass).${gpTag}`; }
+      else if (throttled || totalW > 150) { visualState = 'hot'; badge.textContent = 'THERMAL CEILING'; badge.style.color = 'var(--amber)'; note = `Approaching the 155–190 W human heat-dissipation ceiling: skin throws stove-iron warmth off wool ("enough to bake brick"), core rises toward 37.7°C.${gpTag}`; }
+      else if (activeOrgan === 'brain') { visualState = 'teal'; badge.textContent = 'SWR CONSOLIDATION'; badge.style.color = 'var(--violet)'; note = `1-hour consolidation nap: ~4,050 hippocampal sharp-wave ripple bursts lock 62 newly heard trade words while cutaneous vasodilation sheds heat.${gpTag}`; }
+      else { badge.textContent = 'SCARLESS REBUILD'; badge.style.color = 'var(--teal)'; note = novelMode ? `Acomys-pathway Collagen III → I resurfacing via distributed sweat-duct islands (≥16h deep ceiling). 98–99% of calories and 100% of structural mass drawn strictly from food.${gpTag}` : `"Pine resin doesn’t synthesize fresh palm skin in 28 hours, and Maren’s pink crystal read completely blank. Whatever is fixing me is burning real food and water—fast."${gpTag}`; }
       el('o-note').textContent = note;
       renderThermalOverlay(visualState);
       if (currentView === 'body') inspectOrgan(activeOrgan);
@@ -4011,21 +4455,27 @@
       el('mv-pnn').textContent = `${Math.round(pnn*100)}%`; el('mv-omega').textContent = `${Math.round(omega*100)}%`;
       el('mv-pilot').textContent = `${pilotW.toFixed(1)} W (${((pilotW/105)*100).toFixed(1)}%)`;
 
+      const gMods = (geneticProfile && typeof collectGeneticLiveInputs === 'function')
+        ? geneticProfile.getSimulationModifiers(collectGeneticLiveInputs())
+        : null;
       const fFast = 1 - Math.exp(-mo / 10), fMed = 1 - Math.exp(-mo / 20), fSlow = 1 - Math.exp(-mo / 34);
-      const wm = 4.5 + 14.5 * fMed, mye = 38.0 + 67.0 * fMed, simOrd = 1.5 + 3.0 * fSlow;
+      const wm = (4.5 + 14.5 * fMed) * (gMods ? (0.94 + 0.08 * gMods.swrConsolidationMult) : 1.0);
+      const mye = Math.min(118.0, 38.0 + 67.0 * fMed + (gMods ? gMods.myelinBoostMs * 0.55 : 0));
+      const simOrd = 1.5 + 3.0 * fSlow;
       // Scale nerve animation speed visually to real myelin velocity!
       const nerveDur = Math.max(0.45, 2.2 - (mye - 38) / 42);
       document.documentElement.style.setProperty('--nerve-dur', `${nerveDur.toFixed(2)}s`);
 
       const tRet = 42 - 10 * fMed, tRoute = 155 - 121 * (0.45 * fFast + 0.55 * fMed), tCs = 22 - 12.5 * fMed, tPer = 16 - 6.5 * fMed, tEmd = 45 - 13 * fSlow;
-      const totalRef = tRet + tRoute + tCs + tPer + tEmd;
+      const totalRef = Math.max(96.3, tRet + tRoute + tCs + tPer + tEmd - (gMods ? gMods.myelinBoostMs * 0.45 : 0));
       const ngDay = (pilotW * 86400 / (2.99792458e8 ** 2)) * 1e12, pilotKcal = Math.round(pilotW * 86400 / 4184);
       const brainW = 20.0 + 10.5 * Math.exp(-(((mo - 14) / 14) ** 2)) + 9.5 * fSlow;
       const foodBrainW = Math.max(18.0, brainW - pilotW), lipidWk = 5.0 + 22.0 * Math.exp(-(((mo - 12) / 13) ** 2)) + 7.0 * fMed;
       const swsF = Math.min(1, Math.max(0, (sleepH - 1.5) / 5.0)), remF = Math.min(1, Math.max(0, (sleepH - 4.0) / 3.5));
-      const remMult = 1.0 + 3.2 * remF * omega * (0.3 + 0.7 * pnn);
+      const remMult = (1.0 + 3.2 * remF * omega * (0.3 + 0.7 * pnn)) * (gMods ? gMods.swrConsolidationMult : 1.0);
       const eiRisk = Math.max(0, Math.min(100, (pnn * 75) * (1 - 0.75 * swsF) + Math.max(0, (pnn - 0.8) * 120)));
-      const drift = coreOn ? Math.min(14, 2 + 11 * (1 - Math.exp(-mo / 24))) : Math.min(92, 4 + 88 * (1 - Math.exp(-mo / 28)));
+      const driftRaw = coreOn ? Math.min(14, 2 + 11 * (1 - Math.exp(-mo / 24))) : Math.min(92, 4 + 88 * (1 - Math.exp(-mo / 28)));
+      const drift = coreOn && gMods ? +(driftRaw * (0.55 + 0.45 * gMods.pnnDriftShield)).toFixed(1) : driftRaw;
 
       // Update neuromodulator bars from live brain state
       const st = BRAIN_STATES[brainState];
@@ -4376,17 +4826,21 @@
         else if (t.branch === 'auto') autoN++;
         else if (t.branch === 'mind') mindN++;
       });
+      const gMods = (geneticProfile && typeof collectGeneticLiveInputs === 'function')
+        ? geneticProfile.getSimulationModifiers(collectGeneticLiveInputs())
+        : null;
       const count = evo.evolved.size;
       const maxGlyc = 1500 + (evo.evolved.has('glycogen_vault') ? 500 : 0);
       const bmrDaily = 1405 + bmrAdd;
       const massKg = 59.0 + massAdd;
-      const sealMult = 1.0 + (evo.evolved.has('palmar_ducts') ? 0.6 : 0) + (evo.evolved.has('scarless_c3') ? 0.65 : 0) + (evo.evolved.has('cardiac_sv') ? 0.25 : 0);
+      const sealMult = +((1.0 + (evo.evolved.has('palmar_ducts') ? 0.6 : 0) + (evo.evolved.has('scarless_c3') ? 0.65 : 0) + (evo.evolved.has('cardiac_sv') ? 0.25 : 0)) * (gMods ? gMods.repairSpeedMult : 1.0)).toFixed(2);
       const restBpm = evo.evolved.has('cardiac_sv') ? 44 : (evo.evolved.has('vagal_brake') ? 56 : 74);
-      const myelinMs = Math.round(38 + (evo.evolved.has('swr_replay') ? 10 : 0) + (evo.evolved.has('myelin_fast') ? 45 : 0) + (evo.evolved.has('rem_iron_core') ? 12 : 0));
-      const wmSlots = +(4.5 + (evo.evolved.has('swr_replay') ? 1.8 : 0) + (evo.evolved.has('myelin_fast') ? 7.6 : 0) + (evo.evolved.has('rem_iron_core') ? 4.4 : 0)).toFixed(1);
-      const reflexMs = Math.max(117, Math.round(280 - (evo.evolved.has('vagal_brake') ? 18 : 0) - (evo.evolved.has('pin01_tap') ? 16 : 0) - (evo.evolved.has('myelin_fast') ? 42 : 0) - (evo.evolved.has('cerebellar_ref') ? 74 : 0) - (evo.evolved.has('sixth_finger') ? 13 : 0)));
+      const myelinMs = Math.min(118, Math.round(38 + (evo.evolved.has('swr_replay') ? 10 : 0) + (evo.evolved.has('myelin_fast') ? 45 : 0) + (evo.evolved.has('rem_iron_core') ? 12 : 0) + (gMods ? gMods.myelinBoostMs * 0.45 : 0)));
+      const wmSlots = +((4.5 + (evo.evolved.has('swr_replay') ? 1.8 : 0) + (evo.evolved.has('myelin_fast') ? 7.6 : 0) + (evo.evolved.has('rem_iron_core') ? 4.4 : 0)) * (gMods ? (0.94 + 0.08 * gMods.swrConsolidationMult) : 1.0)).toFixed(1);
+      const reflexMs = Math.max(108, Math.round(280 - (evo.evolved.has('vagal_brake') ? 18 : 0) - (evo.evolved.has('pin01_tap') ? 16 : 0) - (evo.evolved.has('myelin_fast') ? 42 : 0) - (evo.evolved.has('cerebellar_ref') ? 74 : 0) - (evo.evolved.has('sixth_finger') ? 13 : 0) - (gMods ? gMods.myelinBoostMs * 0.4 : 0)));
       const eiRisk = Math.min(95, Math.max(2, Math.round(4 + evo.sleepDebt * 4.8 + (mindN * 5) * (evo.sleep < 6 ? 1.8 : 0.35) - (evo.evolved.has('rem_iron_core') ? 8 : 0))));
-      const drift = evo.evolved.has('rem_iron_core') ? 0.8 : +(mindN * 3.2 + evo.sleepDebt * 0.9).toFixed(1);
+      const driftRaw = evo.evolved.has('rem_iron_core') ? 0.8 : +(mindN * 3.2 + evo.sleepDebt * 0.9).toFixed(1);
+      const drift = gMods ? +(driftRaw * (0.6 + 0.4 * gMods.pnnDriftShield)).toFixed(1) : driftRaw;
       const opsec = Math.min(100, Math.round(opsecBase + (evo.evolved.has('cardiac_sv') ? 6 : 0)));
       const tier = count >= 13 ? 'Tier 4 · Sovereign Persistence'
                  : count >= 9  ? 'Tier 3 · Epigenetic Control'
@@ -4395,8 +4849,8 @@
                  : 'Tier 0 · Unconscious';
       const somaScore = Math.min(100, Math.round(((somaN + metaN) / 8) * 100));
       const mindScore = Math.min(100, Math.round(((autoN + mindN) / 8) * 100));
-      const speedScore = Math.min(100, Math.round(((280 - reflexMs) / (280 - 117)) * 100));
-      return { count, maxGlyc, bmrDaily, massKg, sealMult, restBpm, myelinMs, wmSlots, reflexMs, eiRisk, drift, opsec, tier, somaScore, mindScore, speedScore };
+      const speedScore = Math.min(100, Math.round(((280 - reflexMs) / (280 - 108)) * 100));
+      return { count, maxGlyc, bmrDaily, massKg, sealMult, restBpm, myelinMs, wmSlots, reflexMs, eiRisk, drift, opsec, tier, somaScore, mindScore, speedScore, gMods };
     }
 
     function recordEvoSnapshot() {
@@ -4533,7 +4987,8 @@
           evo.proteinG = Math.max(8, evo.proteinG - needAA * 0.55);
           evo.dhaG = Math.max(0.5, +(evo.dhaG - needDHA * 0.65).toFixed(1));
 
-          let rate = 1.0 * hormMult;
+          const gRate = (st.gMods && st.gMods.evoRateMult) ? st.gMods.evoRateMult : 1.0;
+          let rate = 1.0 * hormMult * gRate;
           if (evo.focus === 'soma' && (t.branch === 'soma' || t.branch === 'meta')) rate *= 1.4;
           if (evo.focus === 'neural' && t.branch === 'mind') rate *= 1.4;
           if (evo.focus === 'intero' && t.branch === 'auto') rate *= 1.4;
@@ -4551,6 +5006,14 @@
         });
       }
 
+      // Feed live elapsed days, nutrition & focus directly back into Sarah's Bio-Energetic Genome!
+      if (geneticProfile) {
+        const fedOkNow = evo.kcalBank >= 420 && evo.proteinG >= 18;
+        geneticProfile.absorbLiveEvent('day_tick', { days, fedOk: fedOkNow, focus: evo.focus });
+        if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI();
+        if (typeof renderSynthesisUI === 'function') renderSynthesisUI();
+      }
+
       // Periodically trigger a real Sharn Selection Pressure event during multi-day leaps or Auto-Evolve!
       if (evo.daysSinceEvent >= 12 && !el('event-banner').classList.contains('active')) {
         triggerSharnEvent();
@@ -4560,6 +5023,14 @@
       syncEvoToSubsystems();
       renderEvolutionUI();
       saveEvoLocal();
+    }
+
+    function renderEvoGenomeStrip() {
+      const sumEl = el('ev-gp-summary');
+      if (!sumEl || !geneticProfile || typeof collectGeneticLiveInputs !== 'function') return;
+      const m = geneticProfile.getSimulationModifiers(collectGeneticLiveInputs());
+      const r = m.evalRes;
+      sumEl.textContent = `${r.sexChroms}+mtDNA (${r.yearStamp}) · ${r.pilotW.toFixed(2)}W (${r.pilotPct}%) · Repair ${m.repairSpeedMult}× · Myelin +${m.myelinBoostMs}m/s · Evo ${m.evoRateMult}× · Detox ${Math.round(m.detoxMitigation * 100)}% · κ ${r.kappa.toFixed(2)}`;
     }
 
     function syncEvoToSubsystems() {
@@ -4575,6 +5046,7 @@
         el('m-core').checked = evo.evolved.has('rem_iron_core') || evo.evolved.size < 8;
         updateMind();
       }
+      renderEvoGenomeStrip();
       renderBodyEvolutionFX();
       if (currentView === 'cell') { renderCellSVG(); inspectCellPart(activeCellPart); }
       push3DState();
@@ -5124,13 +5596,13 @@
         summary: '<strong>Level 6 · Chapters 36–37 (Full 3D Evolution Engine Unlocked):</strong> Explore all 16 pathways live in 3D: eccentric 44 BPM heart ring, glowing CYP450 liver filter, UCP1 warmth, Pin 01 wrist telemetry, gold Insula Iron Core, and continuous zoom down to a living 3D somatic cell (12×)!'
       },
       ch45: {
-        badge: 'Lv 7 · Ch 41–45 (Korth Pit & 400× Lab)',
+        badge: 'Lv 7 · Ch 41–46 (Korth Pit & Morgrave Roll)',
         novel: true, view: '3d', cam: 'full', tab: 'tab-synthesis', preset: 'ch36_knees', organ: 'brain', auto: 'tier2_calm',
         mindMo: 15, brainState: 'research', brainReg: 'pfc',
-        day: 162, diet: 'feast', sleep: 7.5,
+        day: 168, diet: 'feast', sleep: 7.5,
         traits: ['palmar_ducts', 'heme_clear', 'vagal_brake', 'swr_replay', 'scarless_c3', 'ucp1_bat', 'glycogen_vault', 'pin01_tap', 'cyp450_detox', 'myelin_fast', 'cerebellar_ref', 'cardiac_sv', 'rem_iron_core', 'piezo_bone'],
         pheno: { dermal: 88, cardio: 90, bone: 74, detox: 88, myelin: 95, sovereign: 88 },
-        summary: '<strong>Level 7 · Chapters 41–45 (Latest Canon — Korth Pit, 400× Microscope &amp; Morgrave Exams):</strong> Surviving the Korth war-circle necromancer cistern ambush (Ch 41–42), Sarah secures the Kundarak Bonded Works lease, builds her 400× microscope &amp; Faraday cage bench (Ch 44 — asking her own nervous system a polite question!), and drills with Brakk Stonejaw &amp; Caelen ahead of the 16 Vult Morgrave qualifying exams (Ch 45) while balancing all 4 Cortical-Biological Gears!'
+        summary: '<strong>Level 7 · Chapters 41–46 (Latest Canon — Korth Pit, 400× Lab &amp; Morgrave Senate Roll):</strong> Surviving the Korth war-circle necromancer cistern ambush (Ch 41–42), Sarah builds her 400× microscope &amp; Faraday bench (Ch 44), drills with Brakk &amp; Caelen (Ch 45), and passes Morgrave University’s Matriculation Senate Roll 3–2 (Ch 46 — unlocking the Great Library &amp; Xen’drik basalt cores while balancing all 4 Cortical-Biological Gears)!'
       }
     };
 
@@ -5221,6 +5693,12 @@
         if (m.brainReg) activeBrainRegion = m.brainReg;
         updateMind();
       }
+
+      if (geneticProfile) {
+        geneticProfile.syncToStoryMilestone(evo.milestoneKey);
+        if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI();
+      }
+      if (typeof renderSynthesisUI === 'function') renderSynthesisUI();
 
       renderEvolutionUI();
       selectTab(el(m.tab));
@@ -5936,6 +6414,8 @@
         ...gNodeDoss.customFusions.map(f => f.name)
       ] : [];
 
+      const synSnap = synthesis ? synthesis.evaluateUnifiedState(collectUnifiedSnapshot()) : null;
+      const gpSnap = geneticProfile ? geneticProfile.evaluateProfile(collectGeneticLiveInputs()) : null;
       exportSarahDossierPNG({
         subjectName: activeSubject ? activeSubject.profile.name : 'Sarah Brennan',
         age: activeSubject ? activeSubject.profile.age : 21,
@@ -5947,6 +6427,8 @@
         tier: el('ev-tier') ? el('ev-tier').textContent : 'Tier 0 · Unconscious',
         genesisEpoch: gNodeDoss ? gNodeDoss.epoch.name : null,
         bioField: realEvo ? realEvo.getBioField() : null,
+        geneticProfile: gpSnap,
+        crucibleSummary: synSnap ? `${synSnap.passedCount}/5 · ${synSnap.viability}%` : null,
         deNovoNames,
         milestoneLabel: el('lv-badge') ? el('lv-badge').textContent : 'Lv 1 · Ch 2',
         myelinMs: effMyelin,
@@ -7046,15 +7528,18 @@
     }
 
     function runOneAutonomousTick() {
-      const res = autoLoop.stepDay({ realEvo, genesis });
+      const res = autoLoop.stepDay({ realEvo, genesis, geneticProfile });
       const st = autoLoop.getState();
       el('auto-stat-pill').textContent = `Day ${st.simDay} · Int ${Math.round(st.integrity)}% · Gly ${Math.round(st.glycogen)}% · Audits ${st.auditsPassed}/${st.auditsTotal}`;
 
-      // Reflect live autonomous state into 3D Body, Bio-Energetic Deck & Phylogenetic Tree!
+      // Reflect live autonomous state into 3D Body, Bio-Energetic Genome Kernel & Phylogenetic Tree!
       evo.day = Math.max(evo.day, st.simDay);
       cellState = res.isStasis ? 'stall' : 'anabolic';
       if (res.evoRes) renderRealGenomeUI(res.evoRes);
       else renderBioEnergeticDeck();
+      if (typeof renderEvoGenomeStrip === 'function') renderEvoGenomeStrip();
+      const pGen = el('panel-genome');
+      if (pGen && !pGen.hidden && typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI();
       if (res.genesisRes) {
         renderGenesisUI(true);
         syncGauntletSelectors();
@@ -7064,8 +7549,9 @@
 
       const modeCol = st.lastMode === 'stasis' ? '#38bdf8' : (st.lastMode === 'restore' ? '#34d399' : (st.lastMode === 'adapt' ? '#60a5fa' : '#c084fc'));
       const bornStr = res.entry.genesisBorn.length ? ` · <strong>✨ NEW ORGAN: ${res.entry.genesisBorn.join(', ')}!</strong>` : '';
+      const genStr = res.entry.genomeNote ? ` <span style="color:#7dd3fc;">[🧬 ${res.entry.genomeNote}]</span>` : '';
       el('auto-feed').style.borderLeftColor = modeCol;
-      el('auto-feed').innerHTML = `<strong>Day ${res.entry.day} · ${res.entry.title}:</strong> ${res.entry.note}${bornStr}`;
+      el('auto-feed').innerHTML = `<strong>Day ${res.entry.day} · ${res.entry.title}:</strong> ${res.entry.note}${genStr}${bornStr}`;
       if (sarah3d && (st.simDay % 2 === 0 || res.triggeredGenesis)) sarah3d.triggerReflexPulse(res.pulseType);
       drawAutoScope();
     }
@@ -7454,6 +7940,7 @@
         chronos.initForStartAge(p.age);
         renderChronosUI();
       }
+      if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI();
       push3DState();
 
       el('ge-log').style.borderLeftColor = p.isCanon ? 'var(--teal)' : '#fbbf24';
@@ -7559,6 +8046,7 @@
     el('btn-share-url').addEventListener('click', () => {
       const p = activeSubject.profile;
       const node = genesis ? genesis.getActiveNode() : null;
+      const gpSt = geneticProfile ? geneticProfile.getState() : null;
       const url = encodeShareableSubjectURL({
         name: p.name,
         frame: p.frame,
@@ -7572,7 +8060,15 @@
         ce: realEvo ? realEvo.energyCore.coherence : 22,
         re: realEvo ? realEvo.energyCore.resolution : 16,
         evolved: [...evo.evolved],
-        deNovo: node ? node.deNovo : []
+        deNovo: node ? node.deNovo : [],
+        gp: gpSt ? {
+          yr: gpSt.elapsedYears,
+          rd: gpSt.roadId,
+          pl: gpSt.planeId,
+          k: gpSt.kappa,
+          eg: gpSt.exposureGate,
+          mc: gpSt.morgraveCompiler
+        } : null
       });
       try { history.replaceState(null, '', url); } catch (_) {}
       const btn = el('btn-share-url');
@@ -8005,6 +8501,7 @@
       const arcSt = bioArcane ? bioArcane.getState() : null;
       const landSt = landscape ? landscape.getState() : null;
       const landPareto = landSt ? computeParetoTradeoffs(landSt.pos.x, landSt.pos.y, landSt.envId, bmr) : { fit: 22 };
+      const gpEval = geneticProfile ? geneticProfile.evaluateProfile(collectGeneticLiveInputs()) : null;
 
       const orgCount = arcSt ? Object.values(arcSt.organelles).filter(Boolean).length : 2;
       return {
@@ -8026,7 +8523,10 @@
         rqMatchPct: ecoSt ? ecoSt.matchPct : 78,
         selfTolPct: ecoSt ? ecoSt.selfTolerance : 100,
         bioAge: chrSt ? chrSt.bioAge : 21.0,
-        cancPct: chrSt ? chrSt.cancPct : 0.01
+        cancPct: chrSt ? chrSt.cancPct : 0.01,
+        genomeDomainScore: gpEval ? gpEval.genomeDomainScore : 78,
+        genomeGamma: gpEval ? gpEval.gamma : 0.94,
+        genomeStage: gpEval ? gpEval.stage.code : 'STAGE 2'
       };
     }
 
@@ -8091,7 +8591,7 @@
     });
 
     el('btn-syn-auto').addEventListener('click', () => {
-      // True Cross-Pillar Co-Evolution across ALL 11 live simulator modules simultaneously!
+      // True Cross-Pillar Co-Evolution across ALL 12 live simulator modules simultaneously!
       // 1. Body & DNA (Tabs 1 & 8)
       TRAITS.forEach(t => evo.evolved.add(t.id));
       if (dnaEngine) {
@@ -8119,7 +8619,7 @@
         bioArcane.setZone('fernia_fire');
         bioArcane.evolveAllOrganelles();
         bioArcane.autoTuneFrequency();
-        bioArcane.setKappa(0.56); // 101 W clean power UNDER 5.0 mTh Jorasco stealth threshold!
+        bioArcane.setKappa(0.56); // Clean power UNDER 5.0 mTh Jorasco stealth threshold!
         renderBioArcaneUI();
       }
       // 5. Deep-Time 1,000-Year Millennium Longevity & PNN Identity (Tab 10)
@@ -8129,14 +8629,482 @@
         chronos.advanceYears(rem, 0.94);
         renderChronosUI();
       }
-      // 6. Anchor Humanity Pack-Survival Gear & Decompress!
+      // 6. Bio-Energetic DNA & Magic Millennium Sovereign Profile (Tab 13)
+      if (geneticProfile) {
+        geneticProfile.applyPreset('apex_millennium');
+      }
+      // 7. Anchor Humanity Pack-Survival Gear & Decompress!
       synthesis.setGear('humanity');
       synthesis.decompressGear();
       renderEvolutionUI();
+      renderGeneticProfileUI();
       renderSynthesisUI();
       push3DState();
       bioAudio.playNeurogenesisChime();
       if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+    });
+
+    // =========================================================================
+    // v23.0 SARAH DNA PROFILE, BIOENERGY & MAGIC DEEP-TIME EVOLUTION CONTROLLER
+    // =========================================================================
+    geneticProfile = createGeneticProfileEngine();
+    let gpPlayTimer = null;
+
+    function yearsToScrubber(yr) {
+      if (yr <= 0) return 0;
+      return Math.round(Math.max(0, Math.min(100, (Math.log(1 + yr * 24) / Math.log(24001)) * 100)));
+    }
+    function scrubberToYears(val) {
+      const v = Number(val) || 0;
+      if (v <= 0) return 0;
+      return +((Math.pow(24001, v / 100) - 1) / 24).toFixed(3);
+    }
+
+    function collectGeneticLiveInputs() {
+      const bf = realEvo ? realEvo.getBioField() : null;
+      const evoLociMap = {};
+      if (realEvo && typeof realEvo.getLoci === 'function') {
+        realEvo.getLoci().forEach(l => { evoLociMap[l.id] = l; });
+      }
+      const dnaGains = {};
+      if (dnaEngine) {
+        Object.keys(DNA_GENES).forEach(gid => {
+          const st = dnaEngine.getGeneState(gid);
+          if (st) dnaGains[gid] = Math.max(0, st.gainPct);
+        });
+      }
+      const arcSt = bioArcane ? bioArcane.getState() : null;
+      return {
+        subjectName: activeSubject ? activeSubject.profile.name : 'Sarah Brennan',
+        frameShort: activeSubject ? activeSubject.frameShort : 'F',
+        activeW: activeSubject ? activeSubject.activeW : 105.0,
+        bmrKcal: activeSubject ? activeSubject.bmrKcal : 1405,
+        evoCoherence: bf ? bf.coherence : 0,
+        evoResolution: bf ? bf.resolution : 0,
+        evoLociMap,
+        dnaGains,
+        arcaneOrganelles: arcSt ? arcSt.organelles : {},
+        arcaneRodMTh: arcSt ? arcSt.rodMTh : 0
+      };
+    }
+
+    function renderGeneticProfileUI() {
+      if (!geneticProfile) return;
+      const res = geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+
+      // 1. Header & Preset active state
+      el('gp-header-badge').textContent = `${res.sexChroms} + mtDNA · ${res.stealthStatus}`;
+      el('gp-header-badge').style.color = res.externalRodMTh < 0.005 ? '#34d399' : (res.externalRodMTh < 5.0 ? '#fde047' : '#fb7185');
+      document.querySelectorAll('.gp-preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === res.activePresetId);
+      });
+
+      // 2. Deep-Time Evolution, Roads, Planes & Eberron Magic Integration Lab
+      el('gp-stage-desc').textContent = `${res.stage.code} — ${res.stage.name}: ${res.stage.desc}`;
+      el('gp-time-badge').textContent = `${res.yearStamp} · Bio Age ${res.bioAge} yr · Myelin ${res.myelinMs} m/s`;
+      el('gp-time-scrubber').value = yearsToScrubber(res.elapsedYears);
+      el('gp-scrubber-lbl').textContent = `${res.yearStamp} / 1,000 yr · Reflex ${res.reflexMs} ms`;
+
+      document.querySelectorAll('.gp-road-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.road === res.road.id);
+      });
+      document.querySelectorAll('.gp-plane-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.plane === res.plane.id);
+      });
+
+      el('gp-magic-regime-lbl').textContent = res.magicRegime.label;
+      el('gp-magic-regime-lbl').style.color = res.magicRegime.color;
+
+      const gateBtn = el('btn-gp-gate');
+      gateBtn.setAttribute('aria-pressed', String(res.exposureGate));
+      gateBtn.textContent = res.exposureGate ? '💥 Exposure Gate: OPEN' : '💥 Exposure Gate: LOCKED';
+      gateBtn.style.borderColor = res.exposureGate ? '#fb7185' : '';
+
+      const compBtn = el('btn-gp-compiler');
+      compBtn.setAttribute('aria-pressed', String(res.morgraveCompiler));
+      compBtn.textContent = res.morgraveCompiler ? '📚 Morgrave Compiler: COMPILED' : '📚 Morgrave Compiler: NONE';
+      compBtn.style.borderColor = res.morgraveCompiler ? '#34d399' : '';
+
+      el('gp-kappa-slider').value = res.kappa.toFixed(2);
+      el('gp-kappa-val').textContent = `κ = ${res.kappa.toFixed(3)}`;
+      el('gp-m-pnet').textContent = `${res.netMagicW >= 0 ? '+' : ''}${res.netMagicW} W`;
+      el('gp-m-pnet').style.color = res.burnoutDanger ? '#ef4444' : (res.netMagicW > 0 ? '#38bdf8' : '#94a3b8');
+      el('gp-m-heat').textContent = `+${res.fasciaDeltaT.toFixed(2)} °C`;
+      el('gp-m-heat').style.color = res.burnoutDanger ? '#ef4444' : (res.fasciaDeltaT > 1.2 ? '#fb923c' : '#34d399');
+      el('gp-m-crys').textContent = `${res.crystalSignature.toFixed(3)}×`;
+      el('gp-m-crys').style.color = res.crystalSignature >= 1.0 ? '#fb7185' : '#34d399';
+      el('gp-m-wild').textContent = `${res.wildMagicRiskPct}%`;
+      el('gp-m-wild').style.color = res.wildMagicRiskPct > 20 ? '#fb7185' : (res.wildMagicRiskPct > 0 ? '#fde047' : '#34d399');
+      el('gp-plane-org-hint').textContent = `${res.plane.icon} ${res.plane.shortName}: ${res.plane.organelle}`;
+
+      geneticProfile.renderEvolutionTimelineCanvas(el('gp-timeline-canvas'), res);
+      el('gp-chronicle').innerHTML = res.chronicle.map(c => `
+        <div class="gp-chron-item" style="border-left-color:${c.color};">
+          <strong style="color:${c.color};font-family:ui-monospace,monospace;">${c.icon} ${c.yr}</strong>
+          <span style="color:#cbd5e1;">${c.text}</span>
+        </div>
+      `).join('');
+
+      // 3. Dual-Source Energy Split Bar (Food Biochemistry vs. 1–2% Astral Core)
+      el('gp-food-split').textContent = `🍖 Food Biochemistry: ${res.foodPct.toFixed(2)}% (${res.foodW} W · 100% Mass)`;
+      el('gp-astral-split').textContent = `⚡ Astral Core: ${res.pilotPct.toFixed(2)}% (${res.pilotW.toFixed(2)} W · ${res.wasteNgDay.toFixed(2)} ng/d E=mc²)`;
+      const visAstral = res.pilotW <= 0 ? 0 : Math.max(6, res.pilotPct * 4);
+      el('gp-bar-food').style.width = `${(100 - visAstral).toFixed(1)}%`;
+      el('gp-bar-astral').style.width = `${visAstral.toFixed(1)}%`;
+
+      // 4. KPI Strip
+      el('gp-gamma-tag').textContent = `γ = ${res.gamma.toFixed(3)}`;
+      el('gp-stab-val').textContent = `${res.genomicStabilityPct}%`;
+      el('gp-stab-val').style.color = res.genomicStabilityPct >= 92 ? '#34d399' : (res.genomicStabilityPct >= 80 ? '#fde047' : '#fb923c');
+      el('gp-err-sub').textContent = res.somaticErrorRate;
+
+      el('gp-heat-tag').textContent = res.pilotW > 0 ? `-${res.oxPhosHeatSavedW}W heat` : '40% OxPhos';
+      el('gp-mito-val').textContent = `${res.mitoEfficiencyPct}%`;
+      el('gp-ng-sub').textContent = `${res.wasteNgDay.toFixed(2)} ng/d · 0.5 eV`;
+
+      el('gp-vmem-tag').textContent = `V_mem ${res.vmemCoherencePct}%`;
+      el('gp-ops-val').textContent = res.hopfieldOpsCellSec.toLocaleString();
+      el('gp-landauer-sub').textContent = `${res.landauerHeadroomX}× Landauer headroom`;
+
+      el('gp-cloak-tag').textContent = res.cloakOn ? 'Cloak ON' : 'Cloak OFF';
+      el('gp-rod-val').textContent = `${res.externalRodMTh.toFixed(3)}`;
+      el('gp-rod-val').style.color = res.externalRodMTh < 0.005 ? '#67e8f9' : (res.externalRodMTh < 5.0 ? '#fde047' : '#fb7185');
+      el('gp-rod-sub').textContent = res.externalRodMTh < 0.005 ? 'INERT Annealed Glass' : (res.externalRodMTh < 5.0 ? 'mTh · Jorasco Stealth' : 'mTh · Detectable!');
+
+      // 5. Pilot & 4-Channel Energy Routing Sliders
+      const pSlider = el('gp-pilot-slider');
+      pSlider.max = res.maxPilotW.toFixed(2);
+      pSlider.value = res.pilotW.toFixed(2);
+      el('gp-pilot-readout').textContent = `${res.pilotW.toFixed(2)} W (${res.pilotPct.toFixed(2)}% TDEE · ${res.pilotKcalDay} kcal/d)`;
+
+      const chInputs = [
+        ['gp-ch-chromatin', 'gp-ch-chromatin-val', 'chromatin_proofread'],
+        ['gp-ch-mtdna', 'gp-ch-mtdna-val', 'mtdna_proton'],
+        ['gp-ch-vmem', 'gp-ch-vmem-val', 'vmem_morpho'],
+        ['gp-ch-quantum', 'gp-ch-quantum-val', 'quantum_arcane']
+      ];
+      chInputs.forEach(([inId, valId, chKey]) => {
+        el(inId).value = res.alloc[chKey];
+        el(valId).textContent = `${res.alloc[chKey]}% · ${res.channelMw[chKey]} mW`;
+      });
+
+      const cloakBtn = el('btn-gp-cloak');
+      cloakBtn.setAttribute('aria-pressed', String(res.cloakOn));
+      cloakBtn.textContent = res.cloakOn ? '👁 Phase-Cloak: ON' : '👁 Phase-Cloak: OFF';
+
+      // 6. Render Interactive 46,XX + Circular mtDNA + Magic Ring Karyogram Canvas
+      geneticProfile.renderKaryogramCanvas(el('gp-karyogram'), res);
+
+      // 7. Selected Locus Inspector Card
+      const loc = res.activeLocus;
+      if (loc) {
+        const chrLabel = loc.chr === 'mtDNA' ? 'CIRCULAR mtDNA (16,569 bp)' : `CHR ${loc.chr === 'X' && res.sexChroms === '46,XY' ? 'XY' : loc.chr}`;
+        el('gp-loc-band').style.color = loc.channelSpec.color;
+        el('gp-loc-band').textContent = `${chrLabel} · ${loc.band} · ${loc.channelSpec.shortName.toUpperCase()}`;
+        el('gp-loc-title').textContent = `${loc.symbol} — ${loc.name}`;
+        el('gp-loc-badge').textContent = `CNV ${loc.cnv}× · ${loc.activityPct}% Active`;
+        el('gp-loc-badge').className = `syn-badge ${loc.activityPct >= 60 ? 'pass' : 'fail'}`;
+        el('gp-loc-desc').textContent = loc.energyRole;
+
+        const jumpBtn = el('btn-gp-jump-dna');
+        if (loc.dnaGeneId) {
+          jumpBtn.hidden = false;
+          jumpBtn.dataset.gene = loc.dnaGeneId;
+        } else {
+          jumpBtn.hidden = true;
+        }
+
+        el('gp-loc-meta').innerHTML = `
+          <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">ASTRAL ENERGY SHARE</div><strong style="color:${loc.channelSpec.color};font-family:ui-monospace,monospace;">${loc.astralMw} mW (π-Couple ${(loc.piCoupling * 100).toFixed(0)}%)</strong></div>
+          <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">FOOD ATP &amp; SUBSTRATE</div><strong style="color:#fbbf24;">${loc.foodKcal} kcal/d · ${loc.substrate}</strong></div>
+          <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">VARIANT / CHROMATIN</div><strong style="color:#e2e8f0;">${loc.variant}</strong></div>
+          <div class="gp-meta-pill"><div style="color:var(--muted);font-size:8.5px;">EVOLVED STATE &amp; STEALTH</div><strong style="color:${loc.locusMTh > 0 ? '#fde047' : '#34d399'};">${loc.chromatinState} (${loc.locusMTh.toFixed(3)} mTh)</strong></div>
+        `;
+      }
+
+      // 8. Filter Chips & Responsive 21-Locus Table
+      document.querySelectorAll('.gp-ch-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === res.filterChannel);
+      });
+      const visibleLoci = res.filterChannel === 'all'
+        ? res.loci
+        : res.loci.filter(l => l.channel === res.filterChannel);
+
+      el('gp-table-body').innerHTML = visibleLoci.map(l => `
+        <tr class="${l.id === res.selectedLocusId ? 'selected' : ''}" data-locus="${l.id}">
+          <th scope="row" style="color:${l.channelSpec.color};">
+            <button type="button" class="gp-row-btn" data-locus="${l.id}">${l.symbol}</button>
+          </th>
+          <td data-label="Band" style="font-family:ui-monospace,monospace;color:#cbd5e1;">${l.band}</td>
+          <td data-label="Channel" style="color:${l.channelSpec.color};">${l.channelSpec.icon} ${l.channelSpec.shortName}</td>
+          <td data-label="Astral mW" style="font-family:ui-monospace,monospace;font-weight:800;color:#67e8f9;">${l.astralMw} mW</td>
+          <td data-label="Food ATP" style="font-family:ui-monospace,monospace;color:#fbbf24;">${l.foodKcal} kcal</td>
+          <td data-label="CNV" style="font-family:ui-monospace,monospace;">${l.cnv}×</td>
+          <td data-label="Activity" style="font-family:ui-monospace,monospace;color:${l.activityPct >= 70 ? '#34d399' : '#cbd5e1'};">${l.activityPct}%</td>
+        </tr>
+      `).join('');
+
+      // 9. Diagnostic Summary Banner
+      const presetObj = GENETIC_PROFILE_PRESETS[res.activePresetId];
+      el('gp-log').style.borderLeftColor = res.burnoutDanger ? '#ef4444' : (res.wildMagicRiskPct > 25 ? '#fb7185' : res.road.color);
+      if (res.burnoutDanger) {
+        el('gp-log').innerHTML = `<strong>⚠️ DIELECTRIC BURNOUT CLIFF (κ = ${res.kappa.toFixed(3)} · ΔT +${res.fasciaDeltaT}°C):</strong> Backlash heat exceeds tissue safety ceiling — drop κ ≤ 0.41 or compile the Morgrave Copper/Byeshk Bridge immediately!`;
+      } else if (res.exposureGate && !res.morgraveCompiler) {
+        el('gp-log').innerHTML = `<strong>💥 WILD MAGIC PROTOCOL ERRORS (${res.wildMagicRiskPct}% RISK · SEED_STATE_2):</strong> Exposure Gate coupled Sarah’s doped lattice into an unshielded antenna with zero compiler! Click <strong>📚 Morgrave Compiler</strong> to build copper/Byeshk grounding bridges and drop error risk &lt;4%.`;
+      } else if (presetObj) {
+        el('gp-log').innerHTML = `<strong>🧬⚡✨ ${presetObj.name.toUpperCase()} (${presetObj.badge}):</strong> ${presetObj.desc}`;
+      } else {
+        el('gp-log').innerHTML = `<strong>${res.road.icon} ${res.road.name.toUpperCase()} · ${res.yearStamp} (${res.stage.code}):</strong> ${res.road.desc} <em>Plane Fail Mode: ${res.plane.failureMode}</em>`;
+      }
+
+      // 10. Real-Time Live Propagation into Tab 1 HUD, Tab 2 Repair, Tab 3 Mind, Left-Pane Telemetry & 3D WebGL!
+      if (typeof renderEvoGenomeStrip === 'function') renderEvoGenomeStrip();
+      const rodValEl = el('rod-val');
+      const rodSubEl = el('rod-sub');
+      if (rodValEl && rodSubEl) {
+        if (res.externalRodMTh < 0.005) {
+          rodValEl.textContent = '0.000 INERT';
+          rodValEl.style.color = 'var(--cyan)';
+          rodSubEl.textContent = novelMode ? 'Brass rod: dry cedar / annealed glass' : 'Pink crystal: dead blank';
+        } else {
+          rodValEl.textContent = `${res.externalRodMTh.toFixed(2)} mTh`;
+          rodValEl.style.color = res.externalRodMTh < 5.0 ? '#fde047' : 'var(--crimson)';
+          rodSubEl.textContent = res.cloakOn ? `Phase-Cloak active (${res.plane.shortName}) · stealth` : `Uncloaked ${res.plane.shortName} signature!`;
+        }
+      }
+      if (typeof updateRepair === 'function') updateRepair();
+      if (novelMode && typeof updateMind === 'function') updateMind();
+      if (typeof push3DState === 'function') push3DState();
+    }
+
+    if (el('btn-ev-open-genome')) {
+      el('btn-ev-open-genome').addEventListener('click', () => selectTab(el('tab-genome'), true));
+    }
+
+    function stopGpPlayback() {
+      if (gpPlayTimer) {
+        clearInterval(gpPlayTimer);
+        gpPlayTimer = null;
+        const b = el('btn-gp-play');
+        if (b) {
+          b.setAttribute('aria-pressed', 'false');
+          b.textContent = '▶ Play Evolution';
+        }
+      }
+    }
+
+    // Preset selector clicks
+    document.querySelectorAll('.gp-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopGpPlayback();
+        geneticProfile.applyPreset(btn.dataset.preset);
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+      });
+    });
+
+    // Evolutionary Road selector clicks
+    document.querySelectorAll('.gp-road-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        geneticProfile.setRoad(btn.dataset.road);
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+      });
+    });
+
+    // Eberron Planar Manifest Zone clicks
+    document.querySelectorAll('.gp-plane-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        geneticProfile.setPlane(btn.dataset.plane);
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+      });
+    });
+
+    // Deep-Time Scrubber & Stepper buttons
+    el('gp-time-scrubber').addEventListener('input', (e) => {
+      stopGpPlayback();
+      geneticProfile.setTimelineYears(scrubberToYears(e.target.value));
+      renderGeneticProfileUI();
+    });
+    el('btn-gp-step-3m').addEventListener('click', () => { geneticProfile.advanceTime(0.25); renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-1y').addEventListener('click', () => { geneticProfile.advanceTime(1.0); renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-10y').addEventListener('click', () => { geneticProfile.advanceTime(10.0); renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-100y').addEventListener('click', () => { geneticProfile.advanceTime(100.0); renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-reset-time').addEventListener('click', () => { stopGpPlayback(); geneticProfile.applyPreset('earth_baseline'); renderGeneticProfileUI(); renderSynthesisUI(); });
+
+    el('btn-gp-play').addEventListener('click', () => {
+      if (gpPlayTimer) {
+        stopGpPlayback();
+        return;
+      }
+      const b = el('btn-gp-play');
+      b.setAttribute('aria-pressed', 'true');
+      b.textContent = '⏸ Pause Evolution';
+      gpPlayTimer = setInterval(() => {
+        const st = geneticProfile.getState();
+        if (st.elapsedYears >= 1000) {
+          stopGpPlayback();
+          return;
+        }
+        // Adaptive time step: fast enough to glide smoothly from Days -> Years -> 1,000 Yr
+        const step = st.elapsedYears < 1 ? 0.15 : (st.elapsedYears < 10 ? 0.8 : (st.elapsedYears < 100 ? 6.5 : 45));
+        geneticProfile.advanceTime(step);
+        renderGeneticProfileUI();
+      }, 240);
+    });
+
+    // Magic Integration Gate, Morgrave Compiler & Coupling κ controls
+    el('btn-gp-gate').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      geneticProfile.setExposureGate(!cur.exposureGate);
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+
+    el('btn-gp-compiler').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      geneticProfile.setMorgraveCompiler(!cur.morgraveCompiler);
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+
+    el('gp-kappa-slider').addEventListener('input', (e) => {
+      geneticProfile.setKappa(parseFloat(e.target.value));
+      renderGeneticProfileUI();
+    });
+
+    // Master Astral Pilot Power slider (strictly 0.00 W or 1.00–2.10 W <= 2% TDEE)
+    el('gp-pilot-slider').addEventListener('input', (e) => {
+      geneticProfile.setPilotW(parseFloat(e.target.value));
+      renderGeneticProfileUI();
+    });
+
+    // 4 Genomic Energy Channel sliders
+    document.querySelectorAll('.gp-ch-ctrl input[type="range"]').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        geneticProfile.setChannelWeight(inp.dataset.ch, parseInt(e.target.value, 10));
+        renderGeneticProfileUI();
+      });
+    });
+
+    // Phase-Cloak toggle
+    el('btn-gp-cloak').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      geneticProfile.setCloak(!cur.cloakOn);
+      renderGeneticProfileUI();
+    });
+
+    // Interactive Karyogram Canvas click -> select chromosome or circular mtDNA
+    el('gp-karyogram').addEventListener('click', (e) => {
+      const hitChr = geneticProfile.hitTestKaryogram(el('gp-karyogram'), e.clientX, e.clientY);
+      if (!hitChr) return;
+      geneticProfile.selectChromosome(hitChr);
+      renderGeneticProfileUI();
+    });
+
+    // Table row selection (event delegation)
+    el('gp-table-body').addEventListener('click', (e) => {
+      const target = e.target.closest('[data-locus]');
+      if (!target) return;
+      geneticProfile.selectLocus(target.dataset.locus);
+      renderGeneticProfileUI();
+    });
+
+    // Channel filter chips
+    document.querySelectorAll('.gp-ch-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        geneticProfile.setFilterChannel(btn.dataset.filter);
+        renderGeneticProfileUI();
+      });
+    });
+
+    // Jump straight to Tab 8 Molecular DNA Lab for loci with 60-nt exons
+    el('btn-gp-jump-dna').addEventListener('click', (e) => {
+      const gid = e.currentTarget.dataset.gene;
+      if (!gid || !dnaEngine) return;
+      dnaEngine.selectGene(gid);
+      renderDNALabUI(true);
+      selectTab(el('tab-dna'), true);
+    });
+
+    // Push Deep-Time DNA + Bioenergy + Magic Profile across the ENTIRE Simulator Framework & 3D!
+    el('btn-gp-apply').addEventListener('click', () => {
+      const res = geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+      // 1. Bio-Energetic Core & 12-Locus Somatic Genome (Tab 1 / Tab 6)
+      if (realEvo) {
+        if (res.pilotW > 0) realEvo.setPilotPower(res.pilotW);
+        realEvo.energyCore.coherence = Math.max(12, res.coherence);
+        realEvo.energyCore.resolution = Math.max(12, res.resolution);
+        realEvo.energyCore.confinement = res.cloakOn ? 99.4 : 84.0;
+        const topCh = Object.entries(res.alloc).sort((a, b) => b[1] - a[1])[0][0];
+        realEvo.setBioMode(topCh === 'vmem_morpho' ? 'restore' : (topCh === 'chromatin_proofread' ? 'adapt' : 'evolve'));
+        renderRealGenomeUI();
+      }
+      // 2. Real Molecular DNA Exon Evolution (Tab 8 — driven by Stage 3+ Germinal Sandbox!)
+      if (dnaEngine && res.stage.idx >= 3) {
+        const rounds = Math.min(240, 40 + Math.round(Math.log10(1 + res.elapsedYears) * 65));
+        dnaEngine.runDirectedEvolution(rounds);
+        renderDNALabUI(true);
+      }
+      // 3. Bio-Arcane Transduction Engine (Tab 11 — zone, organelles & κ!)
+      if (bioArcane) {
+        const zoneMap = {
+          syrania: 'syrania_sharn',
+          fernia: 'fernia_fire',
+          irian: 'irian_radiant',
+          dolurrh: 'astral_horizon',
+          mournland: 'mournland_dead'
+        };
+        if (zoneMap[res.plane.id]) bioArcane.setZone(zoneMap[res.plane.id]);
+        if (res.exposureGate && res.kappa > 0.005) {
+          bioArcane.evolveAllOrganelles();
+          if (res.morgraveCompiler) bioArcane.autoTuneFrequency();
+          bioArcane.setKappa(Math.min(0.85, res.kappa));
+        } else {
+          bioArcane.snapZeroStealth();
+        }
+        renderBioArcaneUI();
+      }
+      // 4. Deep-Time 1,000-Year Chronos Longevity Sync (Tab 10)
+      if (chronos && res.elapsedYears >= 1.0) {
+        chronos.setPreset(res.pilotW > 0 ? 'sarah' : 'baseline');
+        const curYr = chronos.getState().elapsedYears || 0;
+        if (res.elapsedYears > curYr) {
+          chronos.advanceYears(Math.min(1000 - curYr, res.elapsedYears - curYr), res.coherence / 100);
+        }
+        renderChronosUI();
+      }
+      // 5. Grand Unified 7-Domain Synthesis & 3D WebGL Visuals (Tab 12 + 3D)
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+      push3DState();
+      bioAudio.playNeurogenesisChime();
+      if (sarah3d) sarah3d.triggerReflexPulse('heal_dispatch');
+      const btn = el('btn-gp-apply');
+      const prevTxt = btn.textContent;
+      btn.textContent = '✓ Entire Framework Synced (DNA + Magic + Chronos + 3D)!';
+      setTimeout(() => { btn.textContent = prevTxt; }, 2400);
+    });
+
+    // Export Genetic Profile Card PNG & Genome Passport JSON
+    el('btn-gp-png').addEventListener('click', () => {
+      const res = geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+      geneticProfile.exportGeneticProfilePNG(res);
+      bioAudio.playNeurogenesisChime();
+      const b = el('btn-gp-png');
+      const old = b.textContent;
+      b.textContent = '✓ Genetic PNG Saved!';
+      setTimeout(() => { b.textContent = old; }, 2000);
+    });
+
+    el('btn-gp-json').addEventListener('click', () => {
+      const res = geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+      geneticProfile.exportGeneticProfileJSON(res);
+      const b = el('btn-gp-json');
+      const old = b.textContent;
+      b.textContent = '✓ Genome JSON Saved!';
+      setTimeout(() => { b.textContent = old; }, 2000);
     });
 
     // Boot cleanly at Level 1 (Ch 2, zero spoilers) — or restore shared #s= URL / saved build if present
@@ -8154,6 +9122,7 @@
     renderEcologyUI();
     renderChronosUI();
     renderBioArcaneUI();
+    renderGeneticProfileUI();
     renderSynthesisUI();
     drawAutoScope();
     renderDNALabUI(false);
@@ -8178,6 +9147,10 @@
           renderGenesisUI(false);
         }
       }
+      if (sharedHash.gp && geneticProfile) {
+        geneticProfile.restoreFromShareState(sharedHash.gp);
+      }
+      renderGeneticProfileUI();
       renderSynthesisUI();
       push3DState();
       restored = true;

@@ -1,0 +1,1879 @@
+// =============================================================================
+// SARAH EVOLUTION ENGINE v23.0 — SARAH DNA PROFILE, BIOENERGY & MAGIC DEEP-TIME
+// EVOLUTION ENGINE (Day 0 -> Year 1,000+ · Full Canon Framework Integration)
+//
+// Integrates:
+//   • Complete 46,XX Nuclear + 16,569 bp Circular mtDNA Genome (21 real loci)
+//   • Dual-Source Bioenergy Incorporation:
+//       - 98.0–99.0% Classical Carbon-Water Food ATP (100% of structural mass!)
+//       - 1.0–2.0% Embedded Timeless-Astral Cellular Doping (1.05–2.10 W;
+//         0.96–1.92 ng/d adiabatic E=mc² cellular waste -> 0.5 eV proton-motive
+//         work, 120.3× Landauer DNA proofreading headroom, 0.000 g free mass)
+//   • Eberron Magic Integration (SEED_STATE_2 + Mathematical Architecture §5):
+//       - Regime I   (κ = 0.000): 0.000 INERT Annealed-Glass Stealth
+//       - Regime II  (0 < κ ≤ 0.41): Catastrophic Exposure Gate -> Wild Magic
+//         Protocol Errors -> Morgrave/Copper/Byeshk Compiler Calibration ->
+//         P_harvest(κ) - Q_backlash(κ) & S_crystal(κ) = (κ/0.14)²
+//       - Regime III (Tier 5): Planar-Impedance Evolution (Syrania, Fernia,
+//         Irian, Dolurrh, Mournland Dead-Magic stress test)
+//   • 4-Stage Deep-Time Genomic Change (Days -> Months -> Years -> Millennium):
+//       1. Epigenetic Remodeling (H3K27ac / CpG, zero DNA edits, reversible)
+//       2. Somatic CNV & Splice Amplification (TP53 2×→5×, COL3A1 2.4×, mtDNA)
+//       3. 2 mm Forearm Germinal Sandbox (AID/ADAR directed codon evolution)
+//       4. De Novo Organogenesis across 3 Selectable Evolutionary Roads!
+// =============================================================================
+
+export const GENOMIC_ENERGY_CHANNELS = {
+  chromatin_proofread: {
+    id: 'chromatin_proofread',
+    name: 'Chromatin Hydration & Hopfield Proofreading',
+    shortName: 'Chromatin & Proofread',
+    icon: '🛡',
+    color: '#60a5fa',
+    mechanism: 'Routes intracellular pilot mW into chromatin hydration shells & 20 k_B T kinetic proofreading (TP53/TERT/PNN), delivering up to 120.3× Landauer DNA error-correction headroom.',
+    stealthFactor: 0.0
+  },
+  mtdna_proton: {
+    id: 'mtdna_proton',
+    name: 'mtDNA 0.5 eV Proton-Motive Floor',
+    shortName: 'mtDNA Proton Floor',
+    icon: '⚡',
+    color: '#fb923c',
+    mechanism: 'Couples adiabatic E=mc² cellular waste conversion (0.96–1.92 ng/d) directly into Complex IV (MT-CO1) & ATP Synthase (MT-ATP6) at 88% efficiency vs 40% OxPhos.',
+    stealthFactor: 0.0
+  },
+  vmem_morpho: {
+    id: 'vmem_morpho',
+    name: 'Levin V_mem Bioelectric Blueprint',
+    shortName: 'V_mem Morphogenesis',
+    icon: '🧬',
+    color: '#34d399',
+    mechanism: 'Stabilizes Connexin-43 (GJA1) membrane voltage templates (-68 mV) for scarless COL3A1 regeneration, vagal homeostasis, and reopened child-grade cortical rim plasticity.',
+    stealthFactor: 0.02
+  },
+  quantum_arcane: {
+    id: 'quantum_arcane',
+    name: 'Aromatic π-Cloud & Bio-Arcane Lattice',
+    shortName: 'π-Cloud & Arcane',
+    icon: '✨',
+    color: '#c084fc',
+    mechanism: 'Biases Trp-triad radical-pair spin coherence (CRY1), biogenic magnetite (FTH1-Fe₃O₄), piezo-silica (SPP1), and electrocyte arrays (SCN4A) for passive sensing or planar transduction.',
+    stealthFactor: 1.0
+  }
+};
+
+// 3 Canonical Long-Horizon Evolutionary Roads (from Scientific Architecture §5 & §7)
+export const EVOLUTIONARY_ROADS = {
+  null_organism: {
+    id: 'null_organism',
+    name: 'Road A · Null-Organism (Hard Sci-Fi)',
+    shortName: 'Null-Organism (0.000)',
+    icon: '🧪',
+    color: '#34d399',
+    targetAlloc: { chromatin_proofread: 36, mtdna_proton: 32, vmem_morpho: 26, quantum_arcane: 6 },
+    maxKappa: 0.0,
+    desc: 'Stays 0.000 INERT to Detect Magic forever: evolves biogenic Fe₃O₄ magnetoreception (beating Traveler’s Curse), near-UV cones, Pacinian bone-conduction hearing & 5× Multi-TP53 longevity.'
+  },
+  bio_arcane: {
+    id: 'bio_arcane',
+    name: 'Road B · Sovereign Bio-Arcane Resonator',
+    shortName: 'Bio-Arcane Resonator',
+    icon: '✨',
+    color: '#c084fc',
+    targetAlloc: { chromatin_proofread: 26, mtdna_proton: 22, vmem_morpho: 24, quantum_arcane: 28 },
+    maxKappa: 0.41,
+    desc: 'Crosses SEED_STATE_2 Exposure Gate → compiles Morgrave Copper/Byeshk Bridge → unlocks Regime II Piezo-Shard Fascia Nodes & Regime III Tier-5 Planar-Impedance Tuning under Phase-Cloak.'
+  },
+  astral_symbiont: {
+    id: 'astral_symbiont',
+    name: 'Road C · Astral-Thermodynamic Symbiont',
+    shortName: 'Astral Symbiont',
+    icon: '⚡',
+    color: '#fb923c',
+    targetAlloc: { chromatin_proofread: 32, mtdna_proton: 40, vmem_morpho: 22, quantum_arcane: 6 },
+    maxKappa: 0.13,
+    desc: 'Maximizes intracellular mtDNA 0.5 eV capture (88% eff), reversible cellular toxin-stasis pockets, micro-endothermic heat sinks & Holobiont salvage while hovering at the sub-threshold stealth edge (κ ≤ 0.13).'
+  }
+};
+
+// Tier 5 Planar-Impedance Evolution Specifications (Mathematical Architecture §5.3)
+export const PLANAR_IMPEDANCE_SPECS = {
+  syrania: {
+    id: 'syrania',
+    name: 'Syrania (Sharn Sky-Zone)',
+    shortName: 'Syrania Sky',
+    icon: '☁️',
+    color: '#38bdf8',
+    flux: 1.00,
+    safeCapW: 14.5,
+    organelle: 'Piezo-trabecular bone lattice + vestibular inertial gyro',
+    effect: '18–24% effective weight damping; silent rooftop landings & feather-momentum bleed.',
+    failureMode: 'Vestibular vertigo & bone Ca²⁺ efflux if held >20 min continuous.'
+  },
+  fernia: {
+    id: 'fernia',
+    name: 'Fernia (Sea of Fire)',
+    shortName: 'Fernia Fire',
+    icon: '🔥',
+    color: '#fb923c',
+    flux: 1.35,
+    safeCapW: 22.0,
+    organelle: 'UCP1 brown-fat thermoelectric coupling + HSP chaperone shield',
+    effect: 'Scavenges forge/fire thermal gradients into bounded ATP & hydration buffer.',
+    failureMode: 'Core hyperthermia >39.5°C past evaporative sweat ceiling.'
+  },
+  irian: {
+    id: 'irian',
+    name: 'Irian (Eternal Day)',
+    shortName: 'Irian Dawn',
+    icon: '☀️',
+    color: '#fde047',
+    flux: 0.95,
+    safeCapW: 11.0,
+    organelle: 'Gap-junction V_mem amplifier + Multi-TP53 synchronizer',
+    effect: '2.2× faster scarless tissue patterning (still strictly requires 100% food amino acids!).',
+    failureMode: 'Acute AMPK metabolic stall & hypoglycemia if larder is empty.'
+  },
+  dolurrh: {
+    id: 'dolurrh',
+    name: 'Dolurrh (Realm of Dead)',
+    shortName: 'Dolurrh Stasis',
+    icon: '🌑',
+    color: '#94a3b8',
+    flux: 0.65,
+    safeCapW: 6.5,
+    organelle: 'PNN Iron Core shield + AMPK deep-torpor clamp',
+    effect: 'Cuts basal metabolic burn 65% in starvation/hypoxia while guarding autobiographical memory.',
+    failureMode: 'Deep bradycardia (<28 BPM) until rewarmed and refed.'
+  },
+  mournland: {
+    id: 'mournland',
+    name: 'Mournland (Dead-Magic Mist)',
+    shortName: 'Mournland (Φ=0)',
+    icon: '🌫',
+    color: '#fb7185',
+    flux: 0.00,
+    safeCapW: 0.0,
+    organelle: 'Pure intracellular 1–2% Astral pilot + Phase-Transparent tissue lattice',
+    effect: 'Ambient Φ_arc = 0 W: proves Sarah’s biology & intracellular repair survive dead-magic zones!',
+    failureMode: 'Zero external arcane harvest; 100% of active work paid from larder food.'
+  }
+};
+
+// All 23 Human Chromosome Pairs (relative p/q lengths in Mbp for authentic karyogram rendering)
+export const HUMAN_KARYOTYPE = [
+  { chr: '1',  mb: 249, pFrac: 0.48 }, { chr: '2',  mb: 242, pFrac: 0.39 },
+  { chr: '3',  mb: 198, pFrac: 0.46 }, { chr: '4',  mb: 190, pFrac: 0.26 },
+  { chr: '5',  mb: 182, pFrac: 0.27 }, { chr: '6',  mb: 171, pFrac: 0.36 },
+  { chr: '7',  mb: 159, pFrac: 0.38 }, { chr: '8',  mb: 145, pFrac: 0.31 },
+  { chr: '9',  mb: 138, pFrac: 0.34 }, { chr: '10', mb: 134, pFrac: 0.30 },
+  { chr: '11', mb: 135, pFrac: 0.40 }, { chr: '12', mb: 133, pFrac: 0.27 },
+  { chr: '13', mb: 114, pFrac: 0.16 }, { chr: '14', mb: 107, pFrac: 0.16 },
+  { chr: '15', mb: 102, pFrac: 0.18 }, { chr: '16', mb: 90,  pFrac: 0.40 },
+  { chr: '17', mb: 83,  pFrac: 0.30 }, { chr: '18', mb: 80,  pFrac: 0.24 },
+  { chr: '19', mb: 59,  pFrac: 0.45 }, { chr: '20', mb: 64,  pFrac: 0.43 },
+  { chr: '21', mb: 47,  pFrac: 0.26 }, { chr: '22', mb: 51,  pFrac: 0.28 },
+  { chr: 'X',  mb: 156, pFrac: 0.38 }
+];
+
+// 21 Authentic Human Loci incorporating Sarah's Bio-Energetic & Bio-Arcane Architecture
+export const SARAH_GENETIC_LOCI = [
+  {
+    id: 'PRKAA2', symbol: 'PRKAA2', chr: '1', band: '1p32.2', armPos: 0.22,
+    channel: 'mtdna_proton', dnaGeneId: null, evoLocusId: 'PRKAA2',
+    name: 'AMPK α2 Catalytic Subunit',
+    category: 'Metabolic Gate',
+    chromatin: 'Dynamic H3K4me3 Switch',
+    variant: 'c.142G>A (Fast-Gate Torpor)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 6, substrate: 'AMP/ATP Ratio',
+    energyRole: 'Triggers reversible cold-torpor (-65% BMR) when larder drops <350 kcal while 1.0 W Astral floor blocks necrosis.',
+    piCoupling: 0.72, stealthMTh: 0.000, unlockYear: 0.02
+  },
+  {
+    id: 'PINK1', symbol: 'PINK1', chr: '1', band: '1p36.12', armPos: 0.10,
+    channel: 'mtdna_proton', dnaGeneId: null, evoLocusId: null,
+    name: 'Mitochondrial Quality Kinase',
+    category: 'Autophagy & E=mc² Feed',
+    chromatin: 'Constitutive Open H3K27ac',
+    variant: 'p.Val317Ile (High-Flux Mitophagy)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 18, substrate: 'Amino Acids + Lipofuscin',
+    energyRole: 'Tags depolarized cristae & misfolded lipofuscin debris feeding the 1.44 ng/d adiabatic E=mc² pilot conversion.',
+    piCoupling: 0.88, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'COL3A1', symbol: 'COL3A1', chr: '2', band: '2q32.2', armPos: 0.78,
+    channel: 'vmem_morpho', dnaGeneId: 'COL3A1', evoLocusId: 'COL3A1',
+    name: 'Type-III Procollagen Triple Helix',
+    category: 'Scarless Tissue Matrix',
+    chromatin: 'V_mem-Gated Open Enhancer',
+    variant: 'c.42G>A + Gly-X-Y Lock (CNV 2.4×)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 42, substrate: 'Glycine, Proline, Vit-C',
+    energyRole: 'Reads Connexin-43 V_mem polarity blueprint to deposit elastic fetal-grade collagen III→I with zero fibrotic scar-noise.',
+    piCoupling: 0.78, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'SCN4A', symbol: 'SCN4A', chr: '2', band: '2q24.3', armPos: 0.68,
+    channel: 'quantum_arcane', dnaGeneId: null, evoLocusId: 'MYH2_LOX',
+    name: 'Voltage-Gated Na⁺ Electrocyte Array',
+    category: 'Bio-Arcane Capacitor',
+    chromatin: 'Latent Bivalent (Tier 4+)',
+    variant: 'p.Arg672His (Rapid Repolarization)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 26, substrate: 'Na⁺/K⁺ Pump ATP + Glycogen',
+    energyRole: 'Modifies skeletal myocyte-myelin stacks into a discharge capacitor buffering high-wattage bio-arcane transduction.',
+    piCoupling: 0.66, stealthMTh: 1.850, unlockYear: 3.0
+  },
+  {
+    id: 'SOX2', symbol: 'SOX2', chr: '3', band: '3q26.33', armPos: 0.86,
+    channel: 'vmem_morpho', dnaGeneId: null, evoLocusId: 'BDNF_SOX2',
+    name: 'Adult Neural Stem-Cell Master TF',
+    category: 'Fluid Cortical Rim',
+    chromatin: 'Reopened Juvenile H3K27ac',
+    variant: 'Enhancer SRR2 Demethylated',
+    baseCnv: 2, maxCnv: 2, foodKcal: 24, substrate: 'Omega-3 DHA + Choline',
+    energyRole: 'Maintains γ → 1 Dentate Gyrus neurogenesis & fluid outer cortical rim without eroding her PNN Iron Core.',
+    piCoupling: 0.81, stealthMTh: 0.000, unlockYear: 0.05
+  },
+  {
+    id: 'UCP1', symbol: 'UCP1', chr: '4', band: '4q31.1', armPos: 0.74,
+    channel: 'mtdna_proton', dnaGeneId: 'UCP1', evoLocusId: 'UCP1',
+    name: 'Brown-Fat Thermogenin H⁺ Channel',
+    category: 'Demand-Driven Thermogenesis',
+    chromatin: 'Cold-Primed PRDM16 Open',
+    variant: 'p.Asp10 Conserved · High-GRAVY',
+    baseCnv: 2, maxCnv: 3, foodKcal: 36, substrate: 'Dietary Fatty Acids',
+    energyRole: 'Idles cool in scarcity; couples mitochondrial proton gradient for rapid on-demand warmth & Fernia heat scavenging.',
+    piCoupling: 0.74, stealthMTh: 0.000, unlockYear: 0.1
+  },
+  {
+    id: 'SPP1', symbol: 'SPP1', chr: '4', band: '4q22.1', armPos: 0.56,
+    channel: 'quantum_arcane', dnaGeneId: 'SPP1', evoLocusId: 'RUNX2_SPP1',
+    name: 'Osteopontin Piezo-Mineral Nucleator',
+    category: 'Piezo-Shard Scaffold',
+    chromatin: 'Mineral-Inducible Chromatin',
+    variant: 'Acidic Asp/Glu Cluster (q ≤ -8)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 20, substrate: 'Ca²⁺, Phosphate, Bio-Silica',
+    energyRole: 'Chelates trace bio-silica & hydroxyapatite into sub-millimeter piezoelectric bone/fascia harmonic nodes.',
+    piCoupling: 0.79, stealthMTh: 1.400, unlockYear: 2.5
+  },
+  {
+    id: 'TERT', symbol: 'TERT', chr: '5', band: '5p15.33', armPos: 0.08,
+    channel: 'chromatin_proofread', dnaGeneId: null, evoLocusId: null,
+    name: 'Pulsed Telomerase Reverse Transcriptase',
+    category: 'Millennium Longevity',
+    chromatin: 'Proofread-Gated Pulsatile',
+    variant: 'Promoter-Gated to TP53 Checksum',
+    baseCnv: 2, maxCnv: 3, foodKcal: 28, substrate: 'dNTPs + Folate + Zn²⁺',
+    energyRole: 'Rebuilds telomeres past 10.5 kb ONLY when Hopfield/Multi-TP53 confirms zero oncogenic mutations (γ → 1 agelessness).',
+    piCoupling: 0.91, stealthMTh: 0.000, unlockYear: 0.5
+  },
+  {
+    id: 'GJA1', symbol: 'GJA1', chr: '6', band: '6q22.31', armPos: 0.70,
+    channel: 'vmem_morpho', dnaGeneId: null, evoLocusId: 'COL3A1',
+    name: 'Connexin-43 Gap-Junction Channel',
+    category: 'Holographic V_mem Bus',
+    chromatin: 'Constitutive Open H3K27ac',
+    variant: 'p.Ser368 Stabilized Conductance',
+    baseCnv: 2, maxCnv: 3, foodKcal: 19, substrate: 'Membrane Phospholipids',
+    energyRole: 'Carries Levin bioelectric voltage gradients (-68 mV) across 37T cells; anchored by the 1.5 W Astral coherence bus.',
+    piCoupling: 0.94, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'RUNX2', symbol: 'RUNX2', chr: '6', band: '6p21.1', armPos: 0.25,
+    channel: 'quantum_arcane', dnaGeneId: null, evoLocusId: 'RUNX2_SPP1',
+    name: 'Trabecular Bone Master Regulator',
+    category: 'Structural Remodeling',
+    chromatin: 'Mechano-Responsive (Piezo1)',
+    variant: 'Wolff-Law High-Density Strut',
+    baseCnv: 2, maxCnv: 3, foodKcal: 22, substrate: 'Calcium, Vit-D, Collagen I',
+    energyRole: 'Guides dense trabecular bone struts and acoustic bone-conduction micro-tuning for dragonshard & Syrania sensing.',
+    piCoupling: 0.68, stealthMTh: 0.650, unlockYear: 1.5
+  },
+  {
+    id: 'CYP3A4', symbol: 'CYP3A4', chr: '7', band: '7q22.1', armPos: 0.64,
+    channel: 'chromatin_proofread', dnaGeneId: null, evoLocusId: 'CYP3A4',
+    name: 'Hepatic P450 / Nrf2 Detox Suite',
+    category: 'Chemical & Toxin Defense',
+    chromatin: 'AhR/Nrf2 Rapid-Access Loop',
+    variant: 'CYP3A4 + MT1A Metallothionein',
+    baseCnv: 2, maxCnv: 4, foodKcal: 24, substrate: 'Cysteine, Heme Iron, NADPH',
+    energyRole: 'Clears caustic lye byproducts, heavy metals, and Eberron alchemical venoms without hepatotoxic necrosis.',
+    piCoupling: 0.70, stealthMTh: 0.000, unlockYear: 0.08
+  },
+  {
+    id: 'BDNF', symbol: 'BDNF', chr: '11', band: '11p14.1', armPos: 0.26,
+    channel: 'vmem_morpho', dnaGeneId: null, evoLocusId: 'BDNF_SOX2',
+    name: 'Brain-Derived Neurotrophic Factor',
+    category: '1.4 Hz SWR Consolidation',
+    chromatin: 'Sleep-Compiled CREB Enhancer',
+    variant: 'Val66Val High-Secretion Haplotype',
+    baseCnv: 2, maxCnv: 3, foodKcal: 34, substrate: 'Omega-3 DHA + Glucose + Sleep',
+    energyRole: 'Drives 3-factor STDP synaptic rewiring & sharp-wave ripple memory indexing across all 4 Cortical-Biological Gears.',
+    piCoupling: 0.86, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'CRY1', symbol: 'CRY1', chr: '12', band: '12q23.3', armPos: 0.76,
+    channel: 'quantum_arcane', dnaGeneId: 'CRY1', evoLocusId: 'CRY1_CRY2',
+    name: 'Cryptochrome-1/4 Radical-Pair Sensor',
+    category: '0.000 INERT Field Vision',
+    chromatin: 'Retinal & Optic Tectum Open',
+    variant: 'Trp-Triad (W1/W6/W12) + FAD π-Stack',
+    baseCnv: 2, maxCnv: 3, foodKcal: 14, substrate: 'Riboflavin (Vit-B2) + Tryptophan',
+    energyRole: 'Quantum spin-correlated FAD–Trp radical pair detects planar manifest gradients passively at 0.000 emitted magic!',
+    piCoupling: 0.97, stealthMTh: 0.000, unlockYear: 1.5
+  },
+  {
+    id: 'CHRNA7', symbol: 'CHRNA7', chr: '15', band: '15q13.3', armPos: 0.30,
+    channel: 'vmem_morpho', dnaGeneId: null, evoLocusId: 'CNX_LC',
+    name: 'Vagal α7-nAChR Autonomic Clamp',
+    category: 'Autonomic LQR & 4 Gears',
+    chromatin: 'Vagus-Insula Calibrated Open',
+    variant: 'Splenic Anti-TNF + LC Dampener',
+    baseCnv: 2, maxCnv: 2, foodKcal: 12, substrate: 'Acetylcholine + Electrolytes',
+    energyRole: 'Locks flat 44–56 BPM river-mud pulse, clamps panic paralysis without numbing human emotion, and throttles cytokine storms.',
+    piCoupling: 0.84, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'ACAN', symbol: 'ACAN', chr: '15', band: '15q26.1', armPos: 0.84,
+    channel: 'chromatin_proofread', dnaGeneId: null, evoLocusId: 'CSPG_PNN',
+    name: 'Aggrecan / PNN Constitutional Core',
+    category: 'Immutable Identity Lock',
+    chromatin: 'READ-ONLY PHASE-5 IRON LOCK',
+    variant: 'Insular-Limbic PNN Checksum (CNV 3×)',
+    baseCnv: 3, maxCnv: 3, foodKcal: 11, substrate: 'Chondroitin Sulfate + Glucosamine',
+    energyRole: 'Shields Sarah’s 21-year-old voice, empathy, grief & pack-loyalty from Efficiency Drift across centuries.',
+    piCoupling: 0.96, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'TP53', symbol: 'TP53', chr: '17', band: '17p13.1', armPos: 0.14,
+    channel: 'chromatin_proofread', dnaGeneId: 'TP53', evoLocusId: 'TP53',
+    name: 'Multi-Copy Tumor Suppressor Guard',
+    category: 'Genomic-Integrity Triad',
+    chromatin: 'Hyper-Surveillance Open (CNV 2→5×)',
+    variant: 'R1/R8 Conserved + Retrogene Copies',
+    baseCnv: 2, maxCnv: 5, foodKcal: 20, substrate: 'Zn²⁺ + ATP Proofreading Pool',
+    energyRole: 'Primary consumer of Hopfield 20 k_B T Astral proofreading ops/cell/s — purges nonsense codons & oncogenic drift instantly.',
+    piCoupling: 0.98, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'MBP', symbol: 'MBP', chr: '18', band: '18q23', armPos: 0.88,
+    channel: 'vmem_morpho', dnaGeneId: 'MBP', evoLocusId: 'MBP_MYRF',
+    name: 'Myelin Basic Protein (Hyper-Sheath)',
+    category: '105 m/s Saltatory Tracts',
+    chromatin: 'Activity-Guided MYRF Open',
+    variant: 'Exon-2 Basic Arg/Lys (+q ≥ +8)',
+    baseCnv: 2, maxCnv: 3, foodKcal: 38, substrate: '20–30g/wk Herring DHA + Sphingolipids',
+    energyRole: 'Compacts oligodendrocyte lipid lamellae for sub-120 ms reflexes & phase-cancel dielectric shielding of neural firing.',
+    piCoupling: 0.82, stealthMTh: 0.000, unlockYear: 0.25
+  },
+  {
+    id: 'FTH1', symbol: 'FTH1', chr: '19', band: '19q13.42', armPos: 0.84,
+    channel: 'quantum_arcane', dnaGeneId: null, evoLocusId: 'RUNX2_SPP1',
+    name: 'Ferritin-Magnetite (Fe₃O₄) Core',
+    category: 'Biogenic Magnetoreceptor',
+    chromatin: 'Iron-Gated Biomineralizer',
+    variant: 'FTH1-COL3A1 Nanocrystal Chain',
+    baseCnv: 2, maxCnv: 4, foodKcal: 16, substrate: 'Dietary Heme Iron + Collagen',
+    energyRole: 'Assembles biogenic Fe₃O₄ magnetite chains beating Xen’drik’s Traveler’s Curse (Road A) or matching planar THz impedance η → 84% (Road B).',
+    piCoupling: 0.93, stealthMTh: 2.100, unlockYear: 2.0
+  },
+  {
+    id: 'G6PD', symbol: 'G6PD', chr: 'X', band: 'Xq28', armPos: 0.92,
+    channel: 'chromatin_proofread', dnaGeneId: null, evoLocusId: 'CYP3A4',
+    name: 'X-Linked NADPH / Glutathione Shield',
+    category: 'Redox & Thermal Buffer',
+    chromatin: 'Biallelic Escape-Tuned Open',
+    variant: 'High-Vmax GSH Regeneration',
+    baseCnv: 2, maxCnv: 3, foodKcal: 15, substrate: 'Glucose-6-P + Selenium + Cysteine',
+    energyRole: 'Maintains reduced glutathione (GSH) to quench ROS spikes from rapid mitosis, potash burns, or Bio-Arcane thermal backlash.',
+    piCoupling: 0.85, stealthMTh: 0.000, unlockYear: 0.05
+  },
+  {
+    id: 'MT_CO1', symbol: 'MT-CO1', chr: 'mtDNA', band: 'mt:5904–7445', armPos: 0.25,
+    channel: 'mtdna_proton', dnaGeneId: null, evoLocusId: null,
+    name: 'Cytochrome c Oxidase Subunit I',
+    category: 'Astral π-Cloud Anchor',
+    chromatin: 'Circular mtDNA (Zero Histones · TFAM)',
+    variant: 'H1-Earth · Heme-a₃ π-Resonator',
+    baseCnv: 1400, maxCnv: 2800, foodKcal: 48, substrate: 'O₂ + Cu²⁺ + Food NADH (98.5%)',
+    energyRole: 'PRIMARY PHYSICAL ANCHOR OF DAY-1 ASTRAL DOPING: aromatic Trp/heme π-clouds bridge adiabatic 0.5 eV proton pumping.',
+    piCoupling: 0.99, stealthMTh: 0.000, unlockYear: 0.01
+  },
+  {
+    id: 'MT_ATP6', symbol: 'MT-ATP6', chr: 'mtDNA', band: 'mt:8527–9207', armPos: 0.68,
+    channel: 'mtdna_proton', dnaGeneId: null, evoLocusId: null,
+    name: 'F₀F₁ ATP Synthase Subunit A',
+    category: '0.5 eV Adiabatic Rotor',
+    chromatin: 'Circular mtDNA (1,400→2,800/cell)',
+    variant: 'H1-Earth · 88% Negentropic Coupling',
+    baseCnv: 1400, maxCnv: 2800, foodKcal: 54, substrate: 'ADP + Pᵢ + Food Substrates',
+    energyRole: 'Converts the 1–2% Astral proton-motive trickle (~1.5 W, 0.20 W waste heat) seamlessly into native cellular ATP without radiation.',
+    piCoupling: 0.99, stealthMTh: 0.000, unlockYear: 0.01
+  }
+];
+
+export const GENETIC_PROFILE_PRESETS = {
+  earth_baseline: {
+    id: 'earth_baseline',
+    name: 'Pre-Transit Earth Human',
+    badge: 'Day 0 · 0.00 W · κ 0.000',
+    desc: '21F Earth bioinformatics student prior to Shaft 14B. Purely biological 46,XX + mtDNA genome: normal scarring, aging clocks active (γ = 0.38), zero Astral doping.',
+    elapsedYears: 0.0,
+    roadId: 'null_organism',
+    planeId: 'syrania',
+    pilotW: 0.00,
+    alloc: { chromatin_proofread: 25, mtdna_proton: 45, vmem_morpho: 25, quantum_arcane: 5 },
+    coherence: 0,
+    resolution: 0,
+    cloakOn: true,
+    exposureGate: false,
+    morgraveCompiler: false,
+    kappa: 0.00
+  },
+  dura_awakening: {
+    id: 'dura_awakening',
+    name: 'Ch 2–14 · Lower Dura Awakening',
+    badge: 'Day 14 · 1.50 W · 0.000 INERT',
+    desc: 'Post-Astral dirty re-instantiation in Sharn Lower Dura: strictly confined 1.50 W doped cellular lattice (Regime I · κ = 0.000). Epigenetic H3K27ac opens scarless repair while AMPK cold-stall & 0.000 pink crystal hold.',
+    elapsedYears: 0.04,
+    roadId: 'null_organism',
+    planeId: 'syrania',
+    pilotW: 1.50,
+    alloc: { chromatin_proofread: 34, mtdna_proton: 36, vmem_morpho: 28, quantum_arcane: 2 },
+    coherence: 38,
+    resolution: 26,
+    cloakOn: true,
+    exposureGate: false,
+    morgraveCompiler: false,
+    kappa: 0.00
+  },
+  morgrave_bench: {
+    id: 'morgrave_bench',
+    name: 'Ch 41–46 · Morgrave & 400× Lab',
+    badge: 'Mo 6 · 1.55 W · 0.000 INERT',
+    desc: 'Latest canon profile (Ch 46 Senate Roll): 400× clean blood smear (zero lipofuscin), dead-flat brass-rod grip (Regime I · κ = 0.000), 4 Cortical Gears calibrated, 100% PNN Iron Core.',
+    elapsedYears: 0.5,
+    roadId: 'bio_arcane',
+    planeId: 'syrania',
+    pilotW: 1.55,
+    alloc: { chromatin_proofread: 36, mtdna_proton: 30, vmem_morpho: 30, quantum_arcane: 4 },
+    coherence: 64,
+    resolution: 58,
+    cloakOn: true,
+    exposureGate: false,
+    morgraveCompiler: false,
+    kappa: 0.00
+  },
+  directed_tier3: {
+    id: 'directed_tier3',
+    name: 'Yr 3 · Tier 3–4 Exposure & Compiler',
+    badge: 'Yr 3.0 · 1.85 W · Regime II (κ 0.13)',
+    desc: 'Post-Exposure Gate with Morgrave Copper/Byeshk Compiler compiled & 2 mm Forearm Germinal Sandbox active: passive CRY1/4 vision + sub-threshold Piezo-Shard harvest (κ = 0.13, +4.1 W net, S_crystal < 1.0 stealth!).',
+    elapsedYears: 3.0,
+    roadId: 'bio_arcane',
+    planeId: 'syrania',
+    pilotW: 1.85,
+    alloc: { chromatin_proofread: 30, mtdna_proton: 26, vmem_morpho: 26, quantum_arcane: 18 },
+    coherence: 84,
+    resolution: 82,
+    cloakOn: true,
+    exposureGate: true,
+    morgraveCompiler: true,
+    kappa: 0.13
+  },
+  apex_millennium: {
+    id: 'apex_millennium',
+    name: 'Yr 1,000 · Sovereign Living Engine',
+    badge: 'Yr 1,000 · 2.00% Cap · Regime III',
+    desc: 'Full Millennium Bio-Energetic & Planar-Impedance Evolution: 5× Multi-TP53 + Pulsed TERT holds Bio Age ~22 yr, Morgrave Compiler + Phase-Cloak sustain κ = 0.41 peak Bio-Arcane transduction under Jorasco stealth (<5 mTh)!',
+    elapsedYears: 1000.0,
+    roadId: 'bio_arcane',
+    planeId: 'fernia',
+    pilotW: 2.10,
+    alloc: { chromatin_proofread: 28, mtdna_proton: 24, vmem_morpho: 24, quantum_arcane: 24 },
+    coherence: 96,
+    resolution: 95,
+    cloakOn: true,
+    exposureGate: true,
+    morgraveCompiler: true,
+    kappa: 0.41
+  }
+};
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function formatYearStamp(yr) {
+  if (yr <= 0) return 'Day 0';
+  if (yr < 0.15) return `Day ${Math.max(1, Math.round(yr * 365))}`;
+  if (yr < 2.0) return `Mo ${(yr * 12).toFixed(1)}`;
+  if (yr < 100) return `Yr ${yr.toFixed(1)}`;
+  return `Yr ${Math.round(yr).toLocaleString()}`;
+}
+
+export function createGeneticProfileEngine() {
+  let activePresetId = 'morgrave_bench';
+  let selectedChr = '17';
+  let selectedLocusId = 'TP53';
+  let filterChannel = 'all';
+
+  let state = {
+    elapsedYears: GENETIC_PROFILE_PRESETS.morgrave_bench.elapsedYears,
+    roadId: GENETIC_PROFILE_PRESETS.morgrave_bench.roadId,
+    planeId: GENETIC_PROFILE_PRESETS.morgrave_bench.planeId,
+    pilotW: GENETIC_PROFILE_PRESETS.morgrave_bench.pilotW,
+    alloc: { ...GENETIC_PROFILE_PRESETS.morgrave_bench.alloc },
+    coherence: GENETIC_PROFILE_PRESETS.morgrave_bench.coherence,
+    resolution: GENETIC_PROFILE_PRESETS.morgrave_bench.resolution,
+    cloakOn: GENETIC_PROFILE_PRESETS.morgrave_bench.cloakOn,
+    exposureGate: GENETIC_PROFILE_PRESETS.morgrave_bench.exposureGate,
+    morgraveCompiler: GENETIC_PROFILE_PRESETS.morgrave_bench.morgraveCompiler,
+    kappa: GENETIC_PROFILE_PRESETS.morgrave_bench.kappa
+  };
+
+  let history = [];
+  let chronicle = [];
+
+  function computeStageFromYears(yr, pilotW) {
+    if (pilotW <= 0.05 || yr <= 0) {
+      return {
+        idx: 0,
+        code: 'STAGE 0',
+        name: 'Pure Biological Earth Baseline',
+        desc: 'Unmodified 46,XX + mtDNA human genome (γ = 0.38 · normal scarring & aging).'
+      };
+    }
+    if (yr < 0.5) {
+      return {
+        idx: 1,
+        code: 'STAGE 1 (Days 1–180)',
+        name: 'Epigenetic Chromatin Remodeling',
+        desc: 'Zero DNA sequence edits — Astral hydration lock opens H3K27ac/CpG switches reversibly (COL3A1, PRKAA2, CHRNA7, BDNF).'
+      };
+    }
+    if (yr < 3.0) {
+      return {
+        idx: 2,
+        code: 'STAGE 2 (Mo 6–36)',
+        name: 'Somatic CNV & Splice Amplification',
+        desc: 'Multi-copy TP53 (2×→3×), COL3A1 (2.4×), MBP Exon-2 myelin compaction (→105 m/s) & circular mtDNA expansion.'
+      };
+    }
+    if (yr < 25.0) {
+      return {
+        idx: 3,
+        code: 'STAGE 3 (Yr 3–25)',
+        name: '2 mm Forearm Germinal Sandbox & Codon Evolution',
+        desc: 'Repurposed B-cell Germinal Center runs AID somatic hypermutation + ADAR RNA editing + Multi-TP53 purge, exporting optimized alleles via exosomes.'
+      };
+    }
+    return {
+      idx: 4,
+      code: 'STAGE 4 (Yr 25–1,000+)',
+      name: 'Millennium De Novo Organogenesis & Divergence',
+      desc: 'Long-horizon sovereign speciation (γ → 0.999): 5× Multi-TP53 + Pulsed TERT agelessness, 2,800 mtDNA/cell & chosen Road apex.'
+    };
+  }
+
+  function rebuildTrajectoryAndChronicle() {
+    const targetYr = Math.max(0, state.elapsedYears);
+    const road = EVOLUTIONARY_ROADS[state.roadId] || EVOLUTIONARY_ROADS.bio_arcane;
+    const plane = PLANAR_IMPEDANCE_SPECS[state.planeId] || PLANAR_IMPEDANCE_SPECS.syrania;
+    history = [];
+    chronicle = [];
+
+    const steps = 40;
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      // Smooth non-linear sampling so early months AND deep centuries are both visible
+      const y = targetYr <= 0 ? 0 : +(targetYr * Math.pow(f, 1.55)).toFixed(3);
+      const tNorm = y <= 0 ? 0 : Math.min(1, Math.log10(1 + y * 24) / Math.log10(1 + 1000 * 24));
+      const ce = state.pilotW <= 0 ? 0 : Math.round(clamp(22 + (state.coherence - 22) * Math.pow(tNorm, 0.72), 18, 99));
+      const genomAdapt = state.pilotW <= 0 ? 5 : Math.round(clamp(12 + 88 * tNorm, 12, 100));
+      const kAtT = (state.exposureGate && road.maxKappa > 0 && y >= 1.5)
+        ? Math.min(state.kappa, road.maxKappa * Math.min(1, (y - 1.2) / 8.0))
+        : (state.exposureGate ? state.kappa * f : 0);
+      const magicPct = plane.flux <= 0 ? 0 : Math.round(clamp((kAtT / 0.41) * 100 * (state.morgraveCompiler ? 1.0 : 0.45), 0, 100));
+      const youthPct = state.pilotW <= 0
+        ? Math.round(clamp(100 - y * 1.15, 10, 100))
+        : Math.round(clamp(100 - Math.min(4, y * 0.004) - (ce < 40 ? 4 : 0), 86, 100));
+      history.push({ yr: y, ce, genomAdapt, magicPct, youthPct });
+    }
+
+    // Build authentic milestone chronicle up to current elapsedYears
+    if (state.pilotW <= 0) {
+      chronicle.push({ yr: 'Day 0', icon: '🌍', color: '#94a3b8', text: 'Baseline Earth 46,XX + mtDNA genome (0.00 W Astral · γ = 0.38 · Disposable Soma active).' });
+      return;
+    }
+    chronicle.push({ yr: 'Day 1', icon: '⚡', color: '#67e8f9', text: 'Shaft 14B dirty re-instantiation traps 1–2% Astral doping in MT-CO1/ATP6 π-clouds & chromatin hydration shells (0.000 INERT).' });
+    if (targetYr >= 0.02) {
+      chronicle.push({ yr: 'Day 7', icon: '🧬', color: '#34d399', text: 'Stage 1 Epigenetic Opening: H3K27ac activates COL3A1 scarless repair & PRKAA2 AMPK cold-stall (zero DNA edits).' });
+    }
+    if (targetYr >= 0.15) {
+      chronicle.push({ yr: 'Mo 2', icon: '🛡', color: '#60a5fa', text: '400× Lab & Brass-Rod Flatline: PINK1 mitophagy clears lipofuscin debris; ACAN/PNN Phase-5 Iron Core locks identity.' });
+    }
+    if (targetYr >= 0.5) {
+      chronicle.push({ yr: 'Mo 6', icon: '📈', color: '#fde047', text: 'Stage 2 Somatic CNV: TP53 retrogene rises 2×→3×; MBP Exon-2 splice compaction pushes myelin past 80 m/s.' });
+    }
+    if (targetYr >= 1.5 && state.exposureGate) {
+      chronicle.push({
+        yr: 'Yr 1.5',
+        icon: '💥',
+        color: '#fb7185',
+        text: 'SEED_STATE_2 Magic Activation Gate: Catastrophic Evocation + Vital Thread exposure couples doped lattice into live external antenna (Wild Magic risk until compiled!).'
+      });
+    }
+    if (targetYr >= 2.0 && state.morgraveCompiler && state.exposureGate) {
+      chronicle.push({
+        yr: 'Yr 2.0',
+        icon: '📚',
+        color: '#c084fc',
+        text: 'Morgrave Spellcraft + Copper/Byeshk/Shard Compiler Bridge compiled: Wild Magic protocol errors drop <4%; CRY1/4 & SPP1 Piezo-Nodes enter Regime II.'
+      });
+    }
+    if (targetYr >= 3.0) {
+      chronicle.push({
+        yr: 'Yr 3.0',
+        icon: '🔬',
+        color: '#38bdf8',
+        text: 'Stage 3 Germinal Sandbox (2 mm Forearm Capsule): AID somatic hypermutation + Multi-TP53 purge optimize COL3A1/CRY1/FTH1 codons via exosomes.'
+      });
+    }
+    if (targetYr >= 10.0) {
+      chronicle.push({
+        yr: 'Yr 10+',
+        icon: road.icon,
+        color: road.color,
+        text: `${road.name} Divergence locked: ${road.id === 'null_organism' ? 'Biogenic Fe₃O₄ magnetoreception beats Traveler’s Curse at 0.000 INERT.' : (road.id === 'bio_arcane' ? `Tier-5 Planar-Impedance tuned to ${plane.name} (${plane.organelle}).` : 'mtDNA adiabatic efficiency reaches 88% with reversible toxin-stasis pockets.')}`
+      });
+    }
+    if (targetYr >= 100.0) {
+      chronicle.push({
+        yr: formatYearStamp(Math.min(targetYr, 1000)),
+        icon: '⏳',
+        color: '#fde047',
+        text: `Stage 4 Millennium Horizon (γ → 0.999): 5× Multi-TP53 + Pulsed TERT hold Bio Age ~22 yr with 2,800 mtDNA/cell & >98% PNN Iron Core.`
+      });
+    }
+  }
+
+  function applyPreset(presetId) {
+    const p = GENETIC_PROFILE_PRESETS[presetId];
+    if (!p) return null;
+    activePresetId = presetId;
+    state = {
+      elapsedYears: p.elapsedYears,
+      roadId: p.roadId,
+      planeId: p.planeId,
+      pilotW: p.pilotW,
+      alloc: { ...p.alloc },
+      coherence: p.coherence,
+      resolution: p.resolution,
+      cloakOn: p.cloakOn,
+      exposureGate: p.exposureGate,
+      morgraveCompiler: p.morgraveCompiler,
+      kappa: p.kappa
+    };
+    rebuildTrajectoryAndChronicle();
+    return p;
+  }
+
+  function syncToStoryMilestone(milestoneKey) {
+    if (milestoneKey === 'ch2' || milestoneKey === 'ch3' || milestoneKey === 'ch4') {
+      applyPreset('dura_awakening');
+      state.elapsedYears = milestoneKey === 'ch2' ? 0.005 : (milestoneKey === 'ch3' ? 0.01 : 0.02);
+    } else if (milestoneKey === 'ch14' || milestoneKey === 'ch26') {
+      applyPreset('dura_awakening');
+      state.elapsedYears = milestoneKey === 'ch14' ? 0.08 : 0.14;
+      state.coherence = milestoneKey === 'ch14' ? 46 : 54;
+      state.resolution = milestoneKey === 'ch14' ? 36 : 46;
+    } else if (milestoneKey === 'ch37' || milestoneKey === 'ch45') {
+      applyPreset('morgrave_bench');
+      state.elapsedYears = milestoneKey === 'ch37' ? 0.35 : 0.52;
+    }
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setRoad(roadId) {
+    const road = EVOLUTIONARY_ROADS[roadId];
+    if (!road) return;
+    state.roadId = roadId;
+    state.alloc = { ...road.targetAlloc };
+    if (roadId === 'null_organism') {
+      state.exposureGate = false;
+      state.kappa = 0.0;
+    } else if (roadId === 'bio_arcane') {
+      if (state.elapsedYears >= 1.5) state.exposureGate = true;
+      state.kappa = clamp(state.kappa || 0.13, 0, road.maxKappa);
+    } else if (roadId === 'astral_symbiont') {
+      state.kappa = Math.min(state.kappa, 0.13);
+    }
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setPlane(planeId) {
+    if (!PLANAR_IMPEDANCE_SPECS[planeId]) return;
+    state.planeId = planeId;
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setExposureGate(on) {
+    state.exposureGate = Boolean(on);
+    if (!state.exposureGate) {
+      state.kappa = 0.0;
+    } else {
+      if (state.pilotW <= 0) state.pilotW = 1.55;
+      if (state.kappa < 0.08) state.kappa = state.morgraveCompiler ? 0.13 : 0.22;
+      if (state.alloc.quantum_arcane < 14) setChannelWeight('quantum_arcane', 20);
+    }
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setMorgraveCompiler(on) {
+    state.morgraveCompiler = Boolean(on);
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setKappa(k) {
+    const val = clamp(Number(k) || 0, 0, 0.85);
+    state.kappa = +val.toFixed(3);
+    if (state.kappa > 0.005 && !state.exposureGate) {
+      state.exposureGate = true;
+    }
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function advanceTime(deltaYears) {
+    const dy = Number(deltaYears) || 0;
+    if (dy <= 0) return;
+    const road = EVOLUTIONARY_ROADS[state.roadId] || EVOLUTIONARY_ROADS.bio_arcane;
+    if (state.pilotW <= 0) state.pilotW = 1.50; // Astral imbuement begins on Day 1!
+
+    state.elapsedYears = +clamp(state.elapsedYears + dy, 0, 1000).toFixed(3);
+
+    // Organic co-evolution of Bioenergy Coherence, Chromatin Resolution & Road-driven Magic Integration
+    const tNorm = Math.min(1, Math.log10(1 + state.elapsedYears * 24) / Math.log10(1 + 1000 * 24));
+    state.coherence = Math.round(clamp(28 + 70 * tNorm, state.coherence, 98));
+    state.resolution = Math.round(clamp(20 + 77 * tNorm, state.resolution, 97));
+    state.pilotW = +clamp(1.50 + 0.55 * tNorm, state.pilotW, 2.05).toFixed(2);
+
+    // Smoothly steer energy channel allocation toward chosen Evolutionary Road
+    Object.keys(state.alloc).forEach(k => {
+      state.alloc[k] = Math.round(state.alloc[k] + (road.targetAlloc[k] - state.alloc[k]) * 0.35);
+    });
+    // Guarantee exact 100% conservation
+    const sum = Object.values(state.alloc).reduce((a, b) => a + b, 0);
+    state.alloc.chromatin_proofread += (100 - sum);
+
+    // Auto-unlock canonical time-gated Magic milestones for Road B & C
+    if (state.roadId === 'bio_arcane') {
+      if (state.elapsedYears >= 1.5) state.exposureGate = true;
+      if (state.elapsedYears >= 2.0) state.morgraveCompiler = true;
+      if (state.elapsedYears >= 3.0) {
+        state.kappa = +Math.min(0.41, 0.13 + 0.28 * Math.min(1, (state.elapsedYears - 2.0) / 35)).toFixed(3);
+      }
+    } else if (state.roadId === 'null_organism') {
+      state.exposureGate = false;
+      state.kappa = 0.0;
+    } else if (state.roadId === 'astral_symbiont') {
+      if (state.elapsedYears >= 3.0) {
+        state.exposureGate = true;
+        state.morgraveCompiler = true;
+        state.kappa = +Math.min(0.13, 0.04 + 0.09 * Math.min(1, (state.elapsedYears - 2.0) / 25)).toFixed(3);
+      }
+    }
+
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setTimelineYears(targetYears) {
+    const yr = clamp(Number(targetYears) || 0, 0, 1000);
+    if (yr <= 0.001) {
+      applyPreset('earth_baseline');
+      return;
+    }
+    state.elapsedYears = 0;
+    if (state.pilotW <= 0) state.pilotW = 1.50;
+    state.coherence = 28;
+    state.resolution = 20;
+    advanceTime(yr);
+  }
+
+  function setPilotW(w) {
+    const val = Number(w);
+    if (!Number.isFinite(val)) return;
+    state.pilotW = val <= 0.1 ? 0.0 : +clamp(val, 1.0, 2.1).toFixed(2);
+    if (state.pilotW === 0) {
+      state.coherence = 0;
+      state.resolution = 0;
+      state.exposureGate = false;
+      state.kappa = 0.0;
+    } else if (state.coherence < 20) {
+      state.coherence = 48;
+      state.resolution = 36;
+    }
+    activePresetId = 'custom';
+    rebuildTrajectoryAndChronicle();
+  }
+
+  function setChannelWeight(channelId, rawVal) {
+    if (!(channelId in state.alloc)) return;
+    const target = clamp(Math.round(Number(rawVal) || 0), 0, 75);
+    const others = Object.keys(state.alloc).filter(k => k !== channelId);
+    const rem = 100 - target;
+    const otherSum = others.reduce((acc, k) => acc + state.alloc[k], 0);
+    state.alloc[channelId] = target;
+    if (otherSum <= 0) {
+      const share = Math.floor(rem / others.length);
+      others.forEach((k, idx) => { state.alloc[k] = idx === 0 ? rem - share * (others.length - 1) : share; });
+    } else {
+      let assigned = 0;
+      others.forEach((k, idx) => {
+        if (idx === others.length - 1) {
+          state.alloc[k] = Math.max(0, rem - assigned);
+        } else {
+          const v = Math.round((state.alloc[k] / otherSum) * rem);
+          state.alloc[k] = v;
+          assigned += v;
+        }
+      });
+    }
+    activePresetId = 'custom';
+  }
+
+  function setCloak(on) {
+    state.cloakOn = Boolean(on);
+    rebuildTrajectoryAndChronicle();
+  }
+
+  // Backward-compatible alias for v22.0 toggle
+  function setArcaneActive(on) {
+    setExposureGate(on);
+  }
+
+  function selectChromosome(chr) {
+    selectedChr = String(chr);
+    const matches = SARAH_GENETIC_LOCI.filter(l => l.chr === selectedChr);
+    if (matches.length && !matches.some(m => m.id === selectedLocusId)) {
+      selectedLocusId = matches[0].id;
+    }
+  }
+
+  function selectLocus(locusId) {
+    const found = SARAH_GENETIC_LOCI.find(l => l.id === locusId);
+    if (!found) return;
+    selectedLocusId = found.id;
+    selectedChr = found.chr;
+  }
+
+  function setFilterChannel(ch) {
+    filterChannel = ch || 'all';
+  }
+
+  function restoreFromShareState(gpObj) {
+    if (!gpObj) return;
+    if (gpObj.rd && EVOLUTIONARY_ROADS[gpObj.rd]) state.roadId = gpObj.rd;
+    if (gpObj.pl && PLANAR_IMPEDANCE_SPECS[gpObj.pl]) state.planeId = gpObj.pl;
+    if (typeof gpObj.yr === 'number') setTimelineYears(gpObj.yr);
+    if (typeof gpObj.eg === 'boolean') state.exposureGate = gpObj.eg;
+    if (typeof gpObj.mc === 'boolean') state.morgraveCompiler = gpObj.mc;
+    if (typeof gpObj.k === 'number') state.kappa = clamp(gpObj.k, 0, 0.85);
+    rebuildTrajectoryAndChronicle();
+  }
+
+  /**
+   * Master Biophysical Evaluation: DNA + Bioenergy + Eberron Magic + Deep Time
+   */
+  function evaluateProfile(live = {}) {
+    const activeW = live.activeW || 105.0;
+    const bmrKcal = live.bmrKcal || 1405;
+    const subjectName = live.subjectName || 'Sarah Brennan';
+    const frameShort = live.frameShort || 'F';
+    const sexChroms = frameShort === 'M' ? '46,XY' : '46,XX';
+
+    const road = EVOLUTIONARY_ROADS[state.roadId] || EVOLUTIONARY_ROADS.bio_arcane;
+    const plane = PLANAR_IMPEDANCE_SPECS[state.planeId] || PLANAR_IMPEDANCE_SPECS.syrania;
+
+    const maxPilotW = +(activeW * 0.02).toFixed(2); // Hard 2.00% TDEE ceiling
+    const pilotW = state.pilotW === 0 ? 0.0 : +Math.min(state.pilotW, maxPilotW).toFixed(2);
+    const pilotPct = +((pilotW / Math.max(1, activeW)) * 100).toFixed(2);
+    const foodPct = +(100 - pilotPct).toFixed(2);
+    const foodW = +(activeW - pilotW).toFixed(1);
+    const pilotKcalDay = +(pilotW * 86400 / 4184).toFixed(1);
+
+    // Exact Landauer & adiabatic E = m c^2 conversion of cellular autophagic waste
+    const cLight = 2.99792458e8;
+    const kB = 1.380649e-23;
+    const T = 310.15;
+    const wasteNgDay = +((pilotW * 86400 / (cLight * cLight)) * 1e12).toFixed(3);
+    const wasteHeatW = +(pilotW * 0.12 / 0.88).toFixed(2);
+    const oxPhosHeatSavedW = +(pilotW * (1 / 0.40 - 1 / 0.88)).toFixed(2);
+    const landauerHeadroomX = +(pilotW / 1.50 * 120.3).toFixed(1);
+
+    const stage = computeStageFromYears(state.elapsedYears, pilotW);
+    const tNorm = state.elapsedYears <= 0 ? 0 : Math.min(1, Math.log10(1 + state.elapsedYears * 24) / Math.log10(1 + 1000 * 24));
+
+    const coherence = pilotW === 0 ? 0 : Math.round(clamp(Math.max(state.coherence, live.evoCoherence || 0), 10, 99));
+    const resolution = pilotW === 0 ? 0 : Math.round(clamp(Math.max(state.resolution, live.evoResolution || 0), 10, 99));
+    const etaCat = pilotW === 0 ? 1.0 : +(1.0 + 3.4 * (coherence / 100) * (0.5 + 0.5 * resolution / 100)).toFixed(2);
+
+    const channelMw = {};
+    Object.keys(GENOMIC_ENERGY_CHANNELS).forEach(k => {
+      channelMw[k] = Math.round(pilotW * 1000 * (state.alloc[k] / 100));
+    });
+
+    const proofW = channelMw.chromatin_proofread / 1000;
+    const hopfieldOpsCellSec = pilotW === 0
+      ? 0
+      : Math.round((proofW / (20.0 * kB * T)) * 0.015 / 3.7e13 * (etaCat / 1.25));
+
+    const proofFactor = clamp(channelMw.chromatin_proofread / 500, 0, 1.35);
+    const mtFactor = clamp(channelMw.mtdna_proton / 450, 0, 1.35);
+    const vmemFactor = clamp(channelMw.vmem_morpho / 440, 0, 1.35);
+
+    const somaticErrorRate = pilotW === 0
+      ? '1.2 × 10⁻⁷ / bp (Baseline Aging)'
+      : `${(Math.max(0.04, 1.8 * Math.exp(-2.8 * proofFactor * (coherence / 100)))).toFixed(2)} × 10⁻¹⁰ / bp`;
+
+    const genomicStabilityPct = pilotW === 0
+      ? 68
+      : Math.round(clamp(74 + 25.8 * Math.min(1, proofFactor * 0.62 + (coherence / 100) * 0.38), 68, 99.8));
+
+    const mitoEfficiencyPct = pilotW === 0
+      ? 40.0
+      : +(40.0 + 48.0 * clamp(mtFactor * 0.62 + (coherence / 100) * 0.38, 0, 1)).toFixed(1);
+
+    const vmemCoherencePct = pilotW === 0
+      ? 42
+      : Math.round(clamp(48 + 51 * Math.min(1, vmemFactor * 0.6 + (resolution / 100) * 0.4), 42, 99));
+
+    // =========================================================================
+    // EBERRON MAGIC INTEGRATION PHYSICS (SEED_STATE_2 + Math Arch §5.1–§5.3)
+    // =========================================================================
+    const effKappa = state.exposureGate ? state.kappa : 0.0;
+    const impMatch = state.morgraveCompiler
+      ? clamp(0.68 + 0.26 * (coherence / 100), 0.68, 0.94)
+      : 0.34; // Uncalibrated Wild Magic impedance loss
+    const grossHarvestW = +(effKappa * impMatch * plane.flux * 26.5).toFixed(2);
+    const backlashHeatW = +(Math.pow(effKappa, 2.4) * (state.morgraveCompiler ? 12.0 : 28.0) * Math.max(0.4, plane.flux)).toFixed(2);
+    const rawNetW = grossHarvestW - backlashHeatW;
+    const netMagicW = +(plane.safeCapW > 0 ? Math.min(plane.safeCapW, rawNetW) : 0).toFixed(2);
+    const fasciaDeltaT = +(backlashHeatW * 0.24).toFixed(2);
+    const burnoutDanger = effKappa >= 0.80 || fasciaDeltaT >= 3.2;
+
+    // Pink Crystal / Cannith Sensor Signature S_crystal(κ) = (κ/0.14)² with Phase-Cloak attenuation
+    const rawCrystalS = +(Math.pow(effKappa / 0.14, 2)).toFixed(3);
+    const cloakAtten = state.cloakOn ? (state.morgraveCompiler ? 0.18 : 0.55) : 1.0;
+    const crystalSignature = +(rawCrystalS * cloakAtten).toFixed(3);
+
+    // Jorasco Brass-Rod mTh reading (5.0 mTh = Jorasco audit alarm!)
+    const externalRodMTh = effKappa <= 0.001
+      ? 0.000
+      : +(crystalSignature * 2.15 + (state.morgraveCompiler ? 0.0 : 4.2 * effKappa)).toFixed(3);
+
+    const wildMagicRiskPct = !state.exposureGate
+      ? 0
+      : (state.morgraveCompiler
+        ? Math.round(clamp(effKappa * 9, 1, 14))
+        : Math.round(clamp(28 + effKappa * 95, 28, 92)));
+
+    let magicRegime = {
+      id: 'regime1',
+      label: 'Regime I · Zero-Signature Stealth (κ = 0.000)',
+      short: 'Regime I (INERT)',
+      color: '#34d399'
+    };
+    if (effKappa > 0.001 && !burnoutDanger) {
+      if (state.elapsedYears >= 3.5 && state.morgraveCompiler && plane.flux > 0 && effKappa >= 0.24) {
+        magicRegime = {
+          id: 'regime3',
+          label: `Regime III · Tier-5 Planar-Impedance (${plane.shortName})`,
+          short: `Regime III (${plane.shortName})`,
+          color: '#c084fc'
+        };
+      } else {
+        magicRegime = {
+          id: 'regime2',
+          label: state.morgraveCompiler
+            ? 'Regime II · Calibrated Bio-Synthetic Transduction'
+            : 'Regime II (UNCOMPILED) · Wild Magic Protocol Errors!',
+          short: state.morgraveCompiler ? 'Regime II (Compiled)' : 'Wild Magic Risk!',
+          color: state.morgraveCompiler ? '#38bdf8' : '#fb7185'
+        };
+      }
+    } else if (burnoutDanger) {
+      magicRegime = {
+        id: 'burnout',
+        label: 'DIELECTRIC BURNOUT CLIFF (κ ≥ 0.81 · Tissue Lysis!)',
+        short: 'BURNOUT CLIFF!',
+        color: '#ef4444'
+      };
+    }
+
+    const stealthStatus = externalRodMTh < 0.005
+      ? '0.000 INERT (Annealed Glass)'
+      : (externalRodMTh < 5.0 ? `STEALTH PASS (${externalRodMTh.toFixed(2)} mTh < 5.0)` : `DETECTED (${externalRodMTh.toFixed(2)} mTh)`);
+
+    // Quantitative 6-Tier Road Biomarkers (interpolated across elapsedYears!)
+    const bioAge = pilotW === 0
+      ? +(21.0 + state.elapsedYears).toFixed(1)
+      : +(21.0 + Math.min(2.8, state.elapsedYears * 0.0024) + (genomicStabilityPct < 90 ? 1.6 : 0)).toFixed(1);
+    const myelinMs = +(38.0 + (pilotW > 0 ? 67.0 * Math.pow(tNorm, 0.78) : 0)).toFixed(1);
+    const reflexMs = Math.round(278.7 - (pilotW > 0 ? 140.0 * Math.pow(tNorm, 0.75) : 0));
+    const codonGainPct = pilotW === 0 ? 0 : +(stage.idx >= 3 ? 12 + 26 * tNorm : 4 * tNorm).toFixed(1);
+
+    // Evaluate all 21 loci with time-evolving CNV, epigenetic chromatin, Food ATP & Astral mW
+    const dnaMap = live.dnaGains || {};
+    const evoMap = live.evoLociMap || {};
+    const arcaneOrg = live.arcaneOrganelles || {};
+
+    const channelCounts = {};
+    SARAH_GENETIC_LOCI.forEach(l => {
+      channelCounts[l.channel] = (channelCounts[l.channel] || 0) + l.piCoupling;
+    });
+
+    const loci = SARAH_GENETIC_LOCI.map(loc => {
+      const chMw = channelMw[loc.channel] || 0;
+      const shareFrac = loc.piCoupling / (channelCounts[loc.channel] || 1);
+      const astralMw = Math.round(chMw * shareFrac);
+
+      const evoLive = loc.evoLocusId ? evoMap[loc.evoLocusId] : null;
+      const dnaGain = loc.dnaGeneId ? Math.max(dnaMap[loc.dnaGeneId] || 0, codonGainPct * 0.65) : 0;
+
+      const unlockedByTime = state.elapsedYears >= loc.unlockYear;
+      const energyDrive = pilotW === 0
+        ? 18
+        : clamp((unlockedByTime ? 38 : 20) + (astralMw / 92) * 40 + (coherence / 100) * 22, 18, 100);
+      const liveEvoBoost = evoLive ? (evoLive.epig * 0.45 + evoLive.fixation * 0.55) : 0;
+      let activityPct = Math.round(clamp(Math.max(energyDrive, liveEvoBoost, 20 + dnaGain * 1.3), 15, 100));
+
+      if (loc.channel === 'quantum_arcane' && loc.id !== 'CRY1' && !state.exposureGate && !arcaneOrg.magnetite) {
+        activityPct = Math.min(activityPct, pilotW === 0 ? 12 : (loc.id === 'FTH1' && state.roadId === 'null_organism' && state.elapsedYears >= 2 ? 78 : 28));
+      }
+
+      // Dynamic somatic CNV evolution over time!
+      let cnv = loc.baseCnv;
+      if (pilotW > 0) {
+        if (loc.chr === 'mtDNA') {
+          cnv = Math.round(loc.baseCnv + (loc.maxCnv - loc.baseCnv) * Math.pow(tNorm, 0.85));
+        } else if (stage.idx >= 2) {
+          const cnvSpan = loc.maxCnv - loc.baseCnv;
+          const evolvedCnv = loc.baseCnv + cnvSpan * clamp((tNorm - 0.25) / 0.75, 0, 1);
+          cnv = loc.id === 'TP53' ? Math.round(evolvedCnv) : +evolvedCnv.toFixed(1);
+        }
+        if (evoLive && evoLive.cnv > cnv) cnv = +evoLive.cnv.toFixed(1);
+      }
+
+      const locusMTh = (loc.stealthMTh > 0 && state.exposureGate)
+        ? +(loc.stealthMTh * (effKappa / 0.25) * cloakAtten).toFixed(3)
+        : 0.000;
+
+      let chromatinState = 'Standard Adult Chromatin';
+      if (pilotW > 0) {
+        if (loc.chr === 'mtDNA') {
+          chromatinState = `${cnv.toLocaleString()} copies/cell · 0.5 eV π-Coupled`;
+        } else if (stage.idx === 1) {
+          chromatinState = `Stage 1 Epigenetic · ${loc.chromatin}`;
+        } else if (stage.idx === 2) {
+          chromatinState = `Stage 2 CNV ${cnv}× · ${loc.chromatin}`;
+        } else if (stage.idx === 3) {
+          chromatinState = `Stage 3 Germinal Codon-Tuned (${cnv}×)`;
+        } else {
+          chromatinState = `Stage 4 Sovereign Millennium (${cnv}×)`;
+        }
+      }
+
+      return {
+        ...loc,
+        astralMw,
+        activityPct,
+        cnv,
+        dnaGainPct: +dnaGain.toFixed(1),
+        locusMTh,
+        chromatinState,
+        channelSpec: GENOMIC_ENERGY_CHANNELS[loc.channel]
+      };
+    });
+
+    const totalLocusFoodKcal = loci.reduce((s, l) => s + l.foodKcal, 0);
+    const activeLocus = loci.find(l => l.id === selectedLocusId) || loci[0];
+    const chrLoci = loci.filter(l => l.chr === selectedChr);
+    const gamma = pilotW === 0 ? 0.38 : +clamp(0.86 + 0.139 * (genomicStabilityPct / 100) * (coherence / 100), 0.86, 0.999).toFixed(3);
+
+    // Unified Genome & Bioenergy Domain Score (0–100) exported to Tab 12 Grand Synthesis!
+    const safeMagicBonus = burnoutDanger ? -28 : (wildMagicRiskPct > 25 ? -14 : (netMagicW > 2 ? +12 : 0));
+    const genomeDomainScore = Math.round(clamp(
+      0.40 * genomicStabilityPct +
+      0.25 * (mitoEfficiencyPct / 88 * 100) +
+      0.20 * vmemCoherencePct +
+      0.15 * coherence +
+      safeMagicBonus,
+      15, 100
+    ));
+
+    if (!history.length) rebuildTrajectoryAndChronicle();
+
+    return {
+      subjectName,
+      sexChroms,
+      activePresetId,
+      selectedChr,
+      selectedLocusId,
+      filterChannel,
+      elapsedYears: state.elapsedYears,
+      yearStamp: formatYearStamp(state.elapsedYears),
+      stage,
+      road,
+      plane,
+      activeW,
+      bmrKcal,
+      maxPilotW,
+      pilotW,
+      pilotPct,
+      foodW,
+      foodPct,
+      pilotKcalDay,
+      wasteNgDay,
+      wasteHeatW,
+      oxPhosHeatSavedW,
+      landauerHeadroomX,
+      coherence,
+      resolution,
+      etaCat,
+      alloc: { ...state.alloc },
+      channelMw,
+      hopfieldOpsCellSec,
+      somaticErrorRate,
+      genomicStabilityPct,
+      mitoEfficiencyPct,
+      vmemCoherencePct,
+      exposureGate: state.exposureGate,
+      morgraveCompiler: state.morgraveCompiler,
+      kappa: effKappa,
+      grossHarvestW,
+      backlashHeatW,
+      netMagicW,
+      fasciaDeltaT,
+      burnoutDanger,
+      crystalSignature,
+      wildMagicRiskPct,
+      magicRegime,
+      externalRodMTh,
+      stealthStatus,
+      cloakOn: state.cloakOn,
+      arcaneActive: state.exposureGate,
+      gamma,
+      bioAge,
+      myelinMs,
+      reflexMs,
+      codonGainPct,
+      genomeDomainScore,
+      totalLocusFoodKcal,
+      loci,
+      activeLocus,
+      chrLoci,
+      history,
+      chronicle
+    };
+  }
+
+  // Interactive Canvas Renderer: 23-Pair Human Karyogram + Circular mtDNA + Live Energy Streams
+  let hitRegions = [];
+
+  function renderKaryogramCanvas(canvas, evalRes) {
+    if (!canvas || !evalRes) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    hitRegions = [];
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#070b15');
+    bg.addColorStop(1, '#0c1424');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const mtCx = W - 102;
+    const mtCy = H / 2 + 4;
+    const auraR = evalRes.pilotW > 0 ? 86 : 44;
+    const aura = ctx.createRadialGradient(mtCx, mtCy, 8, mtCx, mtCy, auraR);
+    aura.addColorStop(0, evalRes.exposureGate ? 'rgba(192, 132, 252, 0.30)' : (evalRes.pilotW > 0 ? 'rgba(56, 189, 248, 0.28)' : 'rgba(100, 116, 139, 0.12)'));
+    aura.addColorStop(0.55, evalRes.pilotW > 0 ? 'rgba(56, 189, 248, 0.12)' : 'rgba(100, 116, 139, 0.03)');
+    aura.addColorStop(1, 'rgba(7, 11, 21, 0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`NUCLEAR KARYOTYPE (${evalRes.sexChroms} · ${evalRes.yearStamp} · ${evalRes.stage.code}) — CLICK CHROMOSOME`, 12, 16);
+
+    const byChr = {};
+    evalRes.loci.forEach(l => {
+      if (!byChr[l.chr]) byChr[l.chr] = [];
+      byChr[l.chr].push(l);
+    });
+
+    const rows = [
+      HUMAN_KARYOTYPE.slice(0, 12),
+      HUMAN_KARYOTYPE.slice(12, 23)
+    ];
+    const leftAreaW = W - 212;
+    const colGap = leftAreaW / 12;
+
+    rows.forEach((row, rIdx) => {
+      const baseY = rIdx === 0 ? 28 : 136;
+      const maxH = 74;
+      row.forEach((c, cIdx) => {
+        const x = 16 + cIdx * colGap + colGap * 0.5;
+        const h = Math.max(24, Math.round((c.mb / 249) * maxH));
+        const topY = baseY + (maxH - h);
+        const chrLoci = byChr[c.chr] || [];
+        const hasEnergy = chrLoci.length > 0;
+        const isSelected = evalRes.selectedChr === c.chr;
+
+        if (hasEnergy && evalRes.pilotW > 0) {
+          const primaryCol = chrLoci[0].channelSpec.color;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(mtCx - 42, mtCy);
+          ctx.quadraticCurveTo((x + mtCx) * 0.52, rIdx === 0 ? topY - 12 : topY + h + 14, x, topY + h * 0.5);
+          ctx.strokeStyle = isSelected ? primaryCol : `${primaryCol}42`;
+          ctx.lineWidth = isSelected ? 2.0 : 1.0;
+          ctx.setLineDash(isSelected ? [] : [3, 4]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (isSelected) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x - 13, baseY - 2, 26, maxH + 18, 6);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        const centY = topY + Math.round(h * c.pFrac);
+        [-4.2, 4.2].forEach(dx => {
+          const cx = x + dx;
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 5.2;
+          ctx.strokeStyle = hasEnergy ? '#334155' : '#1e293b';
+          ctx.beginPath();
+          ctx.moveTo(cx, topY + 2);
+          ctx.lineTo(cx, Math.max(topY + 4, centY - 2.5));
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx, Math.min(topY + h - 4, centY + 2.5));
+          ctx.lineTo(cx, topY + h - 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = hasEnergy ? 'rgba(148,163,184,0.38)' : 'rgba(100,116,139,0.22)';
+          ctx.lineWidth = 1.2;
+          for (let by = topY + 7; by < topY + h - 5; by += 8) {
+            if (Math.abs(by - centY) < 4) continue;
+            ctx.beginPath();
+            ctx.moveTo(cx - 2.2, by);
+            ctx.lineTo(cx + 2.2, by);
+            ctx.stroke();
+          }
+        });
+
+        chrLoci.forEach(loc => {
+          const ly = topY + clamp(loc.armPos, 0.08, 0.92) * h;
+          const col = loc.channelSpec.color;
+          ctx.fillStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = evalRes.pilotW > 0 ? 7 : 0;
+          ctx.beginPath();
+          ctx.arc(x, ly, loc.id === evalRes.selectedLocusId ? 4.4 : 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        ctx.fillStyle = isSelected ? '#38bdf8' : (hasEnergy ? '#e2e8f0' : '#64748b');
+        ctx.font = `${hasEnergy ? '800' : '600'} 9.5px ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(c.chr === 'X' ? (evalRes.sexChroms === '46,XY' ? 'XY' : 'XX') : c.chr, x, baseY + maxH + 12);
+
+        hitRegions.push({ chr: c.chr, x: x - 14, y: baseY - 2, w: 28, h: maxH + 18 });
+      });
+    });
+
+    // Right Zone: Circular mtDNA + Astral Core + Active Magic Coupling Ring
+    const isMtSelected = evalRes.selectedChr === 'mtDNA';
+    ctx.save();
+    ctx.strokeStyle = isMtSelected ? '#fb923c' : (evalRes.exposureGate ? 'rgba(192,132,252,0.55)' : 'rgba(251, 146, 60, 0.45)');
+    ctx.lineWidth = isMtSelected ? 2.2 : 1.2;
+    ctx.beginPath();
+    ctx.roundRect(W - 192, 24, 180, H - 34, 10);
+    ctx.fillStyle = 'rgba(10, 16, 28, 0.85)';
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#fb923c';
+    ctx.font = '800 9.5px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('mtDNA + ASTRAL + MAGIC RING', mtCx, 40);
+
+    // Outer 4-Channel Energy Ring
+    const rOuter = 58;
+    let startA = -Math.PI / 2;
+    Object.values(GENOMIC_ENERGY_CHANNELS).forEach(ch => {
+      const frac = (evalRes.alloc[ch.id] || 0) / 100;
+      const endA = startA + frac * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(mtCx, mtCy, rOuter, startA + 0.03, Math.max(startA + 0.04, endA - 0.03));
+      ctx.strokeStyle = evalRes.pilotW > 0 ? ch.color : '#334155';
+      ctx.lineWidth = 6.5;
+      ctx.stroke();
+      startA = endA;
+    });
+
+    // Optional Dashed Planar Magic Halo if Exposure Gate is active
+    if (evalRes.exposureGate && evalRes.kappa > 0) {
+      ctx.beginPath();
+      ctx.arc(mtCx, mtCy, 69, 0, Math.PI * 2);
+      ctx.strokeStyle = evalRes.burnoutDanger ? '#ef4444' : evalRes.plane.color;
+      ctx.lineWidth = 2.0;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Inner Circular mtDNA Ring
+    const rInner = 40;
+    ctx.beginPath();
+    ctx.arc(mtCx, mtCy, rInner, 0, Math.PI * 2);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(mtCx, mtCy, rInner, -0.4, 0.9);
+    ctx.strokeStyle = '#fb923c';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(mtCx, mtCy, rInner, 2.0, 3.2);
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    ctx.fillStyle = evalRes.pilotW > 0 ? '#67e8f9' : '#94a3b8';
+    ctx.font = '800 12.5px ui-monospace, monospace';
+    ctx.fillText(`${evalRes.pilotW.toFixed(2)} W`, mtCx, mtCy - 6);
+    ctx.fillStyle = '#c084fc';
+    ctx.font = '700 9px ui-monospace, monospace';
+    ctx.fillText(evalRes.exposureGate ? `κ ${evalRes.kappa.toFixed(2)} · +${evalRes.netMagicW}W` : `κ 0.000 INERT`, mtCx, mtCy + 8);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 8.5px ui-monospace, monospace';
+    ctx.fillText(`${evalRes.wasteNgDay.toFixed(2)} ng/d`, mtCx, mtCy + 21);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 8.5px ui-monospace, monospace';
+    ctx.fillText(`Food: ${evalRes.foodPct.toFixed(2)}% · 0g Free Mass`, mtCx, H - 20);
+    ctx.restore();
+
+    hitRegions.push({ chr: 'mtDNA', x: W - 192, y: 24, w: 180, h: H - 34 });
+  }
+
+  // Deep-Time Multi-Channel Trajectory Canvas (DNA, Bioenergy, Magic & Youth over Time)
+  function renderEvolutionTimelineCanvas(canvas, evalRes) {
+    if (!canvas || !evalRes || !evalRes.history.length) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.fillStyle = '#070b15';
+    ctx.fillRect(0, 0, W, H);
+
+    const padL = 36, padR = 14, padT = 22, padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    // Horizontal grid lines
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+    ctx.lineWidth = 1;
+    ctx.font = '700 8.5px ui-monospace, monospace';
+    ctx.fillStyle = '#64748b';
+    ctx.textAlign = 'right';
+    [0, 25, 50, 75, 100].forEach(pct => {
+      const y = padT + plotH * (1 - pct / 100);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText(`${pct}%`, padL - 5, y + 3);
+    });
+
+    // Header
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText(`DEEP-TIME TRAJECTORY (DAY 0 → ${evalRes.yearStamp.toUpperCase()} · ${evalRes.road.shortName.toUpperCase()})`, padL, 13);
+
+    const series = [
+      { key: 'ce', color: '#38bdf8', width: 2.2 },
+      { key: 'genomAdapt', color: '#34d399', width: 2.2 },
+      { key: 'magicPct', color: '#c084fc', width: 2.0 },
+      { key: 'youthPct', color: '#fde047', width: 1.8 }
+    ];
+
+    const pts = evalRes.history;
+    series.forEach(s => {
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = padL + (idx / Math.max(1, pts.length - 1)) * plotW;
+        const y = padT + plotH * (1 - clamp(p[s.key], 0, 100) / 100);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.width;
+      ctx.stroke();
+    });
+
+    // X-axis tick labels
+    ctx.fillStyle = '#94a3b8';
+    [0, 0.25, 0.5, 0.75, 1.0].forEach(f => {
+      const idx = Math.round(f * (pts.length - 1));
+      const x = padL + f * plotW;
+      ctx.textAlign = f === 0 ? 'left' : (f === 1 ? 'right' : 'center');
+      ctx.fillText(formatYearStamp(pts[idx].yr), x, H - 7);
+    });
+  }
+
+  function hitTestKaryogram(canvas, clientX, clientY) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const sx = (clientX - rect.left) * (canvas.width / rect.width);
+    const sy = (clientY - rect.top) * (canvas.height / rect.height);
+    for (const r of hitRegions) {
+      if (sx >= r.x && sx <= r.x + r.w && sy >= r.y && sy <= r.y + r.h) {
+        return r.chr;
+      }
+    }
+    return null;
+  }
+
+  // Export crisp 1200x720 Bio-Energetic + Magic Genetic Profile Card PNG
+  function exportGeneticProfilePNG(evalRes) {
+    if (!evalRes) return null;
+    const W = 1200, H = 720;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#060a12');
+    bg.addColorStop(0.5, '#0d1526');
+    bg.addColorStop(1, '#111827');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(20, 20, W - 40, H - 40, 16);
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '800 12.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(`ENGINE OF CHANGE [EBERRON] · SARAH EVOLUTION ENGINE v23.0 · DNA, BIOENERGY & MAGIC (${evalRes.yearStamp.toUpperCase()})`, 46, 56);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 30px system-ui, -apple-system, Segoe UI, sans-serif';
+    ctx.fillText(`${evalRes.subjectName.toUpperCase()} — ${evalRes.sexChroms} + mtDNA GENOME`, 46, 94);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 13.5px system-ui, sans-serif';
+    ctx.fillText(`Road: ${evalRes.road.shortName} · ${evalRes.foodPct.toFixed(2)}% Food (${evalRes.foodW} W) + ${evalRes.pilotPct.toFixed(2)}% Astral (${evalRes.pilotW.toFixed(2)} W) · Magic: ${evalRes.magicRegime.short} (+${evalRes.netMagicW} W net)`, 46, 120);
+
+    // Stealth Stamp
+    ctx.fillStyle = evalRes.externalRodMTh < 5.0 ? 'rgba(52, 211, 153, 0.14)' : 'rgba(251, 113, 133, 0.14)';
+    ctx.strokeStyle = evalRes.externalRodMTh < 5.0 ? '#34d399' : '#fb7185';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(W - 332, 42, 286, 62, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 11px ui-monospace, monospace';
+    ctx.fillText('EBERRON ARCANE SIGNATURE', W - 314, 65);
+    ctx.fillStyle = evalRes.externalRodMTh < 5.0 ? '#34d399' : '#fb7185';
+    ctx.font = '800 14.5px ui-monospace, monospace';
+    ctx.fillText(evalRes.stealthStatus, W - 314, 89);
+
+    // 4 Channel Energy Strip
+    Object.values(GENOMIC_ENERGY_CHANNELS).forEach((ch, idx) => {
+      const x = 46 + idx * 280;
+      const y = 142;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = `${ch.color}66`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, 266, 76, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = ch.color;
+      ctx.font = '800 11.5px ui-monospace, monospace';
+      ctx.fillText(`${ch.icon} ${ch.shortName.toUpperCase()}`, x + 14, y + 24);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 22px system-ui, sans-serif';
+      ctx.fillText(`${evalRes.channelMw[ch.id]} mW`, x + 14, y + 52);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`${evalRes.alloc[ch.id]}% of Astral Core`, x + 128, y + 50);
+      ctx.fillText(`C_E ${evalRes.coherence}% · R_E ${evalRes.resolution}% · ${evalRes.stage.code}`, x + 14, y + 68);
+    });
+
+    const kCan = document.createElement('canvas');
+    kCan.width = 620;
+    kCan.height = 248;
+    renderKaryogramCanvas(kCan, evalRes);
+    ctx.drawImage(kCan, 46, 236, 560, 224);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+    ctx.beginPath();
+    ctx.roundRect(46, 474, 560, 174, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    ctx.font = '800 12px ui-monospace, monospace';
+    ctx.fillText('DEEP-TIME DNA, BIOENERGY & MAGIC TELEMETRY', 64, 498);
+
+    const stats = [
+      `• Horizon & Age: γ = ${evalRes.gamma.toFixed(3)} · Chronological ${evalRes.yearStamp} → Bio Age ${evalRes.bioAge} yr`,
+      `• Proofreading: ${evalRes.hopfieldOpsCellSec.toLocaleString()} ops/c/s (${evalRes.landauerHeadroomX}× Landauer) · ${evalRes.somaticErrorRate}`,
+      `• Magic Integration: κ = ${evalRes.kappa.toFixed(3)} · P_net +${evalRes.netMagicW} W · Backlash ΔT +${evalRes.fasciaDeltaT}°C · S_crystal ${evalRes.crystalSignature}`,
+      `• Active Plane: ${evalRes.plane.name} · Compiler: ${evalRes.morgraveCompiler ? 'COMPILED' : 'NONE'} · Wild Magic Risk: ${evalRes.wildMagicRiskPct}%`,
+      `• Conservation of Mass: 0.000 g Free Mass · Myelin ${evalRes.myelinMs} m/s · Reflex ${evalRes.reflexMs} ms`
+    ];
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 12.5px system-ui, sans-serif';
+    stats.forEach((line, i) => ctx.fillText(line, 64, 526 + i * 24));
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+    ctx.beginPath();
+    ctx.roundRect(624, 236, 530, 412, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#67e8f9';
+    ctx.font = '800 12px ui-monospace, monospace';
+    ctx.fillText('EVOLVING ENERGY-COUPLED HUMAN LOCI (NUCLEAR + mtDNA)', 642, 262);
+
+    const topLoci = [...evalRes.loci].sort((a, b) => b.astralMw - a.astralMw).slice(0, 13);
+    topLoci.forEach((loc, i) => {
+      const y = 290 + i * 27;
+      ctx.fillStyle = loc.channelSpec.color;
+      ctx.font = '800 12px ui-monospace, monospace';
+      ctx.fillText(`${loc.symbol.padEnd(7)}`, 642, y);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`${loc.band.padEnd(13)}`, 714, y);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 11.5px system-ui, sans-serif';
+      ctx.fillText(`CNV ${loc.cnv}× · ${loc.category}`.slice(0, 22), 812, y);
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${loc.astralMw}mW · ${loc.foodKcal}kcal`, 1136, y);
+      ctx.textAlign = 'left';
+    });
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 11.5px ui-monospace, monospace';
+    ctx.fillText(`${evalRes.stage.code} · ${evalRes.road.name} · 21 Mapped Loci`, 46, 682);
+    ctx.textAlign = 'right';
+    ctx.fillText('yuriv-net.github.io/engine-of-change-webtoon/sarah-evolution-engine/', W - 46, 682);
+
+    const dataUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${evalRes.subjectName.toLowerCase().replace(/\s+/g, '-')}-dna-bioenergy-magic-${evalRes.yearStamp.toLowerCase().replace(/\s+/g, '')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return dataUrl;
+  }
+
+  function exportGeneticProfileJSON(evalRes) {
+    if (!evalRes) return null;
+    const payload = {
+      schema: 'sarah-evolution-engine/bio-energetic-magic-genetic-profile/v23.0',
+      generatedAt: new Date().toISOString(),
+      subject: {
+        name: evalRes.subjectName,
+        karyotype: evalRes.sexChroms,
+        mtDNA: '16,569 bp Circular (Haplotype H1-Earth)',
+        elapsedYears: evalRes.elapsedYears,
+        biologicalAgeYears: evalRes.bioAge,
+        evolutionaryStage: evalRes.stage.name,
+        evolutionaryRoad: evalRes.road.id,
+        evolutionaryHorizonGamma: evalRes.gamma
+      },
+      bioenergyArchitecture: {
+        externalFoodWatts: evalRes.foodW,
+        externalFoodPct: evalRes.foodPct,
+        embeddedAstralWatts: evalRes.pilotW,
+        embeddedAstralPct: evalRes.pilotPct,
+        freeStructuralMassGrams: 0.0,
+        adiabaticWasteConvertedNgPerDay: evalRes.wasteNgDay,
+        landauerProofreadingHeadroomX: evalRes.landauerHeadroomX,
+        captureEfficiencyPct: evalRes.mitoEfficiencyPct,
+        hopfieldProofreadingOpsPerCellSec: evalRes.hopfieldOpsCellSec,
+        fieldCoherencePct: evalRes.coherence,
+        chromatinResolutionPct: evalRes.resolution,
+        channelAllocationPct: evalRes.alloc,
+        channelMilliwatts: evalRes.channelMw
+      },
+      magicIntegration: {
+        regime: evalRes.magicRegime.label,
+        exposureGateTriggered: evalRes.exposureGate,
+        morgraveCompilerReady: evalRes.morgraveCompiler,
+        couplingKappa: evalRes.kappa,
+        activePlane: evalRes.plane.id,
+        grossHarvestWatts: evalRes.grossHarvestW,
+        backlashHeatWatts: evalRes.backlashHeatW,
+        netMagicWatts: evalRes.netMagicW,
+        localFasciaDeltaTC: evalRes.fasciaDeltaT,
+        pinkCrystalSignatureS: evalRes.crystalSignature,
+        jorascoBrassRodMTh: evalRes.externalRodMTh,
+        wildMagicProtocolErrorRiskPct: evalRes.wildMagicRiskPct,
+        stealthVerdict: evalRes.stealthStatus
+      },
+      loci: evalRes.loci.map(l => ({
+        symbol: l.symbol,
+        chromosome: l.chr,
+        cytogeneticBand: l.band,
+        energyChannel: l.channel,
+        astralCouplingMilliwatts: l.astralMw,
+        foodAtpCostKcalPerDay: l.foodKcal,
+        structuralSubstrate: l.substrate,
+        copyNumber: l.cnv,
+        variant: l.variant,
+        chromatinState: l.chromatinState,
+        activityPct: l.activityPct,
+        piCloudCoupling: l.piCoupling,
+        emittedSignatureMTh: l.locusMTh
+      })),
+      chronicle: evalRes.chronicle
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${evalRes.subjectName.toLowerCase().replace(/\s+/g, '-')}-dna-bioenergy-magic-v23.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return payload;
+  }
+
+  // =========================================================================
+  // v24.0 LIVE BIO-ENERGETIC GENOME KERNEL (CLOSED-LOOP SIMULATOR INTEGRATION)
+  // =========================================================================
+  let liveAdaptationCount = 0;
+  let lastGenomePulseNote = 'Genome Kernel online — 46,XX + mtDNA coupled to live simulation.';
+
+  function getSimulationModifiers(live = {}) {
+    const res = evaluateProfile(live);
+    const byId = {};
+    res.loci.forEach(l => { byId[l.id] = l; });
+
+    const col = (byId.COL3A1?.activityPct || 30) / 100;
+    const gja = (byId.GJA1?.activityPct || 30) / 100;
+    const mtA = (byId.MT_ATP6?.activityPct || 30) / 100;
+    const prk = (byId.PRKAA2?.activityPct || 30) / 100;
+    const mbp = (byId.MBP?.activityPct || 30) / 100;
+    const bdn = (byId.BDNF?.activityPct || 30) / 100;
+    const sox = (byId.SOX2?.activityPct || 30) / 100;
+    const aca = (byId.ACAN?.activityPct || 50) / 100;
+    const cyp = (byId.CYP3A4?.activityPct || 30) / 100;
+    const g6p = (byId.G6PD?.activityPct || 30) / 100;
+    const chr = (byId.CHRNA7?.activityPct || 30) / 100;
+    const cry = (byId.CRY1?.activityPct || 25) / 100;
+    const tp53 = (byId.TP53?.activityPct || 40) / 100;
+
+    const irianBoost = (res.exposureGate && res.plane.id === 'irian' && res.netMagicW > 1.0 && !res.burnoutDanger)
+      ? Math.min(0.32, res.netMagicW * 0.03)
+      : 0;
+    const repairSpeedMult = res.pilotW <= 0
+      ? 0.86
+      : +clamp(0.95 + 0.36 * col + 0.28 * gja + 0.12 * mtA + irianBoost - (res.burnoutDanger ? 0.25 : 0), 0.80, 1.72).toFixed(2);
+
+    const thermalHeatReliefW = res.pilotW <= 0
+      ? 0.0
+      : +(res.oxPhosHeatSavedW + (g6p * 6.5 + mtA * 4.5)).toFixed(1);
+
+    const ampkStasisProtect = res.pilotW <= 0
+      ? 0.0
+      : +clamp(0.25 + 0.40 * prk + 0.25 * mtA, 0.20, 0.88).toFixed(2);
+
+    const myelinBoostMs = res.pilotW <= 0
+      ? 0.0
+      : +(Math.max(0, mbp - 0.25) * 18.0 + (byId.MBP?.cnv > 2 ? 2.5 : 0)).toFixed(1);
+
+    const swrConsolidationMult = res.pilotW <= 0
+      ? 1.0
+      : +clamp(1.0 + 0.22 * bdn + 0.16 * sox, 1.0, 1.38).toFixed(2);
+
+    const pnnDriftShield = +clamp(1.0 - 0.72 * aca, 0.25, 1.0).toFixed(2);
+    const detoxMitigation = +clamp(0.28 * cyp + 0.24 * g6p, 0.05, 0.50).toFixed(2);
+    const combatDodgeBoost = +clamp(0.10 * mbp + 0.08 * chr + 0.07 * cry, 0.02, 0.24).toFixed(2);
+    const evoRateMult = res.pilotW <= 0
+      ? 0.88
+      : +clamp(0.94 + 0.32 * tp53 + 0.24 * (res.resolution / 100), 0.88, 1.48).toFixed(2);
+
+    return {
+      evalRes: res,
+      repairSpeedMult,
+      thermalHeatReliefW,
+      ampkStasisProtect,
+      myelinBoostMs,
+      swrConsolidationMult,
+      pnnDriftShield,
+      detoxMitigation,
+      combatDodgeBoost,
+      evoRateMult,
+      stealthMTh: res.externalRodMTh,
+      stealthPass: res.externalRodMTh < 5.0,
+      netMagicW: res.netMagicW,
+      burnoutDanger: res.burnoutDanger,
+      liveAdaptationCount,
+      lastGenomePulseNote
+    };
+  }
+
+  function nudgeChannelToward(channelId, deltaPct = 2) {
+    if (!(channelId in state.alloc) || state.alloc[channelId] >= 65) return;
+    setChannelWeight(channelId, state.alloc[channelId] + deltaPct);
+  }
+
+  function absorbLiveEvent(eventKind, payload = {}) {
+    const days = Math.max(0, Number(payload.days) || 1);
+    const autoAdapt = payload.autoAdapt !== false;
+    if (days > 0) {
+      state.elapsedYears = +clamp(state.elapsedYears + days / 365, 0, 1000).toFixed(4);
+    }
+
+    if (state.pilotW <= 0 && eventKind !== 'earth_stay') {
+      // Pure biological baseline still tracks time without Astral doping
+      rebuildTrajectoryAndChronicle();
+      return { note: 'Baseline biological DNA (0.00 W Astral — no Bio-Energetic modulation).' };
+    }
+
+    let note = '';
+    if (eventKind === 'trauma' || eventKind === 'burn') {
+      if (autoAdapt) nudgeChannelToward('vmem_morpho', 3);
+      state.coherence = Math.min(99, +(state.coherence + 0.35).toFixed(2));
+      note = 'COL3A1 + GJA1 V_mem blueprint surged (+mW to scarless repair & TP53 checkpoint).';
+    } else if (eventKind === 'famine' || eventKind === 'cold') {
+      if (autoAdapt) nudgeChannelToward('mtdna_proton', 3);
+      state.coherence = Math.min(99, +(state.coherence + 0.25).toFixed(2));
+      note = 'PRKAA2 AMPK gate + MT-ATP6 0.5 eV floor clamped BMR & prevented necrotic drift (0g free mass).';
+    } else if (eventKind === 'combat' || eventKind === 'toxin') {
+      if (autoAdapt) nudgeChannelToward('chromatin_proofread', 2);
+      state.resolution = Math.min(99, +(state.resolution + 0.4).toFixed(2));
+      note = 'CYP3A4/G6PD redox shield & MBP/CHRNA7 autonomic tracts sharpened under live stress.';
+    } else if (eventKind === 'audit') {
+      if (autoAdapt) {
+        state.cloakOn = true;
+        if (state.exposureGate && state.kappa > 0.12) state.kappa = 0.12;
+      }
+      note = state.cloakOn
+        ? 'Genome Phase-Cloak clamped external crystal/brass-rod signature below 5.0 mTh!'
+        : 'Uncloaked genome lattice scanned by Jorasco brass rod!';
+    } else if (eventKind === 'planar') {
+      if (autoAdapt && state.roadId !== 'null_organism') nudgeChannelToward('quantum_arcane', 2);
+      state.coherence = Math.min(99, +(state.coherence + 0.45).toFixed(2));
+      note = 'CRY1 Trp-triad & FTH1 magnetite chains logged planar harmonic flux gradient.';
+    } else if (eventKind === 'day_tick') {
+      const focus = payload.focus || 'auto';
+      const fedOk = payload.fedOk !== false;
+      if (fedOk) {
+        const gain = Math.min(2.0, days * 0.06);
+        state.coherence = Math.min(99, +(state.coherence + gain).toFixed(2));
+        state.resolution = Math.min(99, +(state.resolution + gain * 0.9).toFixed(2));
+        if (autoAdapt && days >= 5) {
+          if (focus === 'soma') nudgeChannelToward('vmem_morpho', 1);
+          else if (focus === 'neural') nudgeChannelToward('chromatin_proofread', 1);
+          else if (focus === 'intero') nudgeChannelToward('mtdna_proton', 1);
+        }
+        note = `Fed remodeling (+${days}d): 46,XX chromatin R_E ${Math.round(state.resolution)}% · C_E ${Math.round(state.coherence)}%.`;
+      } else {
+        note = `Scarcity tick (+${days}d): PRKAA2 AMPK stall holds mass conservation; MT-ATP6 pilot prevents necrosis.`;
+      }
+    } else {
+      state.coherence = Math.min(99, +(state.coherence + 0.15).toFixed(2));
+      state.resolution = Math.min(99, +(state.resolution + 0.15).toFixed(2));
+      note = `Calm surplus maintenance: TP53 proofreading & MT-CO1/ATP6 housekeeping running at 0.000g free mass.`;
+    }
+
+    liveAdaptationCount += 1;
+    lastGenomePulseNote = note;
+    rebuildTrajectoryAndChronicle();
+    return { note, liveAdaptationCount };
+  }
+
+  function get3DGenomePayload(live = {}) {
+    const res = evaluateProfile(live);
+    const mtLocus = res.loci.find(l => l.id === 'MT_CO1');
+    return {
+      pilotW: res.pilotW,
+      coherence: res.coherence,
+      resolution: res.resolution,
+      kappa: res.kappa,
+      planeId: res.plane.id,
+      exposureGate: res.exposureGate,
+      burnoutDanger: res.burnoutDanger,
+      stageIdx: res.stage.idx,
+      mtCopyFrac: mtLocus ? clamp((mtLocus.cnv - 1400) / 1400, 0, 1) : 0,
+      stealthMTh: res.externalRodMTh,
+      activeLocusSymbol: res.activeLocus ? res.activeLocus.symbol : 'TP53',
+      activeChannelColor: res.activeLocus ? res.activeLocus.channelSpec.color : '#60a5fa'
+    };
+  }
+
+  rebuildTrajectoryAndChronicle();
+
+  return {
+    applyPreset,
+    syncToStoryMilestone,
+    setRoad,
+    setPlane,
+    setExposureGate,
+    setMorgraveCompiler,
+    setKappa,
+    advanceTime,
+    setTimelineYears,
+    setPilotW,
+    setChannelWeight,
+    setCloak,
+    setArcaneActive,
+    selectChromosome,
+    selectLocus,
+    setFilterChannel,
+    restoreFromShareState,
+    evaluateProfile,
+    getSimulationModifiers,
+    absorbLiveEvent,
+    get3DGenomePayload,
+    renderKaryogramCanvas,
+    renderEvolutionTimelineCanvas,
+    hitTestKaryogram,
+    exportGeneticProfilePNG,
+    exportGeneticProfileJSON,
+    getState: () => ({ ...state, activePresetId, selectedChr, selectedLocusId, filterChannel })
+  };
+}

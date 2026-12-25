@@ -315,7 +315,15 @@ export function encodeShareableSubjectURL(payload) {
       ce: Math.round(payload.ce || 22),
       re: Math.round(payload.re || 16),
       ev: (payload.evolved || []).slice(0, 16),
-      dn: (payload.deNovo || []).slice(0, 8)
+      dn: (payload.deNovo || []).slice(0, 8),
+      gp: payload.gp ? {
+        yr: +(Number(payload.gp.yr) || 0).toFixed(2),
+        rd: payload.gp.rd || 'bio_arcane',
+        pl: payload.gp.pl || 'syrania',
+        k: +(Number(payload.gp.k) || 0).toFixed(3),
+        eg: Boolean(payload.gp.eg),
+        mc: Boolean(payload.gp.mc)
+      } : undefined
     };
     const json = JSON.stringify(compact);
     const bytes = new TextEncoder().encode(json);
@@ -356,7 +364,8 @@ export function decodeShareableSubjectHash(hashStr = location.hash) {
       ce: Number(obj.ce) || 22,
       re: Number(obj.re) || 16,
       evolved: Array.isArray(obj.ev) ? obj.ev : [],
-      deNovo: Array.isArray(obj.dn) ? obj.dn : []
+      deNovo: Array.isArray(obj.dn) ? obj.dn : [],
+      gp: obj.gp && typeof obj.gp === 'object' ? obj.gp : null
     };
   } catch (_) {
     return null;
