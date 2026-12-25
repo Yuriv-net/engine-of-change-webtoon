@@ -1845,6 +1845,431 @@ export function createGeneticProfileEngine() {
     };
   }
 
+  // =========================================================================
+  // LIVE VISUAL GENETIC CODE & 3D-PROJECTED DNA DOUBLE HELIX VFX RENDERER
+  // =========================================================================
+  const LOCUS_DNA_MOTIFS = {
+    TP53:     { seq: 'ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAG', aa: 'Met-Glu-Glu-Pro-Gln-Ser-Asp-Pro' },
+    POLD1:    { seq: 'ATGGATGGCAAGCGGCGGCCAGGCCCAGGGCCCGGGGTCCCCCCAAAG', aa: 'Met-Asp-Gly-Lys-Arg-Arg-Pro-Gly' },
+    TERT:     { seq: 'ATGCCGCGCGCTCCCCGCTGCCGAGCCGTGCGCTCCCTGCTGCGCAGC', aa: 'Met-Pro-Arg-Ala-Pro-Arg-Cys-Arg' },
+    MT_CO1:   { seq: 'ATGTTCGCCGACCGTTGACTATTCTCTACAAACCACAAAGACATTGGA', aa: 'Met-Phe-Ala-Asp-Arg-Trp-Leu-Phe' },
+    MT_ATP6:  { seq: 'ATGAACGAAAATCTGTTCGCTTCATTCATTGCCCCCACAATCCTAGGC', aa: 'Met-Asn-Glu-Asn-Leu-Phe-Ala-Ser' },
+    UCP1:     { seq: 'ATGGGGGGCCTGACAGCCTCGGACGTACACCCGACCCTGGGGGTCCAG', aa: 'Met-Gly-Gly-Leu-Thr-Ala-Ser-Asp' },
+    PPARGC1A: { seq: 'ATGGCGTGGGACATGTGCAACCAGGACTCTGAGGTATGGCAAGGCCAG', aa: 'Met-Ala-Trp-Asp-Met-Cys-Asn-Gln' },
+    PRKAA2:   { seq: 'ATGGCTGAGAAGCAGAAGCACGACGGGCGGGTGAAGATCGGACACTAC', aa: 'Met-Ala-Glu-Lys-Gln-Lys-His-Asp' },
+    MTOR:     { seq: 'ATGCTTGGAACCGGACCTGCCGCCGCCACCACCGCTGCCACCACATCT', aa: 'Met-Leu-Gly-Thr-Gly-Pro-Ala-Ala' },
+    COL1A1:   { seq: 'ATGTTCAGCTTTGTGGACCTCCGGCTCCTGCTCCTCTTAGCGGCCACC', aa: 'Met-Phe-Ser-Phe-Val-Asp-Leu-Arg' },
+    SCN9A:    { seq: 'ATGGCAATGTTGCCTCCCCCAGGACCTCAGAGCTTTGTCCATTTCACA', aa: 'Met-Ala-Met-Leu-Pro-Pro-Pro-Gly' },
+    KCNJ2:    { seq: 'ATGGGCAGTGTGCGAACCAACCGCTACAGCATCGTCTCTTCAGAAGAA', aa: 'Met-Gly-Ser-Val-Arg-Thr-Asn-Arg' },
+    CHRNA7:   { seq: 'ATGCGCTGCTCGCCGGGAGGCGTCTGGCTGGCGCTGGCCGCGTCGCTC', aa: 'Met-Arg-Cys-Ser-Pro-Gly-Gly-Val' },
+    ADRA2A:   { seq: 'ATGGGCTCCCTGCAGCCGGACGCGGGCAACGCGAGCTGGAACGGGACC', aa: 'Met-Gly-Ser-Leu-Gln-Pro-Asp-Ala' },
+    BDNF:     { seq: 'ATGACCATCCTTTTCCTTACTATGGTTATTTCATACTTTGGTTGCATG', aa: 'Met-Thr-Ile-Leu-Phe-Leu-Thr-Met' },
+    MBP:      { seq: 'ATGGCGTCACAGAAGAGACCCTCCCAGAGGCACGGATCCAAGTACCTG', aa: 'Met-Ala-Ser-Gln-Lys-Arg-Pro-Ser' },
+    FOXP2:    { seq: 'ATGATGCAGGAATCTGCGACAGAGACAATAAGCAACAGTTCAATGAAT', aa: 'Met-Met-Gln-Glu-Ser-Ala-Thr-Glu' },
+    CYP3A4:   { seq: 'ATGGCTCTCATCCCAGACTTGGCCATGGAAACCTGGCTTCTCCTGGCT', aa: 'Met-Ala-Leu-Ile-Pro-Asp-Leu-Ala' },
+    CRY1:     { seq: 'ATGGGGGTGAACGCCGTGCACTGGTTCCGAAAGGGGCTCCGGCTCCAC', aa: 'Met-Gly-Val-Asn-Ala-Val-His-Trp' },
+    FTH1:     { seq: 'ATGACGACCGCGTCCACCTCGCAGGTGCGCCAGAACTACCACCAGGAC', aa: 'Met-Thr-Thr-Ala-Ser-Thr-Ser-Gln' },
+    GJA1:     { seq: 'ATGGGTGACTGGAGCGCCTTAGGCAAACTCCTTGACAAGGTTCAAGCG', aa: 'Met-Gly-Asp-Trp-Ser-Ala-Leu-Gly' }
+  };
+
+  const COMPLEMENT_BASE = { A: 'T', T: 'A', G: 'C', C: 'G' };
+  const BASE_COLORS = {
+    A: { fill: '#34d399', glow: 'rgba(52,211,153,0.55)', text: '#022c22' },
+    T: { fill: '#fbbf24', glow: 'rgba(251,191,36,0.55)', text: '#422006' },
+    G: { fill: '#38bdf8', glow: 'rgba(56,189,248,0.58)', text: '#082f49' },
+    C: { fill: '#c4a8ff', glow: 'rgba(196,168,255,0.55)', text: '#2e1065' }
+  };
+
+  function getLocusGeneticMotif(locusId) {
+    return LOCUS_DNA_MOTIFS[locusId] || LOCUS_DNA_MOTIFS.TP53;
+  }
+
+  function renderLiveHelixVFX(canvas, res, vfxState, tSec) {
+    if (!canvas || !res) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const cy = H * 0.50;
+    const leftX = 34;
+    const rightX = W - 34;
+    const spanX = rightX - leftX;
+    const locus = res.activeLocus || res.loci[0];
+    const motif = getLocusGeneticMotif(locus ? locus.id : 'TP53');
+    const seq = motif.seq;
+    const pilotW = res.pilotW || 0;
+    const pilotFrac = clamp(pilotW / 2.2, 0, 1.15);
+    const roadColor = (res.road && res.road.color) || '#38bdf8';
+    const regimeId = (res.magicRegime && res.magicRegime.id) || 'regime1';
+    const isWild = res.exposureGate && !res.morgraveCompiler && !res.burnoutDanger;
+    const isCompiled = res.exposureGate && res.morgraveCompiler && !res.burnoutDanger;
+    const isBurnout = Boolean(res.burnoutDanger);
+    const actNorm = locus ? clamp(locus.activityPct / 100, 0.15, 1.0) : 0.6;
+
+    // Advance sweep wave if active
+    const sweep = vfxState && typeof vfxState.sweep === 'number' ? vfxState.sweep : -1;
+    const sweepX = sweep >= 0 && sweep <= 1.25 ? leftX + sweep * spanX : -999;
+
+    // 1. Deep Bio-Optical Background
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createRadialGradient(W * 0.5, cy, 18, W * 0.5, cy, W * 0.62);
+    if (isBurnout) {
+      bgGrad.addColorStop(0, 'rgba(153, 27, 27, 0.42)');
+      bgGrad.addColorStop(0.55, 'rgba(38, 12, 20, 0.86)');
+    } else if (isWild) {
+      bgGrad.addColorStop(0, 'rgba(159, 18, 57, 0.30)');
+      bgGrad.addColorStop(0.55, 'rgba(18, 13, 34, 0.90)');
+    } else if (isCompiled) {
+      bgGrad.addColorStop(0, 'rgba(14, 116, 144, 0.34)');
+      bgGrad.addColorStop(0.52, 'rgba(20, 22, 48, 0.90)');
+    } else if (pilotW > 0) {
+      bgGrad.addColorStop(0, 'rgba(12, 74, 110, 0.32)');
+      bgGrad.addColorStop(0.55, 'rgba(7, 13, 25, 0.94)');
+    } else {
+      bgGrad.addColorStop(0, 'rgba(30, 41, 59, 0.28)');
+      bgGrad.addColorStop(0.55, 'rgba(6, 10, 18, 0.96)');
+    }
+    bgGrad.addColorStop(1, '#04070d');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle molecular coordinate grid
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.055)';
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < W; gx += 48) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 36; gy < H; gy += 38) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // 2. Compiled Magic / Planar Standing-Wave Resonance Rings (Regime II Compiled / Regime III)
+    if (isCompiled) {
+      const planeCol = (res.plane && res.plane.color) || '#34d399';
+      ctx.save();
+      for (let r = 0; r < 4; r++) {
+        const rx = leftX + ((tSec * 62 + r * (spanX / 4)) % spanX);
+        const pulse = 0.5 + 0.5 * Math.sin(tSec * 3.5 + r * 1.4);
+        ctx.strokeStyle = planeCol;
+        ctx.globalAlpha = 0.16 + 0.18 * pulse;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(rx, cy, 18 + pulse * 6, 62 + pulse * 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. 1–2% Astral Core Pilot-Light Coherence Field Wave (center major groove)
+    if (pilotW > 0) {
+      ctx.save();
+      const waveAmp = 14 + pilotFrac * 22 + (res.kappa || 0) * 18;
+      ctx.beginPath();
+      for (let x = leftX; x <= rightX; x += 6) {
+        const u = (x - leftX) / spanX;
+        const y = cy + Math.sin(u * Math.PI * 6 - tSec * 3.1) * waveAmp * 0.45
+          + Math.cos(u * Math.PI * 11 + tSec * 4.4) * (3 + pilotFrac * 5);
+        if (x === leftX) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = isWild ? 'rgba(251, 113, 133, 0.36)' : 'rgba(34, 211, 238, 0.30)';
+      ctx.lineWidth = 2.5 + pilotFrac * 2.5;
+      ctx.shadowColor = isWild ? '#fb7185' : '#22d3ee';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Compute 3D-Projected Helix Nodes (26 base pairs)
+    const numBP = 26;
+    const ampY = 56 + (actNorm * 8);
+    const spinSpeed = 1.15 + pilotFrac * 0.65 + (isWild ? 0.9 : 0);
+    const baseOffset = Math.floor(tSec * (pilotW > 0 ? 1.4 : 0.6)) % seq.length;
+    const phase = tSec * spinSpeed;
+
+    // TP53 / Pol δ·ε Proofreading Scanner X position
+    const scanNorm = 0.5 + 0.48 * Math.sin(tSec * (pilotW > 0 ? 1.15 : 0.45));
+    const scanX = leftX + scanNorm * spanX;
+
+    // Compute strand points
+    const ptsA = [];
+    const ptsB = [];
+    const rungs = [];
+    for (let i = 0; i < numBP; i++) {
+      const frac = i / (numBP - 1);
+      const x = leftX + frac * spanX;
+      const theta = i * 0.45 - phase;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta); // depth: +1 front, -1 back
+
+      const nearSweep = Math.abs(x - sweepX) < 58 ? Math.cos(((x - sweepX) / 58) * (Math.PI / 2)) : 0;
+      const localAmp = ampY + nearSweep * 14;
+      const jitterY = isWild && Math.sin(tSec * 27 + i * 3.1) > 0.78 ? (Math.sin(i * 19 + tSec * 45) * 4.5) : 0;
+
+      const yA = cy + sinT * localAmp + jitterY;
+      const yB = cy - sinT * localAmp - jitterY;
+
+      const bA = seq[(i + baseOffset) % seq.length] || 'A';
+      const bB = COMPLEMENT_BASE[bA] || 'T';
+
+      ptsA.push({ x, y: yA, z: cosT, nearSweep });
+      ptsB.push({ x, y: yB, z: -cosT, nearSweep });
+      rungs.push({ i, x, yA, yB, zA: cosT, zB: -cosT, bA, bB, nearSweep, depth: Math.abs(cosT) });
+    }
+
+    // Draw back-half sugar-phosphate ribbons first
+    function drawBackbone(pts, colPrimary, colGlow, strandDir) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const zAvg = (p1.z + p2.z) * 0.5;
+        const alpha = 0.28 + 0.66 * ((zAvg + 1) * 0.5);
+        const lw = 2.2 + 2.8 * ((zAvg + 1) * 0.5) + p1.nearSweep * 2.2;
+        ctx.strokeStyle = colPrimary;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = lw;
+        if (zAvg > 0.1 || p1.nearSweep > 0.2) {
+          ctx.shadowColor = colGlow;
+          ctx.shadowBlur = 8 + p1.nearSweep * 10;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+      // 98-99% Food ATP golden pulses streaming along sugar-phosphate backbone
+      const numPulses = 5;
+      const atpSpeed = res.foodW > 50 ? 0.32 : 0.12;
+      for (let p = 0; p < numPulses; p++) {
+        const rawU = (tSec * atpSpeed + p / numPulses) % 1;
+        const u = strandDir > 0 ? rawU : (1 - rawU);
+        const idxF = u * (pts.length - 1);
+        const i0 = Math.floor(idxF);
+        const i1 = Math.min(pts.length - 1, i0 + 1);
+        const f = idxF - i0;
+        const px = pts[i0].x + (pts[i1].x - pts[i0].x) * f;
+        const py = pts[i0].y + (pts[i1].y - pts[i0].y) * f;
+        const pz = pts[i0].z + (pts[i1].z - pts[i0].z) * f;
+        ctx.globalAlpha = 0.5 + 0.5 * ((pz + 1) * 0.5);
+        ctx.fillStyle = '#fbbf24';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.0 + ((pz + 1) * 0.5) * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 5. Draw Base-Pair Rungs & Nucleotide Letters sorted back-to-front
+    const sortedRungs = [...rungs].sort((a, b) => a.depth - b.depth);
+    drawBackbone(ptsB, pilotW > 0 ? '#818cf8' : '#64748b', '#a855f7', -1);
+
+    sortedRungs.forEach(r => {
+      const midY = (r.yA + r.yB) * 0.5;
+      const cA = BASE_COLORS[r.bA] || BASE_COLORS.A;
+      const cB = BASE_COLORS[r.bB] || BASE_COLORS.T;
+      const frontScore = Math.max(0.22, 0.35 + 0.65 * Math.abs(Math.sin(r.i * 0.45 - phase)));
+      const nearScan = Math.abs(r.x - scanX) < 26;
+      const boost = r.nearSweep > 0.1 || nearScan;
+
+      // Half-rung A -> center
+      ctx.save();
+      ctx.lineWidth = boost ? 3.2 : 2.1;
+      ctx.globalAlpha = boost ? 0.96 : (0.35 + 0.52 * frontScore);
+      if (boost) {
+        ctx.shadowColor = nearScan ? '#34d399' : '#38bdf8';
+        ctx.shadowBlur = 10;
+      }
+      ctx.strokeStyle = cA.fill;
+      ctx.beginPath(); ctx.moveTo(r.x, r.yA); ctx.lineTo(r.x, midY); ctx.stroke();
+
+      ctx.strokeStyle = cB.fill;
+      ctx.beginPath(); ctx.moveTo(r.x, midY); ctx.lineTo(r.x, r.yB); ctx.stroke();
+
+      // Hydrogen bond dots at center (2 for A=T, 3 for G≡C)
+      const hBonds = (r.bA === 'G' || r.bA === 'C') ? 3 : 2;
+      ctx.fillStyle = boost ? '#ffffff' : 'rgba(226, 232, 240, 0.72)';
+      for (let h = 0; h < hBonds; h++) {
+        const hy = midY + (h - (hBonds - 1) / 2) * 4.5;
+        ctx.beginPath(); ctx.arc(r.x, hy, boost ? 1.7 : 1.15, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      // Nucleotide Base Letter Badges (A / T / G / C) on both strands
+      const drawBaseNode = (nx, ny, nz, base, col) => {
+        const scale = 0.68 + 0.42 * ((nz + 1) * 0.5) + r.nearSweep * 0.22;
+        const rad = 7.4 * scale;
+        ctx.save();
+        ctx.globalAlpha = 0.40 + 0.60 * ((nz + 1) * 0.5);
+        ctx.fillStyle = col.fill;
+        if (nz > 0.05 || boost) {
+          ctx.shadowColor = col.glow;
+          ctx.shadowBlur = boost ? 12 : 7;
+        }
+        ctx.beginPath();
+        ctx.arc(nx, ny, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (rad >= 6.4) {
+          ctx.fillStyle = col.text;
+          ctx.font = `800 ${Math.round(rad * 1.28)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(base, nx, ny + 0.5);
+        }
+        ctx.restore();
+      };
+
+      if (r.zA < r.zB) {
+        drawBaseNode(r.x, r.yA, r.zA, r.bA, cA);
+        drawBaseNode(r.x, r.yB, r.zB, r.bB, cB);
+      } else {
+        drawBaseNode(r.x, r.yB, r.zB, r.bB, cB);
+        drawBaseNode(r.x, r.yA, r.zA, r.bA, cA);
+      }
+    });
+
+    // Draw front-facing primary backbone
+    drawBackbone(ptsA, pilotW > 0 ? '#38bdf8' : '#94a3b8', '#22d3ee', 1);
+
+    // 6. Multi-TP53 / Pol δ·ε Proofreading Optical Scanner Beam
+    ctx.save();
+    const scanGrad = ctx.createLinearGradient(scanX - 24, 0, scanX + 24, 0);
+    scanGrad.addColorStop(0, 'rgba(52, 211, 153, 0)');
+    scanGrad.addColorStop(0.5, pilotW > 0 ? 'rgba(52, 211, 153, 0.22)' : 'rgba(148, 163, 184, 0.10)');
+    scanGrad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+    ctx.fillStyle = scanGrad;
+    ctx.fillRect(scanX - 24, 28, 48, H - 56);
+
+    ctx.strokeStyle = pilotW > 0 ? 'rgba(52, 211, 153, 0.72)' : 'rgba(148, 163, 184, 0.35)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(scanX, 30);
+    ctx.lineTo(scanX, H - 28);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Active Codon Readout Bubble riding on the Proofreading Scanner!
+    const scanBP = clamp(Math.round(scanNorm * (numBP - 3)), 0, numBP - 3);
+    const codonIdx = (scanBP + baseOffset) % seq.length;
+    const codon = (seq + seq).slice(codonIdx, codonIdx + 3);
+    const rnaCodon = codon.replace(/T/g, 'U');
+    ctx.fillStyle = 'rgba(6, 12, 22, 0.88)';
+    ctx.strokeStyle = pilotW > 0 ? '#34d399' : '#64748b';
+    ctx.lineWidth = 1;
+    const bx = clamp(scanX - 38, 12, W - 88);
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(bx, H - 46, 76, 18, 5) : ctx.rect(bx, H - 46, 76, 18);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pilotW > 0 ? '#6ee7b7' : '#cbd5e1';
+    ctx.font = '800 9.5px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`TP53 · ${rnaCodon}`, bx + 38, H - 37);
+    ctx.restore();
+
+    // 7. Floating mRNA Transcription Codon Particles (High-Expression Visual Effect)
+    if (actNorm > 0.3) {
+      ctx.save();
+      const numTags = pilotW > 0 ? 5 : 2;
+      for (let m = 0; m < numTags; m++) {
+        const life = (tSec * 0.28 + m / numTags) % 1;
+        const mx = leftX + 45 + ((m * 119 + Math.floor(tSec * 0.28 + m / numTags) * 37) % (spanX - 90));
+        const my = cy - 42 - life * 58;
+        const alpha = Math.sin(life * Math.PI) * (0.45 + 0.45 * actNorm);
+        const cStart = (m * 6 + baseOffset) % seq.length;
+        const tag = (seq + seq).slice(cStart, cStart + 3).replace(/T/g, 'U');
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = roadColor;
+        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`mRNA:${tag}`, mx, my);
+      }
+      ctx.restore();
+    }
+
+    // 8. Wild Magic Lightning Arcs (Regime II Uncompiled) or Burnout Thermal Pulses
+    if (isWild || isBurnout) {
+      ctx.save();
+      const arcs = isBurnout ? 5 : 3;
+      for (let a = 0; a < arcs; a++) {
+        const seed = Math.floor(tSec * 12) + a * 17;
+        const ax = leftX + ((seed * 97) % Math.round(spanX));
+        ctx.strokeStyle = isBurnout ? '#ef4444' : '#fb7185';
+        ctx.lineWidth = isBurnout ? 2.1 : 1.5;
+        ctx.shadowColor = isBurnout ? '#ef4444' : '#f43f5e';
+        ctx.shadowBlur = 12;
+        ctx.globalAlpha = 0.65 + 0.3 * Math.sin(tSec * 18 + a);
+        ctx.beginPath();
+        let lx = ax, ly = cy;
+        ctx.moveTo(lx, ly);
+        const dir = (a % 2 === 0 ? -1 : 1);
+        for (let s = 1; s <= 4; s++) {
+          lx += Math.sin(seed * 3.1 + s * 7.7) * 18;
+          ly += dir * (14 + ((seed + s * 13) % 12));
+          ctx.lineTo(lx, ly);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 9. Chromatin Evolution Sweep Wavefront VFX (triggered on click / +1 Yr / Tab 1 step)
+    if (sweep >= 0 && sweep <= 1.25) {
+      ctx.save();
+      const wg = ctx.createRadialGradient(sweepX, cy, 4, sweepX, cy, 78);
+      wg.addColorStop(0, 'rgba(125, 211, 252, 0.55)');
+      wg.addColorStop(0.45, 'rgba(251, 191, 36, 0.24)');
+      wg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = wg;
+      ctx.fillRect(sweepX - 80, 0, 160, H);
+
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.moveTo(sweepX, 24);
+      ctx.lineTo(sweepX, H - 24);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 10. Crisp Visual Legend Strip at Bottom
+    ctx.save();
+    ctx.font = '700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    const legY = H - 8;
+    const legendItems = [
+      { txt: 'A', col: '#34d399' },
+      { txt: 'T', col: '#fbbf24' },
+      { txt: 'G', col: '#38bdf8' },
+      { txt: 'C', col: '#c4a8ff' },
+      { txt: '· ● Food ATP', col: '#fbbf24' },
+      { txt: pilotW > 0 ? `· ✦ ${pilotW.toFixed(2)}W Pilot` : '· 0W Baseline', col: pilotW > 0 ? '#22d3ee' : '#94a3b8' },
+      { txt: isBurnout ? '· ⚠ BURNOUT' : (isWild ? '· ⚡ WILD MAGIC' : (isCompiled ? '· ⬡ COMPILED' : '· 0.000 INERT')), col: res.magicRegime ? res.magicRegime.color : '#34d399' }
+    ];
+    let lx = 12;
+    legendItems.forEach(item => {
+      ctx.fillStyle = item.col;
+      ctx.fillText(item.txt, lx, legY);
+      lx += ctx.measureText(item.txt).width + 8;
+    });
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#94a3b8';
+    const cnvStr = !locus ? '2×' : (locus.chr === 'MT' ? `${locus.cnv.toLocaleString()} copies` : `${locus.cnv}×`);
+    ctx.fillText(`CNV ${cnvStr} · Expr ${locus ? locus.activityPct : 50}%`, W - 12, legY);
+    ctx.restore();
+  }
+
   rebuildTrajectoryAndChronicle();
 
   return {
@@ -1869,6 +2294,8 @@ export function createGeneticProfileEngine() {
     getSimulationModifiers,
     absorbLiveEvent,
     get3DGenomePayload,
+    getLocusGeneticMotif,
+    renderLiveHelixVFX,
     renderKaryogramCanvas,
     renderEvolutionTimelineCanvas,
     hitTestKaryogram,

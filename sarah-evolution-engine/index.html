@@ -162,14 +162,86 @@
     .card-title { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 
     .canvas-toggle {
-      display: inline-flex; gap: 4px; background: var(--bg); padding: 3px;
+      display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--bg); padding: 3px;
       border-radius: 7px; border: 1px solid var(--border-subtle);
     }
     .canvas-toggle button {
       border: 0; background: transparent; color: var(--muted);
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer;
+      font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px; cursor: pointer;
+      min-block-size: 24px; transition: background 140ms, color 140ms, box-shadow 140ms;
     }
+    .canvas-toggle button:hover { color: var(--text); }
+    .canvas-toggle button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
     .canvas-toggle button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); }
+    .canvas-toggle button#view-genome { color: #7dd3fc; }
+    .canvas-toggle button#view-genome[aria-pressed="true"] {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.55), rgba(109, 40, 217, 0.45));
+      color: #f0f9ff;
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.45), 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Visual Genetic Simulation Stage (Left Pane, beside Cell) */
+    .stage-genome {
+      display: none; flex-direction: column; gap: 7px; width: 100%;
+    }
+    .lgp-helix-wrap {
+      position: relative; width: 100%; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: radial-gradient(circle at 50% 42%, rgba(20, 48, 72, 0.55), #050911 78%);
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.08);
+    }
+    .lgp-helix-canvas {
+      width: 100%; height: auto; display: block; cursor: pointer;
+    }
+    .lgp-helix-hud {
+      position: absolute; top: 6px; left: 7px; right: 7px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .lgp-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(6, 11, 19, 0.84); border: 1px solid rgba(125, 211, 252, 0.32);
+      color: #e0f2fe; backdrop-filter: blur(4px);
+    }
+    .lgp-code-ribbon {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; background: rgba(7, 12, 20, 0.92);
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px; color: #94a3b8;
+    }
+    .lgp-code-seq {
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+      letter-spacing: 0.08em; font-weight: 700;
+    }
+    .lgp-energy-card {
+      padding: 6px 8px; border-radius: 8px; background: rgba(11, 16, 25, 0.92);
+      border: 1px solid var(--border-subtle);
+    }
+    .lgp-energy-labels {
+      display: flex; justify-content: space-between; gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px; font-weight: 700; margin-bottom: 4px;
+    }
+    .lgp-energy-track {
+      height: 7px; border-radius: 999px; overflow: hidden; display: flex;
+      background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lgp-stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    }
+    .lgp-stat-chip {
+      padding: 4px 6px; border-radius: 7px; background: rgba(13, 19, 29, 0.92);
+      border: 1px solid var(--border-subtle); text-align: center;
+    }
+    .lgp-stat-k { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .lgp-stat-v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 800; margin-top: 1px; }
+    .lgp-action-row {
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    }
+    .lgp-action-row .layer-btn { flex: 1 1 auto; text-align: center; padding: 4px 7px; font-size: 10px; }
 
     /* Anatomical System Layer Toggles */
     .layer-bar {
@@ -1329,6 +1401,7 @@
           <button type="button" id="view-body" aria-pressed="false">2D Atlas</button>
           <button type="button" id="view-brain" aria-pressed="false">Brain</button>
           <button type="button" id="view-cell" aria-pressed="false">Cell</button>
+          <button type="button" id="view-genome" aria-pressed="false">🧬 Genetic</button>
         </div>
       </div>
 
@@ -1357,6 +1430,19 @@
         <button type="button" class="layer-btn" data-cstate="stall" aria-pressed="false">AMPK Cold Stall</button>
         <button type="button" class="layer-btn" data-cstate="proofread" aria-pressed="false">TP53 / Pol δ·ε Sweep</button>
         <button type="button" class="layer-btn" data-cstate="ucp1" aria-pressed="false">UCP1 Thermogenesis</button>
+      </div>
+
+      <!-- Bio-Energetic Genetic Simulation Quick Bar (Genetic Mode) -->
+      <div class="layer-bar" id="genome-state-bar" style="display:none;" role="group" aria-label="Genetic Simulation Era &amp; Evolution Controls">
+        <button type="button" class="layer-btn lgp-preset-btn" data-gpreset="earth_baseline" aria-pressed="false">Earth 0W</button>
+        <button type="button" class="layer-btn lgp-preset-btn" data-gpreset="morgrave_bench" aria-pressed="true">Ch 41–46</button>
+        <button type="button" class="layer-btn lgp-preset-btn" data-gpreset="wild_magic_live" aria-pressed="false" style="color:#fda4af;">⚡ Wild Magic</button>
+        <button type="button" class="layer-btn lgp-preset-btn" data-gpreset="directed_tier3" aria-pressed="false" style="color:#6ee7b7;">Yr 3 Compiler</button>
+        <button type="button" class="layer-btn lgp-preset-btn" data-gpreset="apex_millennium" aria-pressed="false" style="color:#c4a8ff;">Yr 1000</button>
+        <button type="button" class="layer-btn" id="btn-lgp-1y">+1 Yr</button>
+        <button type="button" class="layer-btn" id="btn-lgp-10y">+10 Yr</button>
+        <button type="button" class="layer-btn" id="btn-lgp-play" aria-pressed="false" style="color:#38bdf8;">▶ Play</button>
+        <button type="button" class="layer-btn" id="btn-lgp-full-tab" style="color:#fbbf24;">Full Lab →</button>
       </div>
 
       <div class="visual-stage">
@@ -1723,6 +1809,71 @@
              MICROSCOPIC SOMATIC CELL & DNA ENGINE (AMPK, mTORC1, TP53, Vmem, 1–2% PILOT)
              ================================================================ -->
         <svg id="svg-cell" viewBox="0 0 420 340" style="display:none;" role="img" aria-label="Live microscopic somatic cell of Sarah Brennan showing Nucleus with Multi-TP53 proofreading ring, Mitochondria ATP and UCP1, AMPK versus mTORC1 metabolic gate, Ribosome collagen synthesis, Vmem ion channels, and the 1–2 percent non-arcane bio-energetic pilot light"></svg>
+
+        <!-- ================================================================
+             LIVE VISUAL GENETIC SIMULATION (3D DNA HELIX + ATGC CODE + VFX + 46,XX + mtDNA)
+             ================================================================ -->
+        <div class="stage-genome" id="stage-genome" aria-label="Live Visual Genetic Code and Bio-Energetic DNA Simulation">
+          <!-- 1. Real-Time Animated 3D DNA Double Helix + Nucleotide Code + Bio-Energy/Magic VFX -->
+          <div class="lgp-helix-wrap">
+            <canvas id="left-gp-helix" class="lgp-helix-canvas" width="620" height="260" role="img" aria-label="Animated 3D DNA double helix displaying Sarah Brennan's live ATGC base pairs, 98-99 percent food ATP pulses, 1-2 percent astral pilot-light coherence sparks, TP53 proofreading scanner, and Eberron magic regime VFX. Click to trigger a proofreading and transcription wave."></canvas>
+            <div class="lgp-helix-hud">
+              <span class="lgp-pill" id="lgp-stage-pill">S1 · Day 40 · Bio 16.0 yr</span>
+              <span class="lgp-pill" id="lgp-regime-pill" style="color:#34d399;border-color:rgba(52,211,153,0.4);">REGIME I · INERT</span>
+            </div>
+            <div class="lgp-code-ribbon">
+              <span id="lgp-locus-tag" style="color:#fbbf24;font-weight:800;white-space:nowrap;">17p13.1 TP53</span>
+              <span class="lgp-code-seq" id="lgp-code-seq" title="Live 5' to 3' coding strand motif &amp; active codon translation">5′-ATG·GAG·GAG·CCG·CAG·TCA·GAT·CCT·AGC·GTC-3′</span>
+              <span id="lgp-vfx-hint" style="color:#7dd3fc;white-space:nowrap;">Click Helix ✨</span>
+            </div>
+          </div>
+
+          <!-- 2. Live Dual-Source Energy Split (98–99% Food ATP vs 1–2% Astral Core) -->
+          <div class="lgp-energy-card">
+            <div class="lgp-energy-labels">
+              <span id="lgp-food-lbl" style="color:#fbbf24;">🍖 Food ATP: 98.4% (90W)</span>
+              <span id="lgp-astral-lbl" style="color:#38bdf8;">⚡ Astral Core: 1.6% (1.50W)</span>
+            </div>
+            <div class="lgp-energy-track" aria-hidden="true">
+              <div id="lgp-bar-food" style="width:98.4%;background:linear-gradient(90deg,#d97706,#fbbf24);transition:width 220ms;"></div>
+              <div id="lgp-bar-astral" style="width:1.6%;min-width:4px;background:linear-gradient(90deg,#22d3ee,#a855f7);transition:width 220ms;"></div>
+            </div>
+          </div>
+
+          <!-- 3. Live 4-Metric Bio-Energetic Genome Telemetry Chips -->
+          <div class="lgp-stats-grid">
+            <div class="lgp-stat-chip">
+              <div class="lgp-stat-k">Repair</div>
+              <div class="lgp-stat-v" id="lgp-stat-repair" style="color:#34d399;">1.42×</div>
+            </div>
+            <div class="lgp-stat-chip">
+              <div class="lgp-stat-k">mtDNA</div>
+              <div class="lgp-stat-v" id="lgp-stat-mt" style="color:#fbbf24;">1.35×</div>
+            </div>
+            <div class="lgp-stat-chip">
+              <div class="lgp-stat-k">Fidelity</div>
+              <div class="lgp-stat-v" id="lgp-stat-tp53" style="color:#c4a8ff;">1.50×</div>
+            </div>
+            <div class="lgp-stat-chip">
+              <div class="lgp-stat-k">Magic κ</div>
+              <div class="lgp-stat-v" id="lgp-stat-kappa" style="color:#38bdf8;">0.00</div>
+            </div>
+          </div>
+
+          <!-- 4. Interactive 46,XX + 16.57 kb mtDNA Karyogram (Click any Chr to focus the Helix!) -->
+          <canvas id="left-gp-karyogram" width="620" height="248" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(56,189,248,0.28);background:#060a11;cursor:pointer;display:block;" role="img" aria-label="Interactive 46,XX karyotype and circular mitochondrial DNA map of Sarah Brennan. Click any chromosome or mtDNA to inspect its genetic code on the live helix."></canvas>
+
+          <!-- 5. Deep-Time 4-Channel DNA / Bio-Energy / Magic Trajectory -->
+          <canvas id="left-gp-timeline" width="620" height="160" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(196,168,255,0.24);background:#060a11;display:block;" role="img" aria-label="Deep-time genomic evolution trajectory from Day 0 to Year 1000 across somatic repair, mitochondrial density, neural myelin, and magic coupling."></canvas>
+
+          <!-- 6. Quick Interactive Magic Gate, Compiler & VFX Sweep Controls -->
+          <div class="lgp-action-row" role="group" aria-label="Genetic Visual Simulation Quick Actions">
+            <button type="button" class="layer-btn" id="btn-lgp-gate" aria-pressed="false">💥 Exposure Gate</button>
+            <button type="button" class="layer-btn" id="btn-lgp-compiler" aria-pressed="false">📚 Compiler</button>
+            <button type="button" class="layer-btn" id="btn-lgp-sweep" style="color:#7dd3fc;">✨ DNA Sweep VFX</button>
+            <button type="button" class="layer-btn" id="btn-lgp-sync" style="color:#34d399;">⚡ Sync All</button>
+          </div>
+        </div>
 
         <!-- Interactive Organ / Brain / Organelle Inspector -->
         <div class="inspector-box" id="inspector-box">
@@ -3621,7 +3772,7 @@
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (tab.id === 'tab-mind') setLeftView('brain');
       else if (tab.id === 'tab-dna') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); }
-      else if (tab.id === 'tab-genome') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(12); if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI(); }
+      else if (tab.id === 'tab-genome') { setLeftView('genome'); if (typeof renderGeneticProfileUI === 'function') renderGeneticProfileUI(); }
       else if (tab.id === 'tab-ecology') { setLeftView('3d'); if (sarah3d) sarah3d.setCameraPreset('gut'); }
       else if (tab.id === 'tab-chronos' || tab.id === 'tab-arcane') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); }
       else if (tab.id === 'tab-synthesis') { setLeftView('3d'); if (sarah3d) sarah3d.setZoomFactor(1); if (typeof renderSynthesisUI === 'function') renderSynthesisUI(); }
@@ -3780,24 +3931,30 @@
       el('view-body').setAttribute('aria-pressed', String(mode === 'body'));
       el('view-brain').setAttribute('aria-pressed', String(mode === 'brain'));
       el('view-cell').setAttribute('aria-pressed', String(mode === 'cell'));
+      if (el('view-genome')) el('view-genome').setAttribute('aria-pressed', String(mode === 'genome'));
       el('stage-3d-wrap').style.display = mode === '3d' ? 'flex' : 'none';
       el('svg-body').style.display = mode === 'body' ? 'block' : 'none';
       const showBrain3D = mode === 'brain' && !brainUse2D && Boolean(brain3d);
       el('stage-brain3d-wrap').style.display = showBrain3D ? 'flex' : 'none';
       el('svg-brain').style.display = (mode === 'brain' && !showBrain3D) ? 'block' : 'none';
       el('svg-cell').style.display = mode === 'cell' ? 'block' : 'none';
+      if (el('stage-genome')) el('stage-genome').style.display = mode === 'genome' ? 'flex' : 'none';
       el('body-layer-bar').style.display = (mode === '3d' || mode === 'body') ? 'flex' : 'none';
       el('brain-state-bar').style.display = mode === 'brain' ? 'flex' : 'none';
       el('cell-state-bar').style.display = mode === 'cell' ? 'flex' : 'none';
+      if (el('genome-state-bar')) el('genome-state-bar').style.display = mode === 'genome' ? 'flex' : 'none';
       el('left-title').textContent = mode === '3d'
         ? '3D Visual Mind-Map (Sarah’s V1/V2)'
         : (mode === 'body' ? 'Female Body Systems Atlas'
-          : (mode === 'brain' ? (showBrain3D ? '3D Brain · Synaptic Rewiring & Neurogenesis' : 'Sagittal Human Brain (2D)') : 'Microscopic Cell & DNA Engine'));
+          : (mode === 'brain' ? (showBrain3D ? '3D Brain · Synaptic Rewiring & Neurogenesis' : 'Sagittal Human Brain (2D)')
+            : (mode === 'genome' ? 'Visual Genetic Code & Bio-Energetic DNA' : 'Microscopic Cell & DNA Engine')));
       el('wave-title').textContent = (mode === '3d' || mode === 'body')
         ? 'Live Autonomic Pulse Trace (EKG)'
         : (mode === 'brain'
             ? 'Live Cortical Oscillations (Theta-Gamma / Hippocampal SWR)'
-            : 'Live Cellular ATP & Vmem Bioelectric Flux');
+            : (mode === 'genome'
+                ? 'Live Chromatin Proofreading & Astral Flux'
+                : 'Live Cellular ATP & Vmem Bioelectric Flux'));
       if (mode === '3d') {
         if (sarah3d) { sarah3d.resize(); push3DState(); }
         inspectOrgan(activeOrgan);
@@ -3813,6 +3970,8 @@
       } else if (mode === 'cell') {
         renderCellSVG();
         inspectCellPart(activeCellPart);
+      } else if (mode === 'genome') {
+        if (typeof renderLeftGenomeStage === 'function') renderLeftGenomeStage(null, true);
       } else {
         const modeTxt = currentEkgMode === 'panic' ? 'PREFRONTAL FREEZE' : (currentEkgMode === 'damped' ? 'α2A CLAMPED FOCUS' : (currentEkgMode === 'syncope' ? 'SYNCOPE (<55 mmHg)' : (currentBpm <= 46 ? 'TIER 2 ATHLETIC REMODEL' : 'STEADY ("RIVER-MUD")')));
         el('wave-label').textContent = `${currentBpm} BPM · ${modeTxt}`;
@@ -3824,6 +3983,7 @@
     el('view-body').addEventListener('click', () => setLeftView('body'));
     el('view-brain').addEventListener('click', () => { brainUse2D = false; setLeftView('brain'); });
     el('view-cell').addEventListener('click', () => setLeftView('cell'));
+    if (el('view-genome')) el('view-genome').addEventListener('click', () => setLeftView('genome'));
 
     // 3D Brain Camera Focus Presets, Zoom Slider, 2D Toggle & Fullscreen
     document.querySelectorAll('#bcam-pills .cam-btn').forEach(btn => {
@@ -4645,7 +4805,10 @@
       return 0.45 * Math.sin(t * 4.5) + 0.28 * Math.sin(t * 4.5 * (gammaMult / 4)) * (0.6 + 0.4 * Math.sin(t * 4.5));
     }
 
-    function tickWave() {
+    let latestLeftGenomeRes = null;
+    const leftGenomeVfx = { sweep: -1, lastMs: 0 };
+
+    function tickWave(nowMs) {
       let val = 0, col = '#4cc4ab';
       if (currentView === 'body' || currentView === '3d') {
         phase = (phase + (currentBpm / 60.0) * 0.032) % 1.0;
@@ -4674,6 +4837,46 @@
           el('wave-label').textContent = 'mTORC1 OPEN · Vmem -44 mV · 98–99% FOOD ATP';
         }
         el('wave-label').style.color = col;
+      } else if (currentView === 'genome') {
+        const tSec = (typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001;
+        const dt = leftGenomeVfx.lastMs ? Math.min(0.08, Math.max(0.008, tSec - leftGenomeVfx.lastMs)) : 0.016;
+        leftGenomeVfx.lastMs = tSec;
+        if (leftGenomeVfx.sweep >= 0) {
+          leftGenomeVfx.sweep += dt * 1.15;
+          if (leftGenomeVfx.sweep > 1.25) leftGenomeVfx.sweep = -1;
+        }
+        const gRes = latestLeftGenomeRes;
+        if (gRes && typeof geneticProfile !== 'undefined' && geneticProfile) {
+          geneticProfile.renderLiveHelixVFX(el('left-gp-helix'), gRes, leftGenomeVfx, tSec);
+          phase += 0.052;
+          const isWild = gRes.exposureGate && !gRes.morgraveCompiler && !gRes.burnoutDanger;
+          if (gRes.burnoutDanger) {
+            val = 0.55 * Math.sin(phase * 15) + (Math.random() - 0.5) * 0.38;
+            col = '#ef4444';
+            el('wave-label').textContent = `DIELECTRIC BURNOUT · κ=${gRes.kappa.toFixed(2)} · ΔT +${gRes.fasciaDeltaT}°C`;
+          } else if (isWild) {
+            val = 0.40 * Math.sin(phase * 9) + (Math.random() - 0.5) * 0.32;
+            col = '#fb7185';
+            el('wave-label').textContent = `WILD MAGIC PROTOCOL NOISE · ${gRes.wildMagicRiskPct}% RISK · κ=${gRes.kappa.toFixed(2)}`;
+          } else if (gRes.exposureGate && gRes.morgraveCompiler) {
+            val = 0.45 * Math.sin(phase * 5.2) + 0.25 * Math.cos(phase * 15.6);
+            col = '#34d399';
+            el('wave-label').textContent = `PHASE-LOCKED ${gRes.plane.shortName.toUpperCase()} · +${gRes.netMagicW}W · κ=${gRes.kappa.toFixed(2)}`;
+          } else if (gRes.pilotW > 0) {
+            val = 0.44 * Math.sin(phase * 4.4) + 0.20 * Math.sin(phase * 13.2);
+            col = '#38bdf8';
+            el('wave-label').textContent = `46,XX + mtDNA · ${gRes.pilotW.toFixed(2)}W (${gRes.pilotPct}%) · 0.000 INERT`;
+          } else {
+            val = 0.28 * Math.sin(phase * 3.0);
+            col = '#94a3b8';
+            el('wave-label').textContent = 'EARTH BASELINE (0.00W) · 100% FOOD ATP · NO ASTRAL DOPING';
+          }
+          el('wave-label').style.color = col;
+        } else {
+          phase += 0.04;
+          val = 0.35 * Math.sin(phase * 4);
+          col = '#38bdf8';
+        }
       } else {
         phase += 0.055;
         val = eegSample(phase);
@@ -5031,6 +5234,9 @@
       const m = geneticProfile.getSimulationModifiers(collectGeneticLiveInputs());
       const r = m.evalRes;
       sumEl.textContent = `${r.sexChroms}+mtDNA (${r.yearStamp}) · ${r.pilotW.toFixed(2)}W (${r.pilotPct}%) · Repair ${m.repairSpeedMult}× · Myelin +${m.myelinBoostMs}m/s · Evo ${m.evoRateMult}× · Detox ${Math.round(m.detoxMitigation * 100)}% · κ ${r.kappa.toFixed(2)}`;
+      if (currentView === 'genome' && typeof renderLeftGenomeStage === 'function') {
+        renderLeftGenomeStage(r, false);
+      }
     }
 
     function syncEvoToSubsystems() {
@@ -8875,29 +9081,215 @@
       if (typeof updateRepair === 'function') updateRepair();
       if (novelMode && typeof updateMind === 'function') updateMind();
       if (typeof push3DState === 'function') push3DState();
+      if (currentView === 'genome') renderLeftGenomeStage(res, false);
+    }
+
+    function renderLeftGenomeStage(preRes, triggerSweep = false) {
+      if (!geneticProfile || currentView !== 'genome') return;
+      const res = preRes || geneticProfile.evaluateProfile(collectGeneticLiveInputs());
+      const mods = geneticProfile.getSimulationModifiers(collectGeneticLiveInputs());
+      latestLeftGenomeRes = res;
+      if (triggerSweep) leftGenomeVfx.sweep = 0;
+
+      // 1. Preset pills in #genome-state-bar
+      const isWildActive = res.exposureGate && !res.morgraveCompiler && !res.burnoutDanger;
+      document.querySelectorAll('.lgp-preset-btn').forEach(b => {
+        const match = b.dataset.gpreset === 'wild_magic_live'
+          ? isWildActive
+          : (!isWildActive && b.dataset.gpreset === res.activePresetId);
+        b.setAttribute('aria-pressed', String(match));
+      });
+
+      // 2. Live HUD pills & coding sequence ribbon on the 3D DNA Helix card
+      if (el('lgp-stage-pill')) {
+        el('lgp-stage-pill').textContent = `${res.stage.code} · ${res.yearStamp} · Bio ${res.bioAge} yr`;
+      }
+      if (el('lgp-regime-pill')) {
+        el('lgp-regime-pill').textContent = res.magicRegime.short.toUpperCase();
+        el('lgp-regime-pill').style.color = res.magicRegime.color;
+        el('lgp-regime-pill').style.borderColor = res.magicRegime.color;
+      }
+      const loc = res.activeLocus || res.loci[0];
+      if (loc && el('lgp-locus-tag') && el('lgp-code-seq')) {
+        const motif = geneticProfile.getLocusGeneticMotif(loc.id);
+        const codons = motif.seq.match(/.{1,3}/g).slice(0, 10).join('·');
+        el('lgp-locus-tag').textContent = `${loc.band} ${loc.symbol}`;
+        el('lgp-locus-tag').style.color = loc.channelSpec.color;
+        el('lgp-code-seq').textContent = `5′-${codons}-3′ (${motif.aa.split('-').slice(0, 4).join('-')}…)`;
+      }
+
+      // 3. Dual-Source Energy Split Bar (98–99% Food ATP vs 1–2% Astral Core)
+      if (el('lgp-food-lbl')) {
+        el('lgp-food-lbl').textContent = `🍖 Food ATP: ${res.foodPct.toFixed(1)}% (${res.foodW}W · 100% Mass)`;
+      }
+      if (el('lgp-astral-lbl')) {
+        el('lgp-astral-lbl').textContent = `⚡ Astral Core: ${res.pilotPct.toFixed(2)}% (${res.pilotW.toFixed(2)}W)`;
+      }
+      if (el('lgp-bar-food')) el('lgp-bar-food').style.width = `${Math.max(94, res.foodPct)}%`;
+      if (el('lgp-bar-astral')) el('lgp-bar-astral').style.width = `${Math.max(1.5, 100 - Math.max(94, res.foodPct))}%`;
+
+      // 4. 4-Metric Telemetry Chips
+      if (el('lgp-stat-repair')) el('lgp-stat-repair').textContent = `${mods.repairSpeedMult}×`;
+      if (el('lgp-stat-mt')) el('lgp-stat-mt').textContent = `${res.mitoEfficiencyPct}%`;
+      if (el('lgp-stat-tp53')) el('lgp-stat-tp53').textContent = `${res.genomicStabilityPct}%`;
+      if (el('lgp-stat-kappa')) {
+        el('lgp-stat-kappa').textContent = res.exposureGate ? `κ ${res.kappa.toFixed(2)}` : 'INERT';
+        el('lgp-stat-kappa').style.color = res.burnoutDanger ? '#ef4444' : (res.exposureGate ? (res.morgraveCompiler ? '#34d399' : '#fb7185') : '#38bdf8');
+      }
+
+      // 5. Quick Magic Gate & Compiler button states
+      if (el('btn-lgp-gate')) {
+        el('btn-lgp-gate').setAttribute('aria-pressed', String(res.exposureGate));
+        el('btn-lgp-gate').textContent = res.exposureGate ? '💥 Gate: OPEN' : '💥 Exposure Gate';
+      }
+      if (el('btn-lgp-compiler')) {
+        el('btn-lgp-compiler').setAttribute('aria-pressed', String(res.morgraveCompiler));
+        el('btn-lgp-compiler').textContent = res.morgraveCompiler ? '📚 Compiler: ON' : '📚 Compiler';
+      }
+
+      // 6. Render Interactive Karyogram, Deep-Time Timeline & Initial Helix Frame
+      geneticProfile.renderLiveHelixVFX(el('left-gp-helix'), res, leftGenomeVfx, performance.now() * 0.001);
+      geneticProfile.renderKaryogramCanvas(el('left-gp-karyogram'), res);
+      geneticProfile.renderEvolutionTimelineCanvas(el('left-gp-timeline'), res);
+
+      // 7. Populate Left-Pane Inspector Box with Active Gene Locus Details
+      if (loc) {
+        const cnvLbl = loc.chr === 'MT' ? `${loc.cnv.toLocaleString()} copies/cell` : `CNV ${loc.cnv}×`;
+        el('insp-title').textContent = `${loc.symbol} (${loc.band}) — ${loc.name}`;
+        el('insp-stat').textContent = `${cnvLbl} · Expr ${loc.activityPct}% · +${loc.astralMw} mW Pilot`;
+        el('insp-text').textContent = `${loc.role} [${loc.chromatinState} · Food ATP: 98–99% · Astral Doping: ${res.pilotPct}% · ${res.magicRegime.short}]`;
+      }
     }
 
     if (el('btn-ev-open-genome')) {
-      el('btn-ev-open-genome').addEventListener('click', () => selectTab(el('tab-genome'), true));
+      el('btn-ev-open-genome').addEventListener('click', () => {
+        setLeftView('genome');
+        selectTab(el('tab-genome'), true);
+      });
+    }
+
+    function syncGpPlayButtons(playing) {
+      const b1 = el('btn-gp-play');
+      if (b1) {
+        b1.setAttribute('aria-pressed', String(playing));
+        b1.textContent = playing ? '⏸ Pause Evolution' : '▶ Play Evolution';
+      }
+      const b2 = el('btn-lgp-play');
+      if (b2) {
+        b2.setAttribute('aria-pressed', String(playing));
+        b2.textContent = playing ? '⏸ Pause' : '▶ Play';
+      }
     }
 
     function stopGpPlayback() {
       if (gpPlayTimer) {
         clearInterval(gpPlayTimer);
         gpPlayTimer = null;
-        const b = el('btn-gp-play');
-        if (b) {
-          b.setAttribute('aria-pressed', 'false');
-          b.textContent = '▶ Play Evolution';
-        }
+        syncGpPlayButtons(false);
       }
     }
+
+    function toggleGpPlayback() {
+      if (gpPlayTimer) {
+        stopGpPlayback();
+        return;
+      }
+      syncGpPlayButtons(true);
+      gpPlayTimer = setInterval(() => {
+        const st = geneticProfile.getState();
+        if (st.elapsedYears >= 1000) {
+          stopGpPlayback();
+          return;
+        }
+        const step = st.elapsedYears < 1 ? 0.15 : (st.elapsedYears < 10 ? 0.8 : (st.elapsedYears < 100 ? 6.5 : 45));
+        geneticProfile.advanceTime(step);
+        if (currentView === 'genome') leftGenomeVfx.sweep = 0;
+        renderGeneticProfileUI();
+      }, 240);
+    }
+
+    // Left-Pane Genetic Simulation Quick Bar & Interactive VFX Controls
+    document.querySelectorAll('.lgp-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopGpPlayback();
+        if (btn.dataset.gpreset === 'wild_magic_live') {
+          geneticProfile.applyPreset('directed_tier3');
+          geneticProfile.setExposureGate(true);
+          geneticProfile.setMorgraveCompiler(false);
+          geneticProfile.setKappa(0.28);
+        } else {
+          geneticProfile.applyPreset(btn.dataset.gpreset);
+        }
+        leftGenomeVfx.sweep = 0;
+        renderGeneticProfileUI();
+        renderSynthesisUI();
+      });
+    });
+    if (el('btn-lgp-1y')) el('btn-lgp-1y').addEventListener('click', () => {
+      geneticProfile.advanceTime(1.0);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+    if (el('btn-lgp-10y')) el('btn-lgp-10y').addEventListener('click', () => {
+      geneticProfile.advanceTime(10.0);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+    if (el('btn-lgp-play')) el('btn-lgp-play').addEventListener('click', toggleGpPlayback);
+    if (el('btn-lgp-full-tab')) el('btn-lgp-full-tab').addEventListener('click', () => selectTab(el('tab-genome'), true));
+    if (el('btn-lgp-gate')) el('btn-lgp-gate').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      geneticProfile.setExposureGate(!cur.exposureGate);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+    if (el('btn-lgp-compiler')) el('btn-lgp-compiler').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      geneticProfile.setMorgraveCompiler(!cur.morgraveCompiler);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+      renderSynthesisUI();
+    });
+    if (el('btn-lgp-sweep')) el('btn-lgp-sweep').addEventListener('click', () => {
+      // Cycle to next canonical locus & fire a visual Chromatin Proofreading Sweep VFX!
+      const cur = geneticProfile.getState();
+      const idx = SARAH_GENETIC_LOCI.findIndex(l => l.id === cur.selectedLocusId);
+      const next = SARAH_GENETIC_LOCI[(idx + 1) % SARAH_GENETIC_LOCI.length];
+      geneticProfile.selectLocus(next.id);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+      if (typeof bioAudio !== 'undefined' && bioAudio.playNeurogenesisChime) bioAudio.playNeurogenesisChime();
+    });
+    if (el('btn-lgp-sync')) el('btn-lgp-sync').addEventListener('click', () => {
+      leftGenomeVfx.sweep = 0;
+      if (el('btn-gp-apply')) el('btn-gp-apply').click();
+    });
+    if (el('left-gp-helix')) el('left-gp-helix').addEventListener('click', () => {
+      const cur = geneticProfile.getState();
+      const idx = SARAH_GENETIC_LOCI.findIndex(l => l.id === cur.selectedLocusId);
+      const next = SARAH_GENETIC_LOCI[(idx + 1) % SARAH_GENETIC_LOCI.length];
+      geneticProfile.selectLocus(next.id);
+      leftGenomeVfx.sweep = 0;
+      renderGeneticProfileUI();
+    });
+    if (el('left-gp-karyogram')) el('left-gp-karyogram').addEventListener('click', (e) => {
+      const hit = geneticProfile.hitTestKaryogram(el('left-gp-karyogram'), e.clientX, e.clientY);
+      if (hit) {
+        geneticProfile.selectChromosome(hit.chr);
+        leftGenomeVfx.sweep = 0;
+        renderGeneticProfileUI();
+      }
+    });
 
     // Preset selector clicks
     document.querySelectorAll('.gp-preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         stopGpPlayback();
         geneticProfile.applyPreset(btn.dataset.preset);
+        leftGenomeVfx.sweep = 0;
         renderGeneticProfileUI();
         renderSynthesisUI();
       });
@@ -8907,6 +9299,7 @@
     document.querySelectorAll('.gp-road-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         geneticProfile.setRoad(btn.dataset.road);
+        leftGenomeVfx.sweep = 0;
         renderGeneticProfileUI();
         renderSynthesisUI();
       });
@@ -8916,6 +9309,7 @@
     document.querySelectorAll('.gp-plane-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         geneticProfile.setPlane(btn.dataset.plane);
+        leftGenomeVfx.sweep = 0;
         renderGeneticProfileUI();
         renderSynthesisUI();
       });
@@ -8927,32 +9321,13 @@
       geneticProfile.setTimelineYears(scrubberToYears(e.target.value));
       renderGeneticProfileUI();
     });
-    el('btn-gp-step-3m').addEventListener('click', () => { geneticProfile.advanceTime(0.25); renderGeneticProfileUI(); renderSynthesisUI(); });
-    el('btn-gp-step-1y').addEventListener('click', () => { geneticProfile.advanceTime(1.0); renderGeneticProfileUI(); renderSynthesisUI(); });
-    el('btn-gp-step-10y').addEventListener('click', () => { geneticProfile.advanceTime(10.0); renderGeneticProfileUI(); renderSynthesisUI(); });
-    el('btn-gp-step-100y').addEventListener('click', () => { geneticProfile.advanceTime(100.0); renderGeneticProfileUI(); renderSynthesisUI(); });
-    el('btn-gp-reset-time').addEventListener('click', () => { stopGpPlayback(); geneticProfile.applyPreset('earth_baseline'); renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-3m').addEventListener('click', () => { geneticProfile.advanceTime(0.25); leftGenomeVfx.sweep = 0; renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-1y').addEventListener('click', () => { geneticProfile.advanceTime(1.0); leftGenomeVfx.sweep = 0; renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-10y').addEventListener('click', () => { geneticProfile.advanceTime(10.0); leftGenomeVfx.sweep = 0; renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-step-100y').addEventListener('click', () => { geneticProfile.advanceTime(100.0); leftGenomeVfx.sweep = 0; renderGeneticProfileUI(); renderSynthesisUI(); });
+    el('btn-gp-reset-time').addEventListener('click', () => { stopGpPlayback(); geneticProfile.applyPreset('earth_baseline'); leftGenomeVfx.sweep = 0; renderGeneticProfileUI(); renderSynthesisUI(); });
 
-    el('btn-gp-play').addEventListener('click', () => {
-      if (gpPlayTimer) {
-        stopGpPlayback();
-        return;
-      }
-      const b = el('btn-gp-play');
-      b.setAttribute('aria-pressed', 'true');
-      b.textContent = '⏸ Pause Evolution';
-      gpPlayTimer = setInterval(() => {
-        const st = geneticProfile.getState();
-        if (st.elapsedYears >= 1000) {
-          stopGpPlayback();
-          return;
-        }
-        // Adaptive time step: fast enough to glide smoothly from Days -> Years -> 1,000 Yr
-        const step = st.elapsedYears < 1 ? 0.15 : (st.elapsedYears < 10 ? 0.8 : (st.elapsedYears < 100 ? 6.5 : 45));
-        geneticProfile.advanceTime(step);
-        renderGeneticProfileUI();
-      }, 240);
-    });
+    el('btn-gp-play').addEventListener('click', toggleGpPlayback);
 
     // Magic Integration Gate, Morgrave Compiler & Coupling κ controls
     el('btn-gp-gate').addEventListener('click', () => {
