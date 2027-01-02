@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZERO SIGNATURE — Engine of Change Bio-Survival RPG</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306090f' stroke='%23e2b15b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235ce1c6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e2b15b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <!-- TOP TELEMETRY & NAVIGATION BAR -->
+  <header class="game-topbar">
+    <div class="tb-brand">
+      <div class="tb-sigil" aria-hidden="true">🧬</div>
+      <div>
+        <div class="tb-kicker">Engine of Change · Eberron Bio-Survival RPG</div>
+        <div class="tb-title">ZERO SIGNATURE</div>
+      </div>
+    </div>
+
+    <div class="tb-status-strip hidden" id="hud-strip">
+      <div class="hud-chip"><span>Day</span><strong id="hud-day">1</strong></div>
+      <div class="hud-chip"><span>Act</span><strong id="hud-act">I</strong></div>
+      <div class="hud-chip"><span>Coin</span><strong id="hud-silver">14 Sp</strong></div>
+      <div class="hud-chip chip-teal"><span>Evo XP</span><strong id="hud-xp">0</strong></div>
+      <div class="hud-chip chip-violet" id="hud-sig-chip"><span>Signature</span><strong id="hud-mth">0.00 mTh</strong></div>
+      <div class="hud-chip"><span>Myelin</span><strong id="hud-myelin">38 m/s</strong></div>
+    </div>
+
+    <div class="tb-actions">
+      <button type="button" class="btn-game btn-sm" id="btn-audio" title="Toggle Web Audio Heartbeat & Foley">🔊 Sound: ON</button>
+      <button type="button" class="btn-game btn-sm" id="btn-open-forge">🪪 Subject Forge</button>
+      <button type="button" class="btn-game btn-sm hidden" id="btn-home">⌂ Title</button>
+      <a href="../sarah-evolution-engine/" class="btn-game btn-sm">Calculator ↗</a>
+      <a href="../index.html" class="btn-game btn-sm">Webtoon ↗</a>
+    </div>
+  </header>
+
+  <!-- TITLE / MODE LAUNCHER SCREEN -->
+  <main class="start-screen" id="start-screen">
+    <section class="start-hero">
+      <div class="start-hero-copy">
+        <div class="start-badges">
+          <span class="pill-tag gold">0.000 INERT · 1.55 W HARD CAP</span>
+          <span class="pill-tag">3D LIVING BODY + 60-NT DNA</span>
+          <span class="pill-tag violet">ALL 13 WEBTOON EPISODES (103 PANELS)</span>
+        </div>
+        <h1 class="start-title">ZERO SIGNATURE</h1>
+        <p class="start-lead">
+          Wake beside a dry scorch ring in Sharn’s freezing slag with a dead phone, an unclassifiable bio-energetic engine capped at <strong>1.55 Watts</strong>, and zero free structural mass. Survive House Jorasco crystal audits, pilot real-time organ triage, parry steel at evolved myelin velocity, brew Sharn alchemy, splice live 60-nt codons—and cross the Millennium Horizon without optimizing away your own humanity.
+        </p>
+
+        <div class="start-subject-bar">
+          <div>
+            <div class="tb-kicker">ACTIVE BIOPHYSICAL SUBJECT</div>
+            <strong id="start-subject-summary">SARAH BRENNAN (21F · 59.0 kg · 173 cm · 1.43% Core)</strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-game btn-sm" id="btn-start-forge">🪪 Customize Subject</button>
+            <button type="button" class="btn-game btn-primary-game hidden" id="btn-continue-run">▶ Continue Saved Run</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-hero-art">
+        <img
+          src="../assets/ep13/panel_07.jpg"
+          alt="Sarah and Maren climbing 400 wet sandstone stairs over Sharn's misty chasms"
+          fetchpriority="high"
+          width="720"
+          height="540"
+        />
+      </div>
+    </section>
+
+    <section class="mode-grid" aria-label="Game Modes">
+      <article class="mode-card">
+        <div class="mode-meta">ACTS I–III · EPISODES 1–13 → AGE 1,021</div>
+        <h3>📖 Story Campaign</h3>
+        <p>Play the full painterly webtoon arc from the 1:30 AM Bimodal Shear through Lower Dura, Kip’s lye sabotage, Blue Flame, Vela’s Kiln, House Jorasco, the Extreme Crucibles, and The One Pivot.</p>
+        <button type="button" class="btn-game btn-primary-game" data-start-mode="campaign">Launch Story Campaign →</button>
+      </article>
+
+      <article class="mode-card">
+        <div class="mode-meta">7 LIVE 60FPS BOSS ENCOUNTERS</div>
+        <h3>⚔️ Crucible Boss Rush</h3>
+        <p>Skip straight into back-to-back live biophysics showdowns with starter Evo XP &amp; Silver: Tariff Audit, Lye Bio-Triage, Blue Flame Parry, Jorasco Master, Red Queen Blight, Fernia 4.05 THz, and The Twelve!</p>
+        <button type="button" class="btn-game btn-teal" data-start-mode="rush">Launch Boss Rush →</button>
+      </article>
+
+      <article class="mode-card">
+        <div class="mode-meta">PROCEDURAL SHARN SURVIVAL</div>
+        <h3>♾️ Endless Sharn Survival</h3>
+        <p>Survive endless rotating weather crises, surprise pink-crystal checks, Daask ambushes, alchemy markets, and planar surges. Push your genome to Stage 4 and chase the longest streak!</p>
+        <button type="button" class="btn-game" data-start-mode="endless">Launch Endless Run →</button>
+      </article>
+
+      <article class="mode-card">
+        <div class="mode-meta">13 EPISODES · 103 PAINTERLY PANELS</div>
+        <h3>🖼️ Full Webtoon Archive</h3>
+        <p>Browse and read every single panel of Seasons 1 &amp; 2 directly inside the built-in vertical comic lightbox—or jump straight into the standalone Sarah Evolution Engine calculator.</p>
+        <button type="button" class="btn-game" id="btn-start-archive">Open Comic Archive →</button>
+      </article>
+    </section>
+  </main>
+
+  <!-- LIVE 3-COLUMN GAME COCKPIT -->
+  <div class="cockpit hidden" id="game-cockpit">
+    <!-- LEFT RAIL: LIVING 3D BODY, VITALS & 4 CORTICAL GEARS -->
+    <aside class="rail-left">
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Living 3D Bio-Hologram</h2>
+          <span class="pill-tag" id="subject-tag">21F · 59kg</span>
+        </div>
+        <div class="holo-wrap">
+          <div id="sarah-3d-mount" class="holo-canvas" aria-label="Interactive 3D anatomical hologram"></div>
+          <div class="holo-overlay-top">
+            <span class="holo-badge" id="holo-bpm">56 BPM · 1.55 W</span>
+            <span class="holo-badge" id="holo-gate">0.000 INERT</span>
+          </div>
+          <div class="holo-controls">
+            <button type="button" class="holo-btn active" data-zoom="1">1× Body</button>
+            <button type="button" class="holo-btn" data-zoom="3">3× Organs</button>
+            <button type="button" class="holo-btn" data-zoom="6">6× Brain</button>
+            <button type="button" class="holo-btn" data-zoom="12">12× DNA</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Conservation-of-Mass Vitals</h2>
+          <span class="tb-kicker" id="ampk-pill">METABOLIC OK</span>
+        </div>
+
+        <div class="vital-row">
+          <div class="vital-label"><span>Integrity (Zero-Scar Body)</span><strong id="val-integrity">100 / 100</strong></div>
+          <div class="meter-track"><div class="meter-fill" id="bar-integrity" style="width:100%;background:#4cc4ab"></div></div>
+        </div>
+
+        <div class="vital-row">
+          <div class="vital-label"><span>Real Food / Glycogen Tank</span><strong id="val-food">78%</strong></div>
+          <div class="meter-track"><div class="meter-fill" id="bar-food" style="width:78%;background:#e2b15b"></div></div>
+        </div>
+
+        <div class="vital-row">
+          <div class="vital-label"><span>Jorasco / Watch Suspicion</span><strong id="val-suspicion">12%</strong></div>
+          <div class="meter-track"><div class="meter-fill" id="bar-suspicion" style="width:12%;background:#fb7185"></div></div>
+        </div>
+
+        <div class="vital-row">
+          <div class="vital-label"><span>Efficiency Drift (Iron Core Risk)</span><strong id="val-drift">8%</strong></div>
+          <div class="meter-track"><div class="meter-fill" id="bar-drift" style="width:8%;background:#c4a8ff"></div></div>
+        </div>
+
+        <div class="vital-row">
+          <div class="vital-label"><span>Maren Dask Trust (Pack Core)</span><strong id="val-trust">55%</strong></div>
+          <div class="meter-track"><div class="meter-fill" id="bar-trust" style="width:55%;background:#fbbf24"></div></div>
+        </div>
+
+        <div class="sub-nutrients">
+          <div class="nutr-pill"><span>Protein</span><strong id="val-protein">48g</strong></div>
+          <div class="nutr-pill"><span>DHA Myelin</span><strong id="val-dha">36%</strong></div>
+          <div class="nutr-pill"><span>Vit-C</span><strong id="val-vitc">62%</strong></div>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">4 Cortical Gears</h2>
+          <span class="tb-kicker">SHIFT AT WILL</span>
+        </div>
+        <div class="gear-grid" id="gear-grid">
+          <button type="button" class="gear-btn active" data-gear="research">
+            <strong>🔬 Research</strong>
+            <small>+20% XP &amp; Alchemy</small>
+          </button>
+          <button type="button" class="gear-btn" data-gear="kinetic">
+            <strong>⚔️ Kinetic</strong>
+            <small>+8 m/s Myelin &amp; Armor</small>
+          </button>
+          <button type="button" class="gear-btn" data-gear="social">
+            <strong>🎭 Social</strong>
+            <small>-0.5 mTh &amp; OpSec</small>
+          </button>
+          <button type="button" class="gear-btn" data-gear="humanity">
+            <strong>🔥 Humanity</strong>
+            <small>-40% Drift &amp; +Trust</small>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: OPS TABS + STORY THEATRE / MINI-GAME / LAB BENCH -->
+    <main class="stage-center">
+      <nav class="ops-tabs" aria-label="Operations Console">
+        <button type="button" class="ops-tab active" data-tab="story">🎬 Live Encounter</button>
+        <button type="button" class="ops-tab" data-tab="larder">🍲 Sharn Larder</button>
+        <button type="button" class="ops-tab" data-tab="alchemy">⚗️ Alchemy Bench</button>
+        <button type="button" class="ops-tab" data-tab="genome">🧬 Genome &amp; Organs</button>
+        <button type="button" class="ops-tab" data-tab="dna">🔬 60-nt DNA Sandbox</button>
+        <button type="button" class="ops-tab" data-tab="webtoon">📖 Webtoon (13 Eps)</button>
+      </nav>
+
+      <!-- Efficiency Drift Whisper Banner -->
+      <div class="drift-whisper hidden" id="drift-whisper-box">
+        <div class="drift-whisper-text" id="drift-whisper-text"></div>
+        <div class="drift-whisper-actions">
+          <button type="button" class="btn-game btn-xs btn-teal" id="btn-drift-resist">🔥 Lock Iron Core (-8 Drift)</button>
+          <button type="button" class="btn-game btn-xs btn-danger" id="btn-drift-yield">Yield (+20 XP, +10 Drift)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE ENCOUNTER / MINI-GAME ARENA -->
+      <section id="tab-story"></section>
+
+      <!-- TAB 2: SHARN LARDER & OPSEC SHOP -->
+      <section id="tab-larder" class="panel-box hidden"></section>
+
+      <!-- TAB 3: SHARN ALCHEMY BENCH -->
+      <section id="tab-alchemy" class="panel-box hidden"></section>
+
+      <!-- TAB 4: GENOME UPGRADES & DE NOVO ORGANS -->
+      <section id="tab-genome" class="panel-box hidden"></section>
+
+      <!-- TAB 5: LIVE 60-NT DNA FOREARM SANDBOX -->
+      <section id="tab-dna" class="panel-box hidden"></section>
+
+      <!-- TAB 6: BUILT-IN WEBTOON ARCHIVE -->
+      <section id="tab-webtoon" class="panel-box hidden"></section>
+    </main>
+
+    <!-- RIGHT RAIL: FIELD PACK, ARCADE SIMULATOR, CHRONICLE LOG & TROPHIES -->
+    <aside class="rail-right">
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Field Pack &amp; Gadgets</h2>
+          <span class="tb-kicker" id="mode-badge">CAMPAIGN</span>
+        </div>
+        <div class="sub-nutrients" style="margin-top:0;">
+          <div class="nutr-pill"><span>Reagents</span><strong id="val-reagents">4</strong></div>
+          <div class="nutr-pill"><span>Vael Flasks</span><strong id="val-vael">1</strong></div>
+          <div class="nutr-pill"><span>Oil Vials</span><strong id="val-oil">1</strong></div>
+        </div>
+        <div id="organs-active-list" style="font-size:12px;color:var(--text-dim);margin-top:6px;">
+          No De Novo Organs forged yet.
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Quick Training Drills</h2>
+          <span class="tb-kicker">LIVE 60FPS</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" class="btn-game btn-xs" data-drill="audit">🫀 Audit Drill</button>
+          <button type="button" class="btn-game btn-xs" data-drill="reflex">⚡ Reflex Drill</button>
+          <button type="button" class="btn-game btn-xs" data-drill="triage">🔥 Triage Drill</button>
+          <button type="button" class="btn-game btn-xs" data-drill="planar">📡 Planar Drill</button>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Bio-Chronicle Log</h2>
+          <span class="tb-kicker" id="log-count">0 EVENTS</span>
+        </div>
+        <div class="log-feed" id="log-feed"></div>
+      </section>
+
+      <section class="panel-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Achievements</h2>
+          <span class="tb-kicker" id="ach-count">0 / 10</span>
+        </div>
+        <div class="ach-grid" id="ach-grid"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- NATIVE MODAL: WEBTOON EPISODE STRIP READER -->
+  <dialog id="webtoon-dialog" class="game-dialog" closedby="any" aria-labelledby="webtoon-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <div class="tb-kicker" id="webtoon-dialog-kicker">EPISODE READER</div>
+        <h1 id="webtoon-dialog-title">Episode Title</h1>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="webtoon-dialog-ext" href="#" target="_blank" rel="noopener" class="btn-game btn-sm">Full Page ↗</a>
+        <form method="dialog"><button type="submit" class="btn-game btn-sm" autofocus>Close</button></form>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="comic-strip" id="webtoon-strip"></div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: SUBJECT FORGE (PLAY AS SARAH OR YOURSELF) -->
+  <dialog id="forge-dialog" class="game-dialog" closedby="any" aria-labelledby="forge-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <div class="tb-kicker">MIFFLIN-ST JEOR BIOPHYSICS + 3D BODY MORPH</div>
+        <h1 id="forge-dialog-title">Subject Forge — Play as Sarah or Yourself</h1>
+      </div>
+      <form method="dialog"><button type="submit" class="btn-game btn-sm">Close</button></form>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;" id="forge-presets"></div>
+      <form id="forge-form">
+        <div class="forge-grid">
+          <div class="forge-field">
+            <label for="f-name">Subject Name</label>
+            <input id="f-name" type="text" maxlength="28" value="Sarah Brennan" required />
+          </div>
+          <div class="forge-field">
+            <label for="f-frame">Anatomical Frame (3D Morph)</label>
+            <select id="f-frame">
+              <option value="female">Female (Canon)</option>
+              <option value="male">Male</option>
+              <option value="androgynous">Androgynous</option>
+            </select>
+          </div>
+          <div class="forge-field">
+            <label for="f-age">Age (16–80)</label>
+            <input id="f-age" type="number" min="16" max="80" value="21" />
+          </div>
+          <div class="forge-field">
+            <label for="f-height">Height (cm)</label>
+            <input id="f-height" type="number" min="145" max="210" value="173" />
+          </div>
+          <div class="forge-field">
+            <label for="f-mass">Body Mass (kg)</label>
+            <input id="f-mass" type="number" min="42" max="135" step="0.5" value="59" />
+          </div>
+          <div class="forge-field">
+            <label for="f-arch">Starting Archetype</label>
+            <select id="f-arch">
+              <option value="canon_sarah">Alchemist / Systems Thinker (Canon)</option>
+              <option value="scholar">Scholar / Engineer</option>
+              <option value="athlete">Athlete / Climber</option>
+              <option value="craftsman">Craftsman / Medic</option>
+              <option value="creative">Visionary / Night-Owl</option>
+              <option value="survivor">Frontier Survivor</option>
+            </select>
+          </div>
+        </div>
+        <div class="forge-field" style="margin-bottom:14px;">
+          <label for="f-pledge">Constitutional Iron Core Pledge (Your Humanity Anchor)</label>
+          <input id="f-pledge" type="text" maxlength="110" value="Protect the vulnerable · Never trade empathy for power · Stay Sarah Brennan" />
+        </div>
+        <div class="dna-log" id="forge-preview" style="margin-bottom:14px;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-game" id="btn-forge-reset">Reset to Canon Sarah</button>
+          <button type="submit" class="btn-game btn-primary-game">Save &amp; Apply Subject →</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+  <script type="module" src="gameMain.js"></script>
+</body>
+</html>
