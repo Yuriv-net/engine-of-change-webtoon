@@ -16,12 +16,9 @@ import {
 } from './rpgWorld.js';
 import {
   CANON_SARAH_PROFILE,
-  PRESET_SUBJECTS,
   BIO_ADAPTATIONS,
   computeRPGStats,
-  tickBackgroundBiology,
-  saveCustomSubject,
-  loadCustomSubject
+  tickBackgroundBiology
 } from './rpgBioCore.js';
 import { createRPGRenderer } from './rpgRenderer.js';
 import { startRPGBattle } from './rpgCombat.js';
@@ -52,9 +49,8 @@ let nearby = null;
 let patrolCooldown = 0;
 
 function createFreshSave() {
-  const subj = loadCustomSubject() || { ...CANON_SARAH_PROFILE };
   return {
-    subject: subj,
+    subject: { ...CANON_SARAH_PROFILE },
     zoneId: 'cogsgate',
     level: 1,
     xp: 0,
@@ -86,7 +82,10 @@ function readSave() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const p = JSON.parse(raw);
-    if (p && p.zoneId && ZONES[p.zoneId]) return p;
+    if (p && p.zoneId && ZONES[p.zoneId]) {
+      p.subject = { ...CANON_SARAH_PROFILE };
+      return p;
+    }
   } catch (_) {}
   return null;
 }
@@ -480,9 +479,6 @@ function openCharacterModal() {
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
         <span class="rpg-kicker">EVOLVE ADAPTATIONS (SPEND ADAPTATION POINTS OR XP)</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${PRESET_SUBJECTS.map(p => `<button type="button" class="rpg-btn rpg-btn-sm" data-switch-subj="${p.id}">🪪 ${p.name}</button>`).join('')}
-        </div>
       </div>
       <div class="card-grid">
         ${BIO_ADAPTATIONS.map(ad => {
@@ -519,20 +515,6 @@ function openCharacterModal() {
       save.adaptations[id] = lvl + 1;
       audio.sfxSplice();
       toast(`🧬 Evolved ${spec.name} Lv ${lvl + 1}!`);
-      persistSave();
-      updateHUD();
-      openCharacterModal();
-    });
-  });
-
-  body.querySelectorAll('button[data-switch-subj]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const p = PRESET_SUBJECTS.find(x => x.id === btn.dataset.switchSubj);
-      if (!p) return;
-      save.subject = { ...p };
-      saveCustomSubject(save.subject);
-      audio.sfxClick();
-      toast(`🪪 Switched Subject -> ${p.name}`);
       persistSave();
       updateHUD();
       openCharacterModal();
